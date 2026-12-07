@@ -9,7 +9,7 @@ const databaseModule = new Module(databasePath, module);
 databaseModule.filename = databasePath;
 databaseModule.loaded = true;
 databaseModule.exports = {
-    pool: {
+    db: {
         async query() {
             return { rows: [], rowCount: 0 };
         }
