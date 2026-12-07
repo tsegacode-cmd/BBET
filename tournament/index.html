@@ -1,0 +1,93 @@
+<!-- Tournament Page -->
+<main class="page-content" id="page-tournament" style="padding: 0; min-height: calc(100vh - 140px);">
+
+    <!-- Header Section -->
+    <div id="tournamentHeader" style="padding: 16px; background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 165, 0, 0.1)); border-bottom: 1px solid rgba(255, 215, 0, 0.3);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap;">
+                <span style="font-size: 2.2rem;">🏆</span>
+                <h1 style="color: #FFD700; font-size: 1.5rem; font-weight: 700; margin: 0;">Tournament Center</h1>
+            </div>
+            <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.8rem; margin: 0;">Compete in tournaments across all games. Win prizes, climb the leaderboard!</p>
+        </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div id="tournamentFilterTabs" style="display: flex; gap: 8px; padding: 12px 16px; background: rgba(0, 0, 0, 0.3); border-bottom: 1px solid rgba(255, 255, 255, 0.08); flex-wrap: wrap;">
+        <button onclick="setTournamentFilter('all')" id="tr-filter-all" class="tournament-filter-btn active" style="padding: 8px 16px; background: rgba(255, 215, 0, 0.2); border: 1px solid #FFD700; border-radius: 20px; color: #FFD700; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;">🏆 All Tournaments</button>
+        <button onclick="setTournamentFilter('active')" id="tr-filter-active" class="tournament-filter-btn" style="padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: white; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;">🔴 Active</button>
+        <button onclick="setTournamentFilter('upcoming')" id="tr-filter-upcoming" class="tournament-filter-btn" style="padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: white; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;">⏰ Upcoming</button>
+        <button onclick="setTournamentFilter('ended')" id="tr-filter-ended" class="tournament-filter-btn" style="padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: white; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;">✅ Ended</button>
+    </div>
+
+    <!-- Live Now Banner -->
+    <div id="liveBanner" style="display: none; padding: 12px 16px; background: linear-gradient(90deg, rgba(255, 0, 0, 0.2), rgba(255, 0, 0, 0.1)); border-bottom: 1px solid rgba(255, 0, 0, 0.4);">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 12px;">
+            <div style="background: rgba(255, 0, 0, 0.8); padding: 4px 12px; border-radius: 8px; font-size: 0.65rem; font-weight: 700; animation: pulse 1.5s infinite;">LIVE NOW</div>
+            <span id="liveTournamentTitle" style="color: #FFD700; font-weight: 700;"></span>
+            <span id="liveTournamentTime" style="color: rgba(255, 255, 255, 0.6); font-size: 0.8rem;"></span>
+            <span style="flex: 1;"></span>
+            <button onclick="joinLiveTournament()" id="joinLiveBtn" style="padding: 6px 16px; background: linear-gradient(135deg, #FF0000, #CC0000); border: none; border-radius: 20px; color: white; font-weight: 700; font-size: 0.75rem; cursor: pointer; transition: all 0.3s ease;">JOIN NOW</button>
+        </div>
+    </div>
+
+    <!-- Main Content - Tournament Cards Grid -->
+    <div id="tournamentMainContent" style="padding: 16px; max-width: 1200px; margin: 0 auto;">
+        <div id="tournamentCardsContainer" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;">
+            <!-- Filled by JS -->
+            <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: rgba(255, 255, 255, 0.4);">
+                <div style="font-size: 3rem; margin-bottom: 12px;">🏆</div>
+                <p>Loading tournaments...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Tournament Status -->
+    <div id="myTournamentStatus" style="padding: 16px; max-width: 1200px; margin: 0 auto;">
+        <h3 style="color: #FFD700; font-size: 1rem; font-weight: 700; margin: 0 0 12px 0;">Your Tournament Stats</h3>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;">
+            <div style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.1)); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 10px; padding: 14px; text-align: center;">
+                <div style="color: #FFD700; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">Joined</div>
+                <div id="statJoinedTournaments" style="color: #FFD700; font-size: 1.8rem; font-weight: 700;">0</div>
+            </div>
+            <div style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 204, 102, 0.1)); border: 1px solid rgba(0, 255, 136, 0.3); border-radius: 10px; padding: 14px; text-align: center;">
+                <div style="color: #00FF88; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">Wins</div>
+                <div id="statTournamentWins" style="color: #00FF88; font-size: 1.8rem; font-weight: 700;">0</div>
+            </div>
+            <div style="background: linear-gradient(135deg, rgba(255, 165, 0, 0.2), rgba(255, 140, 0, 0.1)); border: 1px solid rgba(255, 165, 0, 0.3); border-radius: 10px; padding: 14px; text-align: center;">
+                <div style="color: #FF8C00; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">Best Rank</div>
+                <div id="statBestRank" style="color: #FFD700; font-size: 1.8rem; font-weight: 700;">-</div>
+            </div>
+            <div style="background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 155, 204, 0.1)); border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 10px; padding: 14px; text-align: center;">
+                <div style="color: #00E5FF; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">Total Prize</div>
+                <div id="statTotalPrize" style="color: #FFD700; font-size: 1.8rem; font-weight: 700;">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tournament Detail Popup -->
+    <div id="tournamentDetailPopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.85); z-index: 10000; align-items: center; justify-content: center; padding: 16px;" onclick="if(event.target === this) closeTournamentDetailPopup()">
+        <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #FFD700; border-radius: 16px; padding: 28px; max-width: 640px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative;">
+            <button onclick="closeTournamentDetailPopup()" style="position: absolute; top: 12px; right: 16px; background: transparent; border: none; font-size: 24px; color: rgba(255, 255, 255, 0.4); cursor: pointer; transition: color 0.3s ease;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='rgba(255, 255, 255, 0.4)'">×</button>
+            <div id="tournamentDetailContent" style="text-align: center;">
+                <!-- Filled by JS -->
+            </div>
+            <div style="margin-top: 24px; text-align: center;">
+                <button onclick="joinTournamentFromDetail()" id="detailJoinBtn" style="padding: 14px 40px; background: linear-gradient(135deg, #FFD700, #FF8C00); border: none; border-radius: 50px; color: #2a1500; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">Join Tournament</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div id="tournamentLeaderboardPopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.85); z-index: 10001; align-items: center; justify-content: center; padding: 16px;" onclick="if(event.target === this) closeTournamentLeaderboardPopup()">
+        <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #00E5FF; border-radius: 16px; padding: 24px; max-width: 500px; width: 100%; max-height: 85vh; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h2 style="color: #FFD700; font-size: 1.2rem; font-weight: 700; margin: 0;" id="leaderboardTitle">🏆 Tournament Standings</h2>
+                <button onclick="closeTournamentLeaderboardPopup()" style="background: transparent; border: none; font-size: 24px; color: rgba(255, 255, 255, 0.4); cursor: pointer;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='rgba(255, 255, 255, 0.4)'">×</button>
+            </div>
+            <div id="leaderboardContent" style="overflow-y: auto; flex: 1; padding: 4px;">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+    </div>
+</main>

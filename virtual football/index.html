@@ -1,0 +1,270 @@
+<!-- Opened directly (e.g. http://localhost:3000/virtual%20football) this fragment renders
+     outside the SPA shell, where the router never injects virtual-football.css and
+     virtual-football.js, so nothing on the page reacts to clicks. Bounce those visits
+     to the hash route. Inline scripts stay inert when the router injects this
+     markup through innerHTML, so in-app navigation is untouched. -->
+<script>
+    if (!document.getElementById('app-content')) {
+        window.location.replace('/index.html#/virtual-football');
+    }
+</script>
+
+<main class="page-content vf-page" id="page-virtual-football">
+
+    <!-- ===== HEADER ===== -->
+    <header class="vf-header">
+        <div class="vf-head-left">
+            <span class="vf-logo" aria-hidden="true">&#9917;</span>
+            <div class="vf-head-text">
+                <h1 class="vf-title">VIRTUAL <span>FOOTBALL</span></h1>
+                <span class="vf-status" id="vfStatus">connecting&hellip;</span>
+            </div>
+        </div>
+        <div class="vf-head-right">
+            <div class="vf-balance">
+                <span class="vf-balance-label">BALANCE</span>
+                <span class="vf-balance-value" data-wallet-display>0.00 ETB</span>
+            </div>
+            <button class="vf-sound-btn" id="vfSoundBtn" type="button" title="Toggle sound" aria-pressed="false">&#128263;</button>
+        </div>
+    </header>
+
+    <!-- ===== LIVE GOAL TICKER ===== -->
+    <div class="vf-ticker" aria-label="Live goal ticker">
+        <span class="vf-ticker-tag">&#9679; LIVE</span>
+        <div class="vf-ticker-window">
+            <div class="vf-ticker-track" id="vfTicker"></div>
+        </div>
+    </div>
+
+    <!-- ===== LEAGUE TABS ===== -->
+    <nav class="vf-leagues" id="vfLeagues" role="tablist" aria-label="Leagues"></nav>
+
+    <div class="vf-layout">
+
+        <!-- ================= LEFT: ONE MATCH + BET CHOOSER ================= -->
+        <div class="vf-col vf-col-bet">
+
+            <section class="vf-pitch">
+                <div class="vf-pitch-stripes" aria-hidden="true"></div>
+                <div class="vf-pitch-top">
+                    <span class="vf-league-tag" id="vfSelLeague">-</span>
+                    <span class="vf-round-tag" id="vfRoundId">#-</span>
+                </div>
+
+                <div class="vf-teams">
+                    <div class="vf-team vf-team-home">
+                        <div class="vf-crest" id="vfHomeCrest" data-team="">
+                            <span class="vf-crest-txt">?</span>
+                        </div>
+                        <span class="vf-team-name" id="vfHomeName">-</span>
+                        <span class="vf-team-odds" id="vfHomeOdd"></span>
+                    </div>
+
+                    <div class="vf-score">
+                        <div class="vf-score-digits">
+                            <span id="vfHomeGoals">0</span><i>:</i><span id="vfAwayGoals">0</span>
+                        </div>
+                        <div class="vf-minute" id="vfMinute">0'</div>
+                    </div>
+
+                    <div class="vf-team vf-team-away">
+                        <div class="vf-crest" id="vfAwayCrest" data-team="">
+                            <span class="vf-crest-txt">?</span>
+                        </div>
+                        <span class="vf-team-name" id="vfAwayName">-</span>
+                        <span class="vf-team-odds" id="vfAwayOdd"></span>
+                    </div>
+                </div>
+
+                <div class="vf-matchbar">
+                    <span class="vf-chip" id="vfSelPhase">BET</span>
+                    <span class="vf-chip vf-chip-clock" id="vfSelClock">00:14</span>
+                    <div class="vf-matchbar-fill"><span id="vfSelFill"></span></div>
+                </div>
+
+                <!-- goals of this one match, so the left card animates too -->
+                <div class="vf-pitch-events" id="vfMatchEvents"></div>
+
+                <!-- Pitch Activity Overlay - animated arrows for attack/defend -->
+                <div class="vf-pitch-overlay" id="vfPitchOverlay" aria-hidden="true"></div>
+
+                <!-- Ball on pitch - moves during live play -->
+                <div class="vf-ball" id="vfBall" aria-hidden="true">⚽</div>
+
+                <!-- Goal animation on pitch -->
+                <div class="vf-goal-anim" id="vfGoalAnim" hidden aria-hidden="true"></div>
+            </section>
+
+            <div class="vf-goal-flash" id="vfGoalFlash" hidden><span>&#9917;</span> G O A L !</div>
+
+            <!-- ===== MARKET TABS (the board for the selected fixture) ===== -->
+            <div class="vf-tabs" id="vfTabs" role="tablist"></div>
+
+            <!-- ===== COMPACT ODDS BOARD ===== -->
+            <section class="vf-panel vf-board">
+                <div class="vf-panel-head">
+                    <span class="vf-panel-title" id="vfMarketTitle">&gt; MATCH_WINNER</span>
+                    <span class="vf-badge vf-badge-dim" id="vfMarketHint">pick an odd</span>
+                </div>
+                <div class="vf-odds" id="vfOdds"></div>
+            </section>
+
+            <!-- ===== REAL CLUBS OF THE ACTIVE LEAGUE ===== -->
+            <section class="vf-panel vf-clubs">
+                <div class="vf-panel-head">
+                    <span class="vf-panel-title" id="vfClubsTitle">&gt; CLUBS</span>
+                    <span class="vf-badge vf-badge-dim" id="vfClubsCount">0</span>
+                </div>
+                <div class="vf-club-list" id="vfClubList"></div>
+            </section>
+
+            <!-- Stake and the bet slip live in the circular popup; vfStake stays as
+                 the hidden value holder the odds board and presets write to. -->
+            <input id="vfStake" type="number" min="1" step="1" value="10" hidden>
+        </div>
+
+        <!-- ================= MIDDLE: MATCH LIST (7 PER LEAGUE) ================= -->
+        <div class="vf-col vf-col-list">
+            <section class="vf-panel vf-listpanel">
+                <div class="vf-panel-head">
+                    <span class="vf-panel-title" id="vfListTitle">&gt; MATCHES</span>
+                    <span class="vf-badge vf-badge-dim" id="vfRoundTag">ROUND 1</span>
+                    <span class="vf-badge" id="vfListCount">0</span>
+                </div>
+                <div class="vf-matches" id="vfMatches"></div>
+            </section>
+        </div>
+
+        <!-- ================= RIGHT: GOAL SHOWER + RESULTS ================= -->
+        <div class="vf-col vf-col-side">
+            <section class="vf-panel vf-shower">
+                <div class="vf-panel-head">
+                    <span class="vf-panel-title">&gt; GOAL_SHOWER</span>
+                    <button class="vf-scope" id="vfFeedScope" type="button" title="Show goals from the selected league only, or from every league">THIS LEAGUE</button>
+                    <span class="vf-badge vf-badge-dim" id="vfFeedCount">0</span>
+                </div>
+                <div class="vf-feed" id="vfFeed">
+                    <div class="vf-empty">waiting for the first goal&hellip;</div>
+                </div>
+            </section>
+
+<section class="vf-panel vf-results">
+                <div class="vf-panel-head">
+                    <span class="vf-panel-title">> RESULTS</span>
+                    <button class="vf-scope" id="vfHistScope" type="button" title="Show results from the selected league only, or from every league">THIS LEAGUE</button>
+                    <span class="vf-badge vf-badge-dim" id="vfHistCount">0</span>
+                </div>
+                <div class="vf-history" id="vfHistory"></div>
+            </section>
+        </div>
+    </div>
+
+    <div class="vf-toast" id="vfToast" hidden></div>
+
+    <!-- ===== BET SLIP CIRCULAR BUTTON (bottom-right) ===== -->
+    <button class="vf-slip-circle" id="vfSlipCircle" type="button" aria-label="Open bet slip">
+        <span class="vf-slip-circle-text">BETSLIP</span>
+        <span class="vf-slip-circle-badge" id="vfCircleBadge" hidden>0</span>
+    </button>
+
+    <!-- ===== BET SLIP POPUP (stake + confirm live here) ===== -->
+    <div class="vf-slip-pop" id="vfBetOverlay" hidden>
+        <div class="vf-slip-pop-card">
+<div class="vf-slip-pop-head">
+                <span class="vf-panel-title">> BET_SLIP</span>
+                <span class="vf-badge" id="vfSlipCount2">0</span>
+                <button class="vf-slip-pop-x" id="vfOverlayCancel" type="button" aria-label="Close">&times;</button>
+            </div>
+
+            <!-- Bet slip tabs: OPEN / WON / LOST -->
+            <div class="vf-slip-tabs" id="vfSlipTabs" role="tablist"></div>
+
+            <div class="vf-slip-pop-list" id="vfSlipPopList">
+                <div class="vf-empty">no selection yet</div>
+            </div>
+
+            <div class="vf-slip-pop-stake">
+                <label class="vf-stake-label" for="vfOverlayStake">STAKE</label>
+                <input class="vf-stake-input" id="vfOverlayStake" type="number" min="1" step="1" value="10"
+                       inputmode="numeric" placeholder="ETB">
+                <div class="vf-stake-presets" id="vfPopPresets"></div>
+            </div>
+
+            <div class="vf-slip-pop-foot">
+                <button class="vf-btn vf-btn-ghost" id="vfPopClear" type="button">CLEAR</button>
+                <span class="vf-slip-total" id="vfOverlayStakeTotal">0.00 ETB</span>
+                <span class="vf-slip-totalwin" id="vfOverlayTotalWin">0.00 ETB</span>
+                <button class="vf-btn vf-btn-primary" id="vfOverlayConfirm" type="button" disabled>PLACE BET</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MATCH MARKET MODAL (opened from a list row's +) ===== -->
+    <div class="vf-mkmodal" id="vfMarketModal" hidden>
+        <div class="vf-mkmodal-backdrop" id="vfMarketBackdrop"></div>
+        <div class="vf-mkmodal-card">
+            <div class="vf-mkmodal-head">
+                <div class="vf-mkmodal-fixture">
+                    <span class="vf-mkmodal-league" id="vfMarketLeague">-</span>
+                    <span class="vf-mkmodal-teams" id="vfMarketTeams">-</span>
+                    <span class="vf-mkmodal-score" id="vfMarketScore">vs</span>
+                </div>
+                <button class="vf-mkmodal-x" id="vfMarketClose" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="vf-mkmodal-tabs" id="vfMarketTabs" role="tablist"></div>
+            <div class="vf-mkmodal-body">
+                <div class="vf-mkmodal-odds" id="vfMarketOdds"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== RESULT DETAIL MODAL ===== -->
+    <div class="vf-modal" id="vfResultModal" hidden>
+        <div class="vf-modal-backdrop" id="vfModalBackdrop"></div>
+        <div class="vf-modal-card">
+            <div class="vf-modal-head">
+                <span class="vf-panel-title">> RESULTS_TABLE</span>
+                <div class="vf-modal-league-indicator" id="vfModalLeagueIndicator">
+                    <span class="vf-modal-league-badge" id="vfModalLeagueBadge"></span>
+                    <span class="vf-modal-auto-badge">AUTO</span>
+                </div>
+                <button class="vf-modal-close" id="vfModalClose" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="vf-modal-body">
+                <div class="vf-result-table-wrap" id="vfResultTableWrap">
+                    <table class="vf-result-table" id="vfResultTable">
+                        <thead>
+                            <tr>
+                                <th>HOME</th>
+                                <th>SCORE</th>
+                                <th>AWAY</th>
+                                <th class="vf-stat-col">YC</th>
+                                <th class="vf-stat-col">RC</th>
+                                <th class="vf-stat-col">CNR</th>
+                                <th class="vf-stat-col">HND</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vfResultTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== BET/SLIP DETAIL MODAL (centered popup) ===== -->
+    <div class="vf-bet-modal" id="vfBetModal" hidden>
+        <div class="vf-bet-modal-backdrop" id="vfBetModalBackdrop"></div>
+        <div class="vf-bet-modal-card">
+            <div class="vf-bet-modal-head">
+                <span class="vf-panel-title" id="vfBetModalTitle">> BET_DETAILS</span>
+                <button class="vf-bet-modal-close" id="vfBetModalClose" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="vf-bet-modal-body" id="vfBetModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ===== WIN CELEBRATION POPUP ===== -->
+    <div class="vf-win-celebration" id="vfWinCelebration" hidden></div>
+
+</main>

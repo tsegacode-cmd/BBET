@@ -1,0 +1,67 @@
+<!-- Opened directly (e.g. http://localhost:3000/virtual-casino) this fragment renders
+     outside the SPA shell, where the router never injects virtual-casino.css and
+     virtual-casino.js, so nothing on the page reacts to clicks. Bounce those visits
+     to the hash route. Inline scripts stay inert when the router injects this
+     markup through innerHTML, so in-app navigation is untouched. -->
+<script>
+    if (!document.getElementById('app-content')) {
+        window.location.replace('/index.html#/virtual-casino');
+    }
+</script>
+
+<main class="page-content vc-page" id="page-virtual-casino">
+
+    <!-- ===== HEADER ===== -->
+    <header class="vc-header">
+        <div class="vc-head-left">
+            <span class="vc-logo" aria-hidden="true">🎰</span>
+            <div class="vc-head-text">
+                <h1 class="vc-title">VIRTUAL <span>CASINO</span></h1>
+                <span class="vc-status" id="vcStatus">loading playable games…</span>
+            </div>
+        </div>
+        <div class="vc-head-right">
+            <button class="vc-menu-toggle" id="vcProvidersToggle" type="button"
+                aria-controls="vcProviders" aria-expanded="false">Categories</button>
+            <div class="vc-balance">
+                <span class="vc-balance-label">BALANCE</span>
+                <span class="vc-balance-value" data-wallet-display>0.00 ETB</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== SCROLLABLE BODY (scrollbar inside container) ===== -->
+    <div class="vc-body" id="vcBody">
+
+    <!-- ===== GAME CATEGORY FILTERS ===== -->
+    <nav class="vc-providers" id="vcProviders" role="tablist" aria-label="Game categories"></nav>
+
+    <!-- ===== PROVIDER INFO BAR ===== -->
+    <div class="vc-provider-bar">
+        <span class="vc-provider-tag">KASA GAMES</span>
+        <span class="vc-provider-name" id="vcProviderName">Playable games</span>
+        <span class="vc-provider-status" id="vcProviderStatus">LOADING</span>
+    </div>
+
+    <!-- ===== GAME CARDS GRID ===== -->
+    <section class="vc-section">
+        <div class="vc-section-head">
+            <span class="vc-section-title">> PLAYABLE GAMES</span>
+            <span class="vc-badge" id="vcCount">0</span>
+        </div>
+            <div class="vc-cards" id="vcCards" aria-live="polite"></div>
+    </section>
+
+    <!-- ===== FEATURED GAMES ===== -->
+    <section class="vc-section" id="vcFeaturedSection" hidden>
+        <div class="vc-section-head">
+            <span class="vc-section-title">> FEATURED GAMES</span>
+            <span class="vc-badge vc-badge-hot" id="vcFeaturedCount">0</span>
+        </div>
+            <div class="vc-cards" id="vcFeaturedCards"></div>
+    </section>
+
+    </div>
+
+    <div class="vc-toast" id="vcToast" hidden></div>
+</main>
