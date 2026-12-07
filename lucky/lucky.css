@@ -1,0 +1,160 @@
+/* Lucky Page Styles */
+
+.page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #FFD700;
+    margin-bottom: 10px;
+}
+
+.page-subtitle {
+    font-size: 1.2rem;
+    color: #b0b0b0;
+    margin-bottom: 30px;
+}
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+    }
+    
+    .page-subtitle {
+        font-size: 1rem;
+        margin-bottom: 20px;
+    }
+    
+    /* Lucky game elements - mobile optimization */
+    .lucky-game-container {
+        padding: 10px;
+        margin: 10px 0;
+    }
+    
+    .lucky-wheel, .lucky-cards {
+        max-width: 100%;
+        height: auto;
+    }
+    
+    .lucky-bet-controls {
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px;
+    }
+    
+    .lucky-bet-button {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+        width: 100%;
+    }
+    
+    .lucky-balance {
+        font-size: 0.9rem;
+        padding: 6px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 1.5rem;
+        margin-bottom: 6px;
+    }
+    
+    .page-subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+    }
+    
+    .lucky-game-container {
+        padding: 8px;
+        margin: 8px 0;
+    }
+    
+    .lucky-bet-controls {
+        gap: 6px;
+        padding: 6px;
+    }
+    
+    .lucky-bet-button {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+    }
+    
+    .lucky-balance {
+        font-size: 0.8rem;
+        padding: 4px 6px;
+    }
+}
+
+
+/* TV Screen Animations */
+@keyframes tvSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(400px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+    50% {
+        text-shadow: 0 0 30px rgba(255, 215, 0, 1), 0 0 50px rgba(255, 215, 0, 0.8);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+/* TV Screen Container */
+#luckyTVScreen {
+    transition: all 0.3s ease;
+}
+
+#luckyTVScreen:hover {
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.8);
+}
+
+#tvScreenContent {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+
+/* Ticket number rotation animation for TV screen */
+#scrollingTicket {
+    transition: all 0.1s ease-in-out;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}

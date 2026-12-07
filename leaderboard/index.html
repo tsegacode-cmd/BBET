@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/">
+    <title>Bingo &amp; Spin Win Leaderboard - Kasa Games</title>
+    <link rel="stylesheet" href="/leaderboard/leaderboard.css?v=20261112135600">
+    <link rel="stylesheet" href="/public/css/site-shell.css?v=20261206-verified-badges-1">
+    <script src="/public/js/theme-presets.js?v=20261111160000"></script>
+</head>
+<body data-page="leaderboard">
+    <!-- Site Shell -->
+    <div id="site-shell-container"></div>
+    <script>
+        fetch('/components/site-shell.html?v=20261206-verified-badges-1')
+            .then(response => response.text())
+            .then(html => {
+                const container = document.getElementById('site-shell-container');
+                container.innerHTML = html;
+                
+                // Execute scripts in the loaded HTML
+                const scripts = container.querySelectorAll('script');
+                scripts.forEach(script => {
+                    const newScript = document.createElement('script');
+                    if (script.src) {
+                        newScript.src = script.src;
+                        newScript.async = false;
+                    } else {
+                        newScript.textContent = script.textContent;
+                    }
+                    document.body.appendChild(newScript);
+                });
+            })
+            .catch(error => console.error('Failed to load site shell:', error));
+    </script>
+
+    <!-- Promotional Popup -->
+    <div id="promoPopup" class="promo-popup">
+        <div class="promo-popup-content">
+            <span class="promo-close" onclick="closePromoPopup()">&times;</span>
+            <div id="promoPopupBody"></div>
+        </div>
+    </div>
+    
+    <!-- Scrolling Promotion Banner -->
+    <div id="promoScrolling" class="promo-scrolling" style="display: none;">
+        <div class="promo-scrolling-text" id="promoScrollingText"></div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">🏆 Bingo &amp; Spin Win Leaderboard / የቢንጎ እና የስፒን ዊን የደረጃ ሰንጠረዥ</h1>
+                    <p class="hero-subtitle">Top 20 Players - Updated Daily / ከፍተኛ 20 ተጫዋቾች - በዕለት ተዕለት የሚዘምን</p>
+                </div>
+                
+                <!-- Countdown Timer -->
+                <div class="countdown-container">
+                    <div class="countdown-label">⏰ Resets In: / ዳግም ይጀምራል በ:</div>
+                    <div class="countdown-timer" id="countdown">
+                        <div class="time-block">
+                            <span class="time-value" id="hours">00</span>
+                            <span class="time-label">Hours / ሰዓታት</span>
+                        </div>
+                        <div class="time-separator">:</div>
+                        <div class="time-block">
+                            <span class="time-value" id="minutes">00</span>
+                            <span class="time-label">Minutes / ደቂቃዎች</span>
+                        </div>
+                        <div class="time-separator">:</div>
+                        <div class="time-block">
+                            <span class="time-value" id="seconds">00</span>
+                            <span class="time-label">Seconds / ሰከንዶች</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="leaderboardAnnouncements" class="container" aria-live="polite" hidden></section>
+
+    <!-- Leaderboards -->
+    <section class="leaderboards">
+        <div class="container">
+            <div class="leaderboards-grid" aria-live="polite"></div>
+
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-icon">🎮</div>
+                    <div class="stat-info">
+                        <h3>Total Games / ጠቅላላ ጨዋታዎች</h3>
+                        <p class="stat-value" id="totalGames">0</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3>Active Players / ንቁ ተጫዋቾች</h3>
+                        <p class="stat-value" id="activePlayers">0</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-info">
+                        <h3>Total Winners / ጠቅላላ አሸናፊዎች</h3>
+                        <p class="stat-value" id="totalWinners">0</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">ETB</div>
+                    <div class="stat-info">
+                        <h3>Total Prizes / ጠቅላላ ሽልማቶች</h3>
+                        <p class="stat-value" id="totalPrizes">0 ETB</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // PROMOTIONS DISPLAY
+        (function() {
+            console.log('🎉 Loading promotions...');
+            
+            const promotionsData = localStorage.getItem('promotions');
+            if (!promotionsData) {
+                console.log('No promotions found');
+                return;
+            }
+            
+            const promotions = JSON.parse(promotionsData);
+            const activePromotions = promotions.filter(p => {
+                if (p.status !== 'active') return false;
+                
+                const now = new Date();
+                const start = new Date(p.startDate);
+                const end = new Date(p.endDate);
+                
+                return now >= start && now <= end;
+            });
+            
+            if (activePromotions.length === 0) {
+                console.log('No active promotions');
+                return;
+            }
+            
+            console.log('Active promotions:', activePromotions.length);
+            
+            // Show popup promotions
+            const popupPromotions = activePromotions.filter(p => p.type === 'popup' || p.type === 'both');
+            if (popupPromotions.length > 0) {
+                showPromoPopup(popupPromotions[0]);
+            }
+            
+            // Show scrolling promotions
+            const scrollingPromotions = activePromotions.filter(p => p.type === 'scrolling' || p.type === 'both');
+            if (scrollingPromotions.length > 0) {
+                showScrollingPromo(scrollingPromotions);
+            }
+        })();
+        
+        function showPromoPopup(promo) {
+            const popup = document.getElementById('promoPopup');
+            const body = document.getElementById('promoPopupBody');
+            
+            let html = '';
+            if (promo.image) {
+                html += `<img src="${promo.image}" style="max-width: 100%; border-radius: 10px; margin-bottom: 20px;">`;
+            }
+            html += `
+                <h2 style="color: #FFD700; font-size: 1.8rem; margin-bottom: 15px;">${promo.title}</h2>
+                <p style="color: #fff; font-size: 1.1rem; line-height: 1.6; margin-bottom: 25px;">${promo.message}</p>
+                <button onclick="closePromoPopup()" style="padding: 12px 40px; background: linear-gradient(135deg, #FFD700, #FFA500); border: none; border-radius: 8px; color: #000; font-weight: bold; font-size: 1rem; cursor: pointer;">
+                    Got it!
+                </button>
+            `;
+            
+            body.innerHTML = html;
+            setTimeout(() => popup.classList.add('active'), 1000);
+        }
+        
+        function closePromoPopup() {
+            document.getElementById('promoPopup').classList.remove('active');
+        }
+        
+        function showScrollingPromo(promos) {
+            const scrolling = document.getElementById('promoScrolling');
+            const text = document.getElementById('promoScrollingText');
+            
+            const messages = promos.map(p => `🎉 ${p.title} - ${p.message}`).join(' • ');
+            text.textContent = messages + ' • ' + messages;
+            
+            scrolling.style.display = 'block';
+        }
+    </script>
+    <script src="/leaderboard/leaderboard.js?v=20261206-verified-badges-1"></script>
+    
+    <!-- Universal Theme Script -->
+    <script src="/public/js/universal-theme.js?v=20261112180000"></script>
+    
+</body>
+</html>

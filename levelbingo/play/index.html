@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level Bingo - Play - Kasa Games</title>
+    <link rel="stylesheet" href="../../public/css/main.css">
+    <link rel="stylesheet" href="../../public/css/theme2-contrast.css?v=20261014010500">
+    <script src="../../public/js/theme-presets.js?v=20261102000600"></script>
+    <script src="../../public/js/universal-theme.js?v=20261014010500"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { padding-top: 0 !important; padding-bottom: 0 !important; }
+
+        :root {
+            --lb-page-bg: linear-gradient(135deg, #0B1020 0%, #1a1a2e 50%, #16213e 100%);
+            --lb-panel-bg: rgba(0,0,0,0.5);
+            --lb-panel-border: rgba(255,215,0,0.25);
+            --lb-text: #fff;
+            --lb-muted: #9aa0b5;
+            --lb-accent: #FFD700;
+            --lb-cell-bg: #16213e;
+            --lb-cell-text: #fff;
+            --lb-on-accent: #111;
+        }
+        [data-theme="light"] {
+            --lb-page-bg: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            --lb-panel-bg: rgba(255,255,255,0.92);
+            --lb-panel-border: rgba(13,122,63,0.35);
+            --lb-text: #222;
+            --lb-muted: #555;
+            --lb-accent: #0d7a3f;
+            --lb-cell-bg: #fff;
+            --lb-cell-text: #1f2937;
+            --lb-on-accent: #fff;
+        }
+        [data-site-theme="shamo"] {
+            --lb-page-bg: #f0f0f0;
+            --lb-panel-bg: #ffffff;
+            --lb-panel-border: rgba(182,12,34,0.25);
+            --lb-text: #1f1f1f;
+            --lb-muted: #555555;
+            --lb-accent: #b60c22;
+            --lb-cell-bg: #fff;
+            --lb-cell-text: #1f1f1f;
+            --lb-on-accent: #fff;
+        }
+        body {
+            background: var(--lb-page-bg);
+            color: var(--lb-text);
+            font-family: 'Poppins', Arial, sans-serif;
+            min-height: 100vh;
+            overflow: auto;
+        }
+
+        .topbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 8px 16px; background: var(--lb-panel-bg);
+            border-bottom: 2px solid var(--lb-accent);
+            flex-wrap: wrap; gap: 10px;
+        }
+        .topbar img { height: 32px; }
+        .topbar .stats { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.7rem; }
+        .stat {
+            background: var(--lb-panel-bg);
+            border: 1px solid var(--lb-panel-border);
+            border-radius: 6px; padding: 4px 8px;
+        }
+        .stat span { color: var(--lb-accent); font-weight: 700; }
+        .stat span.green { color: #00ff88; }
+
+        .arena {
+            display: flex; gap: 14px; padding: 10px;
+            align-items: center; flex-wrap: nowrap;
+            max-width: 1100px; margin: 0 auto;
+            height: calc(100vh - 58px);
+        }
+
+        /* Called-numbers board */
+        .board {
+            background: var(--lb-panel-bg);
+            border: 2px solid var(--lb-panel-border);
+            border-radius: 12px; padding: 8px;
+            flex: 1; min-width: 260px;
+        }
+        .board-cols { display: flex; gap: 4px; }
+        .bcol { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+        .bcol .head {
+            text-align: center; font-weight: 800; border-radius: 5px;
+            padding: 3px; font-size: 0.75rem; margin-bottom: 3px;
+        }
+        .bcol.b .head, .bcol.b .num { background: #0d6efd; color: #fff; }
+        .bcol.i .head, .bcol.i .num { background: #dc3545; color: #fff; }
+        .bcol.n .head, .bcol.n .num { background: #ffc107; color: #111; }
+        .bcol.g .head, .bcol.g .num { background: #198754; color: #fff; }
+        .bcol.o .head, .bcol.o .num { background: #0f6674; color: #fff; }
+        .num {
+            display: flex; align-items: center; justify-content: center;
+            min-height: 20px; text-align: center; font-size: 0.66rem;
+            line-height: 1; font-weight: 700; border-radius: 4px;
+        }
+        .num.called {
+            outline: 2px solid var(--lb-accent);
+            box-shadow: 0 0 8px color-mix(in srgb, var(--lb-accent) 80%, transparent);
+            transform: scale(1.08);
+        }
+
+        /* Player card side */
+        .side {
+            width: 320px; flex-shrink: 0;
+            display: flex; flex-direction: column; gap: 12px; align-items: center;
+        }
+
+        .ball-current {
+            width: 96px; height: 96px; border-radius: 50%;
+            background: linear-gradient(135deg, #6c757d, #495057);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; font-weight: 900; color: #fff;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+            border: 4px solid rgba(255,255,255,0.25);
+            flex: 0 0 auto;
+        }
+        .ball-current.live {
+            background: linear-gradient(135deg, var(--lb-accent), var(--theme-accent-hover, var(--lb-accent)));
+            color: var(--lb-on-accent); text-shadow: none;
+        }
+        .ball-label { font-size: 0.75rem; color: var(--lb-muted); text-align: center; }
+
+        .card-box {
+            background: var(--lb-panel-bg);
+            border: 4px solid var(--lb-panel-border); border-radius: 12px;
+            padding: 10px; width: 100%;
+        }
+        .cartela-num {
+            text-align: center; color: var(--lb-text); font-weight: 800;
+            font-size: 0.85rem; margin-bottom: 6px;
+        }
+        .card-heads, .card-grid {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+        }
+        .card-heads { margin-bottom: 4px; }
+        .card-head {
+            text-align: center; font-weight: 800; color: #fff;
+            border-radius: 5px; padding: 3px; font-size: 0.7rem;
+        }
+        .card-head.h1 { background: #0d6efd; }
+        .card-head.h2 { background: #dc3545; }
+        .card-head.h3 { background: #ffc107; color: #000; }
+        .card-head.h4 { background: #198754; }
+        .card-head.h5 { background: #0f6674; }
+
+        .c-cell {
+            aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; font-weight: 700; color: var(--lb-cell-text);
+            background: var(--lb-cell-bg); border: 2px solid var(--lb-panel-border); border-radius: 6px;
+            max-height: 46px;
+            cursor: pointer; transition: all 0.2s ease; user-select: none;
+        }
+        .c-cell.marked {
+            background: linear-gradient(135deg, var(--lb-accent), var(--theme-accent-hover, var(--lb-accent)));
+            color: var(--lb-on-accent); border-color: var(--lb-accent);
+        }
+        .c-cell.free {
+            background: var(--lb-accent);
+            color: var(--lb-on-accent); font-size: 0.55rem; cursor: default;
+        }
+
+        .actions { display: flex; gap: 10px; width: 100%; }
+        .mark-help { color: var(--lb-muted); text-align: center; font-size: 0.72rem; line-height: 1.4; }
+        .lb-room-event {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 7px;
+            margin: 8px auto 0;
+            padding: 8px 10px;
+            width: min(1100px, calc(100% - 20px));
+            border: 2px solid var(--lb-accent);
+            border-radius: 10px;
+            background: var(--lb-panel-bg);
+            text-align: center;
+        }
+        .lb-room-event-item { min-width: 0; padding: 5px; border: 1px solid var(--lb-panel-border); border-radius: 7px; }
+        .lb-room-event-item strong { display: block; color: var(--lb-muted); font-size: 0.62rem; }
+        .lb-room-event-item span { display: block; color: var(--lb-accent); font-size: 1.05rem; font-weight: 900; overflow-wrap: anywhere; }
+        .lb-room-prize { grid-column: 1 / -1; border-width: 2px; }
+        .lb-room-prize span { font-size: clamp(1.3rem, 3vw, 2rem); }
+        .lb-room-guide {
+            width: min(1100px, calc(100% - 20px));
+            margin: 8px auto 0;
+            padding: 9px 12px;
+            border: 1px solid var(--lb-panel-border);
+            border-radius: 10px;
+            background: var(--lb-panel-bg);
+            color: var(--lb-text);
+            font-size: 0.73rem;
+            line-height: 1.5;
+        }
+        .lb-room-guide summary { cursor: pointer; color: var(--lb-accent); }
+        .lb-room-guide ol { margin: 6px 0 0; padding-left: 22px; }
+        .lb-room-guide li { margin: 3px 0; }
+        .lb-live-hint {
+            width: min(1100px, calc(100% - 20px));
+            margin: 7px auto;
+            padding: 8px 12px;
+            border: 2px solid var(--lb-accent);
+            border-radius: 9px;
+            color: var(--lb-accent);
+            background: var(--lb-panel-bg);
+            font-weight: 800;
+            text-align: center;
+        }
+        .lb-player-progress { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; font-size: 0.67rem; color: var(--lb-text); }
+        .lb-player-progress strong { color: var(--lb-accent); }
+        .btn {
+            flex: 1; padding: 12px; border: none; border-radius: 10px;
+            font-weight: 800; font-size: 0.9rem; cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn:hover:not(:disabled) { transform: translateY(-2px); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-bingo {
+            background: linear-gradient(135deg, var(--lb-accent), var(--theme-accent-hover, var(--lb-accent)));
+            color: var(--lb-on-accent);
+        }
+
+        .overlay {
+            position: fixed; inset: 0; z-index: 9999;
+            background: rgba(0,0,0,0.85);
+            display: none; align-items: center; justify-content: center;
+            padding: max(12px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom)); text-align: center;
+        }
+        .overlay.show { display: flex; }
+        .overlay-inner {
+            background: var(--lb-panel-bg);
+            color: var(--lb-text);
+            border: 3px solid var(--lb-accent); border-radius: 18px;
+            padding: 30px 26px; max-width: 420px; width: 100%;
+            max-height: min(90vh, 700px); overflow-y: auto;
+        }
+        .overlay-inner.win { border-color: #166534; }
+        .overlay-inner.lose { border-color: #b91c1c; }
+        .overlay-icon { font-size: 3.6rem; margin-bottom: 10px; }
+        .overlay-title { font-size: 1.6rem; font-weight: 900; margin-bottom: 8px; letter-spacing: 2px; }
+        .overlay-title.win { color: #166534; }
+        .overlay-title.lose { color: #b91c1c; }
+        .overlay-msg { color: var(--lb-muted); font-size: 0.9rem; margin-bottom: 20px; line-height: 1.6; }
+        .overlay-btn {
+            width: 100%; padding: 14px; border: none; border-radius: 10px;
+            background: linear-gradient(135deg, var(--lb-accent), var(--theme-accent-hover, var(--lb-accent)));
+            color: var(--lb-on-accent); font-weight: 800; font-size: 1rem; cursor: pointer;
+        }
+        .overlay-btn:hover { transform: scale(1.02); }
+
+        .notif {
+            position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-20px);
+            background: var(--lb-panel-bg); color: var(--lb-text); border: 2px solid var(--lb-accent);
+            border-radius: 10px; padding: 10px 20px; font-weight: 600;
+            z-index: 10000; opacity: 0; transition: all 0.25s ease;
+        }
+        .notif.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        [data-theme="light"] .topbar,
+        [data-theme="light"] .board {
+            color: var(--lb-text);
+        }
+        [data-theme="light"] .stat {
+            background: rgba(255,255,255,0.65);
+        }
+        .stat span.green { color: #166534; }
+        @media (min-width: 721px) {
+            .topbar { height: 58px; flex-wrap: nowrap; }
+            .topbar .stats { flex-wrap: nowrap; gap: 5px; font-size: 0.62rem; }
+            .stat { padding: 3px 6px; }
+            .side { width: 300px; gap: 7px; }
+            .ball-current { width: 76px; height: 76px; font-size: 2rem; }
+            .card-box { padding: 8px; }
+            .card-heads, .card-grid { gap: 3px; }
+            .card-head { padding: 2px; }
+            .c-cell { height: 38px; aspect-ratio: auto; }
+        }
+
+        @media (max-width: 720px) {
+            .arena { height: auto; min-height: 0; flex-wrap: wrap; align-items: flex-start; }
+            .topbar { padding: 4px 8px; gap: 4px; }
+            .topbar img { height: 20px; }
+            .topbar .stats { justify-content: space-between; width: 100%; gap: 3px; font-size: 0.55rem; }
+            .stat { padding: 2px 4px; }
+            .arena {
+                display: grid;
+                grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+                align-items: start; padding: 6px; gap: 6px;
+            }
+            .board { padding: 4px; min-width: 0; width: 100%; }
+            .board-cols { gap: 2px; }
+            .bcol { gap: 1px; }
+            .bcol .head { font-size: 0.58rem; padding: 2px 1px; margin-bottom: 1px; }
+            .num { min-height: 16px; font-size: 0.52rem; border-radius: 2px; }
+            .side { width: 100%; min-width: 0; gap: 5px; }
+            .ball-current { width: 64px; height: 64px; font-size: 1.8rem; }
+            .ball-label { font-size: 0.62rem; font-weight: 700; }
+            .card-box { padding: 4px; border-width: 2px; }
+            .cartela-num { font-size: 0.63rem; margin-bottom: 3px; }
+            .card-heads, .card-grid { gap: 2px; }
+            .card-head { font-size: 0.56rem; padding: 1px; }
+            .c-cell { font-size: 0.66rem; border-width: 1px; border-radius: 3px; }
+            .c-cell { max-height: none; height: auto; }
+            .c-cell.free { font-size: 0.42rem; }
+            .mark-help { font-size: 0.58rem; }
+            .btn { min-height: 40px; padding: 7px; font-size: 0.72rem; }
+            .overlay-inner { padding: 20px 16px; max-height: 88vh; }
+            .overlay-icon { font-size: 2.6rem; }
+            .overlay-title { font-size: 1.2rem; }
+            .overlay-msg { font-size: 0.8rem; }
+            .overlay-btn { padding: 11px; font-size: 0.9rem; }
+        }
+
+        @media (max-width: 380px) {
+            .topbar .stats { font-size: 0.49rem; gap: 2px; }
+            .stat { padding: 2px 3px; }
+            .board { padding: 3px; }
+            .board-cols { gap: 2px; }
+            .bcol { gap: 1px; }
+            .num { min-height: 14px; font-size: 0.48rem; }
+            .c-cell { font-size: 0.58rem; }
+            .ball-current { width: 58px; height: 58px; font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body class="levelbingo-page">
+    <div class="topbar">
+        <img src="../../media/logo22.png" alt="Kasa Games">
+        <div class="stats">
+            <div class="stat">Level <span id="sLevel">1</span>/8</div>
+            <div class="stat">Status <span id="sStatus">WAITING</span></div>
+            <div class="stat">Call <span id="sCall">--</span></div>
+            <div class="stat">Net prize pool <span id="sPool">0 ETB</span></div>
+            <div class="stat">Current split per Level 8 winner <span class="green" id="sPrize">-- ETB</span></div>
+            <div class="stat">Opponent <span id="sOpp">-</span></div>
+        </div>
+    </div>
+
+    <section class="lb-room-event" aria-label="Tournament event statistics" aria-live="polite">
+        <div class="lb-room-event-item lb-room-prize">
+            <strong>NET PRIZE POOL FOR LEVEL 8 WINNERS / ለደረጃ 8 አሸናፊዎች የሽልማት ፖል</strong>
+            <span id="roomPrizePool">-- ETB</span>
+        </div>
+        <div class="lb-room-event-item"><strong>LEVEL 8 CHAMPIONS / አሸናፊዎች</strong><span id="roomChampions">--</span></div>
+        <div class="lb-room-event-item"><strong>CURRENT SHARE PER WINNER / የአሁኑ የአንድ አሸናፊ ድርሻ</strong><span id="roomChampionShare">-- ETB</span></div>
+        <div class="lb-room-event-item"><strong>PLAYERS / MAX / ተጫዋቾች / ከፍተኛ</strong><span id="roomPlayerCount">-- / --</span></div>
+        <div class="lb-room-event-item"><strong>SLOTS LEFT / የቀሩ ቦታዎች</strong><span id="roomSlots">--</span></div>
+        <div class="lb-room-event-item"><strong>EVENT CLOSES / ዝግጅቱ ይዘጋል</strong><span id="roomEventCountdown">--:--:--</span></div>
+    </section>
+
+    <details class="lb-room-guide" open>
+        <summary><strong>How to play, step by step / የጨዋታ አጨዋወት ደረጃ በደረጃ</strong></summary>
+        <ol>
+            <li>Play one real opponent in this room. / በዚህ ክፍል ከአንድ እውነተኛ ተቃዋሚ ጋር ይጫወቱ።</li>
+            <li>Watch the called B-I-N-G-O numbers; your matching cartela numbers are marked automatically. / የተጠሩትን B-I-N-G-O ቁጥሮች ይመልከቱ፤ በካርቴላዎ ላይ ያሉ ቁጥሮች በራስ-ሰር ይመረጣሉ።</li>
+            <li>Complete any row, column, or diagonal, then press BINGO. The server verifies both cards and the called numbers. / ረድፍ፣ አምድ ወይም ሰያፍ ሲሞላ ቢንጎ ይጫኑ። ሰርቨሩ ካርቴላዎቹንና የተጠሩትን ቁጥሮች ያረጋግጣል።</li>
+            <li>Winner advances one level. Loser is eliminated and returned to the lobby. Levels 1–7 pay no cash prize. / አሸናፊው ወደ ቀጣዩ ደረጃ ይሄዳል፤ ተሸናፊው ይወገዳልና ወደ ሎቢው ይመለሳል። ደረጃ 1–7 የገንዘብ ሽልማት የላቸውም።</li>
+            <li>Level 8 champions are paid their equal share after the event closes. / የደረጃ 8 አሸናፊዎች ዝግጅቱ ሲዘጋ እኩል ድርሻቸውን ያገኛሉ።</li>
+        </ol>
+    </details>
+    <div class="lb-live-hint" id="stepHint" role="status" aria-live="polite">
+        Waiting for match setup / የጨዋታ ዝግጅት በመጠበቅ ላይ
+        <div class="lb-player-progress">
+            <span>You / እርስዎ: <strong id="ownProgress">0/24</strong></span>
+            <span>Opponent / ተቃዋሚ: <strong id="opponentProgress">0/24</strong></span>
+        </div>
+    </div>
+
+    <div class="arena">
+        <div class="board">
+            <div class="board-cols" id="boardCols"></div>
+        </div>
+
+        <div class="side">
+            <div class="ball-label">Current Call</div>
+            <div class="ball-current" id="currentBall" role="status" aria-live="polite" aria-label="No ball called">--</div>
+
+            <div class="card-box">
+                <div class="cartela-num" id="cartelaNum">CARTELA #1</div>
+                <div class="card-heads">
+                    <div class="card-head h1">B</div>
+                    <div class="card-head h2">I</div>
+                    <div class="card-head h3">N</div>
+                    <div class="card-head h4">G</div>
+                    <div class="card-head h5">O</div>
+                </div>
+                <div class="card-grid" id="cardGrid"></div>
+                </div>
+
+                <p class="mark-help">Numbers are marked automatically. Press BINGO! when you complete a line.</p>
+                <div class="actions">
+                    <button class="btn btn-bingo" id="bingoBtn">BINGO!</button>
+                </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay">
+        <div class="overlay-inner" id="overlayInner">
+            <div class="overlay-icon" id="overlayIcon">🏆</div>
+            <div class="overlay-title" id="overlayTitle">YOU WIN!</div>
+            <div class="overlay-msg" id="overlayMsg"></div>
+            <button class="overlay-btn" id="overlayBtn">CONTINUE</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="../js/levelbingo-tournament.js?v=20261114entryfee1"></script>
+    <script>
+        // ---- Load game data from the select page ----
+        var gameData = {};
+        try { gameData = JSON.parse(localStorage.getItem('levelBingoGameData') || '{}'); } catch (e) {}
+        var cardData = {};
+        try { cardData = JSON.parse(localStorage.getItem('levelBingoCardData') || '{}'); } catch (e) {}
+
+        var level = gameData.level || parseInt(new URLSearchParams(location.search).get('level')) || 1;
+        var stake = gameData.stake || LevelBingo.getStakeForLevel(level);
+        var prize = gameData.prize || LevelBingo.getPrizeForLevel(level);
+        var opponent = gameData.opponent || 'Waiting for real opponent';
+        var matchId = gameData.matchId || cardData.matchId || '';
+        var cardId = gameData.cardId || cardData.cardId || 1;
+        var columnNumbers = cardData.columnNumbers || null;
+        var gameSocket = io();
+
+        // ---- Build the called-numbers board (1..75) ----
+        var ranges = [[1,15],[16,30],[31,45],[46,60],[61,75]];
+        var letters = ['B','I','N','G','O'];
+        var classes = ['b','i','n','g','o'];
+
+        var boardCols = document.getElementById('boardCols');
+        var numberEls = {};
+        for (var c = 0; c < 5; c++) {
+            var col = document.createElement('div');
+            col.className = 'bcol ' + classes[c];
+            var head = document.createElement('div');
+            head.className = 'head';
+            head.textContent = letters[c];
+            col.appendChild(head);
+            for (var n = ranges[c][0]; n <= ranges[c][1]; n++) {
+                var cell = document.createElement('div');
+                cell.className = 'num';
+                cell.textContent = n;
+                numberEls[n] = cell;
+                col.appendChild(cell);
+            }
+            boardCols.appendChild(col);
+        }
+
+        // ---- Render the player's cartela ----
+        var grid = document.getElementById('cardGrid');
+        var cardCells = {}; // number -> element
+
+        function renderCard() {
+            grid.innerHTML = '';
+            cardCells = {};
+            if (!columnNumbers) return;
+            for (var row = 0; row < 5; row++) {
+                for (var col = 0; col < 5; col++) {
+                    var cell = document.createElement('div');
+                    cell.className = 'c-cell';
+                    if (row === 2 && col === 2) {
+                        cell.classList.add('free', 'marked');
+                        cell.textContent = 'FREE';
+                    } else {
+                        var val = columnNumbers[col][row];
+                        cell.textContent = val;
+                        cell.dataset.number = val;
+                        cardCells[val] = cell;
+                    }
+                    grid.appendChild(cell);
+                }
+            }
+        }
+
+        // ---- Game state ----
+        var calledNumbers = [];
+        var calledLookup = {};
+        var bingoBtn = document.getElementById('bingoBtn');
+        var currentBall = document.getElementById('currentBall');
+        var gameOver = false;
+
+        // ---- Win detection (any row, column or diagonal) ----
+        function hasBingo() {
+            if (!columnNumbers) return false;
+            var marked = function (num) {
+                var el = cardCells[num];
+                return calledLookup[num] && el && el.classList.contains('marked');
+            };
+            // columns
+            for (var col = 0; col < 5; col++) {
+                var ok = true;
+                for (var row = 0; row < 5; row++) {
+                    if (row === 2 && col === 2) continue; // free space
+                    if (!marked(columnNumbers[col][row])) { ok = false; break; }
+                }
+                if (ok) return true;
+            }
+            // rows
+            for (var row = 0; row < 5; row++) {
+                var rowOk = true;
+                for (var col = 0; col < 5; col++) {
+                    if (row === 2 && col === 2) continue;
+                    if (!marked(columnNumbers[col][row])) { rowOk = false; break; }
+                }
+                if (rowOk) return true;
+            }
+            // diagonals
+            var d1 = true, d2 = true;
+            for (var d = 0; d < 5; d++) {
+                if (!(d === 2)) {
+                    if (!marked(columnNumbers[d][d])) d1 = false;
+                    if (!marked(columnNumbers[d][4 - d])) d2 = false;
+                }
+            }
+            return d1 || d2;
+        }
+
+        bingoBtn.addEventListener('click', function () {
+            if (gameOver) return;
+            if (!hasBingo()) showNotif('BINGO claim sent. It will be checked against the called balls.');
+            gameSocket.emit('claimLevelBingo', { matchId: matchId });
+        });
+
+        function applyCalledNumber(num) {
+            if (gameOver || calledLookup[num]) return;
+            calledNumbers.push(num);
+            calledLookup[num] = true;
+            if (numberEls[num]) numberEls[num].classList.add('called');
+            currentBall.textContent = num;
+            currentBall.setAttribute('aria-label', letters[Math.floor((num - 1) / 15)] + ' ' + num);
+            currentBall.classList.add('live');
+            document.getElementById('sCall').textContent =
+                letters[Math.floor((num - 1) / 15)] + '-' + num;
+            if (cardCells[num]) cardCells[num].classList.add('marked');
+            bingoBtn.disabled = false;
+        }
+
+        function updateEventMetrics(metrics) {
+            if (!metrics) return;
+            LevelBingo.updatePoolStats(metrics);
+            var amount = Number(metrics.payoutPool) || 0;
+            var champions = Number(metrics.totalChampionPlayers || metrics.champions) || 0;
+            var share = Number(metrics.championShare) || 0;
+            document.getElementById('roomPrizePool').textContent = amount.toLocaleString() + ' ETB';
+            document.getElementById('roomChampions').textContent = champions.toLocaleString();
+            document.getElementById('roomChampionShare').textContent =
+                champions > 0 ? share.toLocaleString() + ' ETB' : '-- ETB';
+            document.getElementById('roomPlayerCount').textContent =
+                (Number(metrics.entrants) || 0).toLocaleString() + ' / ' +
+                (Number(metrics.maxPlayers) || 0).toLocaleString();
+            document.getElementById('roomSlots').textContent =
+                Number(metrics.slotsRemaining || 0).toLocaleString();
+            document.getElementById('roomEventCountdown').textContent =
+                LevelBingo.formatEventCountdown(metrics);
+            document.getElementById('sPool').textContent = amount.toLocaleString() + ' ETB';
+            document.getElementById('sPrize').textContent =
+                champions > 0 ? share.toLocaleString() + ' ETB' : '-- ETB';
+        }
+
+        function updateProgress(progress) {
+            if (!progress) return;
+            if (progress.own) {
+                document.getElementById('ownProgress').textContent =
+                    (Number(progress.own.markedCount) || 0) + '/24' +
+                    (progress.own.hasLine ? ' — BINGO LINE!' : '');
+            }
+            if (progress.opponent) {
+                opponent = progress.opponent.username || opponent;
+                document.getElementById('sOpp').textContent = opponent;
+                document.getElementById('opponentProgress').textContent =
+                    (Number(progress.opponent.markedCount) || 0) + '/24' +
+                    (progress.opponent.hasLine ? ' — LINE!' : '');
+            }
+        }
+
+        function finish(playerWon, resultMessage, draw, resultData) {
+            if (gameOver) return;
+            gameOver = true;
+            bingoBtn.disabled = true;
+            document.getElementById('sStatus').textContent = draw ? 'DRAW' : (playerWon ? 'WON' : 'LOST');
+            document.getElementById('sStatus').style.color = draw ? '#ffcf40' : (playerWon ? '#00ff88' : '#ff6b6b');
+
+            updateEventMetrics(resultData && resultData.event);
+            var state = draw
+                ? LevelBingo.getTournamentState()
+                : LevelBingo.applyMatchResult(resultData);
+            var isChampion = Boolean(resultData && resultData.champion);
+
+            var overlay = document.getElementById('overlay');
+            var inner = document.getElementById('overlayInner');
+            var icon = document.getElementById('overlayIcon');
+            var title = document.getElementById('overlayTitle');
+            var msg = document.getElementById('overlayMsg');
+            var btn = document.getElementById('overlayBtn');
+
+            if (draw) {
+                inner.className = 'overlay-inner';
+                icon.textContent = '🤝';
+                title.className = 'overlay-title';
+                title.textContent = 'MATCH DRAW';
+                msg.textContent = (resultMessage || 'No valid BINGO was claimed. Your level has not changed.') +
+                    ' / የተረጋገጠ ቢንጎ አልተገኘም፤ ደረጃዎ አልተቀየረም።';
+                btn.textContent = 'RETURN TO LOBBY / ወደ ሎቢ ተመለስ';
+                btn.onclick = function () { window.location.href = '../index.html'; };
+            } else if (playerWon) {
+                inner.className = 'overlay-inner win';
+                title.className = 'overlay-title win';
+                icon.textContent = '🏆';
+                title.textContent = isChampion ? 'CHAMPION / WINNER / አሸናፊ' : 'YOU WIN! / አሸንፈዋል!';
+
+                if (isChampion) {
+                    var paidAmount = Number(resultData && resultData.championPayout) || 0;
+                    var currentShare = Number(resultData && resultData.event && resultData.event.championShare) || 0;
+                    msg.textContent = paidAmount > 0
+                        ? 'You are an 8-round champion! ' + paidAmount.toLocaleString() +
+                            ' ETB has been credited to your wallet. / 8 ዙር አሸንፈዋል! ' +
+                            paidAmount.toLocaleString() + ' ብር ወደ ዋሌትዎ ገብቷል።'
+                        : 'You are an 8-round champion! Current share per winner: ' + currentShare.toLocaleString() +
+                            ' ETB. The final equal share is credited when the event closes. ' +
+                            'No cash prize is paid in earlier rounds. / 8 ዙር አሸናፊ ሆነዋል! የግለሰብ ሽልማትዎ ዝግጅቱ ሲዘጋ ከመጨረሻው ፖል በእኩል የሚደርስዎ ድርሻ ነው።';
+                    btn.textContent = 'BACK TO LEVEL BINGO / ወደ ሎቢ ተመለስ';
+                    btn.onclick = function () { window.location.href = '../index.html'; };
+                } else {
+                    msg.textContent = (resultMessage || ('You completed a valid BINGO and beat ' + opponent + '.')) +
+                        ' You advanced to level ' + state.level + '. No cash prize is paid in Levels 1–7. ' +
+                        '/ Дараагийн ' + state.level + ' дугаар түвшинд дэвшлээ. 1–7-р түвшинд мөнгөн шагнал олгохгүй.';
+                    btn.textContent = 'NEXT LEVEL / ቀጣይ ደረጃ ▶';
+                    btn.onclick = function () { window.location.href = '../index.html'; };
+                }
+
+            } else {
+                inner.className = 'overlay-inner lose';
+                title.className = 'overlay-title lose';
+                icon.textContent = '💀';
+                title.textContent = 'ELIMINATED / ተሸንፈዋል';
+                msg.textContent = resultMessage || (opponent + ' completed a valid line. ' +
+                    'You are eliminated at level ' + level + '.') +
+                    ' You are returning to the lobby. / በዚህ ደረጃ ተሸንፈዋል፤ ወደ ሎቢው በራስ-ሰር ይመለሳሉ።';
+                btn.textContent = 'RETURN TO LOBBY / ወደ ሎቢ ተመለስ';
+                btn.onclick = function () { window.location.href = '../index.html'; };
+                window.setTimeout(function () {
+                    if (gameOver) window.location.href = '../index.html';
+                }, 5000);
+            }
+
+            setTimeout(function () { overlay.classList.add('show'); }, 400);
+        }
+
+        gameSocket.on('connect', async function () {
+            try {
+                await LevelBingo.loadSettings();
+                level = gameData.level || parseInt(new URLSearchParams(location.search).get('level')) || 1;
+                updateEventMetrics(LevelBingo.getPoolStats());
+            } catch (error) {
+                document.getElementById('sStatus').textContent = 'SETTINGS UNAVAILABLE';
+                showNotif('Could not load Level Bingo settings: ' + error.message);
+                return;
+            }
+            var token = sessionStorage.getItem('appSessionToken')
+                || localStorage.getItem('appSessionToken');
+            if (!matchId || !token) {
+                document.getElementById('sStatus').textContent = 'MATCH NOT FOUND';
+                showNotif('Return to the room and find a real opponent before playing.');
+                return;
+            }
+            gameSocket.emit('resumeLevelBingoMatch', { matchId: matchId, token: token });
+            LevelBingo.loadEligibility(level).then(function (access) {
+                updateEventMetrics(access.event);
+            }).catch(function (error) {
+                showNotif('Could not refresh event totals: ' + error.message);
+            });
+        });
+
+        gameSocket.on('levelBingoMatchState', function (data) {
+            if (data.matchId !== matchId) return;
+            opponent = data.opponent;
+            document.getElementById('sOpp').textContent = opponent;
+            updateEventMetrics(data.event);
+            updateProgress(data.progress);
+            data.calledNumbers.forEach(applyCalledNumber);
+            if (data.started) {
+                document.getElementById('sStatus').textContent = 'LIVE';
+                document.getElementById('sStatus').style.color = '#00ff88';
+                document.getElementById('stepHint').firstChild.textContent =
+                    'Numbers are being called. Watch your card and press BINGO when you complete a line. / ቁጥሮች እየተጠሩ ነው፤ መስመር ሲሞላ ቢንጎ ይጫኑ። ';
+            } else {
+                document.getElementById('sStatus').textContent = 'STARTING';
+                document.getElementById('sStatus').style.color = '#ffcf40';
+                document.getElementById('stepHint').firstChild.textContent =
+                    'Opponent found. Get ready for the match. / ተቃዋሚ ተገኝቷል፤ ለጨዋታው ይዘጋጁ። ';
+            }
+        });
+
+        gameSocket.on('levelBingoStarted', function (data) {
+            if (data.matchId !== matchId) return;
+            document.getElementById('sStatus').textContent = 'LIVE';
+            document.getElementById('sStatus').style.color = '#00ff88';
+            document.getElementById('stepHint').firstChild.textContent =
+                'Step 2: Watch the calls and let your cartela mark automatically. / ደረጃ 2፦ ቁጥሮቹን ይከታተሉ፤ ካርቴላዎ በራስ-ሰር ይመረጣል። ';
+        });
+
+        gameSocket.on('levelBingoBall', function (data) {
+            if (data.matchId === matchId) applyCalledNumber(data.number);
+        });
+
+        gameSocket.on('levelBingoProgress', function (data) {
+            if (data.matchId !== matchId) return;
+            updateProgress(data);
+            if (data.own && data.own.hasLine) {
+                document.getElementById('stepHint').firstChild.textContent =
+                    'BINGO line complete! Press BINGO now. / የቢንጎ መስመር ተሟልቷል! አሁን ቢንጎ ይጫኑ። ';
+            }
+        });
+
+        gameSocket.on('levelBingoEventUpdated', updateEventMetrics);
+
+        gameSocket.on('levelBingoResult', function (data) {
+            if (data.matchId !== matchId) return;
+            opponent = data.opponent;
+            finish(data.won, data.message, data.draw, data);
+        });
+        gameSocket.on('levelBingoChampionPaid', function (data) {
+            if (!data || Number(data.amount) <= 0) return;
+            savePlayerWalletBalance(data.balance);
+            var overlayMsg = document.getElementById('overlayMsg');
+            if (gameOver && overlayMsg) {
+                overlayMsg.textContent += ' Final champion prize: ' +
+                    Number(data.amount).toLocaleString() + ' ETB credited to your wallet. / የመጨረሻ ሽልማት፦ ' +
+                    Number(data.amount).toLocaleString() + ' ብር ወደ ዋሌትዎ ገብቷል።';
+            } else {
+                showNotif('Champion payout credited: ' + Number(data.amount).toLocaleString() + ' ETB.');
+            }
+        });
+
+        gameSocket.on('levelBingoMatchCancelled', function (data) {
+            if (gameOver) return;
+            gameOver = true;
+            document.getElementById('sStatus').textContent = 'MATCH CANCELLED';
+            bingoBtn.disabled = true;
+            document.getElementById('overlayInner').className = 'overlay-inner';
+            document.getElementById('overlayIcon').textContent = '⚠️';
+            document.getElementById('overlayTitle').className = 'overlay-title';
+            document.getElementById('overlayTitle').textContent = 'MATCH CANCELLED';
+            document.getElementById('overlayMsg').textContent =
+                (data && data.message) || 'Could not reconnect to this match.';
+            document.getElementById('overlayBtn').textContent = 'BACK TO LEVEL BINGO';
+            document.getElementById('overlayBtn').onclick = function () {
+                window.location.href = '../index.html';
+            };
+            document.getElementById('overlay').classList.add('show');
+        });
+
+        gameSocket.on('levelBingoError', function (data) {
+            showNotif((data && data.message) || 'Could not connect to the Level Bingo match.');
+        });
+
+        gameSocket.on('connect_error', function () {
+            document.getElementById('sStatus').textContent = 'RECONNECTING';
+        });
+
+        function showNotif(text) {
+            var n = document.querySelector('.notif');
+            if (n) n.remove();
+            n = document.createElement('div');
+            n.className = 'notif';
+            n.textContent = text;
+            document.body.appendChild(n);
+            setTimeout(function () { n.classList.add('show'); }, 10);
+            setTimeout(function () {
+                n.classList.remove('show');
+                setTimeout(function () { n.remove(); }, 300);
+            }, 2000);
+        }
+
+        function savePlayerWalletBalance(balance) {
+            var updatedBalance = Number(balance);
+            if (!Number.isFinite(updatedBalance)) return;
+            ['sessionStorage', 'localStorage'].forEach(function (storageName) {
+                try {
+                    var storage = window[storageName];
+                    var user = JSON.parse(storage.getItem('currentUser') || '{}');
+                    if (user && typeof user === 'object' && user.id != null) {
+                        user.balance = updatedBalance;
+                        storage.setItem('currentUser', JSON.stringify(user));
+                    }
+                } catch (error) {
+                    console.warn('Could not update the cached champion wallet balance:', error.message);
+                }
+            });
+            window.dispatchEvent(new Event('walletUpdated'));
+        }
+
+        // ---- Init ----
+        document.getElementById('sLevel').textContent = level;
+        document.getElementById('sPool').textContent =
+            (Number(LevelBingo.getPoolStats().payoutPool) || 0).toLocaleString() + ' ETB';
+        document.getElementById('sPrize').textContent =
+            Number(LevelBingo.getPoolStats().championShare) > 0
+                ? Number(LevelBingo.getPoolStats().championShare).toLocaleString() + ' ETB'
+                : '-- ETB';
+        document.getElementById('sOpp').textContent = opponent;
+        document.getElementById('cartelaNum').textContent = 'CARTELA #' + cardId;
+
+        bingoBtn.disabled = true;
+        renderCard();
+
+        document.getElementById('sStatus').textContent = 'WAITING FOR MATCH';
+        window.setInterval(function () {
+            document.getElementById('roomEventCountdown').textContent =
+                LevelBingo.formatEventCountdown(LevelBingo.getPoolStats());
+        }, 1000);
+    </script>
+</body>
+</html>

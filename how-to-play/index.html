@@ -1,0 +1,71 @@
+<section class="how-to-play-page" aria-labelledby="howToPlayPageTitle">
+  <header class="how-to-play-intro">
+    <span class="how-to-play-kicker">GOBEZ GAMES</span>
+    <h1 id="howToPlayPageTitle" data-translate="guide_title">How to Play</h1>
+    <p data-translate="guide_welcome_choose_game">Choose a game from the Games menu or home page. Open a game to see its rooms, rules, and available ways to play.</p>
+    <div class="how-to-play-actions">
+      <a class="how-to-play-action" href="#/" data-route="/">← Back to Game</a>
+      <a class="how-to-play-action" href="#/" data-route="/">Games Menu</a>
+    </div>
+  </header>
+
+  <section class="how-to-play-share" aria-labelledby="howToPlayShareTitle">
+    <div class="how-to-play-share-copy">
+      <h2 id="howToPlayShareTitle">Invite friends</h2>
+      <p>Share your personal referral link on WhatsApp or Telegram.</p>
+      <p class="how-to-play-share-status" id="referralShareStatus" role="status" aria-live="polite">Loading your referral link…</p>
+    </div>
+    <input id="howToPlayReferralLink" class="how-to-play-referral-link" type="text" readonly aria-label="Your referral link" placeholder="Sign in to load your referral link">
+    <div class="how-to-play-share-actions">
+      <button class="how-to-play-action how-to-play-copy" id="copyHowToPlayReferral" type="button" disabled>Copy link</button>
+      <a class="how-to-play-action how-to-play-whatsapp" id="shareReferralWhatsApp" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">WhatsApp</a>
+      <a class="how-to-play-action how-to-play-telegram" id="shareReferralTelegram" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Telegram</a>
+    </div>
+  </section>
+
+  <div class="how-to-play-tabs" role="tablist" aria-label="How to play sections">
+    <button class="how-to-play-tab active" id="guideTabGeneral" type="button" role="tab" aria-selected="true" aria-controls="guidePanelGeneral" data-guide-tab="general">🎮 General</button>
+    <button class="how-to-play-tab" id="guideTabBingo" type="button" role="tab" aria-selected="false" aria-controls="guidePanelBingo" data-guide-tab="bingo">🎱 Bingo</button>
+    <button class="how-to-play-tab" id="guideTabCasino" type="button" role="tab" aria-selected="false" aria-controls="guidePanelCasino" data-guide-tab="casino">🎰 Casino &amp; Keno</button>
+    <button class="how-to-play-tab" id="guideTabSports" type="button" role="tab" aria-selected="false" aria-controls="guidePanelSports" data-guide-tab="sports">⚽ Sports &amp; Wallet</button>
+    <button class="how-to-play-tab" id="guideTabSafety" type="button" role="tab" aria-selected="false" aria-controls="guidePanelSafety" data-guide-tab="safety">💛 Safe Play</button>
+  </div>
+
+  <div class="how-to-play-panels">
+    <section class="how-to-play-panel active" id="guidePanelGeneral" role="tabpanel" aria-labelledby="guideTabGeneral" data-guide-panel="general">
+      <article class="how-to-play-card">
+        <h2 data-translate="guide_welcome_title">Welcome to Gobez Games</h2>
+        <p data-translate="guide_welcome_menu">Use the top menu to find your profile, notifications, promotions, language, and display settings.</p>
+      </article>
+    </section>
+    <section class="how-to-play-panel" id="guidePanelBingo" role="tabpanel" aria-labelledby="guideTabBingo" data-guide-panel="bingo" hidden>
+      <article class="how-to-play-card">
+        <h2 data-translate="guide_bingo_title">Bingo, Speed Bingo &amp; Spin &amp; Win</h2>
+        <p data-translate="guide_bingo_rooms">Select an available room and review its entry cost and rules before joining. Confirm your selection, then follow the round on screen.</p>
+        <p data-translate="guide_bingo_numbers">For number games, watch the called numbers and the displayed win conditions. Game controls and results appear in each game.</p>
+      </article>
+    </section>
+    <section class="how-to-play-panel" id="guidePanelCasino" role="tabpanel" aria-labelledby="guideTabCasino" data-guide-panel="casino" hidden>
+      <article class="how-to-play-card">
+        <h2 data-translate="guide_casino_title">Casino, Keno &amp; Virtual Games</h2>
+        <p data-translate="guide_casino_instructions">Open a game to view its instructions first. Choose your play options, check the stake, and confirm only when you are ready.</p>
+        <p data-translate="guide_casino_rules">Each game has its own rules and results. Play within your limits; outcomes are not guaranteed.</p>
+      </article>
+    </section>
+    <section class="how-to-play-panel" id="guidePanelSports" role="tabpanel" aria-labelledby="guideTabSports" data-guide-panel="sports" hidden>
+      <article class="how-to-play-card">
+        <h2 data-translate="guide_sports_title">Sports, bonuses &amp; your wallet</h2>
+        <p data-translate="guide_sports_explore">Explore Sport Bet, Sport Prediction, Leaderboard, and current Promotions from the navigation menu. Read terms and deadlines before joining offers.</p>
+        <p data-translate="guide_sports_fund">Use Fund to review deposit and withdrawal options. Check your balance and transaction details in your profile.</p>
+        <button class="how-to-play-action how-to-play-deposit" type="button" data-guide-deposit>Open Deposit</button>
+      </article>
+    </section>
+    <section class="how-to-play-panel" id="guidePanelSafety" role="tabpanel" aria-labelledby="guideTabSafety" data-guide-panel="safety" hidden>
+      <article class="how-to-play-card how-to-play-responsible">
+        <h2 data-translate="guide_responsible_title">Keep play responsible</h2>
+        <p data-translate="guide_responsible_age">For adults aged 21 and over. Set a budget and time limit, never chase losses, and take a break whenever play stops being fun.</p>
+        <p data-translate="guide_responsible_support">Do not play with money needed for essentials. If gambling is causing harm, stop and seek support from someone you trust.</p>
+      </article>
+    </section>
+  </div>
+</section>

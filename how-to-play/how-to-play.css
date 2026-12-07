@@ -1,0 +1,198 @@
+.how-to-play-page {
+  width: min(100% - 32px, 920px);
+  margin: 20px auto 36px;
+  color: var(--theme-text, var(--text-primary, #f8fafc));
+}
+
+.how-to-play-intro {
+  margin: 0 auto 14px;
+  text-align: center;
+}
+
+.how-to-play-kicker {
+  color: var(--theme-accent, var(--accent-primary, #facc15));
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+.how-to-play-intro h1 {
+  margin: 5px 0;
+  font-size: clamp(1.55rem, 4vw, 2.2rem);
+}
+
+.how-to-play-intro p,
+.how-to-play-card p,
+.how-to-play-share p {
+  margin: 5px 0;
+  color: var(--theme-muted, var(--text-secondary, #cbd5e1));
+  line-height: 1.45;
+  font-size: .88rem;
+}
+
+.how-to-play-actions,
+.how-to-play-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.how-to-play-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 11px;
+  border: 1px solid var(--theme-border, var(--shell-accent-border, rgba(255, 255, 255, .18)));
+  border-radius: 9px;
+  background: var(--theme-surface, var(--surface-primary, rgba(255, 255, 255, .06)));
+  color: var(--theme-accent, var(--accent-primary, #facc15));
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.how-to-play-action:hover,
+.how-to-play-action:focus-visible {
+  border-color: var(--theme-accent, var(--accent-primary, #facc15));
+  outline: none;
+}
+
+.how-to-play-action:disabled,
+.how-to-play-action[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.how-to-play-share {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, .8fr) auto;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+  padding: 11px 13px;
+  border: 1px solid var(--theme-border, var(--shell-accent-border, rgba(255, 255, 255, .18)));
+  border-radius: 12px;
+  background: var(--theme-surface, var(--surface-primary, rgba(255, 255, 255, .06)));
+}
+
+.how-to-play-share h2 {
+  margin: 0;
+  font-size: .95rem;
+}
+
+.how-to-play-share .how-to-play-share-status {
+  font-size: .72rem;
+}
+
+.how-to-play-referral-link {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--theme-border, var(--shell-accent-border, rgba(255, 255, 255, .18)));
+  border-radius: 8px;
+  background: var(--theme-page, var(--bg-primary, #0b1020));
+  color: var(--theme-text, var(--text-primary, #f8fafc));
+  font-size: .75rem;
+}
+
+.how-to-play-share-actions {
+  justify-content: flex-end;
+  margin: 0;
+}
+
+.how-to-play-whatsapp {
+  color: #22c55e;
+}
+
+.how-to-play-telegram {
+  color: #229ed9;
+}
+
+.how-to-play-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+  overflow-x: auto;
+  padding: 2px 1px 5px;
+  scrollbar-width: thin;
+}
+
+.how-to-play-tab {
+  flex: 0 0 auto;
+  padding: 8px 11px;
+  border: 1px solid var(--theme-border, var(--shell-accent-border, rgba(255, 255, 255, .18)));
+  border-radius: 9px;
+  background: var(--theme-surface, var(--surface-primary, rgba(255, 255, 255, .06)));
+  color: var(--theme-text, var(--text-primary, #f8fafc));
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.how-to-play-tab.active,
+.how-to-play-tab[aria-selected="true"] {
+  border-color: var(--theme-accent, var(--accent-primary, #facc15));
+  background: var(--theme-accent, var(--accent-primary, #facc15));
+  color: var(--theme-on-accent, #111);
+}
+
+.how-to-play-card {
+  padding: 14px 16px;
+  border: 1px solid var(--theme-border, var(--shell-accent-border, rgba(255, 255, 255, .18)));
+  border-radius: 12px;
+  background: var(--theme-surface, var(--surface-primary, rgba(255, 255, 255, .05)));
+}
+
+.how-to-play-card h2 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.how-to-play-card p:last-of-type {
+  margin-bottom: 0;
+}
+
+.how-to-play-deposit {
+  margin-top: 9px;
+  background: var(--theme-accent, var(--accent-primary, #facc15));
+  color: var(--theme-on-accent, #111);
+}
+
+.how-to-play-responsible {
+  border-color: color-mix(in srgb, var(--theme-accent, #facc15) 48%, transparent);
+}
+
+@media (max-width: 700px) {
+  .how-to-play-page {
+    width: min(100% - 20px, 920px);
+    margin-top: 14px;
+  }
+
+  .how-to-play-share {
+    grid-template-columns: 1fr;
+  }
+
+  .how-to-play-share-actions {
+    justify-content: stretch;
+  }
+
+  .how-to-play-share-actions .how-to-play-action {
+    flex: 1;
+  }
+
+  .how-to-play-tab {
+    padding: 7px 9px;
+    font-size: .76rem;
+  }
+
+  .how-to-play-card {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level Bingo - Select Cartela - Kasa Games</title>
+    <link rel="stylesheet" href="../../public/css/main.css">
+    <link rel="stylesheet" href="../../public/css/theme2-contrast.css?v=20261014010500">
+    <script src="../../public/js/theme-presets.js?v=20261102000600"></script>
+    <script src="../../public/js/universal-theme.js?v=20261014010500"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { padding-top: 0 !important; padding-bottom: 0 !important; }
+
+        body {
+            background: var(--lb-page-bg);
+            color: var(--lb-text);
+            font-family: 'Poppins', Arial, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        :root {
+            --lb-page-bg: linear-gradient(135deg, #0B1020 0%, #1a1a2e 50%, #16213e 100%);
+            --lb-panel-bg: rgba(0,0,0,0.55);
+            --lb-cell-bg: rgba(0,0,0,0.6);
+            --lb-cell-text: #FFD700;
+            --lb-panel-border: rgba(255,215,0,0.3);
+            --lb-text: #fff;
+            --lb-accent: #FFD700;
+        }
+        [data-theme="light"] {
+            --lb-page-bg: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            --lb-panel-bg: rgba(255,255,255,0.94);
+            --lb-cell-bg: rgba(255,255,255,0.9);
+            --lb-cell-text: #0d7a3f;
+            --lb-panel-border: rgba(13,122,63,0.3);
+            --lb-text: #222;
+            --lb-accent: #0d7a3f;
+        }
+        [data-site-theme="shamo"] {
+            --lb-page-bg: #f0f0f0;
+            --lb-panel-bg: #ffffff;
+            --lb-cell-bg: #ffffff;
+            --lb-cell-text: #1f1f1f;
+            --lb-panel-border: rgba(182,12,34,0.25);
+            --lb-text: #1f1f1f;
+            --lb-accent: #b60c22;
+        }
+
+        .nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 18px; background: var(--lb-panel-bg);
+            border-bottom: 3px solid var(--lb-accent);
+        }
+        .nav img { height: 38px; }
+        .nav a { color: var(--lb-accent); text-decoration: none; font-size: 1.6rem; font-weight: 800; }
+
+        .sel-header {
+            background: var(--lb-panel-bg);
+            border-bottom: 1px solid var(--lb-panel-border);
+            padding: 12px 16px;
+            display: flex; flex-wrap: wrap; gap: 14px;
+            align-items: center; justify-content: space-between;
+        }
+        .sel-header h2 { color: var(--lb-accent); font-size: 1.15rem; }
+        .sel-chips { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.8rem; }
+        .sel-chip {
+            background: var(--lb-panel-bg);
+            border: 1px solid var(--lb-panel-border);
+            border-radius: 6px; padding: 5px 10px;
+        }
+        .sel-chip.timer span { color: var(--lb-accent); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+        .sel-chip span { color: #00ff88; font-weight: 700; }
+        .sel-chip .gold { color: #FFD700; }
+
+        .sel-body { padding: 12px; }
+        .sel-event-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+            margin: 10px 12px;
+            padding: 10px;
+            border: 2px solid var(--lb-accent);
+            border-radius: 12px;
+            background: var(--lb-panel-bg);
+        }
+        .sel-event-stat {
+            min-width: 0;
+            padding: 8px;
+            border: 1px solid var(--lb-panel-border);
+            border-radius: 8px;
+            text-align: center;
+        }
+        .sel-event-stat strong { display: block; color: var(--lb-accent); font-size: 0.7rem; }
+        .sel-event-stat span { display: block; margin-top: 3px; color: var(--lb-text); font-size: 1rem; font-weight: 900; overflow-wrap: anywhere; }
+        .sel-instructions {
+            margin: 10px 12px;
+            padding: 10px 14px;
+            border: 1px solid var(--lb-panel-border);
+            border-radius: 10px;
+            background: var(--lb-panel-bg);
+            color: var(--lb-text);
+            font-size: 0.75rem;
+            line-height: 1.55;
+        }
+        .sel-instructions h3 { margin-bottom: 5px; color: var(--lb-accent); }
+        .sel-instructions ol { margin: 0; padding-left: 22px; }
+        .sel-instructions li { margin: 3px 0; }
+
+        #cardsGrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+            gap: 6px;
+            justify-items: stretch;
+        }
+        .card-cell {
+            aspect-ratio: 1;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.8rem;
+            border-radius: 8px;
+            background: var(--lb-cell-bg);
+            border: 2px solid var(--lb-panel-border);
+            color: var(--lb-cell-text);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        .card-cell:hover { transform: scale(1.08); background: color-mix(in srgb, var(--lb-accent) 12%, transparent); }
+        .card-cell.selected {
+            background: linear-gradient(135deg, #FFA500, #FF8C00);
+            border-color: #FFA500; color: #000;
+        }
+        .card-cell.booked {
+            background: linear-gradient(135deg, #00ff88, #00cc66);
+            border-color: #00ff88; color: #000; cursor: default;
+        }
+        .card-cell.taken {
+            background: rgba(255,0,0,0.15);
+            border-color: rgba(255,0,0,0.35);
+            color: #ff6666; cursor: pointer;
+        }
+        html[data-theme-palette] body.levelbingo-page .card-cell.selected {
+            background: var(--theme-accent) !important;
+            border-color: var(--theme-accent) !important;
+            color: var(--theme-on-accent) !important;
+        }
+        html[data-theme-palette] body.levelbingo-page .card-cell.booked {
+            background: #00a85a !important;
+            border-color: #00d477 !important;
+            color: #fff !important;
+        }
+        html[data-theme-palette] body.levelbingo-page .card-cell.taken {
+            background: #8e2430 !important;
+            border-color: #dc4556 !important;
+            color: #fff !important;
+        }
+        .card-legend {
+            display: flex; flex-wrap: wrap; gap: 8px 14px;
+            padding: 0 12px 10px; color: var(--lb-muted); font-size: 0.72rem;
+        }
+        .card-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+        .card-legend-swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--lb-panel-border); }
+        .card-legend-swatch.available { background: var(--lb-cell-bg); }
+        .card-legend-swatch.selected { background: var(--lb-accent); }
+        .card-legend-swatch.own { background: #00b66a; }
+        .card-legend-swatch.opponent { background: #d63c4b; }
+        [data-theme="light"] .card-cell:not(.selected):not(.booked):not(.taken) {
+            background: var(--lb-cell-bg);
+            color: var(--lb-cell-text);
+        }
+        [data-theme="light"] .sel-footer .info span { color: #222; }
+        [data-theme="light"] .match-status { color: var(--lb-accent); }
+
+        .sel-footer {
+            position: sticky; bottom: 0;
+            background: var(--lb-panel-bg);
+            border-top: 1px solid var(--lb-panel-border);
+            padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+            display: flex; flex-wrap: wrap; gap: 12px;
+            align-items: center; justify-content: space-between;
+        }
+        .sel-footer .info { display: flex; gap: 18px; font-size: 0.8rem; }
+        .sel-footer .info label { color: var(--lb-accent); display: block; font-size: 0.65rem; }
+        .sel-footer .info span { font-weight: 700; }
+        .match-status { width: 100%; color: var(--lb-accent); font-size: 0.8rem; text-align: center; }
+        .sel-actions { display: flex; gap: 10px; }
+        .btn {
+            padding: 12px 22px; border: none; border-radius: 10px;
+            font-weight: 800; font-size: 0.9rem; cursor: pointer;
+            transition: all 0.2s ease;
+            touch-action: manipulation;
+        }
+        .btn:disabled { background: #555; color: #999; cursor: not-allowed; }
+        .btn-back { background: linear-gradient(135deg, #ff4444, #cc0000); color: #fff; }
+        .btn-confirm { background: linear-gradient(135deg, #FFD700, #FFA500); color: #000; }
+        .btn-confirm.booked { background: #28a745; color: #fff; }
+        .btn-play { background: linear-gradient(135deg, #00ff88, #00cc66); color: #000; }
+        .btn:hover:not(:disabled) { transform: translateY(-2px); }
+
+        .notif {
+            position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0.85);
+            background: rgba(0,0,0,0.95);
+            border: 2px solid rgba(255,215,0,0.4);
+            border-radius: 14px; padding: 18px 26px;
+            font-weight: 600; z-index: 9999; opacity: 0;
+            transition: all 0.25s ease; max-width: 90vw; text-align: center;
+        }
+        .notif.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        .notif.success { border-color: #00ff88; }
+        .notif.error { border-color: #ff4444; }
+
+        .card-preview-modal {
+            position: fixed; inset: 0; z-index: 10020;
+            display: flex; align-items: center; justify-content: center;
+            padding: 16px; background: rgba(0,0,0,0.72);
+            backdrop-filter: blur(5px);
+        }
+        .card-preview-modal[hidden] { display: none; }
+        .card-preview-backdrop { position: absolute; inset: 0; border: 0; background: transparent; cursor: default; }
+        .card-preview-dialog {
+            position: relative; z-index: 1; width: min(100%, 340px);
+            max-height: min(82dvh, 620px); overflow-y: auto;
+            padding: 12px 12px 14px; border: 1px solid var(--lb-panel-border);
+            border-radius: 14px; background: var(--lb-panel-bg); color: var(--lb-text);
+            box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+            overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+        }
+        .card-preview-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+        .card-preview-header h3 { color: var(--lb-accent); font-size: 1.05rem; }
+        .card-preview-close {
+            width: 36px; height: 36px; border: 0; border-radius: 50%;
+            background: var(--lb-cell-bg); color: var(--lb-text); font-size: 1.4rem; cursor: pointer;
+        }
+        .preview-status { min-height: 1.3em; margin: 0 0 10px; color: var(--lb-muted); font-size: 0.8rem; text-align: center; }
+        .preview-card-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+        .preview-card-letter, .preview-card-cell {
+            min-width: 0; aspect-ratio: 1; display: grid; place-items: center;
+            border: 1px solid var(--lb-panel-border); border-radius: 6px;
+            background: var(--lb-cell-bg); color: var(--lb-cell-text);
+            font-weight: 800; font-size: clamp(0.6rem, 2.6vw, 0.85rem);
+        }
+        .preview-card-letter { aspect-ratio: 1.2; background: var(--lb-accent); color: var(--theme-on-accent, #111); }
+        .preview-card-cell.free-space,
+        .preview-card-cell.marked { background: var(--lb-accent); border-color: var(--lb-accent); color: var(--theme-on-accent, #111); }
+        .preview-card-cell.free-space { font-size: 0.68rem; }
+        .card-preview-footer { display: flex; gap: 10px; margin-top: 14px; }
+        .card-preview-footer .btn { flex: 1; }
+        .card-preview-footer .btn-preview-cancel { background: var(--lb-cell-bg); color: var(--lb-text); border: 1px solid var(--lb-panel-border); }
+        .card-preview-footer .btn-preview-use { background: var(--lb-accent); color: var(--theme-on-accent, #111); }
+        .card-preview-footer .btn:disabled { opacity: 0.55; }
+
+        /* ---- Mobile compact ---- */
+        @media (max-width: 640px) {
+            .nav { padding: 6px 10px; }
+            .nav a { font-size: 1rem; min-height: 44px; display: flex; align-items: center; }
+            .nav img { height: 26px; }
+            .sel-header { padding: 8px 10px; gap: 8px; }
+            .sel-header h2 { font-size: 0.9rem; }
+            .sel-chips { gap: 5px; font-size: 0.65rem; }
+            .sel-chip { padding: 3px 7px; }
+            .sel-body { padding: 8px; }
+            #cardsGrid { grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 4px; }
+            .card-cell { font-size: 0.65rem; border-radius: 6px; }
+            .sel-footer { padding: 8px 10px max(8px, env(safe-area-inset-bottom)); gap: 8px; }
+            .sel-footer .info { width: 100%; justify-content: space-between; gap: 8px; font-size: 0.65rem; }
+            .sel-footer .info label { font-size: 0.55rem; }
+            .btn { min-height: 44px; padding: 9px 14px; font-size: 0.75rem; border-radius: 8px; }
+            .sel-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+            .sel-actions .btn { flex: 1; }
+            .card-preview-dialog { width: min(100%, 360px); max-height: 84dvh; padding: 12px; }
+            .preview-card-grid { gap: 3px; }
+            .preview-status { font-size: 0.72rem; }
+            .card-preview-footer .btn { padding: 9px 8px; }
+        }
+
+        @media (max-width: 380px) {
+            #cardsGrid { grid-template-columns: repeat(auto-fill, minmax(32px, 1fr)); gap: 3px; }
+            .card-cell { font-size: 0.58rem; }
+            .sel-chip { font-size: 0.58rem; padding: 2px 5px; }
+            .btn { font-size: 0.68rem; padding: 8px 10px; }
+        }
+    </style>
+</head>
+<body class="levelbingo-page">
+    <nav class="nav">
+        <a href="../index.html">← Level Bingo</a>
+        <img src="../../media/logo22.png" alt="Kasa Games">
+    </nav>
+
+    <div class="sel-header">
+        <h2>🎴 Select Your Cartela</h2>
+        <div class="sel-chips">
+            <div class="sel-chip">Level: <span id="chipLevel">1</span> / <span id="chipTotalLevels">8</span></div>
+            <div class="sel-chip">Wallet: <span id="chipWallet">0</span> ETB</div>
+            <div class="sel-chip timer">Room time: <span id="cartelaCountdown">--:--</span></div>
+        </div>
+    </div>
+
+    <details class="sel-instructions" open>
+        <summary><strong>Play steps / የጨዋታ ደረጃዎች</strong></summary>
+        <ol>
+            <li>Choose an available cartela and confirm it. The Root-set Level 1 event fee is charged once from your wallet at confirmation. It is not charged on later levels. / ያልተያዘ ካርቴላ ይምረጡና ያረጋግጡ፤ የRoot ደረጃ 1 ክፍያ በዚህ ጊዜ አንድ ጊዜ ከዋሌትዎ ይቀነሳል። በቀጣይ ደረጃዎች እንደገና አይቀነስም።</li>
+            <li>Press PLAY LEVEL to find a real opponent. / እውነተኛ ተቃዋሚ ለማግኘት PLAY LEVEL ይጫኑ።</li>
+            <li>Numbers are marked automatically. Press BINGO for a complete row, column, or diagonal. / ቁጥሮቹ በራስ-ሰር ይመረጣሉ። ረድፍ፣ አምድ ወይም ሰያፍ ሲሞላ ቢንጎ ይጫኑ።</li>
+            <li>Win to advance; lose and you are eliminated. Level 8 champions split the final pool equally when the event closes. / ካሸነፉ ይቀጥላሉ፤ ከተሸነፉ ይወገዳሉ። የደረጃ 8 አሸናፊዎች ዝግጅቱ ሲዘጋ የመጨረሻውን ፖል በእኩል ይካፈላሉ።</li>
+        </ol>
+    </details>
+
+    <div class="sel-body">
+        <div class="card-legend" aria-label="Cartela status legend">
+            <span class="card-legend-item"><span class="card-legend-swatch available"></span>Available</span>
+            <span class="card-legend-item"><span class="card-legend-swatch selected"></span>Selected</span>
+            <span class="card-legend-item"><span class="card-legend-swatch own"></span>Your booked cartela</span>
+            <span class="card-legend-item"><span class="card-legend-swatch opponent"></span>Opponent booked</span>
+        </div>
+        <div id="cardsGrid"></div>
+    </div>
+
+    <section class="sel-event-panel" aria-label="Tournament event prize pool" aria-live="polite">
+        <div class="sel-event-stat"><strong>NET PRIZE POOL / የሽልማት ፖል</strong><span id="eventPool">0 ETB</span></div>
+        <div class="sel-event-stat"><strong>LEVEL 8 WINNERS / የደረጃ 8 አሸናፊዎች</strong><span id="eventChampions">0</span></div>
+        <div class="sel-event-stat"><strong>CURRENT SHARE PER WINNER / የአሁኑ የአንድ አሸናፊ ድርሻ</strong><span id="eventShare">-- ETB</span></div>
+        <div class="sel-event-stat"><strong>PLAYERS / MAX / ተጫዋቾች / ከፍተኛ</strong><span id="eventPlayerCount">0 / 0</span></div>
+        <div class="sel-event-stat"><strong>SLOTS LEFT / የቀሩ ቦታዎች</strong><span id="eventSlots">0</span></div>
+        <div class="sel-event-stat"><strong>EVENT CLOSES / ዝግጅቱ ይዘጋል</strong><span id="eventExpiryCountdown">--:--:--</span></div>
+    </section>
+
+    <div class="card-preview-modal" id="cardPreviewModal" hidden>
+        <button class="card-preview-backdrop" type="button" aria-label="Close cartela preview" data-close-preview></button>
+        <section class="card-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="previewCardTitle">
+            <header class="card-preview-header">
+                <h3 id="previewCardTitle">CARTELA #001</h3>
+                <button class="card-preview-close" id="previewCloseBtn" type="button" aria-label="Close">&times;</button>
+            </header>
+            <p class="preview-status" id="previewStatus" role="status" aria-live="polite"></p>
+            <div class="preview-card-grid" id="previewCardGrid"></div>
+            <footer class="card-preview-footer">
+                <button class="btn btn-preview-cancel" id="previewCancelBtn" type="button">CANCEL</button>
+                <button class="btn btn-preview-use" id="previewUseBtn" type="button">CONFIRM CARD</button>
+            </footer>
+        </section>
+    </div>
+
+    <div class="sel-footer">
+        <p class="match-status" id="matchStatus" role="status" aria-live="polite">Choose a cartela. Confirming it charges the event entry fee once from your wallet. / ካርቴላ ይምረጡ። ሲያረጋግጡ የመግቢያ ክፍያው አንድ ጊዜ ከዋሌትዎ ይቀነሳል።</p>
+        <div class="info">
+            <div><label>Selected</label><span id="infoSelected">#000</span></div>
+            <div><label>Entry fee</label><span id="infoCost">-- ETB</span></div>
+            <div><label>Opponent</label><span id="infoOpponent">-</span></div>
+        </div>
+        <div class="sel-actions">
+            <button class="btn btn-confirm" id="confirmBtn" disabled>SELECT CARTELA</button>
+            <button class="btn btn-play" id="playBtn" disabled>▶ PLAY LEVEL / ደረጃ መጫወት</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="../js/levelbingo-tournament.js?v=20261114entryfee1"></script>
+    <script src="../js/room-timer.js"></script>
+    <script>
+        // Deterministic 5x5 card, same algorithm the bingo game uses so a card
+        // number always produces the same numbers on every device.
+        function generateCardNumbers(cardId) {
+            var seed = cardId * 1234567 + 891011;
+            function nextRandom() {
+                seed = (seed * 1664525 + 1013904223) % 4294967296;
+                return seed;
+            }
+            var ranges = [[1,15],[16,30],[31,45],[46,60],[61,75]];
+            var card = [];
+            for (var col = 0; col < 5; col++) {
+                var min = ranges[col][0], max = ranges[col][1];
+                var used = {}, nums = [];
+                while (nums.length < 5) {
+                    var num = min + (nextRandom() % (max - min + 1));
+                    if (!used[num]) { used[num] = true; nums.push(num); }
+                }
+                card.push(nums);
+            }
+            return card;
+        }
+
+        var urlParams = new URLSearchParams(window.location.search);
+        var level = parseInt(urlParams.get('level')) || LevelBingo.getCurrentLevel();
+        var stake = LevelBingo.getStakeForLevel(level);
+        var levelBingoAccess = { eligible: false, reason: 'Checking Level Bingo access...' };
+        var selected = null;
+        var booked = false;
+        var wallet = 0;
+        var searching = false;
+        var socket = io();
+        var otherBookings = Object.create(null);
+        var previewCardId = null;
+
+        var grid = document.getElementById('cardsGrid');
+        var confirmBtn = document.getElementById('confirmBtn');
+        var playBtn = document.getElementById('playBtn');
+        var matchStatus = document.getElementById('matchStatus');
+
+        function showNotif(msg, type) {
+            var n = document.querySelector('.notif');
+            if (n) n.remove();
+            n = document.createElement('div');
+            n.className = 'notif ' + (type || 'info');
+            n.textContent = msg;
+            document.body.appendChild(n);
+            setTimeout(function () { n.classList.add('show'); }, 10);
+            setTimeout(function () {
+                n.classList.remove('show');
+                setTimeout(function () { n.remove(); }, 300);
+            }, 2600);
+        }
+
+        function getCurrentUser() {
+            try {
+                var user = JSON.parse(sessionStorage.getItem('currentUser')
+                    || localStorage.getItem('currentUser') || '{}');
+                return user && typeof user === 'object' ? user : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function loadWallet() {
+            var u = getCurrentUser();
+            wallet = parseFloat(u.balance) || 0;
+            document.getElementById('chipWallet').textContent = wallet.toLocaleString();
+        }
+
+        function renderCardPreview(cardId) {
+            var container = document.getElementById('previewCardGrid');
+            var letters = ['B', 'I', 'N', 'G', 'O'];
+            var numbers = generateCardNumbers(cardId);
+            container.innerHTML = '';
+
+            letters.forEach(function (letter) {
+                var header = document.createElement('div');
+                header.className = 'preview-card-letter';
+                header.textContent = letter;
+                container.appendChild(header);
+            });
+
+            for (var row = 0; row < 5; row++) {
+                for (var col = 0; col < 5; col++) {
+                    var cell = document.createElement('div');
+                    cell.className = 'preview-card-cell';
+                    if (row === 2 && col === 2) {
+                        cell.textContent = 'FREE';
+                        cell.classList.add('free-space', 'marked');
+                        cell.setAttribute('aria-label', 'Free space, already marked');
+                    } else {
+                        cell.textContent = numbers[col][row];
+                    }
+                    container.appendChild(cell);
+                }
+            }
+        }
+
+        function openCardPreview(cardId) {
+            previewCardId = cardId;
+            var owner = otherBookings[cardId];
+            var ownBooked = booked && selected === cardId;
+            var status = document.getElementById('previewStatus');
+            var useBtn = document.getElementById('previewUseBtn');
+            document.getElementById('previewCardTitle').textContent =
+                'CARTELA #' + String(cardId).padStart(3, '0');
+            renderCardPreview(cardId);
+
+            if (owner) {
+                status.textContent = 'Booked by ' + owner.username + ' — preview only.';
+                useBtn.disabled = true;
+            } else if (ownBooked) {
+                status.textContent = 'Your cartela is booked and ready to find an opponent.';
+                useBtn.disabled = true;
+            } else if (booked) {
+                status.textContent = 'You already booked a cartela for this level.';
+                useBtn.disabled = true;
+            } else {
+                status.textContent = 'The FREE center is already marked. Select this cartela to book it.';
+                useBtn.disabled = false;
+            }
+
+            document.getElementById('cardPreviewModal').hidden = false;
+            document.body.style.overflow = 'hidden';
+            document.getElementById('previewCloseBtn').focus();
+        }
+
+        function closeCardPreview() {
+            document.getElementById('cardPreviewModal').hidden = true;
+            document.body.style.overflow = '';
+            previewCardId = null;
+        }
+
+        function clearSelectionBooking(options) {
+            options = options || {};
+            var keepActiveGameData = Boolean(options.keepActiveGameData);
+            selected = null;
+            booked = false;
+            searching = false;
+            localStorage.removeItem('levelBingoCardData');
+            if (!keepActiveGameData) {
+                localStorage.removeItem('levelBingoGameData');
+            }
+            localStorage.removeItem('levelBingoSelectionState');
+            localStorage.removeItem('levelBingoLeavingSelectionForPlay');
+            if (!options.silent) {
+                matchStatus.textContent = 'Choose a cartela and press PLAY LEVEL to find one real opponent. / ካርቴላ መርጠው አንድ እውነተኛ ተቃዋሚ ለማግኘት ደረጃ መጫወትን ይጫኑ።';
+            }
+            updateUI();
+        }
+
+        function preserveSelectionForGameLaunch() {
+            localStorage.setItem('levelBingoLeavingSelectionForPlay', '1');
+        }
+
+        function resetSelectionOnExit() {
+            var keepActiveGameData = localStorage.getItem('levelBingoLeavingSelectionForPlay') === '1';
+            clearSelectionBooking({ keepActiveGameData: keepActiveGameData, silent: true });
+        }
+
+        function usePreviewCard() {
+            if (previewCardId == null || booked || otherBookings[previewCardId]) return;
+            selected = previewCardId;
+            updateUI();
+            closeCardPreview();
+        }
+
+        function syncCardStates(data) {
+            if (!data || Number(data.level) !== level || !Array.isArray(data.cards)) return;
+            var userId = String(getCurrentUser().id || '');
+            var nextBookings = Object.create(null);
+            var waitingPlayers = [];
+            data.cards.forEach(function (card) {
+                var cardId = Number(card.cardId);
+                if (!Number.isInteger(cardId) || cardId < 1 || cardId > 600) return;
+                if (userId && String(card.userId) === userId) {
+                    if (!booked) {
+                        selected = cardId;
+                        booked = true;
+                        searching = true;
+                        matchStatus.textContent = 'Waiting for a real player at Level ' + level + '.';
+                    }
+                    return;
+                }
+                nextBookings[cardId] = { username: card.username || 'Opponent' };
+                if (card.username && waitingPlayers.indexOf(card.username) === -1) {
+                    waitingPlayers.push(card.username);
+                }
+            });
+            otherBookings = nextBookings;
+            document.getElementById('infoOpponent').textContent = waitingPlayers.length
+                ? waitingPlayers.join(', ')
+                : 'Waiting for player';
+
+            if (!booked && selected && otherBookings[selected]) {
+                selected = null;
+                showNotif('Another player just booked that cartela. Choose a different one.', 'warning');
+            }
+            if (previewCardId && otherBookings[previewCardId]) openCardPreview(previewCardId);
+            updateUI();
+        }
+
+        function buildGrid() {
+            grid.innerHTML = '';
+            for (var i = 1; i <= 600; i++) {
+                var cell = document.createElement('div');
+                cell.className = 'card-cell';
+                cell.dataset.card = i;
+                cell.textContent = i;
+                cell.addEventListener('click', onCardClick);
+                grid.appendChild(cell);
+            }
+        }
+
+        function onCardClick(e) {
+            openCardPreview(Number(e.currentTarget.dataset.card));
+        }
+
+        function updateUI() {
+            grid.querySelectorAll('.card-cell').forEach(function (cell) {
+                var cardId = Number(cell.dataset.card);
+                var owner = otherBookings[cardId];
+                cell.classList.toggle('booked', booked && selected === cardId);
+                cell.classList.toggle('selected', !booked && selected === cardId);
+                cell.classList.toggle('taken', Boolean(owner));
+                if (owner) {
+                    cell.style.setProperty('background', '#8e2430', 'important');
+                    cell.style.setProperty('border-color', '#dc4556', 'important');
+                    cell.style.setProperty('color', '#fff', 'important');
+                } else if (booked && selected === cardId) {
+                    cell.style.setProperty('background', '#00a85a', 'important');
+                    cell.style.setProperty('border-color', '#00d477', 'important');
+                    cell.style.setProperty('color', '#fff', 'important');
+                } else if (!booked && selected === cardId) {
+                    cell.style.setProperty('background', 'var(--theme-accent)', 'important');
+                    cell.style.setProperty('border-color', 'var(--theme-accent)', 'important');
+                    cell.style.setProperty('color', 'var(--theme-on-accent)', 'important');
+                } else {
+                    cell.style.removeProperty('background');
+                    cell.style.removeProperty('border-color');
+                    cell.style.removeProperty('color');
+                }
+                cell.title = owner
+                    ? 'Booked by ' + owner.username + ' — click to preview'
+                    : (booked && selected === cardId
+                        ? 'Your booked cartela — click to preview'
+                        : 'Click to preview cartela #' + String(cardId).padStart(3, '0'));
+                cell.setAttribute('aria-label', cell.title);
+            });
+
+            document.getElementById('infoSelected').textContent =
+                selected ? '#' + String(selected).padStart(3, '0') : '#000';
+            document.getElementById('infoCost').textContent =
+                (Number(stake) || 0).toLocaleString() + ' ETB';
+            if (booked) {
+                confirmBtn.disabled = true;
+                confirmBtn.classList.add('booked');
+                confirmBtn.textContent = '✓ CARTELA BOOKED';
+                playBtn.disabled = !searching && !levelBingoAccess.eligible;
+                playBtn.textContent = searching
+                    ? 'CANCEL SEARCH / ፍለጋውን አቁም'
+                    : '▶ PLAY LEVEL ' + level + ' / ደረጃ ' + level + ' መጫወት';
+            } else if (selected) {
+                confirmBtn.disabled = false;
+                confirmBtn.classList.remove('booked');
+                confirmBtn.textContent = level === 1 && !levelBingoAccess.playerState && stake > 0
+                    ? 'CONFIRM & PAY ' + Number(stake).toLocaleString() + ' ETB'
+                    : 'CONFIRM CARTELA';
+                playBtn.disabled = true;
+            } else {
+                confirmBtn.disabled = true;
+                confirmBtn.classList.remove('booked');
+                confirmBtn.textContent = 'SELECT CARTELA';
+                playBtn.disabled = true;
+            }
+        }
+
+
+        function saveWalletBalance(balance) {
+            wallet = Number(balance) || 0;
+            document.getElementById('chipWallet').textContent = wallet.toLocaleString();
+            ['sessionStorage', 'localStorage'].forEach(function (storageName) {
+                try {
+                    var storage = window[storageName];
+                    var user = JSON.parse(storage.getItem('currentUser') || '{}');
+                    if (user && typeof user === 'object') {
+                        user.balance = wallet;
+                        storage.setItem('currentUser', JSON.stringify(user));
+                    }
+                } catch (error) {
+                    console.warn('Could not update cached Level Bingo wallet balance:', error.message);
+                }
+            });
+            if (window.universalWallet) window.universalWallet.setBalance(wallet);
+            window.dispatchEvent(new Event('walletUpdated'));
+        }
+
+        confirmBtn.addEventListener('click', async function () {
+            if (!selected) { showNotif('Please select a cartela first!', 'error'); return; }
+            if (otherBookings[selected]) {
+                showNotif('That cartela is already booked by another player.', 'warning');
+                return;
+            }
+            if (!levelBingoAccess.eligible) {
+                showNotif(levelBingoAccess.reason || 'Level Bingo is not available.', 'error');
+                return;
+            }
+
+            var selectedCard = selected;
+            confirmBtn.disabled = true;
+            confirmBtn.textContent = 'CONFIRMING...';
+            try {
+                var chargedAmount = 0;
+                if (level === 1 && !levelBingoAccess.playerState) {
+                    var token = sessionStorage.getItem('appSessionToken')
+                        || localStorage.getItem('appSessionToken');
+                    if (!token) throw new Error('Sign in to enter Level Bingo.');
+                    var response = await fetch('/api/level-bingo/entry', {
+                        method: 'POST',
+                        headers: {
+                            Authorization: 'Bearer ' + token,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ cardId: selectedCard }),
+                        cache: 'no-store'
+                    });
+                    var result = await response.json();
+                    if (!response.ok || !result.success) {
+                        throw new Error(result.message || 'Could not charge the event entry fee.');
+                    }
+                    chargedAmount = Number(result.entryFeeCharged) || 0;
+                    saveWalletBalance(result.balance);
+                    if (result.access) {
+                        levelBingoAccess = result.access;
+                        LevelBingo.updateEligibility(result.access);
+                        updateEventMetrics(result.access.event);
+                    }
+                    stake = LevelBingo.getStakeForLevel(level);
+                }
+
+                booked = true;
+                var cardNumbers = generateCardNumbers(selectedCard);
+                localStorage.setItem('levelBingoCardData', JSON.stringify({
+                    cardId: selectedCard,
+                    columnNumbers: cardNumbers,
+                    level: level,
+                    timestamp: Date.now()
+                }));
+                updateUI();
+                showNotif(chargedAmount > 0
+                    ? 'Cartela #' + selectedCard + ' confirmed. ' + chargedAmount.toLocaleString() + ' ETB entry fee charged once.'
+                    : 'Cartela #' + selectedCard + ' confirmed. No additional entry fee charged.', 'success');
+            } catch (error) {
+                matchStatus.textContent = error.message || 'Could not confirm your cartela.';
+                updateUI();
+                showNotif(matchStatus.textContent, 'error');
+            }
+        });
+
+        playBtn.addEventListener('click', function () {
+            if (searching) {
+                socket.emit('cancelLevelBingoQueue');
+                searching = false;
+                playBtn.textContent = '▶ PLAY LEVEL ' + level + ' / ደረጃ ' + level + ' መጫወት';
+                matchStatus.textContent = 'Match search cancelled.';
+                updateUI();
+                return;
+            }
+            if (!booked || !selected) { showNotif('Please confirm your cartela first!', 'warning'); return; }
+            if (!levelBingoAccess.eligible) { showNotif(levelBingoAccess.reason || 'Level Bingo is locked.', 'warning'); return; }
+
+            var user = getCurrentUser();
+            var token = sessionStorage.getItem('appSessionToken')
+                || localStorage.getItem('appSessionToken');
+            var cardData = JSON.parse(localStorage.getItem('levelBingoCardData') || '{}');
+            if (!user.id || !token) {
+                showNotif('Sign in to find a real Level Bingo opponent.', 'error');
+                return;
+            }
+            if (!socket.connected) {
+                showNotif('Connecting to the game server. Please try again.', 'warning');
+                return;
+            }
+
+            searching = true;
+            playBtn.disabled = false;
+            playBtn.textContent = 'CANCEL SEARCH / ፍለጋውን አቁም';
+            matchStatus.textContent = 'Searching for one real player at Level ' + level + '... / በደረጃ ' + level + ' አንድ እውነተኛ ተጫዋች በመፈለግ ላይ...';
+            socket.emit('joinLevelBingoMatch', {
+                token: token,
+                level: level,
+                cardId: selected,
+                columnNumbers: cardData.columnNumbers
+            });
+        });
+
+        socket.on('levelBingoWaiting', function (data) {
+            matchStatus.textContent = 'Waiting for another real player at Level ' + data.level + '. Keep this page open. / በደረጃ ' + data.level + ' ሌላ እውነተኛ ተጫዋች ይጠብቁ።';
+        });
+
+        socket.on('levelBingoCardStates', syncCardStates);
+        function updateEventMetrics(metrics) {
+            if (!metrics) return;
+            LevelBingo.updatePoolStats(metrics);
+            document.getElementById('eventPool').textContent =
+                (Number(metrics.payoutPool) || 0).toLocaleString() + ' ETB';
+            document.getElementById('eventChampions').textContent =
+                Number(metrics.champions || 0).toLocaleString();
+            document.getElementById('eventShare').textContent =
+                Number(metrics.champions) > 0
+                    ? (Number(metrics.championShare) || 0).toLocaleString() + ' ETB'
+                    : '-- ETB';
+            document.getElementById('eventPlayerCount').textContent =
+                (Number(metrics.entrants) || 0).toLocaleString() + ' / ' +
+                (Number(metrics.maxPlayers) || 0).toLocaleString();
+            document.getElementById('eventSlots').textContent =
+                Number(metrics.slotsRemaining || 0).toLocaleString();
+            document.getElementById('eventExpiryCountdown').textContent =
+                LevelBingo.formatEventCountdown(metrics);
+            if (Number(metrics.slotsRemaining) <= 0 &&
+                !levelBingoAccess.playerState && levelBingoAccess.eligible) {
+                levelBingoAccess = {
+                    ...levelBingoAccess,
+                    eligible: false,
+                    reason: 'This event has reached its player limit. Try again in the next event.'
+                };
+                updateUI();
+            }
+        }
+        socket.on('levelBingoEventUpdated', function (metrics) {
+            updateEventMetrics(metrics);
+            refreshAccess();
+        });
+        socket.on('levelBingoEventClosed', function (data) {
+            searching = false;
+            levelBingoAccess.eligible = false;
+            matchStatus.textContent = (data && data.message) || 'The event has expired. / ዝግጅቱ አብቅቷል።';
+            updateUI();
+        });
+        socket.on('connect', function () {
+            socket.emit('joinLevelBingoSelection', { level: level });
+        });
+
+        socket.on('levelBingoMatched', function (data) {
+            searching = false;
+            document.getElementById('infoOpponent').textContent = data.opponent || 'Matched player';
+            var cardData = JSON.parse(localStorage.getItem('levelBingoCardData') || '{}');
+            localStorage.setItem('levelBingoGameData', JSON.stringify({
+                level: data.level,
+                cardId: selected,
+                stake: data.entryFeeCharged,
+                entryFeeCharged: data.entryFeeCharged,
+                opponent: data.opponent,
+                prize: data.prize,
+                matchId: data.matchId,
+                timestamp: Date.now()
+            }));
+            preserveSelectionForGameLaunch();
+            updateEventMetrics(data.event);
+            cardData.matchId = data.matchId;
+            localStorage.setItem('levelBingoCardData', JSON.stringify(cardData));
+            matchStatus.textContent = 'Matched with ' + data.opponent + '! Opening game... / ከ ' + data.opponent + ' ጋር ተገናኝተዋል።';
+            setTimeout(function () {
+                window.location.href = '../play/index.html?level=' + data.level;
+            }, 250);
+        });
+
+        socket.on('levelBingoError', function (data) {
+            searching = false;
+            playBtn.textContent = '▶ PLAY LEVEL ' + level + ' / ደረጃ ' + level + ' መጫወት';
+            if (data && data.code === 'LEVEL_BINGO_CARD_TAKEN') {
+                selected = null;
+                booked = false;
+                localStorage.removeItem('levelBingoCardData');
+                matchStatus.textContent = data.message;
+                updateUI();
+                showNotif(matchStatus.textContent, 'warning');
+                return;
+            }
+            matchStatus.textContent = data.message || 'Could not join matchmaking.';
+            updateUI();
+            showNotif(matchStatus.textContent, 'error');
+        });
+
+        socket.on('connect_error', function () {
+            matchStatus.textContent = 'Cannot connect to the matchmaking server.';
+        });
+
+        document.getElementById('previewCloseBtn').addEventListener('click', closeCardPreview);
+        document.getElementById('previewCancelBtn').addEventListener('click', closeCardPreview);
+        document.getElementById('previewUseBtn').addEventListener('click', usePreviewCard);
+        document.querySelector('[data-close-preview]').addEventListener('click', closeCardPreview);
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !document.getElementById('cardPreviewModal').hidden) {
+                closeCardPreview();
+            }
+        });
+
+        // Init
+        clearSelectionBooking({ silent: true });
+        document.getElementById('chipLevel').textContent = level;
+        document.getElementById('infoOpponent').textContent = 'Waiting for player';
+        loadWallet();
+        buildGrid();
+        updateUI();
+        window.addEventListener('beforeunload', resetSelectionOnExit);
+        window.addEventListener('pagehide', resetSelectionOnExit);
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) {
+                resetSelectionOnExit();
+            }
+        });
+        var accessRefreshInProgress = false;
+        async function refreshAccess() {
+            if (accessRefreshInProgress) return;
+            accessRefreshInProgress = true;
+            try {
+                levelBingoAccess = await LevelBingo.loadEligibility(level);
+                stake = LevelBingo.getStakeForLevel(level);
+                updateEventMetrics(LevelBingo.getPoolStats());
+                if (!levelBingoAccess.eligible) {
+                    matchStatus.textContent = (levelBingoAccess.reason || 'Level Bingo is locked.') +
+                        ' / የLevel Bingo መስፈርቶች አልተሟሉም።';
+                }
+                updateUI();
+            } catch (error) {
+                levelBingoAccess = { eligible: false, reason: error.message };
+                matchStatus.textContent = 'Could not check tournament access: ' + error.message;
+                updateUI();
+            } finally {
+                accessRefreshInProgress = false;
+            }
+        }
+        async function initializeSelection() {
+            try {
+                await LevelBingo.loadSettings();
+                stake = LevelBingo.getStakeForLevel(level);
+                document.getElementById('chipTotalLevels').textContent = LevelBingo.TOTAL_LEVELS;
+                if (level > LevelBingo.TOTAL_LEVELS) {
+                    levelBingoAccess = { eligible: false, reason: 'This level is outside the current tournament.' };
+                } else {
+                    levelBingoAccess = await LevelBingo.loadEligibility(level);
+                }
+                updateEventMetrics(LevelBingo.getPoolStats());
+                if (!levelBingoAccess.eligible) {
+                    matchStatus.textContent = (levelBingoAccess.reason || 'Level Bingo is locked.') +
+                        ' / የLevel Bingo መስፈርቶች አልተሟሉም።';
+                }
+            } catch (error) {
+                levelBingoAccess = { eligible: false, reason: error.message };
+                matchStatus.textContent = 'Could not check Level Bingo access: ' + error.message;
+            }
+            updateUI();
+            if (socket.connected) socket.emit('joinLevelBingoSelection', { level: level });
+            LevelBingoRoomTimer.connect(level, 'cartelaCountdown');
+            window.setInterval(function () {
+                document.getElementById('eventExpiryCountdown').textContent =
+                    LevelBingo.formatEventCountdown(LevelBingo.getPoolStats());
+            }, 1000);
+            window.setInterval(refreshAccess, 15000);
+        }
+        initializeSelection();
+    </script>
+</body>
+</html>

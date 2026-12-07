@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Gobez Games</title>
+    <link rel="stylesheet" href="/public/css/main.css?v=20261115170000">
+    <link rel="stylesheet" href="/home/home.css?v=20261112180000">
+    <script src="/public/js/theme-presets.js?v=20261111160000"></script>
+</head>
+<body style="margin: 0; padding: 0;">
+    <div id="site-shell-container"></div>
+    <script>
+        fetch('/components/site-shell.html?v=20261206-verified-badges-1')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Failed to load site shell: HTTP ${response.status}`);
+                }
+                return response.text();
+            })
+            .then(html => {
+                const container = document.getElementById('site-shell-container');
+                if (!container) {
+                    throw new Error('Site shell container is missing.');
+                }
+                container.innerHTML = html;
+
+                container.querySelectorAll('script').forEach(script => {
+                    const loadedScript = document.createElement('script');
+                    if (script.src) {
+                        loadedScript.src = script.src;
+                        loadedScript.async = false;
+                    } else {
+                        loadedScript.textContent = script.textContent;
+                    }
+                    document.body.appendChild(loadedScript);
+                });
+            })
+            .catch(error => console.error('Failed to load site shell:', error));
+    </script>
+    <main class="home-container">
+        <header class="home-topbar">
+            <nav class="home-nav" aria-label="Main navigation">
+                <a class="nav-brand" href="#/sport-prediction">⚽ Sport Prediction <span class="home-nav-new" aria-hidden="true">NEW</span></a>
+                <a href="#/home">Home</a>
+                <a href="/index.html?gameNav=bingo#/bingo">Bingo <span class="home-nav-new" aria-hidden="true">NEW</span></a>
+                <a href="/index.html?gameNav=speed-bingo#/speed-bingo">Speed Bingo <span class="home-nav-new" aria-hidden="true">NEW</span></a>
+                <a href="#/spin-win">Spin &amp; Win <span class="home-nav-new" aria-hidden="true">NEW</span></a>
+                <a href="#/leaderboard">Leaderboard <span class="home-nav-new" aria-hidden="true">NEW</span></a>
+                <a href="#/lucky">Lucky <span class="home-nav-new" aria-hidden="true">NEW</span></a>
+                <a href="#/fund">Fund <span class="home-nav-new" aria-hidden="true">NEW</span></a>
+                <a href="#/how-to-play">How to play</a>
+            </nav>
+
+            <div class="home-top-actions">
+                <button class="home-alert-btn" type="button" aria-label="Notifications">🔔</button>
+                <button class="home-wallet-pill" type="button">ETB ••••••••</button>
+            </div>
+        </header>
+
+        <section class="home-promotion-ticker" id="homePromotionTicker" aria-label="Current promotions" hidden>
+            <div class="home-promotion-track" id="homePromotionTrack" aria-live="polite"></div>
+        </section>
+
+        <section class="home-hero-slider" id="homeHeroSlider" aria-label="Featured banners" tabindex="0" hidden>
+            <div class="home-hero-slides" id="homeHeroSlides" aria-live="polite"></div>
+            <button class="home-hero-control home-hero-previous" type="button" aria-label="Previous banner">‹</button>
+            <button class="home-hero-control home-hero-next" type="button" aria-label="Next banner">›</button>
+            <div class="home-hero-dots" id="homeHeroDots" aria-label="Choose banner"></div>
+        </section>
+
+        <div class="home-page-content" id="homePageContent" hidden></div>
+
+        <section class="home-games-section" aria-labelledby="top-games-title">
+            <h1 class="home-title" id="top-games-title">Top Games</h1>
+            <div class="home-games-grid">
+                <a class="home-game-card home-game-card-bingo home-game-card-has-art" href="/index.html?gameNav=bingo#/bingo" aria-label="Bingo">
+                    <img class="home-game-art" src="/media/bingo.jfif" alt="" aria-hidden="true">
+                    <span class="home-game-image-shade" aria-hidden="true"></span>
+                    <span class="home-card-badge home-card-badge-new">NEW</span>
+                </a>
+                <a class="home-game-card home-game-card-speed-bingo home-game-card-has-art" href="/index.html?gameNav=speed-bingo#/speed-bingo" aria-label="Speed Bingo">
+                    <img class="home-game-art" src="/media/speedbingo.jfif" alt="" aria-hidden="true">
+                    <span class="home-game-image-shade" aria-hidden="true"></span>
+                    <span class="home-card-badge home-card-badge-new">NEW</span>
+                </a>
+                <a class="home-game-card home-game-card-image home-game-card-spin-win home-game-card-has-art" href="/index.html?gameNav=spinwin#/spinwin" aria-label="Spin and Win">
+                    <img class="home-game-art" src="/media/spinwin.jfif" alt="" aria-hidden="true">
+                    <span class="home-game-image-shade" aria-hidden="true"></span>
+                    <span class="home-card-badge home-card-badge-new">NEW</span>
+                </a>
+                <a class="home-game-card home-game-card-sport-prediction home-game-card-has-art" href="#/sport-prediction" aria-label="Sport Prediction">
+                    <img class="home-game-art" src="/media/sportprediction.jfif" alt="" aria-hidden="true">
+                    <span class="home-game-image-shade" aria-hidden="true"></span>
+                    <span class="home-card-badge home-card-badge-hot">HOT</span>
+                </a>
+                <a class="home-game-card home-game-card-fast-keno home-game-card-has-art" href="#/fast-keno" aria-label="Fast Keno">
+                    <img class="home-game-art" src="/media/fastkeno.jpg" alt="" aria-hidden="true">
+                    <span class="home-game-image-shade" aria-hidden="true"></span>
+                    <span class="home-card-badge home-card-badge-hot">HOT</span>
+                </a>
+                <a class="home-game-card home-game-card-red-keno home-game-card-has-art" href="#/red-keno" aria-label="Red Keno">
+                    <img class="home-game-art" src="/media/redkeno.jfif" alt="" aria-hidden="true">
+                    <span class="home-game-image-shade" aria-hidden="true"></span>
+                    <span class="home-card-badge home-card-badge-hot">HOT</span>
+                </a>
+                <a class="home-game-card home-game-card-virtual-football home-game-card-has-art" href="#/virtual-football" aria-label="Virtual Football">
+                    <img class="home-game-art" src="/media/vr football.jfif" alt="" aria-hidden="true">
+                    <span class="home-game-image-shade" aria-hidden="true"></span>
+                    <span class="home-card-badge home-card-badge-hot">HOT</span>
+                </a>
+                <a class="home-game-card home-game-card-boom-mines home-game-card-has-art" href="#/boom-mines" aria-label="Boom Mines">
+                    <img class="home-game-art" src="/media/boommines.jpg" alt="" aria-hidden="true">
+                    <span class="home-game-image-shade" aria-hidden="true"></span>
+                    <span class="home-card-badge home-card-badge-hot">HOT</span>
+                </a>
+                <a class="home-game-card home-game-card-image home-game-card-slot-machine home-game-card-has-art" href="#/slot-machine-casino" aria-label="Slot Machine Casino">
+                    <img class="home-game-art" src="/media/slot%20machine.jfif" alt="" aria-hidden="true">
+                    <span class="home-game-image-shade" aria-hidden="true"></span>
+                    <span class="home-card-badge home-card-badge-new">NEW</span>
+                </a>
+                <a class="home-game-card home-game-card-plinko home-game-card-has-art" href="#/plinko" aria-label="Plinko">
+                    <img class="home-game-art" src="/media/plinko.jfif" alt="" aria-hidden="true">
+                    <span class="home-game-image-shade" aria-hidden="true"></span>
+                    <span class="home-card-badge home-card-badge-new">NEW</span>
+                </a>
+                <a class="home-game-card home-game-card-spinwin-vr home-game-card-has-art" href="#/spin-win-vr" aria-label="Spin Win VR">
+                    <img class="home-game-art" src="/media/spin vr.jfif" alt="" aria-hidden="true">
+                    <span class="home-game-image-shade" aria-hidden="true"></span>
+                    <span class="home-card-badge home-card-badge-new">NEW</span>
+                </a>
+                <a class="home-game-card home-game-card-fund home-game-card-has-art" href="#/fund" aria-label="Fund">
+                    <img class="home-game-art" src="/media/fund.jfif" alt="" aria-hidden="true">
+                    <span class="home-game-image-shade" aria-hidden="true"></span>
+                    <span class="home-card-badge home-card-badge-new">NEW</span>
+                </a>
+                <a class="home-game-card home-game-card-lucky home-game-card-has-art" href="#/lucky" aria-label="Lucky">
+                    <img class="home-game-art" src="/media/lucky.jfif" alt="" aria-hidden="true">
+                    <span class="home-game-image-shade" aria-hidden="true"></span>
+                    <span class="home-card-badge home-card-badge-new">NEW</span>
+                </a>
+                <a class="home-game-card home-game-card-free-spin home-game-card-has-art" href="#/free-spin" aria-label="Free Spin">
+                    <img class="home-game-art" src="/media/freespin.jfif" alt="" aria-hidden="true">
+                    <span class="home-game-image-shade" aria-hidden="true"></span>
+                    <span class="home-card-badge home-card-badge-new">NEW</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="sport-highlight-section" aria-labelledby="sport-highlight-title">
+            <div class="sport-highlight-header">
+                <div>
+                    <span class="sport-highlight-kicker">Five-match picks selected by our team</span>
+                    <h2 id="sport-highlight-title">Multiple of the Day</h2>
+                </div>
+                <div class="sport-highlight-actions">
+                    <button class="sport-highlight-refresh" id="sportHighlightRefresh" type="button">Refresh</button>
+                </div>
+            </div>
+
+            <div class="sport-highlight-panels" id="sportHighlightPanels" aria-live="polite"></div>
+        </section>
+
+        <div class="home-floating-chat" aria-label="Live chat">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7.5 18.5 4 20l1.2-3.6A8 8 0 1 1 8 19.1" />
+                <path d="M8 10h8M8 13.5h5" />
+                <path d="m18.5 3 .6 1.7L21 5.3l-1.9.6-.6 1.8-.6-1.8-1.9-.6 1.9-.6z" />
+            </svg>
+            <span>Live Chat</span>
+        </div>
+        <div class="home-bottom-tabs" aria-label="Secondary navigation">
+            <button class="tab-chip active" type="button">H <span>Home</span></button>
+            <button class="tab-chip" type="button">GAMES</button>
+            <button class="tab-chip" type="button">BONUS</button>
+            <button class="tab-chip" type="button">P <span>Profile</span></button>
+        </div>
+
+        <div class="sport-share-backdrop" id="sportShareBackdrop" hidden>
+            <section class="sport-share-dialog" role="dialog" aria-modal="true" aria-labelledby="sportShareTitle">
+                <div class="sport-share-dialog-header">
+                    <h3 id="sportShareTitle">Share this multiple</h3>
+                    <button type="button" class="sport-share-close" id="sportShareClose" aria-label="Close dialog">×</button>
+                </div>
+                <p class="sport-share-description" id="sportShareDescription"></p>
+                <label class="sport-share-link-label" for="sportShareLink">Unique multiple and referral link</label>
+                <input class="sport-share-link" id="sportShareLink" type="url" readonly>
+                <p class="sport-share-status" id="sportShareStatus" aria-live="polite"></p>
+                <div class="sport-share-actions">
+                    <button type="button" class="sport-share-copy" id="sportShareCopy" disabled>Copy link</button>
+                    <button type="button" class="sport-share-native" id="sportShareNative" disabled>More apps</button>
+                </div>
+                <p class="sport-share-platform-label">Or share directly</p>
+                <div class="sport-share-platforms" aria-label="Social sharing options">
+                    <a class="sport-share-platform" data-share-platform="whatsapp" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <a class="sport-share-platform" data-share-platform="telegram" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">Telegram</a>
+                    <a class="sport-share-platform" data-share-platform="facebook" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">Facebook</a>
+                    <a class="sport-share-platform" data-share-platform="x" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">X</a>
+                    <a class="sport-share-platform" data-share-platform="linkedin" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a class="sport-share-platform" data-share-platform="reddit" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">Reddit</a>
+                    <a class="sport-share-platform" data-share-platform="email" aria-disabled="true" tabindex="-1">Email</a>
+                    <button class="sport-share-platform" type="button" data-copy-platform="Instagram" disabled>Instagram</button>
+                    <button class="sport-share-platform" type="button" data-copy-platform="TikTok" disabled>TikTok</button>
+                    <button class="sport-share-platform" type="button" data-copy-platform="Messenger" disabled>Messenger</button>
+                </div>
+            </section>
+        </div>
+
+        <div class="sport-bet-backdrop" id="sportBetBackdrop" hidden>
+            <div class="sport-bet-dialog" role="dialog" aria-modal="true" aria-labelledby="sportBetDialogTitle">
+                <div class="sport-bet-dialog-header">
+                    <h3 id="sportBetDialogTitle">Confirm bet</h3>
+                    <button type="button" class="sport-bet-close" id="sportBetClose" aria-label="Close dialog">×</button>
+                </div>
+
+                <div class="sport-bet-dialog-body">
+                    <div class="sport-bet-selection">
+                        <span id="sportBetSelectionLabel">Match selection</span>
+                        <strong id="sportBetOddValue">1.00</strong>
+                    </div>
+
+                    <label class="sport-bet-stake-wrap" for="sportBetStake">
+                        <span>Stake (ETB)</span>
+                        <input id="sportBetStake" type="number" min="1" step="1" value="50" />
+                    </label>
+
+                    <div class="sport-bet-summary">
+                        <span>Potential return</span>
+                        <strong id="sportBetPotentialReturn">0 ETB</strong>
+                    </div>
+                </div>
+
+                <div class="sport-bet-dialog-actions">
+                    <button type="button" class="sport-bet-cancel" id="sportBetCancel">Cancel</button>
+                    <button type="button" class="sport-bet-place" id="sportBetPlace">Place Bet</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="sport-booking-toast" id="sportBookingToast" aria-live="polite" hidden></div>
+    </main>
+
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script src="/home/sport-highlights.js?v=20261205-share-copy-1" defer></script>
+    <script src="/home/home-content.js?v=20261202-home-leaderboard-toggle-1" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>script test</title>
+</head>
+
+<body>
+  <div id="out">before</div>
+  <script src="../js/levelbingo-tournament.js"></script>
+  <script>
+    document.getElementById('out').textContent = 'after: ' + (typeof window.LevelBingo);
+  </script>
+</body>
+
+</html>
