@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "cashier/**"
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/corepay/admin/receipt-retention/cron",
+      "schedule": "0 2 * * *"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api?__vercel_original_path=/api/:path*"
+    },
+    {
+      "source": "/health",
+      "destination": "/api?__vercel_original_path=/health"
+    },
+    {
+      "source": "/provider/launch",
+      "destination": "/api?__vercel_original_path=/provider/launch"
+    },
+    {
+      "source": "/cashier/:path*",
+      "destination": "/api?__vercel_original_path=/cashier/:path*"
+    }
+  ]
+}

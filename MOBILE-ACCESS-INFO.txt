@@ -1,0 +1,29 @@
+KASA GAMES - MOBILE ACCESS INFORMATION
+========================================
+
+Generated: Fri 11/13/2026
+
+COMPUTER ACCESS:
+  http://localhost:3000
+
+MOBILE/TABLET ACCESS (Same WiFi):
+  http://192.168.137.30:3000
+
+PAGES:
+  - Home: /index.html
+  - Bingo: /pages/bingo/index.html
+  - Speed Bingo: /pages/speed-bingo/index.html
+  - Spin Win: /pages/spinwin/index.html
+  - Kesh Kesh: /pages/kesh-kesh/index.html
+
+MOBILE SETUP STEPS:
+  1. Connect mobile to same WiFi as this computer
+  2. Open browser on mobile
+  3. Type: http://192.168.137.30:3000
+  4. Bookmark for easy access
+
+TROUBLESHOOTING:
+  - Ensure both devices on same WiFi network
+  - Allow TCP port 3000 on the Private Windows Firewall profile
+  - Try disabling VPN if connection fails
+

@@ -1,0 +1,90 @@
+⚠️ Could not create idx_sport_clubs_code index: SQLITE_ERROR: no such column: code
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+❌ Uncaught exception (server kept running): [Error: SQLITE_BUSY: database is locked] {
+  errno: 5,
+  code: 'SQLITE_BUSY'
+}
+⏱️ Request timeout: GET /api/admin/users
+⏱️ Request timeout: GET /api/admin/users
+⏱️ Request timeout: GET /api/admin/users
+⏱️ Request timeout: GET /api/admin/users
+⏱️ Request timeout: GET /api/admin/users

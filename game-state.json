@@ -1,0 +1,110 @@
+{
+  "1": {
+    "roomId": 1,
+    "timer": 119,
+    "timerStartTime": 1773932874558,
+    "timerEndTime": 1773932994558,
+    "players": 0,
+    "bookedCards": [],
+    "status": "WAITING",
+    "prizePool": 0,
+    "roundNumber": 838,
+    "lastUpdate": 1773932875557
+  },
+  "2": {
+    "roomId": 2,
+    "timer": 119,
+    "timerStartTime": 1773932874561,
+    "timerEndTime": 1773932994561,
+    "players": 0,
+    "bookedCards": [],
+    "status": "WAITING",
+    "prizePool": 0,
+    "roundNumber": 837,
+    "lastUpdate": 1773932875557
+  },
+  "3": {
+    "roomId": 3,
+    "timer": 119,
+    "timerStartTime": 1773932874563,
+    "timerEndTime": 1773932994563,
+    "players": 0,
+    "bookedCards": [],
+    "status": "WAITING",
+    "prizePool": 0,
+    "roundNumber": 837,
+    "lastUpdate": 1773932875557
+  },
+  "4": {
+    "roomId": 4,
+    "timer": 119,
+    "timerStartTime": 1773932874565,
+    "timerEndTime": 1773932994565,
+    "players": 0,
+    "bookedCards": [],
+    "status": "WAITING",
+    "prizePool": 0,
+    "roundNumber": 837,
+    "lastUpdate": 1773932875557
+  },
+  "5": {
+    "roomId": 5,
+    "timer": 119,
+    "timerStartTime": 1773932874567,
+    "timerEndTime": 1773932994567,
+    "players": 0,
+    "bookedCards": [],
+    "status": "WAITING",
+    "prizePool": 0,
+    "roundNumber": 837,
+    "lastUpdate": 1773932875557
+  },
+  "6": {
+    "roomId": 6,
+    "timer": 119,
+    "timerStartTime": 1773932874569,
+    "timerEndTime": 1773932994569,
+    "players": 0,
+    "bookedCards": [],
+    "status": "WAITING",
+    "prizePool": 0,
+    "roundNumber": 836,
+    "lastUpdate": 1773932875557
+  },
+  "7": {
+    "roomId": 7,
+    "timer": 119,
+    "timerStartTime": 1773932874571,
+    "timerEndTime": 1773932994571,
+    "players": 0,
+    "bookedCards": [],
+    "status": "WAITING",
+    "prizePool": 0,
+    "roundNumber": 836,
+    "lastUpdate": 1773932875557
+  },
+  "8": {
+    "roomId": 8,
+    "timer": 119,
+    "timerStartTime": 1773932874573,
+    "timerEndTime": 1773932994573,
+    "players": 0,
+    "bookedCards": [],
+    "status": "WAITING",
+    "prizePool": 0,
+    "roundNumber": 836,
+    "lastUpdate": 1773932875557
+  },
+  "9": {
+    "roomId": 9,
+    "timer": 119,
+    "timerStartTime": 1773932874575,
+    "timerEndTime": 1773932994575,
+    "players": 0,
+    "bookedCards": [],
+    "status": "WAITING",
+    "prizePool": 0,
+    "roundNumber": 836,
+    "lastUpdate": 1773932875557
+  }
+}

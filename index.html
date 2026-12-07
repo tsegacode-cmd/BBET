@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+    <link rel="icon" type="image/png" href="/media/logo22.png">
+    <title>Gobez Games</title>
+    <link rel="stylesheet" href="/public/css/main.css?v=20261115170000">
+    <link rel="stylesheet" href="/public/css/site-shell.css?v=20261115170000">
+    <link rel="stylesheet" href="/root/portal/dialogs.css?v=20261120162000">
+    <link rel="stylesheet" href="/public/css/lucky-draw-status.css?v=20261115181500">
+    <link rel="stylesheet" href="/quiz/quiz.css?v=20261116194800">
+    <style>
+        html, body { min-height: 100%; margin: 0; }
+        body { min-height: 100vh; background: var(--bg-primary, #0b1020); color: var(--text-primary, #fff); }
+        #app-content { min-height: calc(100vh - 200px); }
+        body.embedded-game-route #site-shell-container { display: none !important; }
+        body.embedded-game-route #liveChatLauncher,
+        body.embedded-game-route #liveChatWidget { display: none !important; }
+        body.embedded-game-room-route #app-content {
+            position: fixed;
+            inset: calc(var(--shell-total-h, 144px) + 2px) 0 var(--shell-bottom-nav-h, 50px);
+            width: 100vw;
+            max-width: none;
+            height: auto !important;
+            min-height: 0 !important;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+        body.embedded-game-room-route #liveChatLauncher,
+        body.embedded-game-room-route #liveChatWidget { display: none !important; }
+        body.embedded-game-room-route {
+            overflow: hidden !important;
+        }
+        body.embedded-game-room-route #siteResponsiblePlayFooter,
+        body.embedded-game-room-route .quiz-play-bar {
+            display: none !important;
+        }
+        body.embedded-game-route #app-content {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            max-width: none;
+            height: 100vh !important;
+            height: 100dvh !important;
+            min-height: 0 !important;
+            margin: 0;
+            padding: 0;
+            z-index: 10000;
+        }
+        .spa-game-play-frame {
+            display: block;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            border: 0;
+        }
+        body.embedded-game-room-route .spa-game-play-frame {
+            height: 100%;
+        }
+        @media (min-width: 769px) {
+            body.embedded-game-room-route #app-content {
+                bottom: 60px;
+            }
+        }
+        .app-startup-loading { display: grid; min-height: 40vh; place-content: center; gap: 14px; color: var(--text-muted, #b0b0b0); text-align: center; }
+        .app-startup-spinner { width: 34px; height: 34px; margin: auto; border: 3px solid #ffffff25; border-top-color: var(--accent-primary, #ffd700); border-radius: 50%; animation: app-startup-spin .8s linear infinite; }
+        @keyframes app-startup-spin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .app-startup-spinner { animation-duration: 2s; } }
+    </style>
+</head>
+<body>
+    <div id="site-shell-container"></div>
+    <main id="app-content" aria-live="polite">
+        <div class="app-startup-loading" role="status" aria-label="Loading Gobez Games">
+            <span class="app-startup-spinner" aria-hidden="true"></span>
+        </div>
+    </main>
+    <div class="quiz-play-bar" role="region" aria-label="Quiz event play controls">
+        <button id="quizBetslipButton" class="quiz-betslip-button" type="button" aria-label="Open betslip">
+            <span id="quizBetslipLabel">Betslip</span>
+            <span id="quizBetslipCount" class="quiz-betslip-count" aria-hidden="true" hidden>0</span>
+        </button>
+        <div id="quizBonusBarContent" class="quiz-bonus-bar-content">
+            <strong id="quizPlayBarTitle">Quiz Bonus</strong>
+            <span id="quizPlayBarStatus">Checking availability…</span>
+        </div>
+        <button id="quizPlayButton" type="button" disabled>Loading…</button>
+    </div>
+
+    <script>
+        fetch('/components/site-shell.html?v=20261206-verified-badges-1')
+            .then(response => {
+                if (!response.ok) throw new Error(`Failed to load site shell: HTTP ${response.status}`);
+                return response.text();
+            })
+            .then(html => {
+                const container = document.getElementById('site-shell-container');
+                if (!container) throw new Error('Site shell container is missing.');
+                container.innerHTML = html;
+                container.querySelectorAll('script').forEach(script => {
+                    const loadedScript = document.createElement('script');
+                    if (script.src) {
+                        loadedScript.src = script.src;
+                        loadedScript.async = false;
+                    } else {
+                        loadedScript.textContent = script.textContent;
+                    }
+                    document.body.appendChild(loadedScript);
+                });
+            })
+            .catch(error => console.error('Failed to load site shell:', error));
+    </script>
+    <script src="/public/js/theme-presets.js?v=20261112160000"></script>
+    <script defer src="/js/loading-animation.js?v=20261115174500"></script>
+    <script defer src="/components/profile-manager.js?v=20261204-email-profile-1"></script>
+    <script defer src="/public/js/app.js"></script>
+    <script defer src="/quiz/quiz-global.js?v=20261116194800"></script>
+    <script defer src="/public/js/lucky-draw-status.js?v=20261115181500"></script>
+    <script defer src="/public/js/router.js?v=20261206-verified-badges-1"></script>
+    <script defer src="/root/portal/dialogs.js?v=20261121180000"></script>
+</body>
+</html>

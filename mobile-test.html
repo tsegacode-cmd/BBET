@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Header Test - Gobez Games</title>
+    <link rel="stylesheet" href="public/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .test-info {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: #FFD700;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            z-index: 10000;
+            border: 1px solid #FFD700;
+        }
+        .test-content {
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .test-section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div class="universal-nav-system">
+        <div class="universal-nav">
+            <!-- Logo -->
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <img src="public/images/logo.png" alt="Gobez Games" style="height: 60px; max-width: 250px; object-fit: contain;">
+            </div>
+            
+            <!-- Navigation Menu -->
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" class="nav-link"><i class="fas fa-dice"></i> Bingo</a></li>
+                <li><a href="#" class="nav-link"><i class="fas fa-bolt"></i> Speed Bingo</a></li>
+                <li><a href="#" class="nav-link"><i class="fas fa-spinner"></i> Spinwin</a></li>
+                <li><a href="#" class="nav-link"><i class="fas fa-coins"></i> Kesh-Kesh</a></li>
+                <li><a href="#" class="nav-link"><i class="fas fa-trophy"></i> Leaderboard</a></li>
+                <li><a href="#" class="nav-link"><i class="fas fa-gift"></i> Promotions</a></li>
+            </ul>
+            
+            <!-- Auth Buttons Container -->
+            <div id="authButtonsContainer" style="display: flex; gap: 8px; align-items: center;">
+                <button id="themeToggle" style="padding: 8px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px; background: #000000; border: 1px solid rgba(255, 255, 255, 0.3); color: white;">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeText">Light</span>
+                </button>
+                <div style="display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 25px; background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 165, 0, 0.1)); border: 2px solid rgba(255, 215, 0, 0.4); box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);">
+                    <div style="display: flex; flex-direction: column; align-items: flex-start;">
+                        <span style="font-size: 0.6rem; color: rgba(255, 215, 0, 0.8); font-weight: 600;">Balance</span>
+                        <span id="navBalanceAmount" style="font-size: 0.85rem; color: #FFD700; font-weight: 700;">10,000 ETB</span>
+                    </div>
+                    <button id="navBalanceToggle" style="width: 32px; height: 32px; background: rgba(255, 215, 0, 0.2); border: 2px solid rgba(255, 215, 0, 0.4); color: #FFD700; border-radius: 50%; cursor: pointer; font-size: 0.9rem; transition: all 0.3s; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);">
+                        👁️
+                    </button>
+                </div>
+                <button style="padding: 6px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; border: 1px solid rgba(255, 215, 0, 0.3); background: rgba(255, 215, 0, 0.1); color: #FFD700; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                    <div style="width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: #0B1020; box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);">
+                        T
+                    </div>
+                    <span>TestUser</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Test Content -->
+    <div class="test-content">
+        <div class="test-section">
+            <h2 style="color: #FFD700; margin-bottom: 15px;">Mobile Header Test</h2>
+            <p style="color: #fff; line-height: 1.6;">
+                This page tests the mobile responsive header. Resize your browser window or open on a mobile device to see the responsive behavior.
+            </p>
+        </div>
+        
+        <div class="test-section">
+            <h3 style="color: #FFD700; margin-bottom: 10px;">Expected Behavior:</h3>
+            <ul style="color: #fff; line-height: 1.8; padding-left: 20px;">
+                <li>On desktop (>768px): Horizontal layout with all elements in one row</li>
+                <li>On tablet/mobile (≤768px): Vertical stacked layout with logo, nav menu, and auth buttons</li>
+                <li>On small phones (≤374px): Even more compact with smaller fonts and spacing</li>
+                <li>Navigation menu should scroll horizontally on mobile</li>
+                <li>Scroll indicator gradient should appear on the right edge of nav menu</li>
+                <li>All buttons should be easily tappable (minimum 44x44px touch target)</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h3 style="color: #FFD700; margin-bottom: 10px;">Test Checklist:</h3>
+            <ul style="color: #fff; line-height: 1.8; padding-left: 20px;">
+                <li>✓ Logo scales down appropriately on mobile</li>
+                <li>✓ Navigation menu scrolls horizontally</li>
+                <li>✓ Auth buttons wrap and remain accessible</li>
+                <li>✓ Wallet balance display is readable</li>
+                <li>✓ Profile button shows username (truncated if too long)</li>
+                <li>✓ Theme toggle button works on all screen sizes</li>
+                <li>✓ Touch targets are large enough for mobile</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Screen Size Info -->
+    <div class="test-info">
+        <strong>Screen Width:</strong> <span id="screenWidth"></span>px<br>
+        <strong>Breakpoint:</strong> <span id="breakpoint"></span>
+    </div>
+    
+    <script>
+        function updateScreenInfo() {
+            const width = window.innerWidth;
+            document.getElementById('screenWidth').textContent = width;
+            
+            let breakpoint = 'Desktop';
+            if (width <= 374) {
+                breakpoint = 'Extra Small Mobile';
+            } else if (width <= 768) {
+                breakpoint = 'Mobile/Tablet';
+            }
+            document.getElementById('breakpoint').textContent = breakpoint;
+        }
+        
+        updateScreenInfo();
+        window.addEventListener('resize', updateScreenInfo);
+    </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casino Game Cards Demo</title>
+    <link rel="stylesheet" href="casino-cards.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #0a0a0a;
+            font-family: 'Arial', sans-serif;
+            color: white;
+        }
+        
+        .demo-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .demo-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+        
+        .demo-subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-header">
+        <h1 class="demo-title">Casino Game Cards</h1>
+        <p class="demo-subtitle">Styled like the image you provided</p>
+    </div>
+
+    <div class="casino-cards-container">
+        <!-- JetX Card -->
+        <div class="casino-game-card jetx" onclick="alert('JetX clicked!')">
+            <div class="casino-game-icon">🚀</div>
+            <h3 class="casino-game-title">JETX</h3>
+            <div class="casino-provider-logo">Smartsoft</div>
+        </div>
+
+        <!-- Plinko Card -->
+        <div class="casino-game-card plinko" onclick="alert('Plinko clicked!')">
+            <div class="casino-game-icon">🎯</div>
+            <h3 class="casino-game-title">PLINKO</h3>
+            <div class="casino-provider-logo">Spribe</div>
+        </div>
+
+        <!-- Goal Card -->
+        <div class="casino-game-card goal" onclick="alert('Goal clicked!')">
+            <div class="casino-game-icon">⚽</div>
+            <h3 class="casino-game-title">GOAL</h3>
+            <div class="casino-provider-logo">Spribe</div>
+        </div>
+
+        <!-- Aviatrix Card -->
+        <div class="casino-game-card aviatrix" onclick="alert('Aviatrix clicked!')">
+            <div class="casino-game-icon">✈️</div>
+            <h3 class="casino-game-title">Aviatrix</h3>
+            <div class="casino-provider-logo">Aviatrix</div>
+        </div>
+
+        <!-- Dice Card -->
+        <div class="casino-game-card dice" onclick="alert('Dice clicked!')">
+            <div class="casino-game-icon">🎲</div>
+            <h3 class="casino-game-title">DICE</h3>
+            <div class="casino-provider-logo">Spribe</div>
+        </div>
+
+        <!-- Mines Card -->
+        <div class="casino-game-card mines" onclick="alert('Mines clicked!')">
+            <div class="casino-game-icon">💎</div>
+            <h3 class="casino-game-title">MINES</h3>
+            <div class="casino-provider-logo">Spribe</div>
+        </div>
+
+        <!-- Hi-Lo Card -->
+        <div class="casino-game-card hi-lo" onclick="alert('Hi-Lo clicked!')">
+            <div class="casino-game-icon">📈</div>
+            <h3 class="casino-game-title">HI-LO</h3>
+            <div class="casino-provider-logo">Spribe</div>
+        </div>
+
+        <!-- Roulette Card -->
+        <div class="casino-game-card roulette" onclick="alert('Roulette clicked!')">
+            <div class="casino-game-icon">🎰</div>
+            <h3 class="casino-game-title">ROULETTE</h3>
+            <div class="casino-provider-logo">Vplay</div>
+        </div>
+
+        <!-- Shaxtiman Card -->
+        <div class="casino-game-card shaxtiman" onclick="alert('Shaxtiman clicked!')">
+            <div class="casino-game-icon">👑</div>
+            <h3 class="casino-game-title">SHAXTIMAN</h3>
+            <div class="casino-provider-logo">Vplay</div>
+        </div>
+
+        <!-- LossBoss Card -->
+        <div class="casino-game-card lossboss" onclick="alert('LossBoss clicked!')">
+            <div class="casino-game-icon">💰</div>
+            <h3 class="casino-game-title">LOSSBOSS</h3>
+            <div class="casino-provider-logo">Vplay</div>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive effects
+        document.querySelectorAll('.casino-game-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

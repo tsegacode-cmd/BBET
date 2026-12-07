@@ -1,0 +1,416 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Account – Deposit</title>
+    <link rel="stylesheet" href="user-profile.css?v=20261204-phone-country-1">
+    <script src="/public/js/theme-presets.js?v=20261111160000"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style id="announcement-bottom-bar-colors">
+    .announcement-bar {
+        background: var(--shell-bg, #1a1f3a) !important;
+        color: var(--shell-text, #ffffff) !important;
+        border-bottom: 1px solid var(--shell-border, #2d3561) !important;
+    }
+
+    .announcement-content,
+    .announcement-logo,
+    .announcement-logo .logo-title,
+    .announcement-logo .logo-tagline,
+    .promotion-section,
+    .promotion-text,
+    .time-display,
+    .current-time,
+    .current-date,
+    .timezone,
+    .time-icon,
+    .announcement-right-section,
+    .announcement-auth-buttons,
+    .announcement-icon-item {
+        color: var(--shell-text, #ffffff) !important;
+    }
+
+    .announcement-btn,
+    .announcement-profile-btn,
+    .settings-btn,
+    .search-btn,
+    .announcement-icon-btn {
+        background: var(--shell-card, #2d3561) !important;
+        color: var(--shell-text, #ffffff) !important;
+        border: 1px solid var(--shell-border, #2d3561) !important;
+    }
+
+    .announcement-btn:hover,
+    .announcement-profile-btn:hover,
+    .settings-btn:hover,
+    .search-btn:hover,
+    .announcement-icon-btn:hover,
+    .settings-menu-link:hover,
+    .settings-menu .language-option:hover {
+        background: var(--shell-accent-soft, #3d4581) !important;
+        color: var(--shell-text, #ffffff) !important;
+    }
+
+    .register-btn.announcement-btn {
+        background: var(--shell-accent, #28a745) !important;
+        color: var(--theme-on-accent, #ffffff) !important;
+        border-color: var(--shell-accent, #28a745) !important;
+    }
+
+    .login-btn.announcement-btn {
+        background: var(--shell-accent, #007bff) !important;
+        color: var(--theme-on-accent, #ffffff) !important;
+        border-color: var(--shell-accent, #007bff) !important;
+    }
+
+    .announcement-language-changer .language-changer {
+        background: var(--shell-card, #2d3561) !important;
+        border: 1px solid var(--shell-border, #3d4581) !important;
+    }
+
+    .announcement-language-changer .language-option {
+        color: var(--shell-text, #ffffff) !important;
+    }
+
+    .announcement-language-changer .language-option.active {
+        background: var(--shell-accent, #ffffff) !important;
+        color: var(--theme-on-accent, #1a1f3a) !important;
+    }
+
+    .wallet-balance-display .wallet-balance-container {
+        background: var(--shell-accent, #2E7D32) !important;
+        color: var(--theme-on-accent, #ffffff) !important;
+    }
+
+    .time-display-bar {
+        background: var(--shell-bg, #1a1f3a) !important;
+        color: var(--shell-text, #ffffff) !important;
+        border-bottom: 1px solid var(--shell-border, #2d3561) !important;
+    }
+
+    .announcement-bar *,
+    .time-display-bar * {
+        color: inherit !important;
+    }
+
+    .settings-menu {
+        background: var(--shell-bg, #1a1f3a) !important;
+        border: 2px solid var(--shell-border, #2d3561) !important;
+    }
+
+    .settings-menu-header,
+    .settings-menu-link,
+    .settings-menu .language-option {
+        color: var(--shell-text, #ffffff) !important;
+    }
+
+    .settings-menu .language-option.active {
+        background: var(--shell-accent, #2d3561) !important;
+        color: var(--theme-on-accent, #ffffff) !important;
+    }
+</style>
+
+</head>
+<body class="has-universal-nav">
+    <div id="site-shell-container"></div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Open profile menu" aria-controls="sidebar" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="dashboard">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="close-sidebar" id="closeSidebar" type="button" aria-label="Close profile menu">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <p class="profile-display-name" id="profileDisplayName">Player</p>
+                <p class="username" id="profileUsername">Username</p>
+                <p class="phone" id="profilePhone">Phone number unavailable</p>
+                <p class="id" id="profileUserId">ID: —</p>
+                
+                <div class="balance-section">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <h3 style="margin: 0;">Balance</h3>
+                        <button id="balanceToggle" style="background: rgba(255, 215, 0, 0.2); border: 1px solid rgba(255, 215, 0, 0.3); color: #FFD700; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 0.75rem;">
+                            <i class="fas fa-eye"></i> Show
+                        </button>
+                    </div>
+                    <h2 class="balance-amount" id="balanceAmount">0.00 <span>ETB</span></h2>
+                </div>
+                
+                <div class="action-buttons" style="margin-bottom: 15px;">
+                    <button class="btn outline" id="withdrawBtn">
+                        <i class="fas fa-arrow-up"></i>
+                        Withdraw
+                    </button>
+                    <button class="btn primary" id="profileDepositBtn">
+                        <i class="fas fa-arrow-down"></i>
+                        Deposit
+                    </button>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn outline" id="logoutBtn" style="background: rgba(220, 53, 69, 0.15); border-color: rgba(220, 53, 69, 0.3); color: #FF6347;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="user-profile.html?tab=profile" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    Profile
+                </a>
+                <a href="user-profile.html?tab=my-cause" class="nav-item">
+                    <i class="fas fa-heart"></i>
+                    My Cause
+                </a>
+                <a href="user-profile.html?tab=wallet" class="nav-item">
+                    <i class="fas fa-wallet"></i>
+                    Wallet
+                </a>
+                <a href="user-profile.html?tab=deposit" class="nav-item active">
+                    <i class="fas fa-arrow-down"></i>
+                    Deposit
+                </a>
+                <a href="user-profile.html?tab=withdraw" class="nav-item">
+                    <i class="fas fa-arrow-up"></i>
+                    Withdraw
+                </a>
+                <a href="user-profile.html?tab=transactions" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    Transaction History
+                </a>
+                <a href="user-profile.html?tab=bonus-earnings" class="nav-item">
+                    <i class="fas fa-gift"></i>
+                    Bonus Earnings
+                </a>
+                <a href="user-profile.html?tab=bet-history" class="nav-item">
+                    <i class="fas fa-dice"></i>
+                    Bet History
+                </a>
+                <a href="user-profile.html?tab=casino-history" class="nav-item">
+                    <i class="fas fa-coins"></i>
+                    Casino History
+                </a>
+                <a href="user-profile.html?tab=cancel-withdraw" class="nav-item">
+                    <i class="fas fa-ban"></i>
+                    Cancel Withdraw
+                </a>
+                <a href="user-profile.html?tab=referral" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    Referral Program
+                </a>
+            </nav>
+
+            <div class="sidebar-quick-nav">
+                <h4>Quick Access</h4>
+                <div class="quick-nav-links">
+                    <a href="/index.html#/" class="quick-nav-link">
+                        <i class="fas fa-home"></i>
+                        Home
+                    </a>
+                    <a href="/index.html#/" class="quick-nav-link">
+                        <i class="fas fa-gamepad"></i>
+                        Games
+                    </a>
+                    <a href="../../bingo.html" class="quick-nav-link">
+                        <i class="fas fa-th"></i>
+                        Bingo
+                    </a>
+                    <a href="../../speed-bingo-rooms.html" class="quick-nav-link">
+                        <i class="fas fa-bolt"></i>
+                        Speed Bingo
+                    </a>
+                    <a href="../../fast-keno.html" class="quick-nav-link">
+                        <i class="fas fa-dice"></i>
+                        Fast Keno
+                    </a>
+                    <a href="../../spin-win-rooms.html" class="quick-nav-link">
+                        <i class="fas fa-sync-alt"></i>
+                        Spin Win
+                    </a>
+                    <a href="../../leaderboard.html" class="quick-nav-link">
+                        <i class="fas fa-trophy"></i>
+                        Leaderboard
+                    </a>
+                </div>
+            </div>
+
+            <div class="bonus-section">
+                <div class="bonus-card">
+                    <i class="fas fa-gift"></i>
+                    <h4>Bonus Available</h4>
+                    <p>Claim your welcome bonus</p>
+                    <button class="btn primary small">Claim Now</button>
+                </div>
+            </div>
+
+            <!-- Responsible Betting Section - moved inside sidebar -->
+            <div class="sidebar-responsible-betting">
+                <button class="responsible-toggle" id="responsibleToggle">
+                    <i class="fas fa-shield-alt"></i>
+                    Responsible Betting
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </button>
+                <div class="responsible-content" id="responsibleContent">
+                    <p>We promote responsible gambling. Set limits, take breaks, and seek help if needed.</p>
+                    <div class="responsible-links">
+                        <a href="#">Set Limits</a>
+                        <a href="#">Self-Exclusion</a>
+                        <a href="#">Get Help</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="content">
+            
+            <nav class="breadcrumb-nav">
+                <a href="/index.html#/" class="breadcrumb-link">
+                    <i class="fas fa-home"></i>
+                    Home
+                </a>
+                <span class="breadcrumb-separator">></span>
+                <a href="/index.html#/" class="breadcrumb-link">
+                    <i class="fas fa-gamepad"></i>
+                    Games
+                </a>
+                <span class="breadcrumb-separator">></span>
+                <span class="breadcrumb-current">
+                    <i class="fas fa-user"></i>
+                    Account
+                </span>
+            </nav>
+
+            <div class="content-header">
+                <div class="header-left">
+                    <h1>Deposit</h1>
+                    <p class="subtitle">Choose your preferred deposit method</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn primary small" id="depositHistoryBtn" type="button">
+                        <i class="fas fa-history"></i>
+                        Deposit History
+                    </button>
+                    <a href="/index.html#/" class="btn outline small">
+                        <i class="fas fa-gamepad"></i>
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+
+            <div id="tab-content-container">
+                <div class="deposit-methods">
+                    <div class="card crypto-card">
+                    <div class="card-icon">
+                        <i class="fab fa-bitcoin"></i>
+                    </div>
+                    <h3>Crypto</h3>
+                    <p>Bitcoin, Ethereum & more</p>
+                    <div class="features">
+                        <span class="feature">Instant</span>
+                        <span class="feature">Secure</span>
+                    </div>
+                    <button class="btn primary">
+                        <i class="fas fa-arrow-right"></i>
+                        Crypto Deposit
+                    </button>
+                </div>
+
+                <div class="card telebirr-card">
+                    <div class="card-icon telebirr">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Telebirr</h3>
+                    <p>Mobile money transfer</p>
+                    <div class="features">
+                        <span class="feature">Fast</span>
+                        <span class="feature">Local</span>
+                    </div>
+                    <button class="btn primary">
+                        <i class="fas fa-arrow-right"></i>
+                        Telebirr Payment
+                    </button>
+                </div>
+
+                <div class="card ebirr-card">
+                    <div class="card-icon ebirr">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>Ebirr</h3>
+                    <p>Bank transfer & cards</p>
+                    <div class="features">
+                        <span class="feature">Reliable</span>
+                        <span class="feature">Trusted</span>
+                    </div>
+                    <button class="btn primary">
+                        <i class="fas fa-arrow-right"></i>
+                        Ebirr Deposit
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Support Floating Buttons -->
+    <div class="support-buttons" role="group" aria-label="Share your referral link">
+        <button class="support-btn whatsapp" type="button" aria-label="Share referral link on WhatsApp" title="Share referral link on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </button>
+        <button class="support-btn telegram" type="button" aria-label="Share referral link on Telegram" title="Share referral link on Telegram">
+            <i class="fab fa-telegram"></i>
+        </button>
+    </div>
+
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <button class="profile-scroll-top" id="profileScrollTop" type="button" aria-label="Scroll to top" title="Scroll to top" hidden>
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <script>
+        if (new URLSearchParams(window.location.search).get('popup') !== '1') {
+            fetch('/components/site-shell.html?v=20261206-verified-badges-1')
+                .then(response => {
+                    if (!response.ok) throw new Error(`Failed to load site shell: HTTP ${response.status}`);
+                    return response.text();
+                })
+                .then(html => {
+                    const container = document.getElementById('site-shell-container');
+                    if (!container) throw new Error('Site shell container is missing.');
+                    container.innerHTML = html;
+                    container.querySelectorAll('script').forEach(script => {
+                        const loadedScript = document.createElement('script');
+                        if (script.src) {
+                            loadedScript.src = script.src;
+                            loadedScript.async = false;
+                        } else {
+                            loadedScript.textContent = script.textContent;
+                        }
+                        document.body.appendChild(loadedScript);
+                    });
+                })
+                .catch(error => console.error('Failed to load site shell:', error));
+        }
+    </script>
+    <script src="/public/js/country-phone.js?v=20261204-country-phone-2"></script>
+    <script src="user-profile.js?v=20261204-email-profile-1"></script>
+
+</body>
+</html>

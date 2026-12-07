@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>Game Providers - Loading</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="public/css/site-shell.css?v=20261115170000">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0B1020;
+            color: #e0e0e0;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+        }
+
+        .loader-page {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+        }
+
+        .loader-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 0 18px;
+            border-bottom: 1px solid rgba(96, 165, 250, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .loader-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #60a5fa;
+            margin: 0;
+        }
+
+        .loader-subtitle {
+            font-size: 0.6rem;
+            color: #b0b0b0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 4px 0 0;
+        }
+
+        .loader-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #60a5fa;
+            background: rgba(96, 165, 250, 0.1);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 4px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .loader-back:hover {
+            background: #60a5fa;
+            color: #000;
+        }
+
+        .loader-section {
+            margin-bottom: 28px;
+        }
+
+        .loader-section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 0 2px 12px;
+        }
+
+        .loader-section-title {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+            margin: 0;
+        }
+
+        .loader-section-provider {
+            font-size: 0.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #b0b0b0;
+            padding: 3px 8px;
+            background: rgba(96, 165, 250, 0.1);
+            border: 1px solid rgba(96, 165, 250, 0.2);
+            border-radius: 10px;
+        }
+
+        /* Reuse the site-shell provider card styles */
+        .loader-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 10px;
+        }
+
+        .loader-skeleton {
+            border-radius: 8px;
+            aspect-ratio: 4/5;
+            min-height: 120px;
+            background: linear-gradient(90deg, rgba(96, 165, 250, 0.1) 25%, rgba(96, 165, 250, 0.2) 50%, rgba(96, 165, 250, 0.1) 75%);
+            background-size: 200% 100%;
+            animation: skeleton-shimmer 1.5s infinite;
+            border: 1px solid rgba(96, 165, 250, 0.15);
+        }
+
+        @keyframes skeleton-shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .loader-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.55rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #b0b0b0;
+        }
+
+        .loader-status .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #00d4aa;
+            animation: pulse-dot 1.5s infinite;
+        }
+
+        .loader-status.loading .status-dot {
+            background: #FFD700;
+        }
+
+        .loader-status.error .status-dot {
+            background: #e53e3e;
+            animation: none;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .loader-error {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 30px 16px;
+            color: #b0b0b0;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .loader-error .error-icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+
+        .loader-retry {
+            margin-top: 14px;
+            padding: 8px 20px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: #60a5fa;
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .loader-retry:hover {
+            background: #3b82f6;
+            transform: translateY(-1px);
+        }
+
+        .loader-log {
+            margin-top: 10px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(96, 165, 250, 0.15);
+            border-radius: 6px;
+            font-size: 0.55rem;
+            color: #9e9e9e;
+            font-family: 'Courier New', monospace;
+            max-height: 120px;
+            overflow-y: auto;
+            line-height: 1.6;
+        }
+
+        .loader-log-line {
+            margin: 0;
+        }
+
+        .loader-log-line.ok { color: #00d4aa; }
+        .loader-log-line.err { color: #e53e3e; }
+        .loader-log-line.info { color: #FFD700; }
+
+        @media (max-width: 480px) {
+            .loader-cards {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .loader-title {
+                font-size: 0.9rem;
+            }
+
+            .loader-section-title {
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .loader-cards {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loader-page" id="loaderPage">
+        <div class="loader-header">
+            <div>
+                <h1 class="loader-title">🎮 Game Providers</h1>
+                <p class="loader-subtitle">Loading games from external providers</p>
+            </div>
+            <a class="loader-back" href="#/" data-route="/">← BACK</a>
+        </div>
+
+        <!-- Sportbet Section -->
+        <section class="loader-section">
+            <div class="loader-section-head">
+                <h2 class="loader-section-title">⚽ Sportbet Prematch</h2>
+                <span class="loader-status loading" id="loaderSportStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">LOADING</span>
+                </span>
+            </div>
+            <div class="loader-cards" id="loaderSportCards" data-provider="sport-prematch"></div>
+        </section>
+
+        <!-- Virtual Casino Section -->
+        <section class="loader-section">
+            <div class="loader-section-head">
+                <h2 class="loader-section-title">🎰 Virtual Casino Games</h2>
+                <span class="loader-status loading" id="loaderCasinoStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">LOADING</span>
+                </span>
+            </div>
+            <div class="loader-cards" id="loaderCasinoCards" data-provider="virtual-casino"></div>
+        </section>
+
+        <!-- Load log -->
+        <div class="loader-log" id="loaderLog"></div>
+    </div>
+
+    <script src="public/js/provider-loader.js?v=20261007105000"></script>
+    <script>
+        (function () {
+            'use strict';
+
+            var logEl = document.getElementById('loaderLog');
+
+            function log(message, type) {
+                if (!logEl) return;
+                var line = document.createElement('p');
+                line.className = 'loader-log-line ' + (type || '');
+                var time = new Date().toLocaleTimeString();
+                line.textContent = '[' + time + '] ' + message;
+                logEl.appendChild(line);
+                logEl.scrollTop = logEl.scrollHeight;
+            }
+
+            // Reuse the provider loader by dispatching a custom event the
+            // provider-loader listens for, then render into the page cards.
+            function loadSection(cardsId, statusId, providerKey, label) {
+                var cards = document.getElementById(cardsId);
+                var status = document.getElementById(statusId);
+                if (!cards) return;
+
+                // Show skeletons
+                var html = '';
+                for (var i = 0; i < 8; i++) {
+                    html += '<div class="loader-skeleton"></div>';
+                }
+                cards.innerHTML = html;
+
+                log('Loading ' + label + ' from provider...', 'info');
+
+                // The provider-loader exposes its internals on window for reuse
+                if (window.ProviderLoader && typeof window.ProviderLoader.load === 'function') {
+                    window.ProviderLoader.load(providerKey, function (games) {
+                        renderGames(cards, status, games, providerKey);
+                        log(label + ' loaded: ' + (games ? games.length : 0) + ' games', 'ok');
+                    }, function (err) {
+                        renderError(cards, status, providerKey, label);
+                        log(label + ' failed: ' + (err && err.message ? err.message : 'unknown'), 'err');
+                    });
+                } else {
+                    // Fallback: wait for provider-loader to be ready, then retry
+                    setTimeout(function () {
+                        if (window.ProviderLoader && typeof window.ProviderLoader.load === 'function') {
+                            loadSection(cardsId, statusId, providerKey, label);
+                        } else {
+                            renderError(cards, status, providerKey, label);
+                            log('Provider loader not available', 'err');
+                        }
+                    }, 500);
+                }
+            }
+
+            function setStatus(statusEl, state, text) {
+                if (!statusEl) return;
+                statusEl.classList.remove('loading', 'error');
+                if (state) statusEl.classList.add(state);
+                var textEl = statusEl.querySelector('.status-text');
+                if (textEl) textEl.textContent = text;
+            }
+
+            function renderGames(container, statusEl, games, providerKey) {
+                if (!games || !games.length) {
+                    renderError(container, statusEl, providerKey, '');
+                    return;
+                }
+                var html = '';
+                games.forEach(function (game) {
+                    var cls = game.cls || game.class || '';
+                    var icon = game.icon || '🎮';
+                    var title = game.title || game.name || 'GAME';
+                    var provider = game.provider || 'Provider';
+                    var route = game.route || game.href || '#/spin-win';
+                    html +=
+                        '<a class="site-provider-card ' + cls + '" href="' + route + '" data-route="' + route + '" title="' + title + '">' +
+                            '<span class="site-provider-card-icon">' + icon + '</span>' +
+                            '<h4 class="site-provider-card-title">' + title + '</h4>' +
+                            '<span class="site-provider-card-provider">' + provider + '</span>' +
+                        '</a>';
+                });
+                container.innerHTML = html;
+                setStatus(statusEl, null, games.length + ' GAMES');
+
+                // Wire navigation for the rendered cards
+                container.querySelectorAll('.site-provider-card').forEach(function (card) {
+                    card.addEventListener('click', function (e) {
+                        var route = this.getAttribute('data-route');
+                        if (route && window.router) {
+                            e.preventDefault();
+                            window.router.navigate(route, true);
+                        }
+                    });
+                });
+            }
+
+            function renderError(container, statusEl, providerKey, label) {
+                setStatus(statusEl, 'error', 'ERROR');
+                container.innerHTML =
+                    '<div class="loader-error">' +
+                        '<span class="error-icon">⚠️</span>' +
+                        '<div>Provider unavailable - using cached games</div>' +
+                        '<button class="loader-retry" type="button">RETRY</button>' +
+                    '</div>';
+                var retry = container.querySelector('.loader-retry');
+                if (retry) {
+                    retry.addEventListener('click', function () {
+                        loadSection(container.id, statusEl.id, providerKey, label);
+                    });
+                }
+            }
+
+            // Expose loader for the provider-loader to call back into
+            window.ProviderLoaderPage = {
+                loadSection: loadSection
+            };
+
+            // Start loading
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', function () {
+                    loadSection('loaderSportCards', 'loaderSportStatus', 'sport-prematch', 'Sportbet');
+                    loadSection('loaderCasinoCards', 'loaderCasinoStatus', 'virtual-casino', 'Virtual Casino');
+                });
+            } else {
+                loadSection('loaderSportCards', 'loaderSportStatus', 'sport-prematch', 'Sportbet');
+                loadSection('loaderCasinoCards', 'loaderCasinoStatus', 'virtual-casino', 'Virtual Casino');
+            }
+        })();
+    </script>
+</body>
+</html>

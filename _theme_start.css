@@ -1,0 +1,5807 @@
+/* ============================================================================
+   THEME PALETTE
+   ----------------------------------------------------------------------------
+   Every colour the dashboard chrome uses is declared here once, then referenced
+   by name. A theme is nothing more than a second block of values under
+   [data-theme], which is why the themes below need no rules of their own.
+
+   The tokens split into three groups, and the split matters:
+
+   - Surfaces, borders and text follow the theme. They are what makes one theme
+     look different from the next.
+   - Status colours (success, danger, info, warning) stay recognisable in every
+     theme, because they carry meaning rather than mood.
+   - --knob stays white everywhere. It is the round handle of a toggle sitting
+     on a saturated track; a white knob is the one thing that reads correctly
+     on both a black and a yellow track.
+
+   --text-strong is the text that sits on a themed surface, so it inverts in the
+   light theme. Text that sits on a *saturated* background is a different thing
+   and is left as a literal #fff on purpose.
+   ========================================================================= */
+:root,
+[data-theme="midnight"] {
+    color-scheme: dark;
+
+    --bg-app: #0a0e27;
+    --bg-deep: #0f1329;
+    --surface-1: #1a1f3a;
+    --surface-2: #2a2f4a;
+    --surface-3: #232a4d;
+    --inset: rgba(0, 0, 0, 0.2);
+    --inset-strong: rgba(0, 0, 0, 0.4);
+
+    --border: #2d3561;
+    --border-soft: rgba(45, 53, 97, 0.5);
+
+    --text-1: #ffffff;
+    --text-2: #ccc;
+    --text-3: #aaa;
+    --text-4: #999;
+    --text-5: #888;
+    --text-6: #666;
+    --text-sidebar: #7c8598;
+    --knob: #ffffff;
+
+    --accent: #ffd700;
+    --accent-soft: rgba(255, 215, 0, 0.1);
+    --accent-softer: rgba(255, 215, 0, 0.05);
+    --accent-glow: rgba(255, 215, 0, 0.4);
+    --on-accent: #0a0e27;
+
+    --success: #4caf50;
+    --danger: #f44336;
+    --info: #2196f3;
+    --warning: #ff9800;
+    --positive: #00ff88;
+    --pink: #ff1493;
+    --purple: #764ba2;
+    --violet: #667eea;
+
+    --grad-surface: linear-gradient(135deg, #1a1f3a 0%, #0f1329 100%);
+    --grad-rail: linear-gradient(180deg, #1a1f3a 0%, #0a0e27 100%);
+    --grad-accent: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Hacker: near-black with a phosphor green accent ------------------- */
+[data-theme="hacker"] {
+    color-scheme: dark;
+
+    --bg-app: #050805;
+    --bg-deep: #020402;
+    --surface-1: #0d150d;
+    --surface-2: #162616;
+    --surface-3: #1b331b;
+    --inset: rgba(0, 0, 0, 0.45);
+    --inset-strong: rgba(0, 0, 0, 0.65);
+
+    --border: #1f5c1f;
+    --border-soft: rgba(0, 255, 136, 0.18);
+
+    --text-1: #c8ffd4;
+    --text-2: #8ef2a6;
+    --text-3: #6bdd85;
+    --text-4: #4fbf6a;
+    --text-5: #3f9c56;
+    --text-6: #2f7a42;
+    --text-sidebar: #4fbf6a;
+    --knob: #00ff88;
+
+    --accent: #00ff88;
+    --accent-soft: rgba(0, 255, 136, 0.1);
+    --accent-softer: rgba(0, 255, 136, 0.05);
+    --accent-glow: rgba(0, 255, 136, 0.4);
+    --on-accent: #050805;
+
+    --success: #00ff88;
+    --danger: #ff5f56;
+    --info: #33d17a;
+    --warning: #ffd166;
+    --positive: #00ff88;
+    --pink: #ff6ec7;
+    --purple: #9d7bff;
+    --violet: #00c853;
+
+    --grad-surface: linear-gradient(135deg, #0d150d 0%, #020402 100%);
+    --grad-rail: linear-gradient(180deg, #0d150d 0%, #050805 100%);
+    --grad-accent: linear-gradient(135deg, #00ff88 0%, #00b36b 100%);
+
+    --shadow: 0 4px 20px rgba(0, 255, 136, 0.12);
+}
+
+/* --- Super Admin: deep violet with a gold accent ----------------------- */
+[data-theme="superadmin"] {
+    color-scheme: dark;
+
+    --bg-app: #140b2b;
+    --bg-deep: #0d0620;
+    --surface-1: #221343;
+    --surface-2: #2f1c58;
+    --surface-3: #3a2369;
+    --inset: rgba(0, 0, 0, 0.3);
+    --inset-strong: rgba(0, 0, 0, 0.5);
+
+    --border: #4a2d84;
+    --border-soft: rgba(186, 137, 255, 0.2);
+
+    --text-1: #f2e9ff;
+    --text-2: #d9c8f5;
+    --text-3: #bda6e0;
+    --text-4: #a68fce;
+    --text-5: #8f7ab8;
+    --text-6: #74629c;
+    --text-sidebar: #a68fce;
+    --knob: #ffd700;
+
+    --accent: #ffd700;
+    --accent-soft: rgba(255, 215, 0, 0.12);
+    --accent-softer: rgba(255, 215, 0, 0.06);
+    --accent-glow: rgba(255, 215, 0, 0.35);
+    --on-accent: #140b2b;
+
+    --success: #4caf50;
+    --danger: #ff5470;
+    --info: #7b5cff;
+    --warning: #ffa726;
+    --positive: #7bffb0;
+    --pink: #ff6ec7;
+    --purple: #a259ff;
+    --violet: #7b5cff;
+
+    --grad-surface: linear-gradient(135deg, #221343 0%, #0d0620 100%);
+    --grad-rail: linear-gradient(180deg, #221343 0%, #140b2b 100%);
+    --grad-accent: linear-gradient(135deg, #7b5cff 0%, #a259ff 100%);
+
+    --shadow: 0 4px 24px rgba(123, 92, 255, 0.25);
+}
+
+/* --- White: the light theme -------------------------------------------- */
+[data-theme="white"] {
+    color-scheme: light;
+
+    --bg-app: #f4f6fb;
+    --bg-deep: #ffffff;
+    --surface-1: #ffffff;
+    --surface-2: #eef1f8;
+    --surface-3: #e3e8f3;
+    --inset: rgba(15, 23, 42, 0.05);
+    --inset-strong: rgba(15, 23, 42, 0.09);
+
+    --border: #cbd5e6;
+    --border-soft: rgba(15, 23, 42, 0.1);
+
+    --text-1: #10152b;
+    --text-2: #2c3454;
+    --text-3: #465071;
+    --text-4: #5a6486;
+    --text-5: #6b7595;
+    --text-6: #8b94b0;
+    --text-sidebar: #5a6486;
+    --knob: #ffffff;
+
+    --accent: #b8860b;
+    --accent-soft: rgba(184, 134, 11, 0.12);
+    --accent-softer: rgba(184, 134, 11, 0.06);
+    --accent-glow: rgba(184, 134, 11, 0.25);
+    --on-accent: #ffffff;
+
+    --success: #2e7d32;
+    --danger: #c62828;
+    --info: #1565c0;
+    --warning: #e65100;
+    --positive: #2e7d32;
+    --pink: #ad1457;
+    --purple: #6a1b9a;
+    --violet: #4527a0;
+
+    --grad-surface: linear-gradient(135deg, #ffffff 0%, #eef1f8 100%);
+    --grad-rail: linear-gradient(180deg, #ffffff 0%, #e3e8f3 100%);
+    --grad-accent: linear-gradient(135deg, #4527a0 0%, #6a1b9a 100%);
+
+    --shadow: 0 2px 12px rgba(15, 23, 42, 0.1);
+}
+
+/* --- Ocean: deep teal with a cyan accent ------------------------------- */
+[data-theme="ocean"] {
+    color-scheme: dark;
+
+    --bg-app: #062028;
+    --bg-deep: #03161d;
+    --surface-1: #0a2f3a;
+    --surface-2: #0f3f4e;
+    --surface-3: #134f61;
+    --inset: rgba(0, 0, 0, 0.3);
+    --inset-strong: rgba(0, 0, 0, 0.5);
+
+    --border: #14576a;
+    --border-soft: rgba(0, 229, 255, 0.16);
+
+    --text-1: #e2f7ff;
+    --text-2: #b3e5f5;
+    --text-3: #8ecfe0;
+    --text-4: #6fb6c9;
+    --text-5: #589db0;
+    --text-6: #45818f;
+    --text-sidebar: #6fb6c9;
+    --knob: #e9feff;
+
+    --accent: #00e5ff;
+    --accent-soft: rgba(0, 229, 255, 0.12);
+    --accent-softer: rgba(0, 229, 255, 0.06);
+    --accent-glow: rgba(0, 229, 255, 0.35);
+    --on-accent: #03161d;
+
+    --success: #2ee6a8;
+    --danger: #ff6b6b;
+    --info: #00b8d4;
+    --warning: #ffc857;
+    --positive: #2ee6a8;
+    --pink: #ff6ec7;
+    --purple: #9d7bff;
+    --violet: #00c2ff;
+
+    --grad-surface: linear-gradient(135deg, #0a2f3a 0%, #03161d 100%);
+    --grad-rail: linear-gradient(180deg, #0a2f3a 0%, #062028 100%);
+    --grad-accent: linear-gradient(135deg, #00e5ff 0%, #0091b8 100%);
+
+    --shadow: 0 4px 20px rgba(0, 229, 255, 0.12);
+}
+
+/* --- Sunset: warm charcoal with an amber accent ------------------------ */
+[data-theme="sunset"] {
+    color-scheme: dark;
+
+    --bg-app: #1f1008;
+    --bg-deep: #150a05;
+    --surface-1: #2e1a0e;
+    --surface-2: #402413;
+    --surface-3: #4e2d19;
+    --inset: rgba(0, 0, 0, 0.32);
+    --inset-strong: rgba(0, 0, 0, 0.52);
+
+    --border: #6b3a1c;
+    --border-soft: rgba(255, 145, 60, 0.18);
+
+    --text-1: #fff1e6;
+    --text-2: #f6d9c4;
+    --text-3: #dcbba1;
+    --text-4: #c2a086;
+    --text-5: #a98a71;
+    --text-6: #8c7059;
+    --text-sidebar: #c2a086;
+    --knob: #fff6ee;
+
+    --accent: #ff9f1c;
+    --accent-soft: rgba(255, 159, 28, 0.13);
+    --accent-softer: rgba(255, 159, 28, 0.07);
+    --accent-glow: rgba(255, 159, 28, 0.35);
+    --on-accent: #1f1008;
+
+    --success: #7bc96f;
+    --danger: #e85d4a;
+    --info: #4aa8d8;
+    --warning: #ff9f1c;
+    --positive: #ffc857;
+    --pink: #ff6b9d;
+    --purple: #b07cd6;
+    --violet: #ff7b54;
+
+    --grad-surface: linear-gradient(135deg, #2e1a0e 0%, #150a05 100%);
+    --grad-rail: linear-gradient(180deg, #2e1a0e 0%, #1f1008 100%);
+    --grad-accent: linear-gradient(135deg, #ff9f1c 0%, #e05a1c 100%);
+
+    --shadow: 0 4px 20px rgba(255, 159, 28, 0.14);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0e27;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* ============================================================================
+   COMPACT: left tab bar
+   Narrower rail, tighter rows and smaller type. The three width values that
+   have to move together are the sidebar width, the collapsed offset and the
+   main content's left margin - see the notes on each.
+   ========================================================================= */
+
+/* Was 200px. Keep this, `.sidebar.collapsed` below and `.main-content`'s
+   margin-left all equal, or the rail and the page drift apart. */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 168px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1a1f3a 0%, #0a0e27 100%);
+    border-right: 1px solid #2d3561;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+.sidebar.collapsed {
+    transform: translateX(-168px);
+}
+
+.logo {
+    padding: 9px 8px;
+    text-align: center;
+    border-bottom: 1px solid #2d3561;
+    flex: 0 0 auto;
+}
+
+.logo h2 {
+    color: #FFD700;
+    font-size: 0.85rem;
+    margin-bottom: 1px;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+.logo p {
+    color: #7c8598;
+    font-size: 0.58rem;
+}
+
+/* The scroller. It carries the whole tab list, so it gets the custom
+   scrollbar below. */
+.nav-menu {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 5px 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
+.nav-menu::-webkit-scrollbar {
+    width: 5px;
+}
+
+.nav-menu::-webkit-scrollbar-track {
+    background: #0a0e27;
+    border-radius: 3px;
+}
+
+.nav-menu::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #FFD700 0%, #FFA500 100%);
+    border-radius: 3px;
+}
+
+.nav-menu::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #FFA500 0%, #FF8C00 100%);
+}
+
+.nav-menu::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* Firefox has no ::-webkit-scrollbar, so it gets the standard properties.
+   These must be scoped to browsers that lack the pseudo-elements: Chrome gives
+   `scrollbar-width` precedence over ::-webkit-scrollbar, so setting both
+   unconditioned silently forces a 10px bar and discards the 5px rule, the
+   gradient thumb and the radius above. */
+@supports not selector(::-webkit-scrollbar) {
+    .nav-menu {
+        scrollbar-width: thin;
+        scrollbar-color: #FFD700 #0a0e27;
+    }
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    /* 6px + 6px around a 16px line keeps each row near 28px: compact, but
+       still large enough to hit accurately. */
+    padding: 6px 8px;
+    min-height: 28px;
+    color: #9aa3bb;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    border-left: 2px solid transparent;
+}
+
+.nav-item:hover {
+    background: rgba(255, 215, 0, 0.1);
+    color: #FFD700;
+    border-left-color: #FFD700;
+}
+
+.nav-item.active {
+    background: rgba(255, 215, 0, 0.15);
+    color: #FFD700;
+    border-left-color: #FFD700;
+    font-weight: 600;
+}
+
+.nav-item .icon {
+    font-size: 0.85rem;
+    line-height: 1;
+    margin-right: 5px;
+    width: 17px;
+    flex: 0 0 17px;
+    text-align: center;
+}
+
+.nav-item .text {
+    font-size: 0.7rem;
+    font-weight: 500;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The unread count sits at the end of the Live Chat row. Anchored to the row
+   rather than the viewport corner, and sized to stay inside the narrow rail. */
+.nav-item .notification-badge {
+    position: static;
+    margin-left: auto;
+    padding: 0 5px;
+    font-size: 0.56rem;
+    line-height: 1.5;
+    min-width: 15px;
+    height: auto;
+}
+
+.sidebar-footer {
+    padding: 7px;
+    border-top: 1px solid #2d3561;
+    flex: 0 0 auto;
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    padding: 5px 8px;
+    font-size: 0.7rem;
+    color: #ff6666;
+    text-decoration: none;
+    background: rgba(255, 102, 102, 0.1);
+    border-radius: 6px;
+    transition: background 0.15s ease;
+}
+
+.logout-btn .icon {
+    font-size: 0.8rem;
+    line-height: 1;
+    margin-right: 5px;
+}
+
+.logout-btn .text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.logout-btn:hover {
+    background: rgba(255, 102, 102, 0.2);
+    transform: none;
+}
+
+/* Main Content */
+.main-content {
+    /* Matches the new rail width. */
+    margin-left: 168px;
+    min-height: 100vh;
+    transition: margin-left 0.3s ease;
+    padding: 10px;
+}
+
+.sidebar.collapsed ~ .main-content {
+    margin-left: 0;
+}
+
+/* Header */
+.header {
+    background: #1a1f3a;
+    border-bottom: 2px solid #2d3561;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    color: #FFD700;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+.menu-toggle:hover {
+    background: rgba(255, 215, 0, 0.1);
+}
+
+#page-title {
+    color: #FFD700;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-name {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #000;
+}
+
+/* Content */
+.content {
+    padding: 30px;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #1a1f3a 0%, #0f1329 100%);
+    border: 2px solid #2d3561;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    border-color: #FFD700;
+    transform: translateY(-3px);
+    box-shadow: 0 3px 15px rgba(255, 215, 0, 0.2);
+}
+
+.stat-icon {
+    font-size: 2rem;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 8px;
+}
+
+.stat-info h3 {
+    color: #aaa;
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    color: #FFD700;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.stat-change {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.stat-change.positive {
+    color: #00ff88;
+}
+
+/* Charts Grid */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.chart-card {
+    background: #1a1f3a;
+    border: 2px solid #2d3561;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.chart-card h3 {
+    color: #FFD700;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+/* Activity List */
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255, 215, 0, 0.05);
+    border-radius: 8px;
+    border-left: 3px solid #FFD700;
+}
+
+.activity-icon {
+    font-size: 1.5rem;
+}
+
+.activity-text {
+    flex: 1;
+    color: #ccc;
+}
+
+.activity-time {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+/* Section Header */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    color: #FFD700;
+    font-size: 1.8rem;
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #000;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.8rem;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+}
+
+.btn-small {
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.7rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-edit {
+    background: #4CAF50;
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #45a049;
+}
+
+.btn-delete {
+    background: #f44336;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #da190b;
+}
+
+/* Table */
+.table-container {
+    background: #1a1f3a;
+    border: 2px solid #2d3561;
+    border-radius: 8px;
+    padding: 10px;
+    overflow-x: auto;
+}
+
+.table-container h3 {
+    color: #FFD700;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+}
+
+.data-table thead {
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.data-table th {
+    padding: 6px 8px;
+    text-align: left;
+    color: #FFD700;
+    font-weight: 600;
+    border-bottom: 2px solid #2d3561;
+    font-size: 0.7rem;
+}
+
+.data-table td {
+    padding: 6px 8px;
+    color: #ccc;
+    border-bottom: 1px solid #2d3561;
+    font-size: 0.75rem;
+}
+
+.data-table tr:hover {
+    background: rgba(255, 215, 0, 0.05);
+}
+
+/* Badge */
+.badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-success {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+}
+
+.badge-warning {
+    background: rgba(255, 165, 0, 0.2);
+    color: #FFA500;
+}
+
+/* Leaderboard */
+.leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: #1a1f3a;
+    border: 2px solid #2d3561;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.leaderboard-item:hover {
+    border-color: #FFD700;
+    transform: translateX(10px);
+}
+
+.leaderboard-item.rank-1 {
+    border-color: #FFD700;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, #1a1f3a 100%);
+}
+
+.rank {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #FFD700;
+    min-width: 60px;
+}
+
+.player-info {
+    flex: 1;
+}
+
+.player-info h4 {
+    color: #FFD700;
+    margin-bottom: 5px;
+}
+
+.player-info p {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.winnings {
+    color: #00ff88;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Campaigns */
+.campaigns-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.campaign-card {
+    background: #1a1f3a;
+    border: 2px solid #2d3561;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.campaign-card h3 {
+    color: #FFD700;
+    margin-bottom: 10px;
+}
+
+.campaign-card p {
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.campaign-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* Settings */
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.setting-card {
+    background: #1a1f3a;
+    border: 2px solid #2d3561;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.setting-card h3 {
+    color: #FFD700;
+    margin-bottom: 20px;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+}
+
+.toggle-switch input {
+    display: none;
+}
+
+.toggle-slider {
+    position: relative;
+    width: 50px;
+    height: 26px;
+    background: #2d3561;
+    border-radius: 26px;
+    transition: background 0.3s ease;
+}
+
+.toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.3s ease;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background: #FFD700;
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(24px);
+}
+
+.toggle-label {
+    color: #ccc;
+    font-weight: 500;
+}
+
+.room-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.filter-select {
+    background: #1a1f3a;
+    border: 2px solid #2d3561;
+    color: #FFD700;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-260px);
+    }
+    
+    .sidebar.active {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .header {
+        padding: 15px 20px;
+    }
+    
+    #page-title {
+        font-size: 1.2rem;
+    }
+    
+    .content {
+        padding: 20px;
+    }
+}
+
+
+/* Database Health Styles */
+.database-health {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.db-stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.db-stat-item {
+    background: rgba(255, 215, 0, 0.05);
+    border: 1px solid #2d3561;
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+}
+
+.db-label {
+    color: #aaa;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.db-value {
+    color: #FFD700;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.db-status {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.2rem;
+}
+
+.db-status.status-online {
+    color: #00ff88;
+    animation: statusPulse 2s ease-in-out infinite;
+}
+
+.db-status.status-offline {
+    color: #ff6666;
+}
+
+.db-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid #2d3561;
+}
+
+.db-info {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    padding: 15px;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.db-info p {
+    margin: 5px 0;
+}
+
+.db-info strong {
+    color: #FFD700;
+}
+
+/* Mobile responsive for database health */
+@media (max-width: 768px) {
+    .db-stat-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .db-actions {
+        flex-direction: column;
+    }
+    
+    .db-actions button {
+        width: 100%;
+    }
+}
+
+
+/* User Control Styles */
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.user-filters {
+    background: #1a1f3a;
+    border: 2px solid #2d3561;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.filter-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 250px;
+    background: #0a0e27;
+    border: 2px solid #2d3561;
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #fff;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #FFD700;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+    padding: 10px;
+    background: #1a1f3a;
+    border-radius: 6px;
+}
+
+.page-info {
+    color: #aaa;
+    font-size: 0.85rem;
+}
+
+.page-info span {
+    color: #FFD700;
+    font-weight: bold;
+}
+
+.bulk-actions {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1f3a;
+    border: 2px solid #FFD700;
+    border-radius: 8px;
+    padding: 10px 20px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateX(-50%) translateY(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+.bulk-actions span {
+    color: #FFD700;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.data-table input[type="checkbox"] {
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+}
+
+.data-table {
+    font-size: 0.85rem;
+}
+
+.data-table th {
+    padding: 10px;
+    font-size: 0.8rem;
+}
+
+.data-table td {
+    padding: 10px;
+    font-size: 0.85rem;
+}
+
+.user-row {
+    transition: all 0.3s ease;
+}
+
+.user-row:hover {
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.user-row.selected {
+    background: rgba(255, 215, 0, 0.15);
+    border-left: 3px solid #FFD700;
+}
+
+.role-badge {
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.role-user {
+    background: rgba(33, 150, 243, 0.2);
+    color: #2196F3;
+}
+
+.role-vip {
+    background: rgba(255, 215, 0, 0.2);
+    color: #FFD700;
+}
+
+.role-moderator {
+    background: rgba(156, 39, 176, 0.2);
+    color: #9C27B0;
+}
+
+.role-admin {
+    background: rgba(244, 67, 54, 0.2);
+    color: #f44336;
+}
+
+.btn-small {
+    padding: 5px 10px;
+    font-size: 0.75rem;
+}
+
+/* Stats Grid - Smaller */
+.stats-grid {
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    padding: 15px;
+}
+
+.stat-icon {
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+}
+
+.stat-info h3 {
+    font-size: 0.8rem;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+}
+
+.stat-change {
+    font-size: 0.75rem;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: #1a1f3a;
+    border: 2px solid #2d3561;
+    border-radius: 12px;
+    padding: 25px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.modal-header h3 {
+    color: #FFD700;
+    font-size: 1.3rem;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: #ff6666;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+.modal-close:hover {
+    color: #ff4444;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field label {
+    color: #FFD700;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    background: #0a0e27;
+    border: 2px solid #2d3561;
+    border-radius: 6px;
+    padding: 8px;
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: none;
+    border-color: #FFD700;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #2d3561;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .user-filters {
+        padding: 10px;
+    }
+    
+    .filter-group {
+        flex-direction: column;
+    }
+    
+    .search-input {
+        min-width: 100%;
+    }
+    
+    .header-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .header-actions button {
+        width: 100%;
+    }
+    
+    .bulk-actions {
+        flex-direction: column;
+        width: 90%;
+        bottom: 15px;
+    }
+    
+    .bulk-actions button {
+        width: 100%;
+    }
+    
+    .data-table {
+        font-size: 0.75rem;
+    }
+    
+    .data-table th,
+    .data-table td {
+        padding: 6px;
+    }
+    
+    .stat-card {
+        padding: 12px;
+    }
+    
+    .stat-icon {
+        font-size: 1.5rem;
+        width: 40px;
+        height: 40px;
+    }
+    
+    .stat-value {
+        font-size: 1.2rem;
+    }
+}
+
+/* Permissions Grid */
+.permissions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.permission-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(255, 215, 0, 0.05);
+    border: 1px solid #2d3561;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.85rem;
+    color: #ccc;
+}
+
+.permission-item:hover {
+    background: rgba(255, 215, 0, 0.1);
+    border-color: #FFD700;
+}
+
+.permission-item input[type="checkbox"] {
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+    accent-color: #FFD700;
+}
+
+.permission-item input[type="checkbox"]:checked {
+    background: #FFD700;
+}
+
+/* User Detail Grid */
+.user-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px;
+    background: rgba(255, 215, 0, 0.05);
+    border: 1px solid #2d3561;
+    border-radius: 6px;
+}
+
+.detail-label {
+    color: #aaa;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.detail-value {
+    color: #FFD700;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Permissions Section */
+.permissions-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #2d3561;
+}
+
+.permissions-display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.permission-badge {
+    padding: 6px 12px;
+    background: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* User Actions */
+.user-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Modal Scrollbar */
+.modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+    background: #0a0e27;
+    border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    background: #FFD700;
+    border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+    background: #FFA500;
+}
+
+/* Form Field Improvements */
+.form-field input::placeholder,
+.form-field select::placeholder {
+    color: #666;
+}
+
+.form-field input[type="password"] {
+    font-family: monospace;
+}
+
+/* Badge Error */
+.badge-error {
+    background: rgba(244, 67, 54, 0.2);
+    color: #f44336;
+}
+
+/* Responsive for modals */
+@media (max-width: 768px) {
+    .user-detail-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .permissions-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .user-actions {
+        flex-direction: column;
+    }
+    
+    .user-actions button {
+        width: 100%;
+    }
+    
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+}
+
+/* Status Pulse Animation */
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* New Role Badges */
+.role-finance-agent {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+}
+
+.role-master-agent {
+    background: rgba(255, 152, 0, 0.2);
+    color: #FF9800;
+}
+
+.role-marketing {
+    background: rgba(233, 30, 99, 0.2);
+    color: #E91E63;
+}
+
+/* Password Field */
+.password-field {
+    font-family: monospace;
+    color: #888;
+    letter-spacing: 2px;
+}
+
+.btn-tiny {
+    padding: 2px 6px;
+    font-size: 0.7rem;
+    border: none;
+    background: #2196F3;
+    color: white;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-tiny:hover {
+    background: #1976D2;
+    transform: scale(1.1);
+}
+
+/* Table adjustments for password column */
+.data-table td:nth-child(6) {
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+/* Credentials & OTP Section */
+.credentials-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #2d3561;
+}
+
+.cred-tab {
+    padding: 12px 25px;
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.cred-tab:hover {
+    color: #FFD700;
+    background: rgba(255, 215, 0, 0.05);
+}
+
+.cred-tab.active {
+    color: #FFD700;
+    border-bottom-color: #FFD700;
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.cred-tab-content {
+    display: none;
+}
+
+.cred-tab-content.active {
+    display: block;
+}
+
+.credentials-header {
+    margin-bottom: 20px;
+    padding: 20px;
+    background: rgba(255, 215, 0, 0.05);
+    border-radius: 8px;
+    border-left: 4px solid #FFD700;
+}
+
+.credentials-header h3 {
+    color: #FFD700;
+    margin-bottom: 5px;
+}
+
+.credentials-header p {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.credentials-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.credential-card {
+    background: #1a1f3a;
+    border: 2px solid #2d3561;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.credential-card:hover {
+    border-color: #FFD700;
+    transform: translateX(5px);
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.2);
+}
+
+.credential-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #2d3561;
+}
+
+.credential-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.credential-icon {
+    font-size: 1.5rem;
+}
+
+.credential-time {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.credential-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.credential-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(255, 215, 0, 0.05);
+    border-radius: 6px;
+}
+
+.credential-label {
+    color: #aaa;
+    font-size: 0.85rem;
+    min-width: 80px;
+    font-weight: 600;
+}
+
+.credential-value {
+    flex: 1;
+    color: #FFD700;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: monospace;
+}
+
+.password-text {
+    color: #ff6666;
+    letter-spacing: 1px;
+}
+
+.btn-copy {
+    padding: 5px 10px;
+    background: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.btn-copy:hover {
+    background: #1976D2;
+    transform: scale(1.1);
+}
+
+.credential-footer {
+    display: flex;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #2d3561;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #888;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    color: #aaa;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* OTP Specific Styles */
+.otp-generator {
+    background: #1a1f3a;
+    border: 2px solid #2d3561;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.otp-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.otp-input {
+    flex: 1;
+    background: #0a0e27;
+    border: 2px solid #2d3561;
+    border-radius: 6px;
+    padding: 10px 15px;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+.otp-input:focus {
+    outline: none;
+    border-color: #FFD700;
+}
+
+.otp-select {
+    background: #0a0e27;
+    border: 2px solid #2d3561;
+    border-radius: 6px;
+    padding: 10px 15px;
+    color: #FFD700;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.otp-select:focus {
+    outline: none;
+    border-color: #FFD700;
+}
+
+.otp-card {
+    border-left: 4px solid #2196F3;
+}
+
+.otp-code-display {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    background: rgba(33, 150, 243, 0.1);
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.otp-code-large {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #2196F3;
+    font-family: monospace;
+    letter-spacing: 5px;
+}
+
+.btn-copy-large {
+    padding: 12px 25px;
+    background: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-copy-large:hover {
+    background: #1976D2;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .credentials-tabs {
+        flex-direction: column;
+    }
+    
+    .cred-tab {
+        width: 100%;
+        text-align: left;
+    }
+    
+    .otp-form {
+        flex-direction: column;
+    }
+    
+    .otp-input,
+    .otp-select {
+        width: 100%;
+    }
+    
+    .credential-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .credential-label {
+        min-width: auto;
+    }
+    
+    .credential-footer {
+        flex-direction: column;
+    }
+    
+    .credential-footer button {
+        width: 100%;
+    }
+    
+    .otp-code-display {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .otp-code-large {
+        font-size: 2rem;
+    }
+    
+    .btn-copy-large {
+        width: 100%;
+    }
+}
+
+
+/* ============================================
+   LEADERBOARD MANAGEMENT STYLES
+   ============================================ */
+
+/* Marketing tab content */
+.marketing-tab-content {
+    display: none;
+}
+
+.marketing-tab-content.active {
+    display: block;
+}
+
+/* Leaderboard tabs */
+.leaderboard-tabs {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    border-bottom: 2px solid #2d3561;
+}
+
+.lb-tab {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.lb-tab:hover {
+    color: #FFD700;
+    background: rgba(255, 215, 0, 0.05);
+}
+
+.lb-tab.active {
+    color: #FFD700;
+    border-bottom-color: #FFD700;
+    background: rgba(255, 215, 0, 0.1);
+}
+
+/* Leaderboard tab content */
+.lb-tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.lb-tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Rank badges */
+.rank-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.rank-badge.rank-1 {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.1));
+    color: #FFD700;
+    border: 1px solid #FFD700;
+}
+
+.rank-badge.rank-2 {
+    background: linear-gradient(135deg, rgba(192, 192, 192, 0.2), rgba(192, 192, 192, 0.1));
+    color: #C0C0C0;
+    border: 1px solid #C0C0C0;
+}
+
+.rank-badge.rank-3 {
+    background: linear-gradient(135deg, rgba(205, 127, 50, 0.2), rgba(205, 127, 50, 0.1));
+    color: #CD7F32;
+    border: 1px solid #CD7F32;
+}
+
+/* Prize input */
+.prize-input {
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid #2d3561;
+    color: #FFD700;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.prize-input:focus {
+    outline: none;
+    border-color: #FFD700;
+    background: rgba(255, 215, 0, 0.15);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+/* Daily summary */
+.daily-summary {
+    margin-top: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.05));
+    border: 1px solid #FFD700;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.2);
+}
+
+.daily-summary h4 {
+    color: #FFD700;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+/* Winner details modal */
+#winnerDetailsModal .modal-content {
+    max-width: 700px;
+}
+
+/* Campaigns grid */
+.campaigns-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.campaign-card {
+    background: linear-gradient(135deg, #1a1f3a 0%, #0f1329 100%);
+    border: 1px solid #2d3561;
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.campaign-card:hover {
+    border-color: #FFD700;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+}
+
+.campaign-card h3 {
+    color: #FFD700;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.campaign-card p {
+    color: #aaa;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.campaign-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: rgba(255, 215, 0, 0.05);
+    border-radius: 6px;
+}
+
+.campaign-stats span {
+    color: #fff;
+    font-size: 0.85rem;
+}
+
+/* Responsive for leaderboard management */
+@media (max-width: 1024px) {
+    .leaderboard-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .lb-tab {
+        flex: 1;
+        min-width: 150px;
+    }
+}
+
+@media (max-width: 768px) {
+    .leaderboard-tabs {
+        flex-direction: column;
+    }
+    
+    .lb-tab {
+        width: 100%;
+        text-align: left;
+    }
+    
+    .prize-input {
+        width: 80px !important;
+        font-size: 0.85rem;
+    }
+    
+    .campaigns-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .daily-summary > div {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .rank-badge {
+        font-size: 0.8rem;
+        padding: 4px 8px;
+    }
+    
+    .daily-summary > div {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
+/* ============================================
+   PROMOTIONS MANAGEMENT STYLES
+   ============================================ */
+
+/* Promotion form card */
+.promotion-form-card {
+    background: linear-gradient(135deg, #1a1f3a 0%, #0f1329 100%);
+    border: 1px solid #2d3561;
+    border-radius: 10px;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: #FFD700;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.form-input,
+.form-textarea {
+    background: rgba(255, 215, 0, 0.05);
+    border: 1px solid #2d3561;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: #FFD700;
+    background: rgba(255, 215, 0, 0.1);
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
+}
+
+.form-textarea {
+    resize: vertical;
+    font-family: inherit;
+    min-height: 60px;
+}
+
+.form-input[type="file"] {
+    padding: 6px;
+    cursor: pointer;
+}
+
+/* Image preview */
+.image-preview {
+    background: rgba(255, 215, 0, 0.05);
+    border: 2px dashed #2d3561;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Promotions list section */
+.promotions-list-section {
+    margin-top: 30px;
+}
+
+/* Scrolling animation for preview */
+@keyframes scroll {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* Responsive for promotions */
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-group.full-width {
+        grid-column: 1;
+    }
+}
+
+
+/* Drawing Machine Animations */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 50px rgba(255, 215, 0, 0.8);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#winnerDisplay {
+    animation: slideIn 0.5s ease-out, pulse 2s ease-in-out infinite;
+}
+
+#ticketDisplay > div {
+    transition: transform 0.1s ease;
+}
+
+
+/* ========================================
+   TOGGLE SWITCH STYLES
+   ======================================== */
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 30px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #dc3545;
+    transition: 0.4s;
+    border-radius: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input:checked + .toggle-slider {
+    background-color: #4CAF50;
+}
+
+input:checked + .toggle-slider:before {
+    transform: translateX(30px);
+}
+
+.toggle-slider:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Live Chat Styles */
+.notification-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #f44336;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    min-width: 18px;
+    text-align: center;
+}
+
+.chat-container {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 20px;
+    height: 600px;
+    margin-top: 20px;
+}
+
+.chat-list {
+    background: #2a2f4a;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-list-header {
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-list-header h3 {
+    margin: 0;
+    color: white;
+    font-size: 1.1rem;
+}
+
+.chat-list-header .badge {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.chat-list-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.chat-item {
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-left: 3px solid transparent;
+}
+
+.chat-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.chat-item.active {
+    background: rgba(102, 126, 234, 0.2);
+    border-left-color: #667eea;
+}
+
+.chat-item.unread {
+    border-left-color: #FFD700;
+}
+
+.chat-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.chat-item-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chat-item-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.chat-item-name {
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.chat-item-time {
+    color: #999;
+    font-size: 0.75rem;
+}
+
+.chat-item-preview {
+    color: #ccc;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-item-unread-badge {
+    background: #FFD700;
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.chat-window {
+    background: #2a2f4a;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-window-header {
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.chat-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.chat-user-info h4 {
+    margin: 0;
+    color: white;
+    font-size: 1.1rem;
+}
+
+.chat-status {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+}
+
+.chat-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #1a1f3a;
+}
+
+.chat-message {
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.chat-message.user {
+    flex-direction: row;
+}
+
+.chat-message.admin {
+    flex-direction: row-reverse;
+}
+
+.chat-message-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.chat-message.admin .chat-message-avatar {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #000;
+}
+
+.chat-message-content {
+    max-width: 70%;
+}
+
+.chat-message.admin .chat-message-content {
+    text-align: right;
+}
+
+.chat-message-bubble {
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    word-wrap: break-word;
+}
+
+.chat-message.admin .chat-message-bubble {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.chat-message-time {
+    font-size: 0.75rem;
+    color: #999;
+    margin-top: 5px;
+}
+
+.chat-input-container {
+    padding: 20px;
+    background: #2a2f4a;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.chat-input-container textarea {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    font-size: 0.95rem;
+    resize: none;
+    font-family: inherit;
+}
+
+.chat-input-container textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.chat-input-container button {
+    padding: 12px 25px;
+    white-space: nowrap;
+}
+
+/* Fund Management Styles */
+.fund-tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.fund-tab-content.active {
+    display: block;
+}
+
+.fund-request-card {
+    background: #2a2f4a;
+    border-radius: 12px;
+    padding: 25px;
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.fund-request-card:hover {
+    border-color: #FFD700;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.fund-request-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.fund-request-header h4 {
+    color: #FFD700;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.fund-request-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.fund-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.fund-info-label {
+    font-size: 0.75rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.fund-info-value {
+    font-size: 0.95rem;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.fund-reason-box {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.fund-reason-box p {
+    color: #ccc;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.fund-request-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.fund-pdf-links {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.fund-pdf-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    background: rgba(33, 150, 243, 0.2);
+    border: 1px solid #2196F3;
+    border-radius: 6px;
+    color: #64B5F6;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.fund-pdf-link:hover {
+    background: rgba(33, 150, 243, 0.4);
+    color: #ffffff;
+}
+
+.fund-cause-card {
+    background: #2a2f4a;
+    border-radius: 12px;
+    padding: 25px;
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.fund-cause-card:hover {
+    border-color: #2196F3;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.fund-cause-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.fund-cause-header h4 {
+    color: #2196F3;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.fund-cause-progress {
+    margin-top: 15px;
+}
+
+.fund-cause-progress-bar {
+    height: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.fund-cause-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2196F3, #64B5F6);
+    transition: width 0.5s ease;
+}
+
+.fund-cause-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #ccc;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .chat-container {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+    
+    .chat-list {
+        height: 300px;
+    }
+    
+    .chat-window {
+        height: 500px;
+    }
+}
+
+/* ============================================
+   FUND MANAGEMENT STYLES
+   ============================================ */
+
+/* Fund Management Tab Navigation */
+.fund-management-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #2d3561;
+    flex-wrap: wrap;
+    padding-bottom: 5px;
+}
+
+.fund-tab-btn {
+    background: transparent;
+    border: 2px solid #2d3561;
+    color: #aaa;
+    padding: 12px 20px;
+    border-radius: 8px 8px 0 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.fund-tab-btn:hover {
+    background: rgba(255, 215, 0, 0.1);
+    color: #FFD700;
+    border-color: #555;
+}
+
+.fund-tab-btn.active {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #000;
+    border-bottom: none;
+    box-shadow: 0 -3px 10px rgba(255, 215, 0, 0.3);
+}
+
+.fund-tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.fund-tab-content.active {
+    display: block;
+}
+
+/* Period Filter Buttons */
+.period-btn {
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid #2d3561;
+    color: #ccc;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.period-btn:hover {
+    background: rgba(255, 215, 0, 0.2);
+    color: #FFD700;
+    border-color: #FFD700;
+}
+
+.period-btn.active {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #000;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+}
+
+/* Fund Request Card (existing) */
+.fund-request-card {
+    background: linear-gradient(135deg, #1a1f3a 0%, #0f1329 100%);
+    border: 1px solid #2d3561;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.fund-request-card:hover {
+    border-color: #FFD700;
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.15);
+}
+
+.fund-request-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2d3561;
+}
+
+.fund-request-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.fund-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.fund-info-label {
+    color: #888;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.fund-info-value {
+    color: #FFD700;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.fund-reason-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid #2d3561;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+}
+
+.fund-reason-box p {
+    color: #ccc;
+    margin: 0;
+}
+
+.fund-pdf-links {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.fund-pdf-link {
+    color: #2196F3;
+    font-size: 0.85rem;
+    text-decoration: none;
+    padding: 4px 10px;
+    border: 1px solid #2196F3;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.fund-pdf-link:hover {
+    background: rgba(33, 150, 243, 0.2);
+    color: #4da3ff;
+}
+
+.fund-request-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+/* Fund Cause Card */
+.fund-cause-card {
+    background: linear-gradient(135deg, #1a1f3a 0%, #0f1329 100%);
+    border: 1px solid #2d3561;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.fund-cause-card:hover {
+    border-color: #2196F3;
+    box-shadow: 0 5px 20px rgba(33, 150, 243, 0.15);
+}
+
+.fund-cause-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2d3561;
+}
+
+.fund-cause-progress {
+    margin-top: 15px;
+}
+
+.fund-cause-progress-bar {
+    background: rgba(0, 0, 0, 0.3);
+    height: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.fund-cause-progress-fill {
+    background: linear-gradient(90deg, #2196F3, #00BCD4);
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.5s ease;
+}
+
+.fund-cause-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+/* Fund Dashboard Specific Styles */
+.fund-dashboard-summary {
+    background: linear-gradient(135deg, #1a1f3a 0%, #0f1329 100%);
+    border: 2px solid #2d3561;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.fund-dashboard-summary h3 {
+    color: #FFD700;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+/* Causer Balance Table Styles */
+#causerBalanceTableBody tr,
+#approveCauserBalanceTableBody tr {
+    transition: background 0.2s;
+}
+
+#causerBalanceTableBody tr:hover,
+#approveCauserBalanceTableBody tr:hover {
+    background: rgba(255, 215, 0, 0.05);
+}
+
+/* Approve Causer Balance Action Buttons */
+#approveCauserBalanceTableBody .btn-primary {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+}
+
+/* Fund Posts Tab */
+#fundPostsTableBody tr:hover {
+    background: rgba(255, 152, 0, 0.05);
+}
+
+#donorHistoryTableBody tr:hover {
+    background: rgba(156, 39, 176, 0.05);
+}
+
+#chatMessagesTableBody tr:hover {
+    background: rgba(0, 188, 212, 0.05);
+}
+
+/* Chat container within fund management */
+.fund-chat-container {
+    background: #0a0e27;
+    border: 1px solid #2d3561;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.fund-chat-message {
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.fund-chat-message .sender {
+    font-weight: 600;
+    color: #00BCD4;
+    font-size: 0.85rem;
+}
+
+.fund-chat-message .time {
+    color: #666;
+    font-size: 0.75rem;
+}
+
+.fund-chat-message .text {
+    color: #ccc;
+    margin-top: 4px;
+    font-size: 0.85rem;
+}
+
+/* Fund Tab Active Content Styling */
+.fund-tab-content h3,
+.fund-tab-content h4 {
+    margin-bottom: 15px;
+}
+
+.fund-tab-content .stat-card {
+    margin-bottom: 10px;
+}
+
+/* Period Filter Styles */
+.fund-period-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    border: 1px solid #2d3561;
+}
+
+/* Stats Grid for Fund Management */
+.fund-tab-content .stats-grid {
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+/* Fund Tab Responsive Adjustments */
+@media (max-width: 1024px) {
+    .fund-management-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .fund-tab-btn {
+        flex: 1;
+        min-width: 140px;
+    }
+}
+
+/* RTP Control & Platform Fee Styles */
+#rtp-control-fund-tab .form-group label {
+    color: #FFD700;
+    font-weight: 600;
+}
+
+#rtp-control-fund-tab .form-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+#rtp-control-fund-tab .form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Donor/Causer message dropdown */
+#donorSearchContainer, #causerSearchContainer {
+    border: 1px solid #2d3561;
+    border-radius: 6px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Chat Messages Sender/Receiver Badges */
+#chatMessagesTableBody td .badge {
+    font-size: 0.85rem;
+    padding: 4px 10px;
+}
+
+/* Update responsive for RTP control */
+@media (max-width: 768px) {
+    .fund-tab-btn {
+        flex: 1;
+        min-width: 130px;
+        font-size: 0.8rem;
+        padding: 10px 12px;
+    }
+    
+    .fund-request-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-group.full-width {
+        grid-column: 1;
+    }
+    
+    #rtp-control-fund-tab .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Compact Fund Management
+   The fund section is dense with controls, so the whole block is tightened
+   under one scope. Padding, gaps and type are trimmed rather than the
+   information removed, and the !important rules are only for nodes that carry
+   an inline style, which a plain class rule cannot otherwise reach.
+   ========================================================================== */
+
+#fund-management-section {
+    --fund-gap: 7px;
+    --fund-pad: 8px;
+    --fund-tile-pad: 8px;
+}
+
+/* --- tab bar: twelve buttons is the largest block of vertical space --- */
+#fund-management-section .fund-management-tabs {
+    gap: 4px;
+    margin-bottom: 12px;
+    padding-bottom: 3px;
+}
+
+#fund-management-section .fund-tab-btn {
+    padding: 5px 9px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border-width: 1px;
+    border-radius: 6px 6px 0 0;
+    line-height: 1.25;
+}
+
+#fund-management-section .fund-tab-btn:hover {
+    transition: none;
+}
+
+/* --- section heading --- */
+#fund-management-section .section-header {
+    margin-bottom: 10px;
+}
+
+#fund-management-section .section-header h2 {
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+/* --- headings inside a list --- */
+#fund-management-section .fund-tab-content h3,
+#fund-management-section .fund-tab-content h4 {
+    font-size: 0.78rem;
+    margin: 0 0 6px 0;
+}
+
+#fund-management-section .fund-tab-content h3 {
+    font-size: 0.85rem;
+}
+
+/* --- the small badge counts next to a heading --- */
+#fund-management-section .fund-tab-btn span {
+    font-size: 0.6rem;
+    padding: 0 5px;
+}
+
+/* --- panels are scaled as well as tightened ---
+   Most of the panel body is built with inline padding, font sizes and margins
+   that a class rule cannot reach one by one, so the whole panel is scaled
+   instead. Combined with the spacing rules above this removes both wasted
+   whitespace and overall size. Popups live outside .fund-tab-content, so
+   nothing fixed-position is dragged along by the scale. */
+#fund-management-section .fund-tab-content {
+    zoom: 0.9;
+}
+
+/* --- the summary rows must never push the panel sideways ---
+   The stat rows are a flex line whose label column had a min-width. Once the
+   oversized 2rem value was reduced the line fitted, but the minimum is still
+   relaxed so a very long figure wraps instead of forcing a scrollbar. */
+#fund-management-section .fund-tab-content .stat-info {
+    min-width: 0;
+}
+
+
+/* --- period filter bar --- */
+#fund-management-section .fund-period-filter {
+    padding: 8px;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+#fund-management-section .period-btn {
+    padding: 5px 10px;
+    font-size: 0.72rem;
+}
+
+/* --- stat tiles and summary cards ---
+   .stat-value and .stat-info h3 are the real names used inside the fund
+   panels; without them the numbers stayed at 2rem and were wide enough to
+   force a horizontal scrollbar. */
+#fund-management-section .fund-tab-content .stat-card {
+    padding: 8px;
+    margin-bottom: 6px;
+}
+
+#fund-management-section .fund-tab-content .stat-card .stat-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 1.25rem;
+}
+
+#fund-management-section .stat-card-value,
+#fund-management-section .stat-card-label {
+    font-size: 0.78rem;
+}
+
+#fund-management-section .fund-tab-content .stat-value {
+    font-size: 1.05rem;
+    margin-bottom: 2px;
+}
+
+#fund-management-section .fund-tab-content .stat-info h3 {
+    font-size: 0.68rem;
+    margin-bottom: 2px;
+}
+
+
+/* Inline-styled stat tiles and cards: trim the padding and the big numbers.
+   The 1.3rem figure is the tile value used across the fund summary grids. */
+#fund-management-section .fund-tab-content [style*="grid-template-columns: repeat(auto-fit"],
+#fund-management-section .fund-tab-content [style*="text-align: center"] {
+    gap: 6px !important;
+    margin-bottom: 8px !important;
+    padding: 6px !important;
+}
+
+/* --- the big figures ---
+   These carry an inline font-size, so the rule needs !important to win.
+   Anything left at 1.5-1.8rem is taller than several rows of data. */
+#fund-management-section .fund-tab-content [style*="font-size: 1.8rem"] {
+    font-size: 1rem !important;
+}
+
+#fund-management-section .fund-tab-content [style*="font-size: 1.5rem"] {
+    font-size: 0.9rem !important;
+}
+
+#fund-management-section .fund-tab-content [style*="font-size: 1.3rem"] {
+    font-size: 0.85rem !important;
+}
+
+#fund-management-section .fund-tab-content [style*="font-size: 1.2rem"] {
+    font-size: 0.82rem !important;
+}
+
+#fund-management-section .fund-tab-content [style*="font-size: 1.1rem"] {
+    font-size: 0.78rem !important;
+}
+
+#fund-management-section .fund-tab-content [style*="font-size: 1.05rem"] {
+    font-size: 0.8rem !important;
+}
+
+#fund-management-section .fund-tab-content [style*="font-size: 0.95rem"],
+#fund-management-section .fund-tab-content [style*="font-size: 0.9rem"] {
+    font-size: 0.74rem !important;
+}
+
+#fund-management-section .fund-tab-content [style*="font-size: 1rem"] {
+    font-size: 0.76rem !important;
+}
+
+/* These captions were already the smallest text in the section, so they are
+   only trimmed a little. Pushed any lower they landed under 9px and became
+   the hardest thing on the page to read. */
+#fund-management-section .fund-tab-content [style*="font-size: 0.62rem"],
+#fund-management-section .fund-tab-content [style*="font-size: 0.6rem"],
+#fund-management-section .fund-tab-content [style*="font-size: 0.55rem"] {
+    font-size: 0.6rem !important;
+}
+
+/* --- list cards built with inline styles ---
+   Same reason: the inline padding outranks a plain rule, so every value here
+   is marked !important. Without it none of these took effect. */
+#fund-management-section .fund-tab-content [style*="padding: 8px"],
+#fund-management-section .fund-tab-content [style*="padding: 10px"],
+#fund-management-section .fund-tab-content [style*="padding: 12px"],
+#fund-management-section .fund-tab-content [style*="padding: 14px"],
+#fund-management-section .fund-tab-content [style*="padding: 15px"],
+#fund-management-section .fund-tab-content [style*="padding: 16px"] {
+    padding: 6px !important;
+}
+
+#fund-management-section .fund-tab-content [style*="padding: 18px"],
+#fund-management-section .fund-tab-content [style*="padding: 20px"],
+#fund-management-section .fund-tab-content [style*="padding: 22px"],
+#fund-management-section .fund-tab-content [style*="padding: 25px"] {
+    padding: 8px !important;
+}
+
+/* The empty and loading boxes do not need a full-height panel. */
+#fund-management-section .fund-tab-content [style*="padding: 30px"],
+#fund-management-section .fund-tab-content [style*="padding: 40px"] {
+    padding: 10px !important;
+}
+
+/* --- tables ---
+   Rows carry inline padding too, and a table of 10px-padded cells is the
+   single largest block in the summary and message sub-tabs. */
+#fund-management-section .fund-tab-content td,
+#fund-management-section .fund-tab-content th {
+    padding: 3px 5px !important;
+    font-size: 0.74rem !important;
+    line-height: 1.3;
+}
+
+/* Explanatory paragraphs and the pre-wrapped admin notes read as a wall at
+   1.5 line-height; 1.35 keeps them legible in far less space. */
+#fund-management-section .fund-tab-content p[style*="line-height"],
+#fund-management-section .fund-tab-content div[style*="line-height"] {
+    line-height: 1.35 !important;
+}
+
+#fund-management-section .fund-tab-content .table-container {
+    padding: 5px !important;
+    margin-bottom: 8px !important;
+}
+
+#fund-management-section .fund-tab-content [style*="margin-bottom: 30px"] {
+    margin-bottom: 10px !important;
+}
+
+#fund-management-section .fund-tab-content [style*="margin-top: 10px"] {
+    margin-top: 6px !important;
+}
+
+
+/* --- form controls ---
+   The !important here is not laziness: most of these fields carry an inline
+   padding and font-size, which beats a plain class rule. Without it the RTP
+   tab kept 14px/30px buttons, 19px inputs and 17px labels, and was by far the
+   tallest sub-tab. Checkboxes and radios are left alone so they stay clickable. */
+#fund-management-section .form-group {
+    margin-bottom: 7px !important;
+}
+
+#fund-management-section .form-grid {
+    gap: 7px !important;
+}
+
+#fund-management-section input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+#fund-management-section select,
+#fund-management-section textarea,
+#fund-management-section .form-input,
+#fund-management-section .form-textarea {
+    padding: 4px 6px !important;
+    font-size: 0.72rem !important;
+    border-radius: 4px !important;
+    min-height: 0;
+    height: auto;
+    line-height: 1.3;
+}
+
+#fund-management-section textarea {
+    min-height: 46px;
+}
+
+#fund-management-section .form-group label,
+#fund-management-section .fund-tab-content label {
+    font-size: 0.66rem !important;
+    margin-bottom: 2px !important;
+    line-height: 1.25;
+}
+
+#fund-management-section .form-group small,
+#fund-management-section .fund-tab-content small {
+    font-size: 0.58rem !important;
+    margin-top: 2px !important;
+    line-height: 1.25;
+}
+
+/* The uppercase micro-captions above each field still take a full line each. */
+#fund-management-section .fund-tab-content label[style*="text-transform"] {
+    letter-spacing: 0.3px;
+    margin-bottom: 1px !important;
+}
+
+/* --- buttons ---
+   .btn-primary was missing from the earlier list, so the main actions kept
+   their full-size padding. Every variant is covered now. */
+#fund-management-section .btn-small,
+#fund-management-section .btn,
+#fund-management-section .btn-primary,
+#fund-management-section .btn-edit,
+#fund-management-section .btn-danger,
+#fund-management-section .btn-secondary,
+#fund-management-section .btn-success {
+    padding: 3px 8px !important;
+    font-size: 0.66rem !important;
+    border-radius: 4px !important;
+    line-height: 1.3;
+}
+
+#fund-management-section .btn-small {
+    min-width: 0;
+}
+
+/* Icon-only buttons only need a square. */
+#fund-management-section .fund-tab-content button[style*="padding: 14px 40px"],
+#fund-management-section .fund-tab-content button[style*="padding: 12px 24px"] {
+    padding: 3px 8px !important;
+}
+
+
+/* --- stacked list containers --- */
+#fund-management-section .fund-tab-content [style*="flex-direction: column"] {
+    gap: 6px;
+}
+
+/* --- the empty and loading states do not need the full-height box --- */
+#fund-management-section .fund-tab-content [style*="padding: 40px"],
+#fund-management-section .fund-tab-content [style*="padding: 30px"] {
+    padding: 14px;
+}
+
+/* ==========================================================================
+   Compact Home and User Control
+   The same treatment the fund section already has, applied to the two tabs
+   that were still laid out at full size. Both are scoped to their own section
+   id so the other tabs keep the spacing they have today, and every rule is a
+   plain class override: the markup in these two sections carries inline styles
+   only for background and colour, never for the box sizes changed here, so
+   nothing needs !important.
+
+   Sizes are trimmed, not the information: no row, column, field or button is
+   hidden, and the users table keeps all eleven of its columns.
+   ========================================================================== */
+
+/* --- stat cards, shared by both tabs (four across the top of each) --- */
+#home-section .stats-grid,
+#user-control-section .stats-grid {
+    gap: 6px;
+    margin-bottom: 9px;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+#home-section .stat-card,
+#user-control-section .stat-card {
+    padding: 6px;
+    gap: 7px;
+    border-width: 1px;
+    border-radius: 5px;
+}
+
+#home-section .stat-card:hover,
+#user-control-section .stat-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(255, 215, 0, 0.15);
+}
+
+#home-section .stat-icon,
+#user-control-section .stat-icon {
+    font-size: 1.1rem;
+    width: 26px;
+    height: 26px;
+    border-radius: 5px;
+    flex-shrink: 0;
+}
+
+#home-section .stat-info h3,
+#user-control-section .stat-info h3 {
+    font-size: 0.62rem;
+    margin-bottom: 1px;
+}
+
+#home-section .stat-value,
+#user-control-section .stat-value {
+    font-size: 0.92rem;
+    margin-bottom: 1px;
+    line-height: 1.15;
+}
+
+#home-section .stat-change,
+#user-control-section .stat-change {
+    font-size: 0.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   Home tab
+   -------------------------------------------------------------------------- */
+#home-section .charts-grid {
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+#home-section .chart-card {
+    border-width: 1px;
+    border-radius: 6px;
+    padding: 9px;
+}
+
+#home-section .chart-card h3 {
+    font-size: 0.78rem;
+    margin-bottom: 6px;
+}
+
+/* Database health: eight tiles over four rows, the tallest block on the tab. */
+#home-section .database-health {
+    gap: 5px;
+}
+
+#home-section .db-stat-row {
+    gap: 5px;
+}
+
+#home-section .db-stat-item {
+    padding: 5px;
+    gap: 2px;
+    border-radius: 4px;
+}
+
+#home-section .db-label {
+    font-size: 0.6rem;
+}
+
+#home-section .db-value {
+    font-size: 0.8rem;
+    line-height: 1.15;
+}
+
+/* The status dot is positioned from the tile corner, so it has to move in with
+   the padding or it ends up sitting on top of the label. */
+#home-section .db-status {
+    top: 3px;
+    right: 4px;
+    font-size: 0.7rem;
+}
+
+#home-section .db-actions {
+    gap: 4px;
+    padding-top: 5px;
+}
+
+#home-section .db-info {
+    padding: 5px;
+    font-size: 0.64rem;
+}
+
+#home-section .db-info p {
+    margin: 1.5px 0;
+}
+
+/* The "Healthy" badge on the status line. It was left at the base 5px/12px
+   padding and 0.8rem, which is taller than the 0.64rem line it sits in, so the
+   line was being clipped. */
+#home-section .db-info .badge {
+    padding: 1px 6px;
+    font-size: 0.6rem;
+    border-radius: 8px;
+    vertical-align: middle;
+}
+
+#home-section .activity-list {
+    gap: 4px;
+}
+
+#home-section .activity-item {
+    gap: 6px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    border-left-width: 2px;
+}
+
+#home-section .activity-icon {
+    font-size: 0.9rem;
+}
+
+#home-section .activity-text {
+    font-size: 0.7rem;
+}
+
+#home-section .activity-time {
+    font-size: 0.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   User Control tab
+   -------------------------------------------------------------------------- */
+#user-control-section .section-header {
+    margin-bottom: 8px;
+}
+
+#user-control-section .section-header h2 {
+    font-size: 1.05rem;
+}
+
+#user-control-section .btn-primary {
+    padding: 3px 9px;
+    font-size: 0.68rem;
+    border-radius: 4px;
+}
+
+#user-control-section .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+}
+
+/* Filter bar */
+#user-control-section .user-filters {
+    padding: 6px;
+    margin-bottom: 7px;
+    gap: 5px;
+    border-width: 1px;
+    border-radius: 5px;
+}
+
+#user-control-section .filter-group {
+    gap: 4px;
+}
+
+#user-control-section .search-input {
+    padding: 3px 7px;
+    font-size: 0.7rem;
+    border-width: 1px;
+    border-radius: 4px;
+    min-width: 140px;
+}
+
+#user-control-section .filter-select {
+    padding: 3px 7px;
+    font-size: 0.7rem;
+    border-width: 1px;
+    border-radius: 4px;
+}
+
+/* Users table. This is the densest part of the tab: eleven columns, so the row
+   height is what decides how much of the page the table takes up. Type is kept
+   at the 0.72rem the fund tables already use rather than pushed smaller, since
+   this table carries email, phone and password columns that have to stay
+   readable. */
+#user-control-section .table-container {
+    border-width: 1px;
+    border-radius: 5px;
+    padding: 4px;
+}
+
+#user-control-section .data-table {
+    font-size: 0.72rem;
+}
+
+#user-control-section .data-table th {
+    padding: 3px 5px;
+    font-size: 0.64rem;
+    border-bottom-width: 1px;
+}
+
+#user-control-section .data-table td {
+    padding: 3px 5px;
+    font-size: 0.72rem;
+}
+
+#user-control-section .data-table td:nth-child(6) {
+    font-size: 0.7rem;
+}
+
+#user-control-section .data-table input[type="checkbox"] {
+    width: 13px;
+    height: 13px;
+}
+
+#user-control-section .password-field {
+    letter-spacing: 1px;
+}
+
+#user-control-section .badge {
+    padding: 1.5px 6px;
+    font-size: 0.6rem;
+    border-radius: 8px;
+}
+
+#user-control-section .role-badge {
+    padding: 1.5px 5px;
+    font-size: 0.58rem;
+    border-radius: 7px;
+}
+
+/* The per-row action buttons */
+#user-control-section .btn-small {
+    padding: 2px 5px;
+    font-size: 0.6rem;
+    border-radius: 3px;
+}
+
+#user-control-section .btn-tiny {
+    padding: 1px 3px;
+    font-size: 0.56rem;
+    border-radius: 2px;
+}
+
+#user-control-section .btn-tiny:hover {
+    transform: none;
+}
+
+/* Pagination and the floating bulk-action bar */
+#user-control-section .pagination {
+    gap: 7px;
+    margin-top: 7px;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+#user-control-section .page-info {
+    font-size: 0.68rem;
+}
+
+#user-control-section .bulk-actions {
+    bottom: 10px;
+    padding: 5px 10px;
+    gap: 4px;
+    border-width: 1px;
+    border-radius: 5px;
+}
+
+#user-control-section .bulk-actions span {
+    font-size: 0.66rem;
+}
+
+/* ==========================================================================
+   Compact Credentials, Finance, Leaderboard, Marketing, Lucky Management,
+   Website Control and Live Chat
+   Finishes the job the fund section started, so every tab in the dashboard now
+   sits at the same density.
+
+   These seven sections are much heavier on inline styles than the two above
+   were: finance carries 693 of them, lucky management 410, marketing 303. A
+   class rule cannot reach any of those, so the bulk of this block is
+   attribute-substring rules with !important, which is the same technique the
+   fund block already uses. Only padding, gap, margin, radius, font-size and
+   border-width are touched; colour, background, width, display and grid
+   definitions are left exactly as they are, so nothing changes appearance
+   beyond getting smaller.
+
+   Nothing is hidden and no control is removed. Sizes that carry meaning rather
+   than decoration are deliberately left alone: the chat panes keep their
+   600px height because that is a working area with its own scrolling, not a
+   list, and the toggles and checkboxes keep enough size to stay clickable.
+   ========================================================================== */
+
+:root {
+    --tab-gap: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Shared, across all seven sections
+   -------------------------------------------------------------------------- */
+#credentials-section .section-header,
+#finance-section .section-header,
+#leaderboard-section .section-header,
+#marketing-section .section-header,
+#lucky-management-section .section-header,
+#website-control-section .section-header,
+#live-chat-section .section-header {
+    margin-bottom: 8px;
+}
+
+#credentials-section .section-header h2,
+#finance-section .section-header h2,
+#leaderboard-section .section-header h2,
+#marketing-section .section-header h2,
+#lucky-management-section .section-header h2,
+#website-control-section .section-header h2,
+#live-chat-section .section-header h2 {
+    font-size: 1.05rem;
+}
+
+#credentials-section .stats-grid,
+#finance-section .stats-grid,
+#leaderboard-section .stats-grid,
+#marketing-section .stats-grid,
+#lucky-management-section .stats-grid,
+#website-control-section .stats-grid,
+#live-chat-section .stats-grid {
+    gap: 6px;
+    margin-bottom: 9px;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+#credentials-section .stat-card,
+#finance-section .stat-card,
+#marketing-section .stat-card,
+#live-chat-section .stat-card {
+    padding: 6px;
+    gap: 7px;
+    border-width: 1px;
+    border-radius: 5px;
+}
+
+#credentials-section .stat-card:hover,
+#finance-section .stat-card:hover,
+#marketing-section .stat-card:hover,
+#live-chat-section .stat-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(255, 215, 0, 0.15);
+}
+
+#credentials-section .stat-icon,
+#finance-section .stat-icon,
+#marketing-section .stat-icon,
+#live-chat-section .stat-icon {
+    font-size: 1.1rem;
+    width: 26px;
+    height: 26px;
+    border-radius: 5px;
+    flex-shrink: 0;
+}
+
+#credentials-section .stat-info h3,
+#finance-section .stat-info h3,
+#marketing-section .stat-info h3,
+#live-chat-section .stat-info h3 {
+    font-size: 0.62rem;
+    margin-bottom: 1px;
+}
+
+#credentials-section .stat-value,
+#finance-section .stat-value,
+#marketing-section .stat-value,
+#live-chat-section .stat-value {
+    font-size: 0.92rem;
+    margin-bottom: 1px;
+    line-height: 1.15;
+}
+
+#credentials-section .stat-change,
+#finance-section .stat-change,
+#marketing-section .stat-change,
+#live-chat-section .stat-change {
+    font-size: 0.6rem;
+}
+
+#credentials-section .btn-primary,
+#finance-section .btn-primary,
+#marketing-section .btn-primary,
+#lucky-management-section .btn-primary,
+#website-control-section .btn-primary,
+#live-chat-section .btn-primary {
+    padding: 3px 9px;
+    font-size: 0.68rem;
+    border-radius: 4px;
+}
+
+#credentials-section .btn-primary:hover,
+#finance-section .btn-primary:hover,
+#marketing-section .btn-primary:hover,
+#lucky-management-section .btn-primary:hover,
+#website-control-section .btn-primary:hover,
+#live-chat-section .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+}
+
+#credentials-section .btn-small,
+#finance-section .btn-small,
+#marketing-section .btn-small,
+#lucky-management-section .btn-small,
+#website-control-section .btn-small,
+#live-chat-section .btn-small {
+    padding: 2px 5px;
+    font-size: 0.6rem;
+    border-radius: 3px;
+}
+
+#credentials-section .badge,
+#finance-section .badge,
+#marketing-section .badge,
+#lucky-management-section .badge,
+#website-control-section .badge,
+#live-chat-section .badge {
+    padding: 1.5px 6px;
+    font-size: 0.6rem;
+    border-radius: 8px;
+}
+
+/* Tables. These sections all carry 8-10 column grids, so the row height is
+   what decides how much page each one takes. Type is held at the 0.72rem the
+   fund tables already use rather than pushed smaller. */
+#finance-section .table-container,
+#marketing-section .table-container,
+#lucky-management-section .table-container,
+#website-control-section .table-container {
+    border-width: 1px;
+    border-radius: 5px;
+    padding: 4px;
+}
+
+#finance-section .data-table,
+#marketing-section .data-table,
+#lucky-management-section .data-table,
+#website-control-section .data-table {
+    font-size: 0.72rem;
+}
+
+#finance-section .data-table th,
+#marketing-section .data-table th,
+#lucky-management-section .data-table th,
+#website-control-section .data-table th {
+    padding: 3px 5px;
+    font-size: 0.64rem;
+    border-bottom-width: 1px;
+}
+
+#finance-section .data-table td,
+#marketing-section .data-table td,
+#lucky-management-section .data-table td,
+#website-control-section .data-table td {
+    padding: 3px 5px;
+    font-size: 0.72rem;
+}
+
+#finance-section .data-table input[type="checkbox"],
+#marketing-section .data-table input[type="checkbox"],
+#lucky-management-section .data-table input[type="checkbox"],
+#website-control-section .data-table input[type="checkbox"] {
+    width: 11px;
+    height: 11px;
+}
+
+/* Forms. Lucky management has 30 form groups and website control 6, so field
+   height is the main saving here. */
+#marketing-section .form-group,
+#lucky-management-section .form-group,
+#website-control-section .form-group {
+    gap: 0;
+}
+
+#marketing-section .form-group label,
+#lucky-management-section .form-group label,
+#website-control-section .form-group label {
+    font-size: 0.62rem;
+    margin-bottom: 1px;
+}
+
+#marketing-section .form-input,
+#marketing-section .form-textarea,
+#lucky-management-section .form-input,
+#lucky-management-section .form-textarea,
+#website-control-section .form-input,
+#website-control-section .form-textarea {
+    padding: 3px 6px;
+    font-size: 0.7rem;
+    border-radius: 4px;
+}
+
+#marketing-section .form-textarea,
+#lucky-management-section .form-textarea,
+#website-control-section .form-textarea {
+    min-height: 34px;
+}
+
+#live-chat-section .form-field {
+    gap: 3px;
+}
+
+#live-chat-section .form-field label {
+    font-size: 0.62rem;
+}
+
+#live-chat-section .form-field input,
+#live-chat-section .form-field select,
+#live-chat-section .form-field textarea {
+    padding: 3px 6px;
+    font-size: 0.72rem;
+    border-width: 1px;
+    border-radius: 4px;
+}
+
+/* Empty states, used on credentials and live chat */
+#credentials-section .empty-state,
+#live-chat-section .empty-state {
+    padding: 18px 10px;
+}
+
+#credentials-section .empty-state h3,
+#live-chat-section .empty-state h3 {
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+}
+
+#credentials-section .empty-state p,
+#live-chat-section .empty-state p {
+    font-size: 0.7rem;
+}
+
+#credentials-section .empty-icon,
+#live-chat-section .empty-icon {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+}
+
+/* Permission checkboxes. These twelve live inside the Add User and Edit User
+   modals, which sit at the top level of <body> rather than inside any section,
+   so they are scoped to the modal itself. Scoping them to a section id - as
+   the first version of this rule did - matched nothing at all. */
+.modal .permission-item {
+    padding: 3px 6px;
+    font-size: 0.72rem;
+    border-radius: 4px;
+}
+
+.modal .permission-item input[type="checkbox"] {
+    width: 13px;
+    height: 13px;
+}
+
+/* --------------------------------------------------------------------------
+   Shared inline-style normalisation
+   A class rule cannot override any of these, so each is matched on a
+   substring of its inline declaration instead. Colour, background, width,
+   display and grid definitions are deliberately absent from this list.
+   -------------------------------------------------------------------------- */
+#credentials-section [style*="padding: 25px"],
+#credentials-section [style*="padding:25px"],
+#credentials-section [style*="padding: 20px"],
+#credentials-section [style*="padding:20px"],
+#credentials-section [style*="padding: 15px"],
+#credentials-section [style*="padding:15px"],
+#credentials-section [style*="padding: 12px"],
+#credentials-section [style*="padding: 10px"],
+#credentials-section [style*="padding:10px"],
+#finance-section [style*="padding: 25px"],
+#finance-section [style*="padding:25px"],
+#finance-section [style*="padding: 20px"],
+#finance-section [style*="padding:20px"],
+#finance-section [style*="padding: 16px"],
+#finance-section [style*="padding:16px"],
+#finance-section [style*="padding: 15px"],
+#finance-section [style*="padding:15px"],
+#finance-section [style*="padding: 12px"],
+#finance-section [style*="padding:12px"],
+#finance-section [style*="padding: 10px"],
+#finance-section [style*="padding:10px"],
+#leaderboard-section [style*="padding: 20px"],
+#leaderboard-section [style*="padding:20px"],
+#leaderboard-section [style*="padding: 15px"],
+#leaderboard-section [style*="padding:15px"],
+#marketing-section [style*="padding: 25px"],
+#marketing-section [style*="padding:25px"],
+#marketing-section [style*="padding: 20px"],
+#marketing-section [style*="padding:20px"],
+#marketing-section [style*="padding: 15px"],
+#marketing-section [style*="padding:15px"],
+#lucky-management-section [style*="padding: 25px"],
+#lucky-management-section [style*="padding:25px"],
+#lucky-management-section [style*="padding: 20px"],
+#lucky-management-section [style*="padding:20px"],
+#lucky-management-section [style*="padding: 15px"],
+#lucky-management-section [style*="padding:15px"],
+#lucky-management-section [style*="padding: 12px"],
+#lucky-management-section [style*="padding:12px"],
+#lucky-management-section [style*="padding: 10px"],
+#lucky-management-section [style*="padding:10px"],
+#website-control-section [style*="padding: 25px"],
+#website-control-section [style*="padding:25px"],
+#website-control-section [style*="padding: 20px"],
+#website-control-section [style*="padding:20px"],
+#website-control-section [style*="padding: 15px"],
+#website-control-section [style*="padding:15px"],
+#live-chat-section [style*="padding: 20px"],
+#live-chat-section [style*="padding:20px"],
+#live-chat-section [style*="padding: 15px"],
+#live-chat-section [style*="padding:15px"],
+#live-chat-section [style*="padding: 12px"],
+#live-chat-section [style*="padding:12px"] {
+    padding: 6px !important;
+}
+
+/* Horizontal padding pairs, kept separate from the single-value rules above
+   so the two sides can shrink further than the vertical ones. */
+#finance-section [style*="padding: 9px 12px"],
+#finance-section [style*="padding:9px 12px"],
+#finance-section [style*="padding: 8px 12px"],
+#finance-section [style*="padding:8px 12px"],
+#finance-section [style*="padding: 6px 12px"],
+#lucky-management-section [style*="padding: 8px 12px"],
+#lucky-management-section [style*="padding:8px 12px"] {
+    padding: 3px 6px !important;
+}
+
+#finance-section [style*="padding: 7px 10px"],
+#finance-section [style*="padding:7px 10px"],
+#finance-section [style*="padding: 6px 10px"],
+#finance-section [style*="padding:6px 10px"],
+#marketing-section [style*="padding: 8px 12px"],
+#marketing-section [style*="padding:8px 12px"] {
+    padding: 3px 6px !important;
+}
+
+/* Type scale */
+#finance-section [style*="font-size: 2rem"],
+#finance-section [style*="font-size:2rem"],
+#lucky-management-section [style*="font-size: 2rem"],
+#lucky-management-section [style*="font-size:2rem"],
+#marketing-section [style*="font-size: 2rem"] {
+    font-size: 1rem !important;
+}
+
+#finance-section [style*="font-size: 1.5rem"],
+#finance-section [style*="font-size:1.5rem"],
+#lucky-management-section [style*="font-size: 1.5rem"],
+#lucky-management-section [style*="font-size:1.5rem"],
+#marketing-section [style*="font-size: 1.5rem"],
+#marketing-section [style*="font-size:1.5rem"],
+#leaderboard-section [style*="font-size: 1.5rem"] {
+    font-size: 0.85rem !important;
+}
+
+#finance-section [style*="font-size: 1.3rem"],
+#finance-section [style*="font-size:1.3rem"],
+#live-chat-section [style*="font-size: 1.3rem"],
+#lucky-management-section [style*="font-size: 1.3rem"] {
+    font-size: 0.78rem !important;
+}
+
+#finance-section [style*="font-size: 1.2rem"],
+#finance-section [style*="font-size:1.2rem"],
+#leaderboard-section [style*="font-size: 1.2rem"],
+#marketing-section [style*="font-size: 1.2rem"],
+#lucky-management-section [style*="font-size: 1.2rem"],
+#lucky-management-section [style*="font-size:1.2rem"] {
+    font-size: 0.72rem !important;
+}
+
+#finance-section [style*="font-size: 1.1rem"],
+#finance-section [style*="font-size:1.1rem"],
+#credentials-section [style*="font-size: 1rem"],
+#leaderboard-section [style*="font-size: 1.1rem"],
+#marketing-section [style*="font-size: 1.1rem"],
+#lucky-management-section [style*="font-size: 1.1rem"],
+#lucky-management-section [style*="font-size:1.1rem"] {
+    font-size: 0.68rem !important;
+}
+
+#credentials-section [style*="font-size: 0.9rem"],
+#credentials-section [style*="font-size:0.9rem"],
+#finance-section [style*="font-size: 1rem"],
+#finance-section [style*="font-size:1rem"],
+#finance-section [style*="font-size: 0.95rem"],
+#finance-section [style*="font-size: 0.9rem"],
+#leaderboard-section [style*="font-size: 0.9rem"],
+#marketing-section [style*="font-size: 0.9rem"],
+#lucky-management-section [style*="font-size: 0.9rem"],
+#lucky-management-section [style*="font-size:0.9rem"],
+#lucky-management-section [style*="font-size: 0.8rem"],
+#website-control-section [style*="font-size: 0.9rem"],
+#live-chat-section [style*="font-size: 0.9rem"] {
+    font-size: 0.68rem !important;
+}
+
+#finance-section [style*="font-size: 0.85rem"],
+#finance-section [style*="font-size:0.85rem"],
+#finance-section [style*="font-size: 0.8rem"],
+#finance-section [style*="font-size:0.8rem"],
+#marketing-section [style*="font-size: 0.85rem"],
+#marketing-section [style*="font-size:0.85rem"],
+#lucky-management-section [style*="font-size: 0.75rem"] {
+    font-size: 0.66rem !important;
+}
+
+#finance-section [style*="font-size: 0.78rem"],
+#finance-section [style*="font-size:0.78rem"],
+#finance-section [style*="font-size: 0.75rem"],
+#finance-section [style*="font-size:0.75rem"],
+#lucky-management-section [style*="font-size: 0.7rem"],
+#lucky-management-section [style*="font-size:0.7rem"] {
+    font-size: 0.62rem !important;
+}
+
+/* Vertical rhythm */
+#credentials-section [style*="margin-bottom: 30px"],
+#credentials-section [style*="margin-bottom:30px"],
+#finance-section [style*="margin-bottom: 30px"],
+#finance-section [style*="margin-bottom:30px"],
+#marketing-section [style*="margin-bottom: 30px"],
+#lucky-management-section [style*="margin-bottom: 30px"],
+#lucky-management-section [style*="margin-bottom:30px"],
+#website-control-section [style*="margin-bottom: 30px"] {
+    margin-bottom: 10px !important;
+}
+
+#credentials-section [style*="margin-bottom: 20px"],
+#credentials-section [style*="margin-bottom:20px"],
+#finance-section [style*="margin-bottom: 25px"],
+#finance-section [style*="margin-bottom:25px"],
+#leaderboard-section [style*="margin-bottom: 20px"],
+#leaderboard-section [style*="margin-bottom:20px"],
+#marketing-section [style*="margin-bottom: 20px"],
+#marketing-section [style*="margin-bottom:20px"],
+#lucky-management-section [style*="margin-bottom: 25px"],
+#lucky-management-section [style*="margin-bottom:25px"],
+#lucky-management-section [style*="margin-bottom: 20px"],
+#lucky-management-section [style*="margin-bottom:20px"],
+#website-control-section [style*="margin-bottom: 25px"],
+#website-control-section [style*="margin-bottom:25px"],
+#website-control-section [style*="margin-bottom: 20px"],
+#website-control-section [style*="margin-bottom:20px"],
+#live-chat-section [style*="margin-bottom: 20px"],
+#live-chat-section [style*="margin-bottom:20px"] {
+    margin-bottom: 8px !important;
+}
+
+#credentials-section [style*="margin-bottom: 15px"],
+#credentials-section [style*="margin-bottom:15px"],
+#finance-section [style*="margin-bottom: 20px"],
+#finance-section [style*="margin-bottom:20px"],
+#finance-section [style*="margin-bottom: 15px"],
+#finance-section [style*="margin-bottom:15px"],
+#leaderboard-section [style*="margin-bottom: 15px"],
+#leaderboard-section [style*="margin-bottom:15px"],
+#marketing-section [style*="margin-bottom: 15px"],
+#marketing-section [style*="margin-bottom:15px"],
+#lucky-management-section [style*="margin-bottom: 15px"],
+#lucky-management-section [style*="margin-bottom:15px"],
+#lucky-management-section [style*="margin-bottom: 10px"],
+#lucky-management-section [style*="margin-bottom:10px"],
+#website-control-section [style*="margin-bottom: 15px"],
+#website-control-section [style*="margin-bottom:15px"],
+#website-control-section [style*="margin-bottom: 10px"],
+#live-chat-section [style*="margin-bottom: 15px"],
+#live-chat-section [style*="margin-bottom:15px"] {
+    margin-bottom: 6px !important;
+}
+
+#finance-section [style*="margin-top: 25px"],
+#finance-section [style*="margin-top:25px"],
+#marketing-section [style*="margin-top: 25px"],
+#marketing-section [style*="margin-top:25px"],
+#marketing-section [style*="margin-top: 20px"],
+#marketing-section [style*="margin-top:20px"],
+#lucky-management-section [style*="margin-top: 25px"],
+#lucky-management-section [style*="margin-top:25px"],
+#lucky-management-section [style*="margin-top: 20px"],
+#lucky-management-section [style*="margin-top:20px"],
+#website-control-section [style*="margin-top: 25px"],
+#website-control-section [style*="margin-top:25px"],
+#website-control-section [style*="margin-top: 20px"],
+#website-control-section [style*="margin-top:20px"],
+#live-chat-section [style*="margin-top: 20px"],
+#live-chat-section [style*="margin-top:20px"] {
+    margin-top: 9px !important;
+}
+
+#marketing-section [style*="margin-top: 15px"],
+#marketing-section [style*="margin-top:15px"],
+#lucky-management-section [style*="margin-top: 15px"],
+#lucky-management-section [style*="margin-top:15px"],
+#website-control-section [style*="margin-top: 15px"],
+#website-control-section [style*="margin-top:15px"],
+#lucky-management-section [style*="margin-top: 10px"],
+#lucky-management-section [style*="margin-top:10px"],
+#website-control-section [style*="margin-top: 10px"],
+#website-control-section [style*="margin-top:10px"],
+#marketing-section [style*="margin-top: 10px"],
+#marketing-section [style*="margin-top:10px"],
+#marketing-section [style*="margin-top: 5px"],
+#marketing-section [style*="margin-top:5px"] {
+    margin-top: 5px !important;
+}
+
+#lucky-management-section [style*="margin: 5px 0"],
+#lucky-management-section [style*="margin:5px 0"] {
+    margin: 2px 0 !important;
+}
+
+/* Gaps */
+#finance-section [style*="gap: 20px"],
+#finance-section [style*="gap:20px"],
+#leaderboard-section [style*="gap: 20px"],
+#leaderboard-section [style*="gap:20px"],
+#marketing-section [style*="gap: 20px"],
+#lucky-management-section [style*="gap: 20px"],
+#lucky-management-section [style*="gap:20px"],
+#website-control-section [style*="gap: 20px"],
+#live-chat-section [style*="gap: 20px"],
+#live-chat-section [style*="gap:20px"] {
+    gap: 7px !important;
+}
+
+#finance-section [style*="gap: 15px"],
+#finance-section [style*="gap:15px"],
+#leaderboard-section [style*="gap: 15px"],
+#leaderboard-section [style*="gap:15px"],
+#marketing-section [style*="gap: 15px"],
+#marketing-section [style*="gap:15px"],
+#lucky-management-section [style*="gap: 15px"],
+#lucky-management-section [style*="gap:15px"],
+#website-control-section [style*="gap: 15px"],
+#website-control-section [style*="gap:15px"],
+#live-chat-section [style*="gap: 15px"],
+#live-chat-section [style*="gap:15px"] {
+    gap: 5px !important;
+}
+
+#finance-section [style*="gap:10px"],
+#finance-section [style*="gap: 10px"],
+#leaderboard-section [style*="gap:10px"],
+#leaderboard-section [style*="gap: 10px"],
+#marketing-section [style*="gap:10px"],
+#marketing-section [style*="gap: 10px"],
+#lucky-management-section [style*="gap:10px"],
+#lucky-management-section [style*="gap: 10px"],
+#website-control-section [style*="gap:10px"],
+#website-control-section [style*="gap: 10px"],
+#live-chat-section [style*="gap:10px"],
+#live-chat-section [style*="gap: 10px"] {
+    gap: 4px !important;
+}
+
+/* Borders and corners */
+#credentials-section [style*="border-radius: 12px"],
+#credentials-section [style*="border-radius:12px"],
+#credentials-section [style*="border-radius: 10px"],
+#credentials-section [style*="border-radius:10px"],
+#finance-section [style*="border-radius: 12px"],
+#finance-section [style*="border-radius:12px"],
+#finance-section [style*="border-radius: 10px"],
+#finance-section [style*="border-radius:10px"],
+#leaderboard-section [style*="border-radius: 12px"],
+#leaderboard-section [style*="border-radius:12px"],
+#marketing-section [style*="border-radius: 12px"],
+#marketing-section [style*="border-radius:12px"],
+#marketing-section [style*="border-radius: 10px"],
+#lucky-management-section [style*="border-radius: 12px"],
+#lucky-management-section [style*="border-radius:12px"],
+#lucky-management-section [style*="border-radius: 10px"],
+#lucky-management-section [style*="border-radius:10px"],
+#website-control-section [style*="border-radius: 12px"],
+#website-control-section [style*="border-radius:12px"],
+#website-control-section [style*="border-radius: 10px"],
+#website-control-section [style*="border-radius:10px"],
+#live-chat-section [style*="border-radius: 12px"],
+#live-chat-section [style*="border-radius:12px"] {
+    border-radius: 5px !important;
+}
+
+#credentials-section [style*="border-radius: 8px"],
+#credentials-section [style*="border-radius:8px"],
+#finance-section [style*="border-radius: 8px"],
+#finance-section [style*="border-radius:8px"],
+#leaderboard-section [style*="border-radius: 8px"],
+#leaderboard-section [style*="border-radius:8px"],
+#marketing-section [style*="border-radius: 8px"],
+#marketing-section [style*="border-radius:8px"],
+#lucky-management-section [style*="border-radius: 8px"],
+#lucky-management-section [style*="border-radius:8px"],
+#website-control-section [style*="border-radius: 8px"],
+#website-control-section [style*="border-radius:8px"],
+#live-chat-section [style*="border-radius: 8px"],
+#live-chat-section [style*="border-radius:8px"] {
+    border-radius: 4px !important;
+}
+
+#credentials-section [style*="border-radius: 6px"],
+#credentials-section [style*="border-radius:6px"],
+#finance-section [style*="border-radius: 6px"],
+#finance-section [style*="border-radius:6px"],
+#finance-section [style*="border-radius:7px"],
+#finance-section [style*="border-radius:7px"],
+#leaderboard-section [style*="border-radius: 6px"],
+#leaderboard-section [style*="border-radius:6px"],
+#marketing-section [style*="border-radius: 6px"],
+#marketing-section [style*="border-radius:6px"],
+#lucky-management-section [style*="border-radius: 6px"],
+#lucky-management-section [style*="border-radius:6px"],
+#website-control-section [style*="border-radius: 6px"],
+#website-control-section [style*="border-radius:6px"],
+#live-chat-section [style*="border-radius: 6px"],
+#live-chat-section [style*="border-radius:6px"] {
+    border-radius: 3px !important;
+}
+
+#credentials-section [style*="border: 2px"],
+#finance-section [style*="border: 2px"],
+#leaderboard-section [style*="border: 2px"],
+#marketing-section [style*="border: 2px"],
+#lucky-management-section [style*="border: 2px"],
+#website-control-section [style*="border: 2px"],
+#live-chat-section [style*="border: 2px"] {
+    border-width: 1px !important;
+}
+
+/* Card grids. A smaller minimum fits more cards per row, which is where most of
+   the height saving in website control and lucky management comes from.
+   210px rather than something tighter: at 150px the toggle labels in the
+   setting cards no longer fit on one line, and they wrapped out of their own
+   box and overlapped the row below. */
+#lucky-management-section [style*="minmax(250px"],
+#lucky-management-section [style*="minmax(280px"],
+#website-control-section [style*="minmax(250px"],
+#website-control-section [style*="minmax(280px"] {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)) !important;
+}
+
+#lucky-management-section [style*="minmax(200px"],
+#lucky-management-section [style*="min-width: 250px"],
+#lucky-management-section [style*="min-width: 280px"],
+#website-control-section [style*="min-width: 250px"],
+#website-control-section [style*="min-width: 280px"] {
+    min-width: 190px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Credentials & OTP
+   -------------------------------------------------------------------------- */
+#credentials-section .credentials-tabs {
+    gap: 4px;
+    margin-bottom: 8px;
+    border-bottom-width: 1px;
+}
+
+#credentials-section .cred-tab {
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    border-bottom-width: 2px;
+}
+
+#credentials-section .credentials-header {
+    margin-bottom: 8px;
+    padding: 7px 9px;
+    border-left-width: 3px;
+    border-radius: 5px;
+}
+
+#credentials-section .credentials-header h3 {
+    font-size: 0.82rem;
+    margin-bottom: 2px;
+}
+
+#credentials-section .credentials-header p {
+    font-size: 0.68rem;
+}
+
+#credentials-section .credentials-list {
+    gap: 5px;
+}
+
+/* --------------------------------------------------------------------------
+   Finance
+   -------------------------------------------------------------------------- */
+#finance-section .credentials-tabs {
+    gap: 4px;
+    margin-bottom: 8px;
+    border-bottom-width: 1px;
+}
+
+#finance-section .cred-tab {
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    border-bottom-width: 2px;
+}
+
+#finance-section .room-controls {
+    gap: 5px;
+}
+
+/* --------------------------------------------------------------------------
+   Leaderboard
+   -------------------------------------------------------------------------- */
+#leaderboard-section .leaderboard-item {
+    gap: 8px;
+    padding: 7px 10px;
+    border-width: 1px;
+    border-radius: 5px;
+}
+
+#leaderboard-section .leaderboard-item:hover {
+    transform: translateX(4px);
+}
+
+#leaderboard-section .rank {
+    font-size: 0.85rem;
+    min-width: 32px;
+}
+
+#leaderboard-section .player-info h4 {
+    font-size: 0.76rem;
+    margin-bottom: 2px;
+}
+
+#leaderboard-section .player-info p {
+    font-size: 0.66rem;
+}
+
+#leaderboard-section .winnings {
+    font-size: 0.78rem;
+}
+
+#leaderboard-section .filter-select {
+    padding: 3px 7px;
+    font-size: 0.7rem;
+    border-width: 1px;
+    border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Marketing
+   Thirty prize inputs and thirty rank badges, so the rows they sit in are the
+   thing worth tightening.
+   -------------------------------------------------------------------------- */
+#marketing-section .credentials-tabs {
+    gap: 4px;
+    margin-bottom: 8px;
+    border-bottom-width: 1px;
+}
+
+#marketing-section .lb-tab {
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    border-bottom-width: 2px;
+}
+
+#marketing-section .lb-tab {
+    min-width: 90px;
+}
+
+#marketing-section .rank-badge {
+    font-size: 0.66rem;
+    padding: 2px 5px;
+}
+
+#marketing-section .prize-input {
+    width: 62px !important;
+    font-size: 0.66rem;
+    padding: 2px 5px;
+}
+
+#marketing-section .campaign-card {
+    padding: 9px;
+    border-radius: 6px;
+}
+
+#marketing-section .campaign-card h3 {
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+}
+
+#marketing-section .campaign-card p {
+    font-size: 0.68rem;
+    margin-bottom: 6px;
+}
+
+#marketing-section .campaign-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(255, 215, 0, 0.15);
+}
+
+#marketing-section .campaign-stats {
+    gap: 3px;
+    margin-bottom: 6px;
+    padding: 5px;
+}
+
+#marketing-section .campaign-stats span {
+    font-size: 0.68rem;
+}
+
+#marketing-section .campaigns-grid {
+    gap: 8px;
+}
+
+#marketing-section .form-grid {
+    gap: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Lucky Management
+   -------------------------------------------------------------------------- */
+#lucky-management-section .credentials-tabs {
+    gap: 4px;
+    margin-bottom: 8px;
+    border-bottom-width: 1px;
+}
+
+#lucky-management-section .cred-tab {
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    border-bottom-width: 2px;
+}
+
+#lucky-management-section .lucky-tab-content {
+    gap: 6px;
+}
+
+#lucky-management-section .form-grid {
+    gap: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Website Control
+   Forty-seven setting cards in a responsive grid: most of the saving here
+   comes from fitting more of them per row, not from shrinking type further.
+   -------------------------------------------------------------------------- */
+#website-control-section .settings-grid {
+    gap: 6px;
+}
+
+#website-control-section .setting-card {
+    padding: 7px;
+    border-width: 1px;
+    border-radius: 5px;
+}
+
+#website-control-section .setting-card h3 {
+    font-size: 0.72rem;
+    margin-bottom: 6px;
+}
+
+#website-control-section .room-controls {
+    gap: 4px;
+}
+
+/* The toggle rows and their names are sized in the toggle block near the end
+   of this file, where all five sections that use them are handled together. */
+
+/* --------------------------------------------------------------------------
+   Live Chat
+   The pane heights are left alone on purpose. The 600px container and the
+   message list are a working area with their own scrolling, not a list of
+   records, and shrinking them would reduce how much conversation is visible at
+   once rather than tightening the layout around it. What is compacted here is
+   the chrome: headers, avatars, the input row and the permission grid.
+   -------------------------------------------------------------------------- */
+#live-chat-section .chat-container {
+    margin-top: 9px;
+    gap: 8px;
+}
+
+#live-chat-section .chat-list-header,
+#live-chat-section .chat-window-header {
+    padding: 7px 9px;
+}
+
+#live-chat-section .chat-list-header h3,
+#live-chat-section .chat-window-header h3 {
+    font-size: 0.78rem;
+}
+
+#live-chat-section .chat-list-header .badge {
+    padding: 1.5px 6px;
+    font-size: 0.6rem;
+}
+
+#live-chat-section .chat-list-items {
+    padding: 4px;
+}
+
+#live-chat-section .chat-user-info {
+    gap: 7px;
+}
+
+#live-chat-section .chat-avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 0.78rem;
+}
+
+#live-chat-section .chat-user-info h4 {
+    font-size: 0.78rem;
+}
+
+#live-chat-section .chat-status {
+    font-size: 0.66rem;
+}
+
+#live-chat-section .chat-actions {
+    gap: 4px;
+}
+
+#live-chat-section .chat-messages {
+    padding: 9px;
+}
+
+#live-chat-section .chat-input-container {
+    padding: 7px 9px;
+    gap: 6px;
+}
+
+#live-chat-section .chat-input-container textarea {
+    padding: 5px 7px;
+    font-size: 0.75rem;
+    border-width: 1px;
+    border-radius: 5px;
+}
+
+#live-chat-section .chat-input-container button {
+    padding: 5px 12px;
+    font-size: 0.7rem;
+}
+
+#live-chat-section .permissions-grid {
+    gap: 4px;
+}
+
+/* The Add User and Edit User dialogs. They are opened from the User Control tab
+   but live at the top level of <body>, so they are addressed through .modal.
+   Only the padding and headings are trimmed; width and max-height are left to
+   the base rules. */
+.modal .modal-content {
+    padding: 10px;
+    border-width: 1px;
+    border-radius: 6px;
+}
+
+.modal .modal-header {
+    margin-bottom: 8px;
+}
+
+.modal .modal-header h3 {
+    font-size: 0.9rem;
+}
+
+.modal .modal-body {
+    gap: 6px;
+}
+
+.modal .modal-footer {
+    gap: 5px;
+    margin-top: 8px;
+    padding-top: 8px;
+}
+
+.modal .modal-close {
+    font-size: 0.95rem;
+    padding: 2px 6px;
+}
+
+.modal .form-field {
+    gap: 3px;
+}
+
+.modal .form-field label {
+    font-size: 0.62rem;
+}
+
+.modal .form-field input,
+.modal .form-field select,
+.modal .form-field textarea {
+    padding: 3px 6px;
+    font-size: 0.72rem;
+    border-width: 1px;
+    border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Toggle switches
+   Rebuilt properly for Lucky Management and Website Control, which between
+   them hold 55 of these.
+
+   The two sets of base rules in this file disagree about what a toggle is.
+   The first makes the slider a 50x26 track with a 20x20 knob. The later one
+   makes it position:absolute with top/left/right/bottom:0, so it stretches
+   across the whole label - the setting name included - and pins a 22px knob
+   4px off the bottom left, which is why the knob sat on top of the name. That
+   rule also hardcodes a red background, so the track could not show its state,
+   and it leaves the knob at 22px on a track 18px tall, so the knob does not fit
+   inside it either.
+
+   This replaces both with a single implementation at one fixed size, so every
+   switch on both tabs is identical and the name sits beside the track instead
+   of underneath it. Written for ::before and for :before, because the base
+   rules use each.
+   -------------------------------------------------------------------------- */
+#lucky-management-section .toggle-switch,
+#website-control-section .toggle-switch,
+#finance-section .toggle-switch,
+#marketing-section .toggle-switch,
+#live-chat-section .toggle-switch {
+    /* flex, not inline-flex, and full width. As an inline-level box the row
+       shrink-wrapped to its intrinsic size, and because the name below allows
+       breaking anywhere, that intrinsic size collapsed to about 60px - the
+       track plus a 20px sliver of text, wrapped one or two characters per
+       line. Filling the card removes the intrinsic sizing from the question
+       altogether. */
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    margin: 0;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+/* The real checkbox is kept in the layout but invisible, rather than
+   display:none, so it can still take focus and respond to the keyboard.
+   display has to be restated here: the base rule sets display:none, which
+   cannot be undone by sizing alone and silently left the switch unusable by
+   keyboard. */
+#lucky-management-section .toggle-switch input,
+#website-control-section .toggle-switch input,
+#finance-section .toggle-switch input,
+#marketing-section .toggle-switch input,
+#live-chat-section .toggle-switch input {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    border: 0;
+}
+
+/* The track. position:relative is the important part: the base rule stretched
+   this across the entire label, which is what put the knob over the text. */
+#lucky-management-section .toggle-slider,
+#website-control-section .toggle-slider,
+#finance-section .toggle-slider,
+#marketing-section .toggle-slider,
+#live-chat-section .toggle-slider {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    flex: 0 0 auto;
+    width: 34px;
+    height: 18px;
+    background: #2d3561;
+    border-radius: 9px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    transition: background 0.18s ease;
+    pointer-events: none;
+}
+
+/* The knob: 14px inside an 18px track, inset 2px, so it always sits fully
+   within the track. Travel is 16px, which leaves the same 2px gap on the
+   right that it has on the left. */
+#lucky-management-section .toggle-slider::before,
+#lucky-management-section .toggle-slider:before,
+#website-control-section .toggle-slider::before,
+#website-control-section .toggle-slider:before,
+#finance-section .toggle-slider::before,
+#finance-section .toggle-slider:before,
+#marketing-section .toggle-slider::before,
+#marketing-section .toggle-slider:before,
+#live-chat-section .toggle-slider::before,
+#live-chat-section .toggle-slider:before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    transition: transform 0.18s ease;
+}
+
+#lucky-management-section .toggle-switch input:checked + .toggle-slider,
+#website-control-section .toggle-switch input:checked + .toggle-slider,
+#finance-section .toggle-switch input:checked + .toggle-slider,
+#marketing-section .toggle-switch input:checked + .toggle-slider,
+#live-chat-section .toggle-switch input:checked + .toggle-slider {
+    background: #FFD700;
+}
+
+#lucky-management-section .toggle-switch input:checked + .toggle-slider::before,
+#lucky-management-section .toggle-switch input:checked + .toggle-slider:before,
+#website-control-section .toggle-switch input:checked + .toggle-slider::before,
+#website-control-section .toggle-switch input:checked + .toggle-slider:before,
+#finance-section .toggle-switch input:checked + .toggle-slider::before,
+#finance-section .toggle-switch input:checked + .toggle-slider:before,
+#marketing-section .toggle-switch input:checked + .toggle-slider::before,
+#marketing-section .toggle-switch input:checked + .toggle-slider:before,
+#live-chat-section .toggle-switch input:checked + .toggle-slider::before,
+#live-chat-section .toggle-switch input:checked + .toggle-slider:before {
+    transform: translateX(16px);
+}
+
+/* A visible focus ring, since the real checkbox is now invisible. */
+#lucky-management-section .toggle-switch input:focus-visible + .toggle-slider,
+#website-control-section .toggle-switch input:focus-visible + .toggle-slider,
+#finance-section .toggle-switch input:focus-visible + .toggle-slider,
+#marketing-section .toggle-switch input:focus-visible + .toggle-slider,
+#live-chat-section .toggle-switch input:focus-visible + .toggle-slider {
+    outline: 2px solid #FFD700;
+    outline-offset: 2px;
+}
+
+/* The setting name. It takes whatever width is left in the row and wraps on
+   whole words, so the long ones - "Enabled (Users can participate)", "Create
+   Account Button" - break onto a second line inside the card instead of
+   spilling out of it. break-word rather than anywhere: `anywhere` also collapses
+   the text's intrinsic minimum width, which is what squeezed the name into a
+   20px sliver. */
+#lucky-management-section .toggle-label,
+#website-control-section .toggle-label,
+#finance-section .toggle-label,
+#marketing-section .toggle-label,
+#live-chat-section .toggle-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.7rem;
+    line-height: 1.25;
+    color: #ccc;
+    font-weight: 500;
+    overflow-wrap: break-word;
+    word-break: normal;
+    padding: 0;
+    margin: 0;
+}
+
+
+/* ============================================================================
+   COMPACT: view-user dialog, fund-post view popup, fund-post action list and
+   the server-confirmation toasts.
+   Id/class-scoped so nothing else on the dashboard shifts, and !important is
+   only used where inline styles already won.
+   ========================================================================= */
+
+/* --- View User dialog (User Control -> user list -> "View") --------------- */
+#viewUserModal .modal-content {
+    padding: 12px !important;
+    max-width: 460px;
+    border-width: 1px;
+    border-radius: 8px;
+}
+
+#viewUserModal .modal-header {
+    margin-bottom: 8px;
+}
+
+#viewUserModal .modal-header h3 {
+    font-size: 0.85rem;
+}
+
+#viewUserModal .modal-close {
+    font-size: 0.85rem;
+    padding: 2px 6px;
+}
+
+#viewUserModal .modal-body {
+    gap: 7px;
+}
+
+#viewUserModal .user-detail-grid {
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+#viewUserModal .detail-item {
+    padding: 5px 7px;
+    gap: 2px;
+    border-radius: 4px;
+}
+
+#viewUserModal .detail-label {
+    font-size: 0.6rem;
+}
+
+#viewUserModal .detail-value {
+    font-size: 0.75rem;
+}
+
+#viewUserModal .permissions-section h4 {
+    margin: 6px 0 5px !important;
+    font-size: 0.7rem;
+}
+
+#viewUserModal .permissions-display {
+    gap: 4px;
+}
+
+#viewUserModal .permission-badge {
+    padding: 2px 7px;
+    font-size: 0.62rem;
+    border-radius: 9px;
+}
+
+#viewUserModal .user-actions {
+    margin-top: 8px !important;
+    gap: 5px !important;
+}
+
+#viewUserModal .user-actions .btn-small {
+    padding: 4px 8px;
+    font-size: 0.68rem;
+}
+
+/* --- Fund post "View" popup --------------------------------------------- */
+/* The popup is built entirely from inline styles, so the overrides have to be
+   !important to beat them. */
+#fundPostViewPopup {
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+#fundPostViewPopup .fund-post-view-card {
+    padding: 12px !important;
+    max-width: 520px !important;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    border-radius: 8px !important;
+}
+
+#fundPostViewPopup .fund-post-view-head {
+    margin-bottom: 8px !important;
+}
+
+#fundPostViewPopup .fund-post-view-title {
+    margin: 0;
+    color: #FFD700;
+    font-size: 0.85rem !important;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+}
+
+#fundPostViewPopup .fund-post-view-close {
+    width: 22px !important;
+    height: 22px !important;
+    flex: 0 0 auto;
+    font-size: 0.8rem !important;
+    border-radius: 5px !important;
+}
+
+#fundPostViewPopup .fund-post-view-meta {
+    gap: 6px !important;
+    margin-bottom: 8px !important;
+    line-height: 1.3;
+}
+
+#fundPostViewPopup .fund-post-view-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin-bottom: 8px !important;
+}
+
+#fundPostViewPopup .fund-post-view-stats .inline-gap {
+    margin-left: 0 !important;
+}
+
+#fundPostViewPopup .fund-post-view-block {
+    margin-bottom: 7px !important;
+}
+
+#fundPostViewPopup .fund-post-view-rates {
+    margin-top: 4px !important;
+    font-size: 0.7rem !important;
+    line-height: 1.4;
+}
+
+#fundPostViewPopup .fund-post-view-desc {
+    margin: 3px 0 0 !important;
+    line-height: 1.35 !important;
+    overflow-wrap: break-word;
+}
+
+#fundPostViewPopup .fund-post-view-image {
+    max-width: 100%;
+    max-height: 170px;
+    margin-top: 6px !important;
+    border-radius: 6px !important;
+    object-fit: contain;
+}
+
+#fundPostViewPopup .fund-post-view-empty {
+    margin-top: 6px !important;
+    padding: 10px !important;
+    font-size: 0.7rem;
+    border-radius: 6px !important;
+}
+
+#fundPostViewPopup .fund-post-view-actions {
+    margin-top: 10px !important;
+    padding-top: 8px !important;
+    gap: 6px !important;
+}
+
+#fundPostViewPopup .fund-post-view-actions button {
+    padding: 5px 8px !important;
+    font-size: 0.7rem;
+    border-radius: 5px !important;
+}
+
+/* --- Fund post row action list ------------------------------------------- */
+.fund-post-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.fund-post-actions .btn-small {
+    /* Padding and font are already compacted section-wide by the
+       `#fund-management-section .btn-small` !important rule; only the
+       per-button inline right margin needs undoing so the gap controls it. */
+    margin-right: 0 !important;
+    min-width: 0;
+}
+
+
+/* ============================================================================
+   Signed-in identity: who is logged in and what their privilege is.
+   Kept separate from the game-user .role-badge classes above, which describe
+   players rather than staff.
+   ========================================================================= */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 4px 9px 4px 4px;
+    border: 1px solid #2d3561;
+    border-radius: 20px;
+    background: rgba(10, 14, 39, 0.55);
+}
+
+.user-info.is-guest {
+    border-color: #4a3a5e;
+    background: rgba(40, 20, 40, 0.4);
+}
+
+.user-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    text-align: left;
+}
+
+.user-info .user-name {
+    color: #e8ecf5;
+    font-size: 0.76rem;
+    font-weight: 600;
+    line-height: 1.15;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-role-badge {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 9px;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+
+.admin-role-superroot { background: rgba(255, 215, 0, 0.16); color: #FFD700; border-color: rgba(255, 215, 0, 0.45); }
+.admin-role-admin { background: rgba(33, 150, 243, 0.16); color: #64b5ff; border-color: rgba(33, 150, 243, 0.45); }
+.admin-role-marketer { background: rgba(255, 20, 147, 0.16); color: #ff6ab8; border-color: rgba(255, 20, 147, 0.45); }
+.admin-role-finisher { background: rgba(0, 255, 136, 0.14); color: #00ff88; border-color: rgba(0, 255, 136, 0.4); }
+.admin-role-it { background: rgba(160, 174, 192, 0.16); color: #a0aec0; border-color: rgba(160, 174, 192, 0.4); }
+.admin-role-auditor { background: rgba(255, 176, 32, 0.16); color: #ffb020; border-color: rgba(255, 176, 32, 0.45); }
+.admin-role-support { background: rgba(0, 188, 212, 0.16); color: #4dd0e1; border-color: rgba(0, 188, 212, 0.45); }
+.admin-role-viewer,
+.admin-role-guest { background: rgba(120, 130, 160, 0.14); color: #8b93ad; border-color: rgba(120, 130, 160, 0.35); }
+
+/* The avatar takes the role colour, so the privilege reads at a glance. */
+.user-avatar.admin-avatar-superroot { background: linear-gradient(135deg, #FFD700, #FFA500); color: #14100a; }
+.user-avatar.admin-avatar-admin { background: linear-gradient(135deg, #2196F3, #1565C0); color: #fff; }
+.user-avatar.admin-avatar-marketer { background: linear-gradient(135deg, #FF1493, #C2185B); color: #fff; }
+.user-avatar.admin-avatar-finisher { background: linear-gradient(135deg, #00ff88, #00b85c); color: #06210f; }
+.user-avatar.admin-avatar-it { background: linear-gradient(135deg, #a0aec0, #718096); color: #10141c; }
+.user-avatar.admin-avatar-auditor { background: linear-gradient(135deg, #ffb020, #d98c00); color: #201503; }
+.user-avatar.admin-avatar-support { background: linear-gradient(135deg, #4dd0e1, #0097a7); color: #04222a; }
+.user-avatar.admin-avatar-viewer,
+.user-avatar.admin-avatar-guest { background: linear-gradient(135deg, #4a5570, #2d3561); color: #c8d0e4; }
+
+/* Sidebar copy of the same identity, so it stays visible while browsing. */
+.sidebar-identity {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 0 6px 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(45, 53, 97, 0.8);
+    min-width: 0;
+}
+
+.sidebar-identity-name {
+    color: #cdd5e6;
+    font-size: 0.7rem;
+    font-weight: 600;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-identity .admin-role-badge {
+    flex: 0 0 auto;
+    font-size: 0.54rem;
+    padding: 1px 6px;
+}
+
+@media (max-width: 768px) {
+    .user-info .user-name {
+        max-width: 96px;
+    }
+
+    .sidebar-identity {
+        display: none;
+    }
+}
+
+/* ============================================================================
+   Narrow-viewport overflow guards
+   A flex or grid child defaults to min-width:auto, so it refuses to shrink
+   below its content. A long balance figure or a wide table then pushes past
+   the right edge of the page and gets clipped, instead of wrapping or scrolling
+   inside its own container.
+   ========================================================================= */
+.content,
+.section,
+.stats-grid,
+.stat-info,
+.charts-grid,
+.table-container {
+    min-width: 0;
+}
+
+.stat-value,
+.stat-change {
+    /* Big numbers must break rather than widen the card. */
+    overflow-wrap: break-word;
+    word-break: break-word;
+    min-width: 0;
+}
+
+.table-container {
+    /* Already scrolls internally; cap it so the page itself never does. */
+    max-width: 100%;
+}
+
+.data-table {
+    /* Wider than the box on small screens, hence the scroll on the container. */
+    min-width: 100%;
+}
+
+/* Section headers are a flex row of a heading plus a button group. Flex items
+   default to min-width:auto, so the pair refuses to shrink and the row spills
+   past the right edge on a phone. */
+.section-header {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.section-header > * {
+    min-width: 0;
+}
+
+.section-header h2 {
+    overflow-wrap: break-word;
+}
+
+/* The fund tab strip is a single row of buttons, and the badges inside them
+   count toward each button's minimum width. Let the strip wrap so a button
+   moves down a line rather than running off the edge. The buttons keep their
+   natural width on purpose: forcing them to shrink pushes the badge inside out
+   of the button instead, which overflows by the same amount. */
+.fund-management-tabs {
+    min-width: 0;
+    flex-wrap: wrap;
+    row-gap: 4px;
+}
+
+/* ============================================================================
+   Compact phone layout for every dashboard tab
+   ----------------------------------------------------------------------------
+   Two things drove the height of a tab on a phone. Every multi-column grid
+   collapsed to a single column, so a row of stat cards or form fields became a
+   tall one-item stack. And the section markup carries a lot of inline spacing
+   (padding: 25px, margin-bottom: 30px, gap: 30px) that a plain class rule
+   cannot reach, because an inline declaration outranks the cascade.
+
+   So this layer does three things. It puts the grids back to two columns where
+   the cells are short. It turns the tab strips into a single scrollable row
+   instead of a stack or a wrap. And it normalises the inline spacing through
+   attribute selectors plus !important, which is the only way to override an
+   inline padding.
+
+   Every rule is scoped to .section, so the modals, the dialogs and the
+   notification stack keep the layout they already have, and the tuned toggle
+   geometry (34x18px track, 14x14px knob) is left alone.
+   ========================================================================= */
+@media (max-width: 768px) {
+    /* --- page frame ------------------------------------------------------ */
+    .header {
+        padding: 8px 10px;
+    }
+
+    .content {
+        padding: 8px;
+    }
+
+    /* --- inline box padding, normalised ---------------------------------- */
+    .section [style*="padding: 28px"] { padding: 10px !important; }
+    .section [style*="padding: 25px"] { padding: 9px !important; }
+    .section [style*="padding: 20px"] { padding: 8px !important; }
+    .section [style*="padding: 18px"] { padding: 7px !important; }
+    .section [style*="padding: 16px"] { padding: 7px !important; }
+    .section [style*="padding: 15px"] { padding: 7px !important; }
+    .section [style*="padding: 14px"] { padding: 6px !important; }
+    .section [style*="padding: 12px"] { padding: 6px !important; }
+    .section [style*="padding: 10px"] { padding: 5px !important; }
+
+    /* --- inline block margins, normalised -------------------------------- */
+    .section [style*="margin-bottom: 30px"] { margin-bottom: 8px !important; }
+    .section [style*="margin-bottom: 25px"] { margin-bottom: 8px !important; }
+    .section [style*="margin-bottom: 20px"] { margin-bottom: 7px !important; }
+    .section [style*="margin-bottom: 15px"] { margin-bottom: 6px !important; }
+    .section [style*="margin-top: 30px"],
+    .section [style*="margin-top: 25px"] { margin-top: 8px !important; }
+    .section [style*="margin-top: 20px"],
+    .section [style*="margin-top: 15px"] { margin-top: 7px !important; }
+    .section [style*="padding: 16px 16px"] { padding: 7px !important; }
+
+    /* --- inline flex/grid gaps, normalised ------------------------------- */
+    .section [style*="gap: 30px"] { gap: 8px !important; }
+    .section [style*="gap: 20px"] { gap: 8px !important; }
+    .section [style*="gap: 18px"] { gap: 7px !important; }
+    .section [style*="gap: 16px"] { gap: 7px !important; }
+    .section [style*="gap: 15px"] { gap: 6px !important; }
+    .section [style*="gap: 14px"],
+    .section [style*="gap: 12px"],
+    .section [style*="gap: 10px"] { gap: 6px !important; }
+
+    /* --- inline grid templates, forced to two columns -------------------- */
+    .section [style*="grid-template-columns: 1fr 1fr 1fr"],
+    .section [style*="grid-template-columns: 1fr 1fr 1fr auto"],
+    .section [style*="grid-template-columns: repeat(3, 1fr)"],
+    .section [style*="grid-template-columns: repeat(4, 1fr)"],
+    .section [style*="minmax(200px"],
+    .section [style*="minmax(250px"],
+    .section [style*="minmax(280px"],
+    .section [style*="minmax(300px"],
+    .section [style*="minmax(320px"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    /* A nowrap label inside an inline flex row cannot shrink, so the row spills
+       past its box instead of wrapping. On a phone the row is allowed to wrap
+       and the label is allowed to break. */
+    .section [style*="white-space:nowrap"],
+    .section [style*="white-space: nowrap"] {
+        white-space: normal !important;
+        min-width: 0;
+    }
+
+    .section [style*="display:flex"],
+    .section [style*="display: flex"] {
+        flex-wrap: wrap;
+        row-gap: 4px;
+    }
+
+    /* A grid item defaults to min-width:auto, so it refuses to shrink below
+       the input inside it and spills past the column it was just narrowed to.
+       The track is only half the width on a phone, so this has to be released
+       on the items as well as on the container. */
+    .section .form-grid > *,
+    .section [style*="grid-template-columns"] > *,
+    .section [style*="display: grid"] > *,
+    .section [style*="display:flex"] > *,
+    .section .form-input,
+    .section .form-textarea,
+    .section .form-group > * {
+        min-width: 0;
+    }
+
+    /* --- headings inside the sections ------------------------------------ */
+    .section h3 { font-size: 0.95rem; }
+    .section h4 { font-size: 0.88rem; }
+    .section h5 { font-size: 0.84rem; }
+    .section [style*="font-size: 2rem"] { font-size: 1.1rem !important; }
+
+    .section-header h2 {
+        font-size: 1.05rem;
+    }
+
+    .section-header {
+        gap: 5px;
+        margin-bottom: 8px !important;
+    }
+
+    /* --- stat cards: two across instead of a tall stack ------------------ */
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+    }
+
+    .stat-card {
+        padding: 5px;
+        gap: 5px;
+        align-items: flex-start;
+        min-width: 0;
+    }
+
+    .stat-icon {
+        font-size: 1rem;
+        width: 24px;
+        height: 24px;
+        border-radius: 5px;
+        flex: 0 0 auto;
+    }
+
+    .stat-info h3 { font-size: 0.6rem; }
+    .stat-value { font-size: 0.92rem; }
+    .stat-change { font-size: 0.6rem; }
+
+    /* --- form grids: two across, full-width items still span ------------- */
+    .form-grid,
+    #rtp-control-fund-tab .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .form-group,
+    .form-group.full-width {
+        grid-column: auto;
+        min-width: 0;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    /* --- tab strips: one scrollable row ---------------------------------- */
+    .credentials-tabs,
+    .leaderboard-tabs,
+    .fund-management-tabs {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        gap: 4px;
+        row-gap: 4px;
+    }
+
+    .cred-tab,
+    .lb-tab,
+    .fund-tab-btn {
+        flex: 0 0 auto;
+        width: auto;
+        min-width: 0;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .fund-management-tabs {
+        margin-bottom: 8px !important;
+    }
+
+    /* --- tables: let the columns breathe and scroll the box, not the page */
+    .table-container {
+        padding: 5px;
+        border-width: 1px;
+    }
+
+    .data-table {
+        width: max-content;
+        min-width: 100%;
+        max-width: 880px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 4px 6px;
+    }
+
+    /* --- card grids ------------------------------------------------------ */
+    /* An earlier pass narrowed these to a 210px minimum through section-id
+       selectors, which still leaves a single card per row on a 390px phone.
+       Repeating the ids here is what lets these win. Two tracks of 184px fit
+       one more card per row, and the min-width release above stops the toggle
+       label from pushing its own cell wide. */
+    #finance-section [style*="minmax(200px"],
+    #finance-section [style*="minmax(250px"],
+    #finance-section [style*="minmax(280px"],
+    #finance-section [style*="minmax(300px"],
+    #marketing-section [style*="minmax(200px"],
+    #marketing-section [style*="minmax(250px"],
+    #marketing-section [style*="minmax(280px"],
+    #marketing-section [style*="minmax(300px"],
+    #lucky-management-section [style*="minmax(200px"],
+    #lucky-management-section [style*="minmax(250px"],
+    #lucky-management-section [style*="minmax(280px"],
+    #lucky-management-section [style*="minmax(300px"],
+    #lucky-management-section [style*="minmax(320px"],
+    #website-control-section [style*="minmax(200px"],
+    #website-control-section [style*="minmax(250px"],
+    #website-control-section [style*="minmax(280px"],
+    #website-control-section [style*="minmax(300px"],
+    #website-control-section [style*="minmax(320px"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .settings-grid,
+    .campaigns-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px;
+    }
+
+    .setting-card,
+    .campaign-card {
+        padding: 7px;
+    }
+
+    .setting-card h3,
+    .campaign-card h3 {
+        font-size: 0.8rem;
+    }
+
+    .room-controls {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    /* --- button rows: wrap in a line rather than stack full width -------- */
+    .header-actions,
+    .user-actions,
+    .db-actions,
+    .bulk-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: auto;
+    }
+
+    .header-actions button,
+    .user-actions button,
+    .db-actions button {
+        width: auto;
+    }
+
+    .bulk-actions {
+        bottom: 8px;
+        padding: 5px 8px;
+        gap: 4px;
+    }
+
+    /* --- filter bars ----------------------------------------------------- */
+    .user-filters {
+        padding: 5px;
+    }
+
+    .filter-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .search-input {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .fund-period-filter {
+        padding: 5px;
+        flex-wrap: wrap;
+    }
+
+    /* --- lists ----------------------------------------------------------- */
+    .activity-item,
+    .leaderboard-item {
+        padding: 4px 6px;
+        gap: 5px;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 5px;
+        margin-top: 8px;
+    }
+
+    .db-stat-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+    }
+
+    .credential-row {
+        gap: 4px;
+    }
+
+    .daily-summary {
+        padding: 6px !important;
+        margin-top: 7px !important;
+    }
+
+    .promotion-form-card,
+    .image-preview {
+        padding: 8px;
+    }
+
+    /* --- live chat: shorter panes so both fit one screen ----------------- */
+    .chat-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .chat-list {
+        height: 190px;
+    }
+
+    .chat-window {
+        height: 320px;
+    }
+
+    .chat-messages,
+    .chat-list-items {
+        padding: 6px;
+    }
+
+    .chat-actions {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+}
+
+/* Below 400px a labelled control has about 165px to work with. A wrapped label
+   is acceptable here because the field itself is a single 24px row, so the
+   second column still comes out ahead. Only the stat tiles in a bare three- or
+   four-column track drop to a single column. */
+@media (max-width: 400px) {
+    .section [style*="grid-template-columns: 1fr 1fr 1fr"],
+    .section [style*="grid-template-columns: 1fr 1fr 1fr auto"] {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}

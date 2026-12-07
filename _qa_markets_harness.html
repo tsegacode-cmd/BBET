@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>market harness</title>
+</head>
+
+<body>
+    <div id="somToastContainer"></div>
+    <!-- Minimal Match Markets modal, matching the dashboard's ids/classes -->
+    <div class="som-modal" id="somMatchModal" hidden>
+        <div class="som-modal-backdrop" id="somMatchModalBackdrop"></div>
+        <div class="som-modal-card som-modal-wide">
+            <div class="som-modal-head">
+                <span class="som-panel-title">MATCH MARKETS</span>
+                <button class="som-modal-close" id="somMatchModalClose" type="button">&times;</button>
+            </div>
+            <div class="som-modal-body" id="somMatchModalBody"></div>
+            <div class="som-modal-foot">
+                <button type="button" class="som-btn som-btn-secondary" id="somMatchCancelBtn">Cancel</button>
+                <button type="button" class="som-btn som-btn-primary" id="somMatchSaveBtn">Save Odds</button>
+                <button type="button" class="som-btn som-btn-success" id="somMatchPublishBtn">Save & Publish</button>
+            </div>
+        </div>
+    </div>
+    <script src="/root/portal/dashboard/dashboard.js"></script>
+</body>
+
+</html>
