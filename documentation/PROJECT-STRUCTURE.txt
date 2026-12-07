@@ -1,0 +1,99 @@
+PROJECT STRUCTURE
+=================
+
+The project is a Node.js and Express application with a vanilla
+HTML/CSS/JavaScript frontend and Socket.IO real-time communication.
+
+MAIN ENTRY FILES
+----------------
+- server.js
+  Main Express and Socket.IO server.
+
+- package.json
+  npm scripts and dependencies.
+
+- .env.example
+  Example environment configuration.
+
+- START.bat
+  Starts the server and cashier silent-print Chrome session.
+
+- START-SERVER.bat
+  Simple Windows server launcher.
+
+- START-SERVER-MOBILE.bat
+  Mobile-network server launcher.
+
+MAIN FOLDERS
+------------
+- api/
+  Serverless API entrypoint used for supported deployment platforms.
+
+- api-modules/
+  Shared API, payment, authentication, storage, and game modules.
+
+- database/
+  PostgreSQL connection, schema, seed data, and initialization scripts.
+
+- root/
+  Root portal and administrator dashboard.
+
+- admin/
+  Administrative interfaces.
+
+- agent/
+  Agent login and dashboard interfaces.
+
+- home/
+  Home-page assets.
+
+- cashier/
+  Cashier interfaces and point-of-sale pages.
+
+- fund/
+  Deposit, withdrawal, and wallet fund interfaces.
+
+- leaderboard/
+  Leaderboard pages and APIs.
+
+- bingo/
+- speed-bingo/
+- fast-keno/
+- red-keno/
+- spinwin/
+- lucky/
+- levelbingo/
+- sportbet/
+- sport-prediction/
+- virtual football/
+- virtual-casino/
+  Game and betting feature areas.
+
+- media/
+  Local media and uploaded assets.
+
+- public/
+  Public static resources.
+
+- components/
+  Shared frontend components.
+
+OTHER IMPORTANT FILES
+---------------------
+- database/schema.sql
+  PostgreSQL schema creation definitions.
+
+- database/seed.sql
+  Initial PostgreSQL seed data.
+
+- database/init-db.js
+  Database initialization command implementation.
+
+- database/db.js
+  PostgreSQL connection and query helpers.
+
+- MOBILE-ACCESS-INFO.txt
+  Generated local and mobile access addresses.
+
+- vercel.json
+  Vercel deployment configuration.

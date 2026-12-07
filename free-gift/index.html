@@ -1,0 +1,94 @@
+<!-- Free Gift Page -->
+<main class="page-content" id="page-free-gift" style="padding: 0; min-height: calc(100vh - 140px);">
+
+    <!-- Horizontal Filter Tabs -->
+    <div id="freeGiftFilterTabs" style="display: flex; gap: 8px; padding: 12px 16px; background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 165, 0, 0.05)); border-bottom: 1px solid rgba(255, 215, 0, 0.3); flex-wrap: wrap; align-items: center;">
+        <div style="color: #FFD700; font-weight: 700; font-size: 0.85rem; margin-right: 8px; white-space: nowrap;">Filter:</div>
+        <button onclick="setFreeGiftFilter('all')" id="fg-filter-all" class="free-gift-filter-btn active" style="padding: 8px 16px; background: rgba(255, 215, 0, 0.2); border: 1px solid #FFD700; border-radius: 20px; color: #FFD700; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.background='rgba(255, 215, 0, 0.3)'" onmouseout="this.style.background='rgba(255, 215, 0, 0.2)'">🏠 All <span class="free-gift-filter-count" id="fg-count-all">0</span></button>
+        <button onclick="setFreeGiftFilter('available')" id="fg-filter-available" class="free-gift-filter-btn" style="padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: white; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.borderColor='#00E5FF'; this.style.color='#00E5FF'" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.2)'; this.style.color='white'">🎁 Available <span class="free-gift-filter-count" id="fg-count-available">0</span></button>
+        <button onclick="setFreeGiftFilter('claimed')" id="fg-filter-claimed" class="free-gift-filter-btn" style="padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: white; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.borderColor='#00FF88'; this.style.color='#00FF88'" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.2)'; this.style.color='white'">✅ Claimed <span class="free-gift-filter-count" id="fg-count-claimed">0</span></button>
+        <button onclick="setFreeGiftFilter('expired')" id="fg-filter-expired" class="free-gift-filter-btn" style="padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: white; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.borderColor='#FF4444'; this.style.color='#FF4444'" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.2)'; this.style.color='white'">⏰ Expired <span class="free-gift-filter-count" id="fg-count-expired">0</span></button>
+
+        <div style="flex: 1;"></div>
+        <button onclick="openFreeGiftHistoryPopup()" id="fg-history-btn" style="padding: 8px 16px; background: linear-gradient(135deg, rgba(0, 229, 255, 0.25), rgba(0, 229, 255, 0.1)); border: 1px solid #00E5FF; border-radius: 20px; color: #00E5FF; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.background='rgba(0, 229, 255, 0.35)'" onmouseout="this.style.background='linear-gradient(135deg, rgba(0, 229, 255, 0.25), rgba(0, 229, 255, 0.1))'">📜 History</button>
+    </div>
+
+    <!-- Main Content Area -->
+    <div id="freeGiftMainContent" style="display: flex; gap: 16px; padding: 16px; height: calc(100vh - 200px); min-height: 500px; position: relative;">
+
+        <!-- Left Section: Free Gift Cards Grid -->
+        <div id="freeGiftCardsSection" style="flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 4px;">
+                <h2 id="freeGiftSectionTitle" style="color: #FFD700; font-size: 1.2rem; font-weight: 700; margin: 0;">All Free Gifts</h2>
+                <div id="freeGiftCardsCount" style="color: rgba(255, 255, 255, 0.6); font-size: 0.75rem;">0 items</div>
+            </div>
+
+            <!-- Free Gift Cards Grid - 6 cards per row -->
+            <div id="freeGiftCardsContainer" style="flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; align-content: start; overflow-y: auto; overflow-x: hidden; padding: 4px 4px 12px 4px; min-height: 0;">
+                <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.4);">
+                    <div style="font-size: 3rem; margin-bottom: 12px;">🎁</div>
+                    <p>Loading free gifts...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Section: Info Panel -->
+        <div id="freeGiftInfoSection" style="width: 280px; flex-shrink: 0; display: flex; flex-direction: column; height: 100%;">
+            <div id="freeGiftInfoCard" style="flex: 1; background: linear-gradient(135deg, #1a1a2e, #0f0f1e); border: 2px solid #FFD700; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3); display: flex; flex-direction: column; position: sticky; top: 16px; max-height: calc(100vh - 220px);">
+                <div style="background: rgba(255, 140, 0, 0.3); padding: 10px; text-align: center; border-bottom: 2px solid rgba(255, 140, 0, 0.5);">
+                    <h3 style="color: #FFD700; font-size: 0.85rem; font-weight: 700; margin: 0;">🎁 FREE GIFT INFO</h3>
+                </div>
+                <div style="flex: 1; background: rgba(0, 0, 0, 0.5); padding: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-y: auto;">
+                    <div id="freeGiftInfoContent" style="text-align: center; color: #888;">
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">🎁</div>
+                        <p style="font-size: 0.8rem; margin-bottom: 8px;">Select a gift to see details</p>
+                    </div>
+                </div>
+                <div style="background: rgba(255, 140, 0, 0.2); padding: 8px; text-align: center; border-top: 1px solid rgba(255, 140, 0, 0.3);">
+                    <p style="color: #FFD700; font-size: 0.65rem; margin: 0; font-weight: 600;">🎊 Claim your free gifts daily!</p>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div id="freeGiftQuickStats" style="margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <div style="background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 155, 204, 0.1)); border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 8px; padding: 10px; text-align: center;">
+                    <div style="color: #00E5FF; font-size: 0.6rem; font-weight: 600; margin-bottom: 4px;">Available</div>
+                    <div id="statAvailableCount" style="color: #FFD700; font-size: 1.2rem; font-weight: 700;">0</div>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 204, 102, 0.1)); border: 1px solid rgba(0, 255, 136, 0.3); border-radius: 8px; padding: 10px; text-align: center;">
+                    <div style="color: #00FF88; font-size: 0.6rem; font-weight: 600; margin-bottom: 4px;">Claimed</div>
+                    <div id="statClaimedCount" style="color: #FFD700; font-size: 1.2rem; font-weight: 700;">0</div>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(229, 62, 62, 0.18), rgba(180, 30, 30, 0.1)); border: 1px solid rgba(229, 62, 62, 0.3); border-radius: 8px; padding: 10px; text-align: center;">
+                    <div style="color: #ff8b8b; font-size: 0.6rem; font-weight: 600; margin-bottom: 4px;">Expired</div>
+                    <div id="statExpiredCount" style="color: #FFD700; font-size: 1.2rem; font-weight: 700;">0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Free Gift History Popup -->
+    <div id="freeGiftHistoryPopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.8); z-index: 10000; align-items: center; justify-content: center; padding: 16px;" onclick="if(event.target === this) closeFreeGiftHistoryPopup()">
+        <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #00E5FF; border-radius: 15px; padding: 20px; max-width: 700px; width: 100%; max-height: 85vh; display: flex; flex-direction: column; position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap;">
+                <h2 style="color: #FFD700; font-size: 1.15rem; font-weight: 700; margin: 0;">📜 Free Gift History</h2>
+                <button onclick="closeFreeGiftHistoryPopup()" style="background: rgba(255, 0, 0, 0.8); color: white; border: 2px solid #ff4444; border-radius: 50%; width: 32px; height: 32px; font-size: 1.2rem; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255, 0, 0, 1)'" onmouseout="this.style.background='rgba(255, 0, 0, 0.8)'">×</button>
+            </div>
+            <div id="freeGiftHistoryList" style="overflow-y: auto; max-height: 62vh; padding: 4px;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Claim Confirmation Popup -->
+    <div id="claimConfirmPopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.8); z-index: 10001; align-items: center; justify-content: center; padding: 16px;" onclick="if(event.target === this) closeClaimConfirmPopup()">
+        <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #FFD700; border-radius: 15px; padding: 24px; max-width: 400px; width: 100%; position: relative;">
+            <h2 id="claimPopupTitle" style="color: #FFD700; font-size: 1.2rem; font-weight: 700; margin: 0 0 16px 0; text-align: center;">Claim Gift</h2>
+            <div id="claimPopupContent" style="color: white; text-align: center; margin-bottom: 20px;">
+            </div>
+            <div style="display: flex; gap: 12px; justify-content: center;">
+                <button onclick="closeClaimConfirmPopup()" style="flex: 1; padding: 12px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 8px; color: white; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">Cancel</button>
+                <button onclick="confirmClaimGift()" id="confirmClaimBtn" style="flex: 1; padding: 12px; background: linear-gradient(135deg, #FFD700, #FF8C00); border: none; border-radius: 8px; color: #2a1500; font-weight: 700; cursor: pointer; transition: all 0.3s ease;">Claim Now</button>
+            </div>
+        </div>
+    </div>
+</main>

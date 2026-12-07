@@ -1,0 +1,1083 @@
+/* Free Gift Page - Virtual Casino style */
+
+#page-free-gift {
+    font-family: 'Poppins', sans-serif;
+    --fg-bg: var(--theme-page, #0b1020);
+    --fg-panel: var(--theme-surface, #1a1f3a);
+    --fg-border: var(--theme-border, rgba(255, 215, 0, 0.3));
+    --fg-accent: var(--theme-accent, #ffd700);
+    --fg-gold: var(--theme-secondary-accent, var(--theme-accent, #ffd700));
+    --fg-text: var(--theme-text, #e0e0e0);
+    --fg-muted: var(--theme-muted, #9e9e9e);
+    --fg-green: #1fbf75;
+    --fg-red: #e53e3e;
+    --fg-pink: #ff1493;
+    color: var(--fg-text);
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: calc(100vh - var(--shell-total-h, 88px) - var(--shell-bottom-nav-h, 50px) - 24px);
+    min-height: 0;
+    background: var(--fg-bg);
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+#app-content { width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+
+/* ===== FILTER TABS ===== */
+.free-gift-filter-bar {
+    display: flex;
+    gap: 6px;
+    padding: 12px 16px;
+    background: var(--fg-panel);
+    border-bottom: 2px solid var(--fg-accent);
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.free-gift-filter-btn {
+    flex: 0 0 auto;
+    padding: 6px 14px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--fg-text);
+    background: var(--fg-panel);
+    border: 1px solid var(--fg-border);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.free-gift-filter-btn:hover {
+    border-color: var(--fg-accent);
+    color: var(--fg-accent);
+}
+
+.free-gift-filter-btn.active {
+    background: var(--fg-accent);
+    color: #000;
+    border-color: var(--fg-accent);
+}
+
+/* ===== CARDS GRID ===== */
+.free-gift-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+    padding: 16px;
+}
+
+.free-gift-card {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    aspect-ratio: 3/4;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-decoration: none;
+}
+
+.free-gift-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 215, 0, 0.6);
+    z-index: 2;
+}
+
+.free-gift-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.12) 50%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+.free-gift-card:hover::before {
+    opacity: 1;
+}
+
+.free-gift-card-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3.2rem;
+    opacity: 0.1;
+    z-index: 0;
+}
+
+.free-gift-card-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4px;
+}
+
+.free-gift-card-title {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.free-gift-card-reward {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--fg-gold);
+    line-height: 1;
+}
+
+.free-gift-card-reward-type {
+    font-size: 0.55rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+}
+
+.free-gift-card-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+    padding: 3px 7px;
+    font-size: 0.55rem;
+    font-weight: 800;
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--fg-gold);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    white-space: nowrap;
+}
+
+.free-gift-card-badge.claimed {
+    color: var(--fg-green);
+    border-color: rgba(0, 255, 136, 0.4);
+}
+
+.free-gift-card-badge.expired {
+    color: var(--fg-red);
+    border-color: rgba(255, 68, 68, 0.4);
+}
+
+/* Claim button */
+.free-gift-claim-btn {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    padding: 6px 14px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.free-gift-claim-btn:hover:not(:disabled) {
+    transform: translateX(-50%) scale(1.02);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== SECTION HEADERS ===== */
+.free-gift-section {
+    margin-bottom: 16px;
+    padding: 0 16px;
+}
+
+.free-gift-section-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 2px 8px;
+}
+
+.free-gift-section-title {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--fg-text);
+}
+
+.free-gift-badge {
+    padding: 2px 8px;
+    font-size: 0.55rem;
+    font-weight: 700;
+    background: rgba(96, 165, 250, 0.15);
+    color: var(--fg-accent);
+    border-radius: 10px;
+    border: 1px solid var(--fg-border);
+}
+
+/* ===== SKELETON ===== */
+.free-gift-skeleton {
+    border-radius: 10px;
+    aspect-ratio: 3/4;
+    min-height: 150px;
+    background: linear-gradient(90deg, rgba(96, 165, 250, 0.08) 25%, rgba(96, 165, 250, 0.18) 50%, rgba(96, 165, 250, 0.08) 75%);
+    background-size: 200% 100%;
+    animation: fg-shimmer 1.5s infinite;
+    border: 1px solid var(--fg-border);
+}
+
+@keyframes fg-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ===== EMPTY ===== */
+.free-gift-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 30px 16px;
+    color: var(--fg-muted);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.free-gift-empty .empty-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 10px;
+    opacity: 0.4;
+}
+
+/* ===== TOAST ===== */
+.free-gift-toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    background: var(--fg-panel);
+    border: 1px solid var(--fg-accent);
+    border-radius: 8px;
+    color: var(--fg-text);
+    font-size: 0.7rem;
+    font-weight: 600;
+    z-index: 10001;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .free-gift-cards {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    .free-gift-cards {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 6px;
+        padding: 12px;
+    }
+    .free-gift-card {
+        aspect-ratio: 2/3;
+        min-height: 120px;
+    }
+    .free-gift-card-icon {
+        font-size: 2.5rem;
+    }
+    .free-gift-card {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .free-gift-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 360px) {
+    .free-gift-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4px;
+    }
+    .free-gift-filter-bar {
+        padding: 8px 10px;
+    }
+    .free-gift-filter-btn {
+        font-size: 0.6rem;
+        padding: 4px 8px;
+    }
+}
+
+#page-free-gift,
+#page-free-gift * {
+    box-sizing: border-box;
+}
+
+#page-free-gift {
+    min-height: 0 !important;
+}
+
+#freeGiftFilterTabs {
+    flex: 0 0 auto;
+    gap: 8px !important;
+    padding: 10px 16px !important;
+}
+
+#freeGiftFilterTabs > div:first-child {
+    color: var(--fg-gold) !important;
+    font-size: 0.85rem !important;
+}
+
+#freeGiftFilterTabs button {
+    min-height: 36px;
+    padding: 7px 13px !important;
+    font-size: 0.78rem !important;
+    line-height: 1.2;
+}
+
+#freeGiftMainContent {
+    flex: 1 1 auto;
+    gap: 14px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 14px !important;
+    overflow: hidden;
+}
+
+#freeGiftCardsSection {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+#freeGiftCardsSection > div:first-child {
+    flex: 0 0 auto;
+    gap: 8px;
+    margin-bottom: 10px !important;
+}
+
+#freeGiftSectionTitle {
+    font-size: 1.1rem !important;
+    line-height: 1.3;
+}
+
+#freeGiftCardsCount {
+    flex: 0 0 auto;
+    font-size: 0.8rem !important;
+}
+
+#freeGiftCardsContainer {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 165px), 1fr)) !important;
+    grid-auto-rows: minmax(242px, auto);
+    align-content: start;
+    align-items: stretch;
+    gap: 10px !important;
+    min-height: 0;
+    padding: 4px 6px 14px 4px !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+
+#freeGiftCardsContainer > .free-gift-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+    min-height: 242px;
+    height: auto;
+    aspect-ratio: auto;
+    padding: 10px !important;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: linear-gradient(150deg, #17251f, #101a17 70%);
+    color: var(--fg-text);
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+}
+
+#freeGiftCardsContainer > .free-gift-card::before {
+    pointer-events: none;
+}
+
+#freeGiftCardsContainer > .free-gift-card:hover {
+    transform: translateY(-2px);
+}
+
+#freeGiftCardsContainer > .free-gift-card.selected {
+    border-color: var(--fg-gold);
+    box-shadow: 0 0 0 1px rgba(255, 215, 0, 0.35), 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+#freeGiftCardsContainer .free-gift-card-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 26px;
+    margin: 0;
+}
+
+#freeGiftCardsContainer .free-gift-card-icon {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    transform: none;
+    border-radius: 9px;
+    background: rgba(255, 215, 0, 0.1);
+    font-size: 1.25rem;
+    opacity: 1;
+}
+
+#freeGiftCardsContainer .free-gift-card-status {
+    position: static;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 3px 7px;
+    border: 1px solid rgba(255, 215, 0, 0.28);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--fg-gold);
+    font-size: 0.62rem;
+    font-weight: 800;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+#freeGiftCardsContainer .free-gift-card-status.claimed {
+    border-color: rgba(31, 191, 117, 0.35);
+    color: #62e6a6;
+}
+
+#freeGiftCardsContainer .free-gift-card-status.expired {
+    border-color: rgba(229, 62, 62, 0.35);
+    color: #ff8b8b;
+}
+
+#freeGiftCardsContainer .free-gift-card-title {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: 0.35px;
+    overflow-wrap: anywhere;
+}
+
+#freeGiftCardsContainer .free-gift-card-desc {
+    position: relative;
+    z-index: 2;
+    display: -webkit-box;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.74rem;
+    line-height: 1.35;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+#freeGiftCardsContainer .free-gift-card-reward {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 6px;
+    margin-top: auto;
+    color: var(--fg-gold);
+    font-size: 0.9rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+#freeGiftCardsContainer .free-gift-reward-amount {
+    overflow-wrap: anywhere;
+}
+
+#freeGiftCardsContainer .free-gift-card-reward-type {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+#freeGiftCardsContainer .free-gift-card-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    margin-top: auto;
+}
+
+#freeGiftCardsContainer .free-gift-card-expires {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.68rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+#freeGiftCardsContainer .free-gift-claim-btn {
+    position: relative;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    gap: 0;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    align-self: stretch;
+    inset: auto !important;
+    z-index: 3;
+    min-height: 32px;
+    padding: 5px 7px !important;
+    box-sizing: border-box;
+    overflow: hidden;
+    white-space: nowrap;
+    transform: none;
+    border: 1px solid rgba(255, 215, 0, 0.42);
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ffd700, #ffad28);
+    color: #231800;
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+#freeGiftCardsContainer .free-gift-claim-content {
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+#freeGiftCardsContainer .free-gift-claim-label {
+    flex: 0 0 auto;
+}
+
+#freeGiftCardsContainer .free-gift-claim-amount {
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    padding: 2px 5px;
+    border: 1px solid rgba(35, 24, 0, 0.2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.42);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    font-size: 0.66rem;
+}
+
+#freeGiftCardsContainer .free-gift-claim-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 173, 40, 0.2);
+}
+
+#freeGiftCardsContainer .free-gift-claim-btn:disabled {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.58);
+    cursor: default;
+}
+
+#freeGiftInfoSection {
+    width: clamp(230px, 23vw, 290px) !important;
+    min-height: 0;
+}
+
+#freeGiftInfoCard {
+    position: relative !important;
+    top: auto !important;
+    min-height: 250px;
+    max-height: none !important;
+}
+
+#freeGiftInfoCard > div:nth-child(2) {
+    min-height: 0;
+}
+
+#freeGiftQuickStats {
+    flex: 0 0 auto;
+}
+
+@media (max-width: 900px) {
+    #freeGiftCardsContainer {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 155px), 1fr)) !important;
+    }
+
+    #freeGiftInfoSection {
+        width: 230px !important;
+    }
+}
+
+@media (max-width: 700px) {
+    #page-free-gift {
+        height: auto !important;
+        min-height: calc(100vh - var(--shell-total-h, 88px) - var(--shell-bottom-nav-h, 50px));
+        overflow: visible;
+    }
+
+    #freeGiftFilterTabs {
+        gap: 6px !important;
+        padding: 9px 10px !important;
+    }
+
+    #freeGiftFilterTabs > div:first-child {
+        width: 100%;
+    }
+
+    #freeGiftMainContent {
+        flex-direction: column;
+        height: auto !important;
+        overflow: visible;
+        padding: 10px !important;
+    }
+
+    #freeGiftCardsSection {
+        overflow: visible;
+    }
+
+    #freeGiftCardsContainer {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)) !important;
+        grid-auto-rows: minmax(220px, auto);
+        max-height: 60vh;
+        padding-right: 4px !important;
+    }
+
+    #freeGiftCardsContainer > .free-gift-card {
+        min-height: 220px;
+        padding: 8px !important;
+        gap: 4px;
+    }
+
+    #freeGiftCardsContainer .free-gift-card-header {
+        min-height: 22px;
+    }
+
+    #freeGiftCardsContainer .free-gift-card-art {
+        height: 52px;
+    }
+
+    #freeGiftCardsContainer .free-gift-card-title {
+        font-size: 0.75rem;
+        line-height: 1.25;
+    }
+
+    #freeGiftCardsContainer .free-gift-card-desc {
+        font-size: 0.7rem;
+        line-height: 1.3;
+    }
+
+    #freeGiftCardsContainer .free-gift-card-footer {
+        gap: 4px;
+    }
+
+    #freeGiftCardsContainer .free-gift-claim-btn {
+        min-height: 30px;
+        font-size: 0.67rem;
+    }
+
+    #freeGiftInfoSection {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    #freeGiftInfoCard {
+        min-height: 250px;
+    }
+}
+
+#page-free-gift {
+    background: var(--theme-page, #0b1020) !important;
+    color: var(--theme-text, #e0e0e0) !important;
+}
+
+#page-free-gift :is(#freeGiftFilterTabs, #freeGiftInfoCard, #freeGiftHistoryPopup > div,
+    #claimConfirmPopup > div) {
+    background: var(--theme-surface, #1a1f3a) !important;
+    border-color: var(--theme-border, rgba(255, 215, 0, 0.3)) !important;
+    color: var(--theme-text, #e0e0e0) !important;
+}
+
+#page-free-gift :is(#freeGiftInfoCard > div:first-child, #freeGiftInfoCard > div:last-child) {
+    background: color-mix(in srgb, var(--theme-surface, #1a1f3a) 82%, var(--theme-accent, #ffd700)) !important;
+    border-color: var(--theme-border, rgba(255, 215, 0, 0.3)) !important;
+}
+
+#page-free-gift #freeGiftFilterTabs button {
+    border-color: var(--theme-border, rgba(255, 215, 0, 0.3)) !important;
+    color: var(--theme-text, #e0e0e0) !important;
+}
+
+#page-free-gift #freeGiftFilterTabs button.active {
+    background: var(--theme-accent, #ffd700) !important;
+    border-color: var(--theme-accent, #ffd700) !important;
+    color: var(--theme-on-accent, #111) !important;
+}
+
+#page-free-gift :is(#freeGiftFilterTabs > div:first-child, .free-gift-section-title,
+    #freeGiftInfoCard h3, #freeGiftInfoContent .info-title,
+    #freeGiftInfoContent .info-reward, #freeGiftHistoryPopup h2,
+    #claimPopupTitle, #statAvailableCount, #statClaimedCount, #statExpiredCount) {
+    color: var(--theme-accent, #ffd700) !important;
+}
+
+#page-free-gift :is(#freeGiftCardsContainer > .free-gift-card, #freeGiftInfoCard > div:nth-child(2),
+    #freeGiftHistoryList .free-gift-history-item, #freeGiftInfoContent .info-meta-item) {
+    background: var(--theme-surface-alt, var(--theme-surface, #16213e)) !important;
+    border-color: var(--theme-border, rgba(255, 215, 0, 0.3)) !important;
+    color: var(--theme-text, #e0e0e0) !important;
+}
+
+#page-free-gift :is(.free-gift-card-title, .free-gift-card-desc,
+    .free-gift-card-reward-type, .free-gift-card-expires,
+    #freeGiftInfoContent .info-desc, #freeGiftInfoContent .info-meta-value,
+    #claimPopupContent, #claimConfirmPopup button:first-child) {
+    color: var(--theme-text, #e0e0e0) !important;
+}
+
+#page-free-gift :is(.free-gift-card-reward, .free-gift-card-art-reward,
+    .free-gift-history-reward) {
+    color: var(--theme-secondary-accent, var(--theme-accent, #ffd700)) !important;
+}
+
+#page-free-gift #freeGiftCardsContainer .free-gift-claim-btn,
+#page-free-gift #claimConfirmPopup button:last-child {
+    background: var(--theme-accent, #ffd700) !important;
+    border-color: var(--theme-accent, #ffd700) !important;
+    color: var(--theme-on-accent, #111) !important;
+}
+
+#page-free-gift :is(#freeGiftCardsContainer .free-gift-card-status,
+    #freeGiftQuickStats > div, #freeGiftInfoContent .free-gift-info-art,
+    #freeGiftCardsContainer .free-gift-card-art,
+    #freeGiftCardsContainer .free-gift-card-art-icon) {
+    border-color: var(--theme-border, rgba(255, 215, 0, 0.3)) !important;
+}
+
+#page-free-gift #freeGiftQuickStats > div {
+    background: color-mix(in srgb, var(--theme-surface, #1a1f3a) 88%, var(--theme-accent, #ffd700)) !important;
+}
+
+#page-free-gift #freeGiftQuickStats > div > div:first-child,
+#page-free-gift #freeGiftInfoCard > div:last-child p {
+    color: var(--theme-accent, #ffd700) !important;
+}
+
+@media (max-width: 380px) {
+    #freeGiftCardsContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-rows: minmax(210px, auto);
+        gap: 8px !important;
+    }
+
+    #freeGiftCardsContainer > .free-gift-card {
+        padding: 10px !important;
+    }
+}
+
+#freeGiftFilterTabs .free-gift-filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    margin-left: 4px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: inherit;
+    font-size: 0.68rem;
+    font-weight: 800;
+}
+
+#freeGiftFilterTabs .active .free-gift-filter-count {
+    background: rgba(0, 0, 0, 0.16);
+}
+
+#freeGiftQuickStats {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+#freeGiftCardsContainer > .free-gift-card {
+    gap: 7px;
+}
+
+#freeGiftCardsContainer .free-gift-card-art {
+    position: relative;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 64px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 215, 0, 0.18);
+    border-radius: 9px;
+    background:
+        radial-gradient(circle at 50% 15%, rgba(255, 215, 0, 0.22), transparent 55%),
+        linear-gradient(135deg, #263b2b, #101719 75%);
+}
+
+#freeGiftCardsContainer .free-gift-card-art::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(4, 10, 9, 0.02) 30%, rgba(4, 10, 9, 0.72));
+    content: '';
+    pointer-events: none;
+}
+
+#freeGiftCardsContainer .free-gift-card-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#freeGiftCardsContainer .free-gift-card-art-icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid rgba(255, 215, 0, 0.28);
+    border-radius: 16px;
+    background: rgba(8, 13, 12, 0.58);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    font-size: 1.55rem;
+}
+
+#freeGiftCardsContainer .free-gift-card-art-reward {
+    position: absolute;
+    z-index: 2;
+    right: 7px;
+    bottom: 6px;
+    padding: 4px 7px;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 999px;
+    background: rgba(5, 9, 9, 0.78);
+    color: var(--fg-gold);
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+#freeGiftCardsContainer .free-gift-card.available .free-gift-card-status {
+    color: #7af0b2;
+    border-color: rgba(31, 191, 117, 0.32);
+}
+
+#freeGiftCardsContainer .free-gift-card.claimed {
+    border-color: rgba(31, 191, 117, 0.3);
+}
+
+#freeGiftCardsContainer .free-gift-card.expired {
+    border-color: rgba(229, 62, 62, 0.3);
+}
+
+#freeGiftCardsContainer .free-gift-card.claimed .free-gift-card-art,
+#freeGiftCardsContainer .free-gift-card.expired .free-gift-card-art {
+    filter: saturate(0.62);
+}
+
+#freeGiftInfoContent.has-selection {
+    width: 100%;
+}
+
+#freeGiftInfoContent .free-gift-info-art {
+    position: relative;
+    display: grid;
+    width: min(100%, 220px);
+    height: 120px;
+    margin: 0 auto 14px;
+    overflow: hidden;
+    place-items: center;
+    border: 1px solid rgba(255, 215, 0, 0.24);
+    border-radius: 12px;
+    background:
+        radial-gradient(circle at 50% 20%, rgba(255, 215, 0, 0.22), transparent 58%),
+        linear-gradient(135deg, #263b2b, #101719);
+}
+
+#freeGiftInfoContent .free-gift-info-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#freeGiftInfoContent .free-gift-info-art .info-icon {
+    position: relative;
+    z-index: 1;
+    font-size: 3rem;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.5));
+}
+
+#freeGiftInfoContent .info-title {
+    margin-bottom: 8px;
+    color: var(--fg-gold);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+#freeGiftInfoContent .info-desc {
+    margin-bottom: 12px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#freeGiftInfoContent .info-reward {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin: 0 0 14px;
+    color: var(--fg-gold);
+    font-weight: 800;
+}
+
+#freeGiftInfoContent .info-meta {
+    display: grid;
+    width: 100%;
+    gap: 7px;
+    text-align: left;
+}
+
+#freeGiftInfoContent .info-meta-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 0.74rem;
+}
+
+#freeGiftInfoContent .info-meta-label {
+    color: var(--fg-muted);
+}
+
+#freeGiftInfoContent .info-meta-value {
+    color: var(--fg-text);
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+    #freeGiftQuickStats {
+        gap: 6px !important;
+    }
+
+    #freeGiftQuickStats > div {
+        padding: 8px 5px !important;
+    }
+
+    #freeGiftFilterTabs {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #freeGiftFilterTabs > div:first-child,
+    #freeGiftFilterTabs > div[style*="flex: 1"] {
+        grid-column: 1 / -1;
+    }
+
+    #freeGiftFilterTabs button {
+        justify-content: center;
+        width: 100%;
+    }
+
+    #fg-history-btn {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 700px) {
+    #freeGiftCardsContainer > .free-gift-card {
+        gap: 4px;
+        padding: 8px !important;
+    }
+
+    #freeGiftCardsContainer .free-gift-card-header {
+        min-height: 22px;
+    }
+
+    #freeGiftCardsContainer .free-gift-card-art {
+        height: 48px;
+    }
+
+    #freeGiftCardsContainer .free-gift-card-art-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 1.35rem;
+    }
+
+    #freeGiftCardsContainer .free-gift-card-title {
+        font-size: 0.75rem;
+        line-height: 1.25;
+    }
+
+    #freeGiftCardsContainer .free-gift-card-desc {
+        font-size: 0.7rem;
+        line-height: 1.3;
+    }
+
+    #freeGiftCardsContainer .free-gift-card-footer {
+        gap: 4px;
+    }
+
+    #freeGiftCardsContainer .free-gift-claim-btn {
+        min-height: 30px;
+        font-size: 0.67rem;
+    }
+}

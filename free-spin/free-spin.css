@@ -1,0 +1,453 @@
+body[data-page="free-spin"] {
+    overflow: hidden;
+}
+
+body[data-page="free-spin"] #app-content {
+    position: fixed;
+    inset: var(--shell-total-h, 0px) 0 var(--shell-bottom-nav-h, 0px);
+    width: 100%;
+    height: auto;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0 8px !important;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.free-spin-page {
+    --fs-accent: var(--theme-accent, #ffd700);
+    --fs-accent-alt: var(--theme-secondary-accent, var(--accent-secondary, #ffa500));
+    --fs-page: var(--theme-page, #0b1020);
+    --fs-surface: var(--theme-surface, #1a1f3a);
+    --fs-surface-alt: var(--theme-surface-alt, #16213e);
+    --fs-text: var(--theme-text, #fff);
+    --fs-muted: var(--theme-muted, #b0b0b0);
+    --fs-border: var(--theme-border, rgba(255, 215, 0, .3));
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: clamp(5px, 1.2vh, 12px);
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(5px, 1.2vh, 12px) clamp(4px, 1.4vw, 14px);
+    overflow: hidden;
+    box-sizing: border-box;
+    color: var(--fs-text);
+    font-size: clamp(11px, 1.1vw, 14px);
+}
+
+.free-spin-hero {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 8px;
+    margin: 0;
+    text-align: left;
+}
+
+.free-spin-eyebrow {
+    grid-column: 1 / -1;
+    margin: 0 0 2px;
+    color: var(--fs-accent);
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-align: center;
+}
+
+.free-spin-hero h1 {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--fs-accent);
+    font-size: clamp(1.05rem, 3.2vh, 1.65rem);
+    line-height: 1.1;
+    text-align: center;
+}
+
+.free-spin-hero > p:last-child {
+    grid-column: 1 / -1;
+    margin: 3px 0 0;
+    color: var(--fs-muted);
+    font-size: .78rem;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.free-spin-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    align-items: stretch;
+    gap: clamp(6px, 1.2vw, 12px);
+    min-height: 0;
+}
+
+.free-spin-game-card,
+.free-spin-info-card {
+    min-width: 0;
+    border: 1px solid var(--fs-border);
+    border-radius: 12px;
+    background: linear-gradient(145deg, var(--fs-surface), var(--fs-page));
+    box-shadow: 0 5px 16px rgba(0, 0, 0, .16);
+}
+
+.free-spin-game-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(6px, 1.2vh, 12px);
+    padding: clamp(7px, 1.5vw, 14px);
+}
+
+.free-spin-wheel-wrap {
+    position: relative;
+    width: min(100%, 290px);
+    max-height: 100%;
+    aspect-ratio: 1;
+    padding: 7px;
+    border: 3px solid var(--fs-accent);
+    border-radius: 50%;
+    background: var(--fs-page);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--fs-accent) 22%, transparent), inset 0 0 0 3px rgba(255, 255, 255, .06);
+    box-sizing: border-box;
+}
+
+.free-spin-wheel-wrap[hidden],
+.free-spin-slots[hidden] {
+    display: none;
+}
+
+.free-spin-slots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(4px, .8vw, 8px);
+    width: min(100%, 290px);
+    padding: clamp(7px, 1.5vw, 14px);
+    border: 3px solid var(--fs-accent);
+    border-radius: 14px;
+    background: linear-gradient(145deg, var(--fs-surface-alt), var(--fs-page));
+    box-shadow: 0 0 18px color-mix(in srgb, var(--fs-accent) 22%, transparent), inset 0 0 0 3px rgba(255, 255, 255, .06);
+    box-sizing: border-box;
+}
+
+.free-spin-slot-reel {
+    display: grid;
+    min-width: 0;
+    aspect-ratio: 1.1;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--fs-border);
+    border-radius: 8px;
+    background: var(--fs-surface-alt);
+    color: var(--fs-text);
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, .12);
+}
+
+.free-spin-slot-reel span {
+    max-width: 100%;
+    padding: 2px;
+    font-size: clamp(1.35rem, 5vw, 2.8rem);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.free-spin-slot-reel span.is-currency {
+    font-size: clamp(.85rem, 3vw, 1.3rem);
+    font-weight: 800;
+    letter-spacing: -.05em;
+}
+
+.free-spin-slots.is-spinning .free-spin-slot-reel span {
+    animation: free-spin-slot-roll .12s linear infinite;
+}
+
+.free-spin-slot-result {
+    grid-column: 1 / -1;
+    min-height: 1.2em;
+    color: var(--fs-accent);
+    font-size: .72rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+@keyframes free-spin-slot-roll {
+    0% { transform: translateY(-38%); filter: blur(1px); }
+    100% { transform: translateY(38%); filter: blur(1px); }
+}
+
+.free-spin-pointer {
+    position: absolute;
+    z-index: 2;
+    top: -5px;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform: translateX(-50%);
+    border-right: 11px solid transparent;
+    border-left: 11px solid transparent;
+    border-top: 21px solid var(--fs-text);
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .4));
+}
+
+.free-spin-wheel {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    border-radius: 50%;
+    transform: rotate(0deg);
+    transform-origin: center;
+    will-change: transform;
+}
+
+.free-spin-wheel path {
+    stroke: var(--fs-page);
+    stroke-width: 2;
+}
+
+.free-spin-wheel text {
+    fill: var(--fs-text);
+    font-size: 13px;
+    font-weight: 800;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+}
+
+.free-spin-wheel-center {
+    fill: var(--fs-surface);
+    stroke: var(--fs-accent);
+    stroke-width: 5;
+}
+
+.free-spin-wheel-center-label {
+    fill: var(--fs-accent) !important;
+    font-size: 13px !important;
+}
+
+.free-spin-controls {
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    width: 100%;
+}
+
+.free-spin-count {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    color: var(--fs-accent);
+}
+
+.free-spin-count span {
+    font-size: clamp(1.25rem, 4vh, 1.8rem);
+    font-weight: 900;
+    line-height: 1;
+}
+
+.free-spin-count small {
+    color: var(--fs-muted);
+    font-size: .72rem;
+}
+
+.free-spin-button {
+    min-width: 140px;
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--fs-accent), var(--fs-accent-alt));
+    color: var(--theme-on-accent, #111);
+    font-size: .82rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--fs-accent) 20%, transparent);
+}
+
+.free-spin-button:disabled {
+    cursor: not-allowed;
+    opacity: .58;
+    box-shadow: none;
+}
+
+#free-spin-message {
+    min-height: 1.2em;
+    margin: 0;
+    color: var(--fs-muted);
+    font-size: .68rem;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.free-spin-info {
+    display: grid;
+    grid-template-rows: minmax(76px, .1fr) minmax(0, 1.9fr);
+    gap: clamp(5px, 1vh, 10px);
+    min-height: 0;
+}
+
+.free-spin-info-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: clamp(6px, 1.1vw, 11px);
+    overflow: hidden;
+}
+
+.free-spin-info-card h2 {
+    flex: 0 0 auto;
+    margin: 0 0 5px;
+    color: var(--fs-accent);
+    font-size: .84rem;
+    line-height: 1.1;
+}
+
+.free-spin-rules,
+.free-spin-prizes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 4px;
+    min-height: 0;
+}
+
+.free-spin-rule-card,
+.free-spin-prize {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-width: 0;
+    gap: 3px;
+    padding: 3px 5px;
+    border: 1px solid var(--fs-border);
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--fs-surface-alt) 65%, transparent);
+}
+
+.free-spin-rule-card span:first-child,
+.free-spin-prize span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--fs-text);
+    font-size: .64rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.free-spin-rule-card small,
+.free-spin-prize small {
+    display: inline;
+    margin-left: 3px;
+    color: var(--fs-muted);
+    font-size: .55rem;
+    font-weight: 400;
+    line-height: 1.1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.free-spin-rule-progress {
+    flex-shrink: 0;
+    color: var(--fs-accent);
+    text-align: right;
+    font-size: .58rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.free-spin-disabled {
+    grid-column: 1 / -1;
+    padding: 8px;
+    border: 1px solid var(--fs-border);
+    border-radius: 8px;
+    color: var(--fs-muted);
+    background: color-mix(in srgb, var(--fs-accent) 6%, transparent);
+    font-size: .7rem;
+    text-align: center;
+}
+
+@media (min-width: 761px) {
+    .free-spin-info {
+        grid-template-rows: minmax(0, 1fr);
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    }
+
+    .free-spin-prizes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .free-spin-page {
+        font-size: 10px;
+        padding-right: 2px;
+        padding-left: 2px;
+    }
+
+    .free-spin-layout {
+        grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+        gap: 5px;
+    }
+
+    .free-spin-game-card {
+        padding: 5px;
+    }
+
+    .free-spin-slots {
+        padding: 5px;
+        gap: 3px;
+    }
+
+    .free-spin-info-card {
+        padding: 5px;
+    }
+
+    .free-spin-rules,
+    .free-spin-prizes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3px;
+    }
+
+    .free-spin-rule-card,
+    .free-spin-prize {
+        gap: 2px;
+        padding: 2px 4px;
+    }
+
+    .free-spin-info {
+        grid-template-rows: minmax(76px, .1fr) minmax(0, 1.9fr);
+    }
+
+    .free-spin-rule-card small,
+    .free-spin-prize small {
+        font-size: .5rem;
+    }
+}
+
+@media (max-height: 520px) {
+    .free-spin-page {
+        gap: 4px;
+        padding-top: 3px;
+        padding-bottom: 3px;
+    }
+
+    .free-spin-hero > p:last-child {
+        display: none;
+    }
+
+    .free-spin-info {
+        grid-template-rows: minmax(0, 1fr);
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .free-spin-slots.is-spinning .free-spin-slot-reel span {
+        animation-duration: .5s;
+    }
+}

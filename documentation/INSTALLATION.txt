@@ -1,0 +1,120 @@
+INSTALLATION GUIDE
+==================
+
+1. SYSTEM REQUIREMENTS
+----------------------
+- Windows 10 or Windows 11
+- Node.js 18 or newer
+- npm (included with Node.js)
+- PostgreSQL 14 or newer
+- Google Chrome (required for cashier silent printing)
+- Internet access for external integrations and package installation
+
+2. INSTALL NODE.JS
+------------------
+Download Node.js from https://nodejs.org and install the LTS release.
+After installation, open Command Prompt and verify it:
+
+    node --version
+    npm --version
+
+Restart Command Prompt or the computer if Node.js is not recognized.
+
+3. INSTALL POSTGRESQL
+---------------------
+Install PostgreSQL and remember the administrator username and password.
+During installation, PostgreSQL normally listens on port 5432.
+
+Open pgAdmin or psql and create a database for the application, for example:
+
+    CREATE DATABASE betki_bet_db;
+
+Create or select a database user that can create and update tables.
+
+4. OPEN THE PROJECT
+-------------------
+Open Command Prompt in the project root folder, or open Command Prompt and
+change to the project folder:
+
+    cd "C:\tsega webapp project\DIGITAL  ETHIOPIA MY  PROJUCT\BETKI BET WEBAPP"
+
+The project root must contain server.js and package.json.
+
+5. CREATE THE ENVIRONMENT FILE
+------------------------------
+Make a copy of .env.example and name it .env.
+
+PowerShell:
+
+    Copy-Item .env.example .env
+
+Command Prompt:
+
+    copy .env.example .env
+
+Open .env and set at least:
+
+    PORT=3000
+    NODE_ENV=development
+    DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/betki_bet_db
+
+Replace USER and PASSWORD with the actual PostgreSQL credentials.
+Never commit the real .env file to source control.
+
+6. CONFIGURE THE ROOT ADMINISTRATOR
+-----------------------------------
+Set a strong administrator account in .env:
+
+    ROOT_ADMIN_CREDENTIALS={"admin":{"password":"replace-with-a-long-random-password","role":"admin"}}
+
+The name between the outer braces is the sign-in username.
+Use a strong password and restart the server after changing this value.
+
+See CONFIGURATION.txt for the account role list.
+
+7. INSTALL DEPENDENCIES
+-----------------------
+Run this in the project root:
+
+    npm install
+
+Do not continue if npm reports dependency installation errors.
+
+8. INITIALIZE THE DATABASE
+--------------------------
+Run:
+
+    npm run init-db
+
+This creates missing PostgreSQL tables and applies the seed data.
+It is safe to run once the DATABASE_URL is correct.
+Use npm run reset-db if the project explicitly needs to rerun initialization;
+it does not delete existing database data.
+
+9. START THE SERVER
+-------------------
+Run:
+
+    npm start
+
+The server will listen on port 3000 by default.
+
+Open a browser and visit:
+
+    http://localhost:3000
+
+Use http://127.0.0.1:3000 if localhost is not resolving.
+
+10. ALTERNATIVE WINDOWS START
+-----------------------------
+The following batch files can be double-clicked:
+
+- START-SERVER.bat
+  Starts the Node.js server.
+
+- START-SERVER-MOBILE.bat
+  Installs dependencies if needed, detects the computer IP, creates a
+  mobile access information file, and starts the server.
+
+- START.bat
+  Starts the server and opens cashier Red Keno in Chrome with kiosk printing.

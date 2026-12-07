@@ -1,0 +1,766 @@
+/* Fund Page Styles */
+
+.fund-page {
+    display: flex;
+    gap: 0;
+    min-height: calc(100vh - 120px);
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    position: relative;
+}
+
+/* Sidebar Styles */
+.fund-sidebar {
+    position: fixed;
+    left: 0;
+    top: 115px;
+    bottom: 0;
+    width: 240px;
+    background: rgba(255, 255, 255, 0.05);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.sidebar-header {
+    background: rgba(255, 215, 0, 0.1);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.sidebar-header h3 {
+    color: #FFD700;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sidebar-tabs {
+    padding: 15px;
+}
+
+.fund-tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.fund-tab:hover {
+    background: rgba(255, 215, 0, 0.1);
+    border-color: #FFD700;
+    transform: translateX(5px);
+}
+
+.fund-tab.active {
+    background: rgba(255, 215, 0, 0.2);
+    border-color: #FFD700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.tab-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.tab-info {
+    flex: 1;
+}
+
+.tab-title {
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+}
+
+.fund-tab.active .tab-title {
+    color: #FFD700;
+}
+
+.tab-subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.75rem;
+}
+
+/* Main Content */
+.fund-content {
+    margin-left: 240px;
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    width: calc(100% - 240px);
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.page-header h1 {
+    color: #FFD700;
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+}
+
+.page-header p {
+    color: #e0e0e0;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* Fund Games Grid */
+.fund-games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto 40px;
+}
+
+/* Fund Cards */
+.fund-card {
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.fund-playing-card {
+    background: linear-gradient(135deg, rgba(0, 191, 255, 0.15), rgba(30, 144, 255, 0.1));
+    border: 2px solid rgba(0, 191, 255, 0.4);
+}
+
+.fund-playing-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: #00BFFF;
+    box-shadow: 0 20px 50px rgba(0, 191, 255, 0.4);
+}
+
+.direct-fundraise-card {
+    background: linear-gradient(135deg, rgba(50, 205, 50, 0.15), rgba(34, 139, 34, 0.1));
+    border: 2px solid rgba(50, 205, 50, 0.4);
+}
+
+.direct-fundraise-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: #32CD32;
+    box-shadow: 0 20px 50px rgba(50, 205, 50, 0.4);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.fund-playing-card .card-title {
+    color: #00BFFF;
+}
+
+.direct-fundraise-card .card-title {
+    color: #32CD32;
+}
+
+.card-description {
+    color: #e0e0e0;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* Card Features */
+.card-features {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.features-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.fund-playing-card .features-title {
+    color: #00BFFF;
+}
+
+.direct-fundraise-card .features-title {
+    color: #32CD32;
+}
+
+/* Campaigns Grid */
+.campaigns-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.campaign-item {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: left;
+}
+
+.campaign-category {
+    color: #00BFFF;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.campaign-name {
+    color: white;
+    font-size: 0.85rem;
+    margin-bottom: 3px;
+}
+
+.campaign-progress {
+    font-size: 0.7rem;
+}
+
+.campaign-progress.success {
+    color: #90EE90;
+}
+
+.campaign-progress.warning {
+    color: #FFD700;
+}
+
+.campaign-progress.danger {
+    color: #FFA500;
+}
+
+/* Featured Campaigns */
+.featured-campaigns {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.featured-campaign {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: left;
+}
+
+.campaign-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.campaign-header .campaign-name {
+    color: #32CD32;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.campaign-goal {
+    color: #90EE90;
+    font-size: 0.75rem;
+}
+
+.progress-bar {
+    background: rgba(50, 205, 50, 0.2);
+    height: 6px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #32CD32, #90EE90);
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+.campaign-info {
+    color: white;
+    font-size: 0.75rem;
+}
+
+/* Card Actions */
+.card-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    background: rgba(0, 191, 255, 0.2);
+    color: #00BFFF;
+    border: 1px solid #00BFFF;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.direct-fundraise-card .action-btn {
+    background: rgba(50, 205, 50, 0.2);
+    color: #32CD32;
+    border-color: #32CD32;
+}
+
+.action-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.2);
+}
+
+/* Card Stats */
+.card-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    padding: 15px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.fund-playing-card .stat-label {
+    color: #00BFFF;
+}
+
+.direct-fundraise-card .stat-label {
+    color: #32CD32;
+}
+
+.stat-value {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* Main Button */
+.card-main-btn {
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease;
+    color: #0B1020;
+}
+
+.fund-playing-btn {
+    background: linear-gradient(135deg, #00BFFF, #1E90FF);
+}
+
+.fund-playing-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 191, 255, 0.5);
+}
+
+.direct-fundraise-btn {
+    background: linear-gradient(135deg, #32CD32, #228B22);
+}
+
+.direct-fundraise-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(50, 205, 50, 0.5);
+}
+
+/* Fund Features */
+.fund-features {
+    margin-top: 50px;
+    text-align: center;
+    padding-bottom: 30px;
+}
+
+.fund-features h2 {
+    color: #FFD700;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.feature-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #FFD700;
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.feature-title {
+    color: #FFD700;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.feature-description {
+    color: #b0b0b0;
+    font-size: 0.9rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .fund-page {
+        flex-direction: column;
+        min-height: auto;
+        width: 100%;
+        margin-left: 0;
+    }
+    
+    .fund-sidebar {
+        position: relative;
+        width: 100%;
+        top: auto;
+        left: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .fund-content {
+        margin-left: 0;
+        padding: 8px 6px;
+        width: 100%;
+    }
+    
+    .fund-games-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    
+    .page-header {
+        margin-bottom: 10px;
+    }
+    
+    .page-header h1 {
+        font-size: 1.2rem;
+        margin-bottom: 3px;
+    }
+    
+    .page-header p {
+        font-size: 0.7rem;
+    }
+    
+    /* Very compact cards on mobile */
+    .fund-card {
+        padding: 8px;
+        border-radius: 8px;
+    }
+    
+    .card-icon {
+        font-size: 1.8rem;
+        margin-bottom: 6px;
+    }
+    
+    .card-title {
+        font-size: 0.95rem;
+        margin-bottom: 5px;
+    }
+    
+    .card-description {
+        font-size: 0.7rem;
+        margin-bottom: 8px;
+        line-height: 1.25;
+    }
+    
+    .card-features {
+        padding: 6px;
+        margin-bottom: 6px;
+        border-radius: 6px;
+    }
+    
+    .features-title {
+        font-size: 0.65rem;
+        margin-bottom: 5px;
+    }
+    
+    .campaign-item {
+        padding: 5px;
+        border-radius: 4px;
+    }
+    
+    .campaign-category {
+        font-size: 0.6rem;
+        margin-bottom: 1px;
+    }
+    
+    .campaign-name {
+        font-size: 0.68rem;
+        margin-bottom: 1px;
+    }
+    
+    .campaign-progress {
+        font-size: 0.58rem;
+    }
+    
+    .featured-campaign {
+        padding: 6px;
+        border-radius: 4px;
+    }
+    
+    .campaign-header .campaign-name {
+        font-size: 0.68rem;
+    }
+    
+    .campaign-goal {
+        font-size: 0.6rem;
+    }
+    
+    .campaign-info {
+        font-size: 0.6rem;
+    }
+    
+    .card-stats {
+        padding: 6px 0;
+        margin-bottom: 6px;
+    }
+    
+    .stat-label {
+        font-size: 0.65rem;
+        margin-bottom: 2px;
+    }
+    
+    .stat-value {
+        font-size: 0.8rem;
+    }
+    
+    .card-main-btn {
+        padding: 8px 14px;
+        font-size: 0.75rem;
+        border-radius: 14px;
+    }
+    
+    .action-btn {
+        padding: 3px 6px;
+        font-size: 0.6rem;
+        border-radius: 10px;
+    }
+    
+.card-actions {
+        gap: 4px;
+    }
+    
+    /* Stack TV section below cards on mobile */
+    #fundMainContent {
+        flex-direction: column !important;
+    }
+    
+    #fundTVSection {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 200px !important;
+        order: 2 !important;
+    }
+    
+    #fundCardsSection {
+        order: 1 !important;
+    }
+    
+    #fundTVScreen {
+        position: static !important;
+        max-height: none !important;
+    }
+}
+    
+    .campaigns-grid {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+    
+    .featured-campaigns {
+        gap: 5px;
+        margin-bottom: 6px;
+    }
+}
+
+/* Mobile Landscape (Horizontal) - Extra Compact */
+@media (max-width: 768px) and (orientation: landscape) {
+    .fund-content {
+        padding: 6px 5px;
+    }
+    
+    .page-header {
+        margin-bottom: 8px;
+    }
+    
+    .page-header h1 {
+        font-size: 1rem;
+        margin-bottom: 2px;
+    }
+    
+    .page-header p {
+        font-size: 0.65rem;
+    }
+    
+    .fund-games-grid {
+        gap: 6px;
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Ultra compact cards for horizontal */
+    .fund-card {
+        padding: 6px;
+        border-radius: 6px;
+    }
+    
+    .card-icon {
+        font-size: 1.5rem;
+        margin-bottom: 4px;
+    }
+    
+    .card-title {
+        font-size: 0.8rem;
+        margin-bottom: 4px;
+    }
+    
+    .card-description {
+        font-size: 0.62rem;
+        margin-bottom: 6px;
+        line-height: 1.2;
+    }
+    
+    .card-features {
+        padding: 5px;
+        margin-bottom: 5px;
+    }
+    
+    .features-title {
+        font-size: 0.6rem;
+        margin-bottom: 4px;
+    }
+    
+    .campaigns-grid {
+        gap: 4px;
+    }
+    
+    .campaign-item {
+        padding: 4px;
+    }
+    
+    .campaign-category {
+        font-size: 0.55rem;
+    }
+    
+    .campaign-name {
+        font-size: 0.6rem;
+    }
+    
+    .campaign-progress {
+        font-size: 0.52rem;
+    }
+    
+    .featured-campaigns {
+        gap: 4px;
+        margin-bottom: 5px;
+    }
+    
+    .featured-campaign {
+        padding: 5px;
+    }
+    
+    .campaign-header .campaign-name {
+        font-size: 0.6rem;
+    }
+    
+    .campaign-goal {
+        font-size: 0.55rem;
+    }
+    
+    .campaign-info {
+        font-size: 0.55rem;
+    }
+    
+    .card-stats {
+        padding: 5px 0;
+        margin-bottom: 5px;
+    }
+    
+    .stat-label {
+        font-size: 0.6rem;
+        margin-bottom: 1px;
+    }
+    
+    .stat-value {
+        font-size: 0.7rem;
+    }
+    
+    .card-main-btn {
+        padding: 6px 10px;
+        font-size: 0.68rem;
+        border-radius: 12px;
+    }
+    
+    .action-btn {
+        padding: 2px 5px;
+        font-size: 0.55rem;
+        border-radius: 8px;
+    }
+    
+    .card-actions {
+        gap: 3px;
+    }
+}

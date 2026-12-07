@@ -1,0 +1,241 @@
+<!-- Opened directly (e.g. http://localhost:3000/fast-keno) this fragment renders
+     outside the SPA shell, where the router never injects fast-keno.css and
+     fast-keno.js, so nothing on the page reacts to clicks. Bounce those visits to
+     the hash route. Inline scripts stay inert when the router injects this markup
+     through innerHTML, so the in-app navigation is untouched. -->
+<script>
+    if (!document.getElementById('app-content')) {
+        window.location.replace('/index.html#/fast-keno');
+    }
+</script>
+
+<main class="page-content fk-page" id="page-fast-keno">
+
+    <!-- ===== HEADER STRIP ===== -->
+    <div class="fk-header">
+        <div class="fk-header-left">
+            <span class="fk-logo" aria-hidden="true">80</span>
+            <div class="fk-header-text">
+                <div class="fk-title-row">
+                    <h1 class="fk-title"><span class="fk-title-fast">FAST</span><span class="fk-title-accent">KENO</span></h1>
+                    <span class="fk-title-balls" aria-hidden="true">
+                        <span class="fk-mini-ball">80</span>
+                        <span class="fk-mini-ball">60</span>
+                        <span class="fk-mini-ball">30</span>
+                    </span>
+                </div>
+                <span class="fk-subtitle" id="fkStatusLine">ready &mdash; pick your numbers</span>
+            </div>
+        </div>
+        <div class="fk-header-right">
+            <button class="fk-drawer-toggle fk-drawer-toggle-left" id="fkDrawToggle" type="button"
+                aria-label="Open TV display" aria-controls="fkDrawPanel" aria-expanded="false" title="TV display">
+                <span aria-hidden="true">TV<br>DISPLAY</span>
+            </button>
+            <button class="fk-drawer-toggle fk-drawer-toggle-right" id="fkBetToggle" type="button"
+                aria-label="Open Place Bet controls" aria-controls="fkBetPanel" aria-expanded="false" title="Place Bet">
+                <span aria-hidden="true">PLACE<br>BET</span>
+            </button>
+            <div class="fk-balance">
+                <span class="fk-balance-label">BALANCE</span>
+                <span class="fk-balance-value" data-wallet-display>0.00 ETB</span>
+            </div>
+            <button class="fk-icon-btn" id="fkFullscreenBtn" type="button" title="Fullscreen game" aria-label="Fullscreen game" aria-pressed="false">&#9974;</button>
+            <button class="fk-icon-btn" id="fkHistoryToggle" type="button" title="Round history">&#9776;</button>
+        </div>
+    </div>
+
+    <!-- ===== STATUS BAR ===== -->
+    <div class="fk-status">
+        <div class="fk-stat">
+            <span class="fk-stat-label">SPOT</span>
+            <span class="fk-stat-value" id="fkStatSpot">10</span>
+        </div>
+        <div class="fk-stat">
+            <span class="fk-stat-label">PICKED</span>
+            <span class="fk-stat-value" id="fkStatPicked">0/10</span>
+        </div>
+        <div class="fk-stat">
+            <span class="fk-stat-label">DRAW</span>
+            <span class="fk-stat-value" id="fkStatDraw">#000001</span>
+        </div>
+        <div class="fk-stat">
+            <span class="fk-stat-label">HITS</span>
+            <span class="fk-stat-value" id="fkStatHits">-</span>
+        </div>
+        <div class="fk-stat">
+            <span class="fk-stat-label">STAKE</span>
+            <span class="fk-stat-value" id="fkStatStake">0 ETB</span>
+        </div>
+        <div class="fk-stat fk-stat-win">
+            <span class="fk-stat-label">MAX WIN</span>
+            <span class="fk-stat-value" id="fkStatMaxWin">0 ETB</span>
+        </div>
+    </div>
+
+    <!-- ===== GAME BODY ===== -->
+    <div class="fk-body">
+
+        <!-- LEFT: BOARD -->
+        <section class="fk-panel fk-board-panel">
+            <div class="fk-panel-head">
+                <span class="fk-panel-title">&gt; NUMBER_MATRIX [1-80]</span>
+                <div class="fk-quick">
+                    <button class="fk-mini-btn" id="fkQuickPick" type="button">RANDOM</button>
+                    <button class="fk-mini-btn" id="fkQuickClear" type="button">CLEAR</button>
+                </div>
+            </div>
+
+            <div class="fk-board" id="fkBoard" role="group" aria-label="Keno number board"></div>
+
+            <div class="fk-spot-label">SPOT &mdash; how many numbers to pick</div>
+            <div class="fk-spot-row" id="fkSpotRow" role="group" aria-label="Spot count"></div>
+        </section>
+
+        <!-- RIGHT: PANEL -->
+        <aside class="fk-side">
+
+            <section class="fk-panel fk-draw-panel" id="fkDrawPanel">
+                <div class="fk-panel-head">
+                    <span class="fk-panel-title">&gt; DRAW_OUTPUT</span>
+                    <button class="fk-drawer-close" type="button" data-drawer-close aria-label="Close TV display">&times;</button>
+                    <span class="fk-clock" id="fkClock">
+                        <span class="fk-clock-label">NEXT</span>
+                        <span class="fk-clock-digits" id="fkCountdown">00:30</span>
+                    </span>
+                </div>
+                <div class="fk-clock-bar"><span class="fk-clock-fill" id="fkClockFill"></span></div>
+                <div class="fk-balls" id="fkBalls">
+                    <span class="fk-balls-empty">awaiting draw...</span>
+                </div>
+                <div class="fk-result" id="fkResultLine">next draw is automatic</div>
+            </section>
+
+            <section class="fk-panel fk-bet-panel" id="fkBetPanel">
+                <div class="fk-panel-head">
+                    <span class="fk-panel-title">&gt; BET_CONTROL</span>
+                    <button class="fk-drawer-close" type="button" data-drawer-close aria-label="Close bet controls">&times;</button>
+                </div>
+
+                <label class="fk-label" for="fkBetAmount">STAKE (ETB)</label>
+                <div class="fk-bet-row">
+                    <input class="fk-input" id="fkBetAmount" type="number" min="1" step="1" value="10" inputmode="numeric">
+                    <button class="fk-mini-btn" type="button" data-bet="half">/2</button>
+                    <button class="fk-mini-btn" type="button" data-bet="double">X2</button>
+                    <button class="fk-mini-btn" type="button" data-bet="max">MAX</button>
+                </div>
+
+                <div class="fk-presets" id="fkPresets"></div>
+
+                <button class="fk-play-btn" id="fkPlayBtn" type="button">
+                    <span class="fk-play-label">PLACE BET</span>
+                    <span class="fk-play-cost" id="fkPlayCost">10 ETB</span>
+                </button>
+
+                <div class="fk-note" id="fkNote">Pick your numbers, then PLACE BET before the next auto draw.</div>
+            </section>
+
+            <section class="fk-panel fk-ticket-panel">
+                <div class="fk-panel-head">
+                    <span class="fk-panel-title">&gt; MY_TICKET</span>
+                    <span class="fk-round-tag" id="fkTicketCount">0 TICKET</span>
+                </div>
+                <div class="fk-ticket-list" id="fkTicketList">
+                    <div class="fk-ticket-empty">no bet placed yet</div>
+                </div>
+            </section>
+
+            <section class="fk-panel fk-drawid-panel">
+                <div class="fk-panel-head">
+                    <span class="fk-panel-title">&gt; DRAW_ID</span>
+                    <span class="fk-round-tag" id="fkRoundId">#000000</span>
+                </div>
+
+                <div class="fk-draw-current" id="fkDrawCurrent">
+                    <div class="fk-draw-current-head">
+                        <span class="fk-draw-current-label">CURRENT DRAW</span>
+                        <span class="fk-draw-current-id" id="fkDrawCurrentId">NO DRAW YET</span>
+                    </div>
+                    <div class="fk-draw-current-nums" id="fkDrawCurrentNums">
+                        <span class="fk-draw-current-empty">round not started</span>
+                    </div>
+                </div>
+
+                <div class="fk-draw-list" id="fkDrawList">
+                    <div class="fk-draw-empty">no draws yet</div>
+                </div>
+
+                <div class="fk-draw-actions">
+                    <button class="fk-mini-btn" id="fkDrawPrev" type="button">PREV</button>
+                    <span class="fk-draw-page" id="fkDrawPage">1/1</span>
+                    <button class="fk-mini-btn" id="fkDrawNext" type="button">NEXT</button>
+                </div>
+            </section>
+
+            <section class="fk-panel fk-pay-panel">
+                <div class="fk-panel-head">
+                    <span class="fk-panel-title">&gt; PAYTABLE</span>
+                    <span class="fk-pay-spot" id="fkPaySpotTag">SPOT 10</span>
+                    <span class="fk-pay-spot" id="fkPayRtp">RTP 95.0% | EDGE 5.0%</span>
+                </div>
+                <div class="fk-pay-table" id="fkPayTable"></div>
+            </section>
+
+        </aside>
+    </div>
+
+    <button class="fk-drawer-backdrop" id="fkDrawerBackdrop" type="button" aria-label="Close game controls" hidden></button>
+
+    <!-- ===== HISTORY DRAWER ===== -->
+    <div class="fk-history" id="fkHistory" hidden>
+        <div class="fk-panel">
+            <div class="fk-panel-head">
+                <span class="fk-panel-title">&gt; ROUND_HISTORY</span>
+                <button class="fk-icon-btn" id="fkHistoryClose" type="button">&#10005;</button>
+            </div>
+            <div class="fk-history-list" id="fkHistoryList">
+                <div class="fk-history-empty">no rounds played yet</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== WIN OVERLAY ===== -->
+    <div class="fk-overlay" id="fkOverlay" hidden>
+        <div class="fk-overlay-card">
+            <div class="fk-overlay-fx" aria-hidden="true"></div>
+            <div class="fk-sparkles" id="fkOverlaySparkles" aria-hidden="true"></div>
+            <div class="fk-overlay-content">
+                <div class="fk-overlay-head" id="fkOverlayTitle">ROUND COMPLETE</div>
+                <div class="fk-overlay-hits" id="fkOverlayHits">0 HITS</div>
+                <div class="fk-overlay-nums" id="fkOverlayNums"></div>
+                <div class="fk-win-ball" id="fkOverlayBall" hidden>
+                    <span class="fk-win-ball-num" id="fkOverlayBallNum">+0.00</span>
+                </div>
+                <div class="fk-overlay-amount" id="fkOverlayAmount">0.00 ETB</div>
+                <button class="fk-mini-btn fk-overlay-close" id="fkOverlayClose" type="button">CONTINUE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== INSUFFICIENT BALANCE =====
+         The note that used to carry this is hidden in fullscreen, and fullscreen is
+         how the game is played, so the shortfall gets a dialog of its own. It lives
+         inside the page so it is inside whatever element is fullscreen, and it is
+         built here rather than in the script because it is markup, not state. -->
+    <div class="fk-modal" id="fkBalanceModal" hidden>
+        <div class="fk-modal-backdrop" id="fkBalanceBackdrop"></div>
+        <div class="fk-modal-card" role="alertdialog" aria-modal="true" aria-labelledby="fkBalanceTitle" aria-describedby="fkBalanceText">
+            <div class="fk-modal-head" id="fkBalanceTitle">INSUFFICIENT BALANCE</div>
+            <div class="fk-modal-text" id="fkBalanceText">Your wallet does not have enough for this bet.</div>
+            <div class="fk-modal-amounts">
+                <div class="fk-modal-row"><span>NEEDED</span><b id="fkBalanceNeed">0.00 ETB</b></div>
+                <div class="fk-modal-row"><span>AVAILABLE</span><b id="fkBalanceHave">0.00 ETB</b></div>
+            </div>
+            <div class="fk-modal-actions">
+                <button class="fk-mini-btn fk-modal-fund" id="fkBalanceFund" type="button">FUND</button>
+                <button class="fk-mini-btn fk-modal-close" id="fkBalanceClose" type="button">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+</main>

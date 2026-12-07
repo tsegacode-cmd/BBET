@@ -1,0 +1,2411 @@
+<!-- Fund Page -->
+<main class="page-content" id="page-fund" style="padding: 0; min-height: calc(100vh - 140px);">
+
+<!-- Main Fund Tabs -->
+    <div id="fundMainTabs" style="display: flex; gap: 8px; padding: 12px 16px; background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 165, 0, 0.05)); border-bottom: 1px solid rgba(255, 215, 0, 0.3); flex-wrap: wrap;">
+        <button onclick="showFundTab('cause-cards')" id="fundTab-cause-cards" class="fund-main-tab-btn active" style="padding: 10px 20px; background: linear-gradient(135deg, #FFD700, #FF8C00); border: none; border-radius: 20px; color: #2a1500; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'">💝 Cause Fund Cards</button>
+        <button onclick="showFundTab('completed-funds')" id="fundTab-completed-funds" class="fund-main-tab-btn" style="padding: 10px 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: white; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.borderColor='#4CAF50'; this.style.color='#4CAF50'" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.2)'; this.style.color='white'">✅ Completed Funds</button>
+        <button onclick="openMyDonationsPopup()" id="fundTab-my-donations" class="fund-main-tab-btn" style="padding: 10px 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: white; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.borderColor='#FF69B4'; this.style.color='#FF69B4'" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.2)'; this.style.color='white'">💝 My Donations <span id="fundMyDonationsCount" style="color: #FFD700; font-weight: 700;"></span></button>
+        <button onclick="showFundTab('request-cause')" id="fundTab-request-cause" class="fund-main-tab-btn" style="padding: 10px 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: white; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.borderColor='#00E5FF'; this.style.color='#00E5FF'" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.2)'; this.style.color='white'">📋 Request Cause</button>
+
+        <div style="flex: 1;"></div>
+
+        <button onclick="openMyFundAmountPopup()" id="fundAmountBtn" style="padding: 8px 16px; background: linear-gradient(135deg, rgba(0, 255, 136, 0.25), rgba(0, 255, 136, 0.1)); border: 1px solid #00FF88; border-radius: 20px; color: #00FF88; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.background='rgba(0, 255, 136, 0.35)'" onmouseout="this.style.background='linear-gradient(135deg, rgba(0, 255, 136, 0.1))'">My Funded Amount <span id="fundAmountBadge" style="color: #FFD700; font-weight: 700;"></span></button>
+    </div>
+
+    <!-- Category Filter Tabs (for Cause Fund Cards tab) -->
+    <div id="fundFilterTabs" style="display: flex; gap: 8px; padding: 12px 16px; background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 165, 0, 0.05)); border-bottom: 1px solid rgba(255, 215, 0, 0.3); flex-wrap: wrap; align-items: center;">
+        <div style="color: #FFD700; font-weight: 700; font-size: 0.85rem; margin-right: 8px; white-space: nowrap;">Filter:</div>
+
+        <button onclick="setFundFilter('all')" id="filter-all" class="fund-filter-btn active" style="padding: 8px 16px; background: rgba(255, 215, 0, 0.2); border: 1px solid #FFD700; border-radius: 20px; color: #FFD700; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.background='rgba(255, 215, 0, 0.3)'" onmouseout="this.style.background='rgba(255, 215, 0, 0.2)'">🏠 All Causes</button>
+        <button onclick="setFundFilter('healthy')" id="filter-healthy" class="fund-filter-btn" style="padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: white; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.borderColor='#00E5FF'; this.style.color='#00E5FF'" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.2)'; this.style.color='white'">🏥 Fund by Healthy</button>
+        <button onclick="setFundFilter('economy')" id="filter-economy" class="fund-filter-btn" style="padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: white; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.borderColor='#FF9800'; this.style.color='#FF9800'" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.2)'; this.style.color='white'">📉 Fund by Economical Shortage</button>
+        <button onclick="setFundFilter('education')" id="filter-education" class="fund-filter-btn" style="padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: white; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.borderColor='#4CAF50'; this.style.color='#4CAF50'" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.2)'; this.style.color='white'">🎓 Fund to Education</button>
+        <button onclick="setFundFilter('work')" id="filter-work" class="fund-filter-btn" style="padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: white; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.borderColor='#2196F3'; this.style.color='#2196F3'" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.2)'; this.style.color='white'">🛠️ Fund to Work Support</button>
+        <button onclick="setFundFilter('religion')" id="filter-religion" class="fund-filter-btn" style="padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: white; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.borderColor='#9C27B0'; this.style.color='#CE93D8'" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.2)'; this.style.color='white'">🕌 Fund to Religion</button>
+        <button onclick="openFundRequestPopup()" id="filter-request" class="fund-filter-btn" style="padding: 8px 16px; background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 155, 204, 0.1)); border: 1px solid #00E5FF; border-radius: 20px; color: #00E5FF; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.background='rgba(0, 229, 255, 0.3)'" onmouseout="this.style.background='linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 155, 204, 0.1))'">📋 Request Cause</button>
+    </div>
+
+    <!-- Auto-Funding Banner (shown when a card switcher is ON) -->
+    <div id="fundAutoBanner">
+        <span style="font-size: 1rem;">⚡</span>
+        <div class="fund-auto-banner-text" id="fundAutoBannerText"></div>
+        <button type="button" onclick="requestFundAutoToggle(null, false)">Turn Off</button>
+    </div>
+
+    <!-- Tab Panels -->
+    <div id="fundTabPanels" style="height: calc(100vh - 250px); min-height: 500px; overflow: hidden; position: relative;">
+
+        <!-- Tab 1: Cause Fund Cards -->
+        <div id="fundTabPanel-cause-cards" class="fund-main-tab-panel active" style="height: 100%; overflow: hidden;">
+            <!-- Main Content Area - Flex Layout with Causes TV on Right -->
+            <div id="fundMainContent" style="display: flex; gap: 16px; padding: 16px; height: 100%; min-height: 500px; position: relative;">
+
+        <!-- Left Section: Cause Cards Grid -->
+        <div id="fundCardsSection" style="flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 4px;">
+                <h2 id="fundSectionTitle" style="color: #FFD700; font-size: 1.2rem; font-weight: 700; margin: 0;">All Causes</h2>
+                <div id="fundCardsCount" style="color: rgba(255, 255, 255, 0.6); font-size: 0.75rem;">0 causes</div>
+            </div>
+
+            <!-- Cause Cards Grid - 6 cards per row -->
+            <div id="fundCardsContainer" style="flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: max-content; gap: 8px; align-content: start; overflow-y: auto; overflow-x: hidden; padding: 4px 4px 12px 4px; min-height: 0;">
+                <!-- Cards will be rendered here by JavaScript -->
+                <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.4);">
+                    <div style="font-size: 3rem; margin-bottom: 12px;">💝</div>
+                    <p>Loading causes...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Section: Causes TV (Fixed Width, Sticky) -->
+        <div id="fundTVSection" style="width: 280px; flex-shrink: 0; display: flex; flex-direction: column; height: 100%;">
+            <div id="fundTVScreen" style="flex: 1; background: linear-gradient(135deg, #1a1a2e, #0f0f1e); border: 2px solid #FFD700; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3); display: flex; flex-direction: column; position: sticky; top: 16px; max-height: calc(100vh - 220px);">
+                <!-- TV Header -->
+                <div style="background: rgba(255, 140, 0, 0.3); padding: 10px; text-align: center; border-bottom: 2px solid rgba(255, 140, 0, 0.5); position: relative;">
+                    <div style="position: absolute; top: 8px; right: 10px; background: rgba(255, 0, 0, 0.8); color: white; padding: 2px 8px; border-radius: 10px; font-weight: 700; font-size: 0.6rem; animation: fundPulse 2s infinite;">🔴 LIVE</div>
+                    <h3 style="color: #FFD700; font-size: 0.85rem; font-weight: 700; margin: 0;">💝 TOP CAUSES TV</h3>
+                </div>
+
+                <!-- TV Content Area -->
+                <div id="fundTVContent" style="flex: 1; background: rgba(0, 0, 0, 0.5); padding: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-y: auto;">
+                    <div style="text-align: center; color: #888;">
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">📺</div>
+                        <p style="font-size: 0.8rem; margin-bottom: 8px;">Loading top causes...</p>
+                        <div style="width: 40px; height: 40px; border: 3px solid rgba(255, 215, 0, 0.3); border-top-color: #FFD700; border-radius: 50%; animation: fundSpin 1s linear infinite;"></div>
+                    </div>
+                </div>
+
+                <!-- TV Footer -->
+                <div style="background: rgba(255, 140, 0, 0.2); padding: 8px; text-align: center; border-top: 1px solid rgba(255, 140, 0, 0.3);">
+                    <p style="color: #FFD700; font-size: 0.65rem; margin: 0; font-weight: 600;">🎊 Verified Causes 24/7</p>
+                </div>
+            </div>
+
+            <!-- Quick Stats Below TV -->
+            <div id="fundQuickStats" style="margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <div style="background: linear-gradient(135deg, rgba(255, 140, 0, 0.2), rgba(255, 165, 0, 0.1)); border: 1px solid rgba(255, 140, 0, 0.3); border-radius: 8px; padding: 10px; text-align: center;">
+                    <div style="color: #FF8C00; font-size: 0.6rem; font-weight: 600; margin-bottom: 4px;">Active Causes</div>
+                    <div id="statCauseCount" style="color: #FFD700; font-size: 1.2rem; font-weight: 700;">0</div>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 200, 136, 0.1)); border: 1px solid rgba(0, 255, 136, 0.3); border-radius: 8px; padding: 10px; text-align: center;">
+                    <div style="color: #00FF88; font-size: 0.6rem; font-weight: 600; margin-bottom: 4px;">Total Raised</div>
+                    <div id="statTotalRaised" style="color: #FFD700; font-size: 1.2rem; font-weight: 700;">0</div>
+                </div>
+            </div>
+        </div>
+        </div><!-- /.fundTVSection -->
+    </div><!-- /.fundTabPanel-cause-cards -->
+
+    <!-- Completed Funds, My Donations and Request Cause panels -->
+
+        <!-- Tab: Completed Funds -->
+        <div id="fundTabPanel-completed-funds" class="fund-main-tab-panel" style="height: 100%; overflow: hidden; display: none; flex-direction: column;">
+            <div style="padding: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <h2 style="color: #FFD700; font-size: 1.2rem; font-weight: 700; margin: 0;">✅ Completed Funds</h2>
+                    <button onclick="loadCompletedFunds()" style="padding: 8px 16px; background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 200, 136, 0.1)); border: 1px solid #00FF88; border-radius: 20px; color: #00FF88; font-weight: 600; font-size: 0.75rem; cursor: pointer;">🔄 Refresh</button>
+                </div>
+                <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.85rem; margin: 0;">Funds that have reached their goal. Platform fees have been deducted based on settings.</p>
+            </div>
+            <div style="flex: 1; overflow-y: auto; padding: 16px;">
+                <div id="completedFundsList" style="display: flex; flex-direction: column; gap: 12px;">
+                    <div style="text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.4);">
+                        <div style="font-size: 3rem; margin-bottom: 12px;">✅</div>
+                        <p>Click Refresh to load completed funds</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Request Cause (form + my request list) -->
+        <div id="fundTabPanel-request-cause" class="fund-main-tab-panel" style="height: 100%; overflow: hidden; display: none; flex-direction: column;">
+            <div style="padding: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap;">
+                    <h2 style="color: #00E5FF; font-size: 1.2rem; font-weight: 700; margin: 0;">📋 Request Cause</h2>
+                    <button onclick="loadMyFundRequests()" style="padding: 8px 16px; background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 155, 204, 0.1)); border: 1px solid #00E5FF; border-radius: 20px; color: #00E5FF; font-weight: 600; font-size: 0.75rem; cursor: pointer;">🔄 Refresh</button>
+                </div>
+                <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.85rem; margin: 0;">Submit a new cause request, and track the status of the ones you already sent.</p>
+            </div>
+            <div style="flex: 1; overflow-y: auto; padding: 16px;">
+                <button onclick="openFundRequestPopup()" style="width: 100%; padding: 14px; margin-bottom: 20px; background: linear-gradient(135deg, #00E5FF, #0099cc); border: none; border-radius: 12px; color: #00232e; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'">➕ Submit New Cause Request</button>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px;">
+                    <div style="background: rgba(255, 165, 0, 0.12); border: 1px solid rgba(255, 165, 0, 0.35); border-radius: 12px; padding: 16px; text-align: center;">
+                        <div id="fundReqPendingCount" style="color: #FFA500; font-size: 1.6rem; font-weight: 700;">0</div>
+                        <div style="color: rgba(255, 255, 255, 0.6); font-size: 0.7rem; text-transform: uppercase; font-weight: 600;">Pending</div>
+                    </div>
+                    <div style="background: rgba(76, 175, 80, 0.12); border: 1px solid rgba(76, 175, 80, 0.35); border-radius: 12px; padding: 16px; text-align: center;">
+                        <div id="fundReqApprovedCount" style="color: #4CAF50; font-size: 1.6rem; font-weight: 700;">0</div>
+                        <div style="color: rgba(255, 255, 255, 0.6); font-size: 0.7rem; text-transform: uppercase; font-weight: 600;">Approved</div>
+                    </div>
+                    <div style="background: rgba(255, 215, 0, 0.12); border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 12px; padding: 16px; text-align: center;">
+                        <div id="fundReqApprovedAmount" style="color: #FFD700; font-size: 1.6rem; font-weight: 700;">0</div>
+                        <div style="color: rgba(255, 255, 255, 0.6); font-size: 0.7rem; text-transform: uppercase; font-weight: 600;">Approved Amount</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 12px; flex-wrap: wrap;">
+                    <span style="color: rgba(255, 255, 255, 0.6); font-size: 0.8rem; font-weight: 600;">Status:</span>
+                    <select id="fundReqStatusFilter" onchange="loadMyFundRequests()" style="background: #1e1e1e; border: 1px solid #2a2a2a; border-radius: 8px; padding: 8px 12px; color: #ffffff; font-size: 0.85rem;">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div id="myFundRequestsList" style="display: flex; flex-direction: column; gap: 12px;">
+                    <div class="fund-empty-state"><p>Sign in to see your cause requests.</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Donate Popup (opened by clicking a cause card) -->
+    <div id="donatePopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.8); z-index: 10000; align-items: center; justify-content: center; padding: 16px;" onclick="if(event.target === this) closeDonatePopup()">
+        <div id="donatePopupCard" style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #FFD700; border-radius: 15px; padding: 20px; max-width: 430px; width: 100%; max-height: 85vh; display: flex; flex-direction: column; position: relative; box-shadow: 0 12px 40px rgba(0,0,0,0.6);">
+            <button onclick="closeDonatePopup()" style="background: rgba(255, 0, 0, 0.8); color: white; border: 2px solid #ff4444; border-radius: 50%; width: 30px; height: 30px; font-size: 1.1rem; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; position: absolute; top: 14px; right: 14px;" onmouseover="this.style.background='rgba(255, 0, 0, 1)'" onmouseout="this.style.background='rgba(255, 0, 0, 0.8)'">×</button>
+
+            <div style="text-align: center; margin-bottom: 16px; padding-right: 36px;">
+                <div id="donatePopupIcon" style="font-size: 2.4rem; line-height: 1;">💝</div>
+                <h2 style="color: #FFD700; font-size: 1.1rem; font-weight: 700; margin: 6px 0 3px 0;">Donate to this Cause</h2>
+                <div id="donatePopupCause" style="color: rgba(255,255,255,0.55); font-size: 0.75rem;"></div>
+            </div>
+
+            <div id="donatePopupProgress" style="margin-bottom: 14px;">
+                <!-- Progress summary is rendered by fund.js -->
+            </div>
+
+            <div id="donateWalletLine" style="background: rgba(255, 215, 0, 0.1); border: 1px solid rgba(255, 215, 0, 0.28); border-radius: 10px; padding: 9px 12px; color: #FFD700; font-size: 0.72rem; font-weight: 600; margin-bottom: 14px; text-align: center;">
+                <!-- Wallet balance is rendered by fund.js -->
+            </div>
+
+            <form onsubmit="event.preventDefault(); submitDonation();">
+                <label for="donateAmountInput" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.72rem; font-weight: 600; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px;">Amount (ETB)</label>
+                <input type="number" id="donateAmountInput" min="10" step="10" inputmode="numeric" placeholder="e.g. 100" style="width: 100%; padding: 11px 13px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 10px; color: white; font-size: 0.9rem; box-sizing: border-box; outline: none; margin-bottom: 10px;" onfocus="this.style.borderColor='#FFD700'" onblur="this.style.borderColor='rgba(255, 215, 0, 0.35)'" />
+                <div id="donateAmountError" style="display: none; color: #ff8a8a; font-size: 0.7rem; margin: -6px 0 10px 0;">Enter an amount of at least 10 ETB.</div>
+
+                <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px;" id="donateQuickAmounts">
+                    <!-- Quick amount chips are rendered by fund.js -->
+                </div>
+
+                <label for="donateNoteInput" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.72rem; font-weight: 600; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px;">Message (optional)</label>
+                <input type="text" id="donateNoteInput" maxlength="140" placeholder="Say something to the cause" style="width: 100%; padding: 11px 13px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 10px; color: white; font-size: 0.9rem; box-sizing: border-box; outline: none; margin-bottom: 16px;" onfocus="this.style.borderColor='#FFD700'" onblur="this.style.borderColor='rgba(255, 215, 0, 0.35)'" />
+
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" onclick="closeDonatePopup()" style="flex: 1; padding: 11px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 10px; color: white; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255, 255, 255, 0.15)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.08)'">Cancel</button>
+                    <button type="submit" id="donateSubmitBtn" style="flex: 2; padding: 11px; background: linear-gradient(135deg, #FFD700, #FF8C00); border: none; border-radius: 10px; color: #2a1500; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'">💝 Donate Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- My Donations Popup (opened from the filter bar) -->
+    <div id="myDonationsPopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.82); z-index: 10000; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;" onclick="if(event.target === this) closeMyDonationsPopup()">
+        <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #FF1493; border-radius: 15px; padding: 20px; max-width: 700px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; position: relative; margin: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; padding-right: 36px;">
+                <h2 style="color: #FFD700; font-size: 1.15rem; font-weight: 700; margin: 0;">💝 My Donations</h2>
+                <button onclick="closeMyDonationsPopup()" style="background: rgba(255, 0, 0, 0.8); color: white; border: 2px solid #ff4444; border-radius: 50%; width: 32px; height: 32px; font-size: 1.2rem; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255, 0, 0, 1)'" onmouseout="this.style.background='rgba(255, 0, 0, 0.8)'">×</button>
+            </div>
+
+            <!-- Tab bar: direct donations, gaming donations, person switcher, messages, chat, notifications -->
+            <div id="myDonationsTabs" style="display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; border-bottom: 2px solid rgba(255,255,255,0.1); padding-bottom: 8px;">
+                <button id="fundTab-direct" class="fund-tab-btn active" onclick="switchFundTab('direct')" style="background: linear-gradient(135deg, #FFD700, #FF8C00); color: #2a1500; border: none; border-radius: 9px 9px 0 0; padding: 8px 12px; font-size: 0.75rem; font-weight: 700; cursor: pointer;">💝 My Direct</button>
+                <button id="fundTab-gaming" class="fund-tab-btn" onclick="switchFundTab('gaming')" style="background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.7); border: none; border-radius: 9px 9px 0 0; padding: 8px 12px; font-size: 0.75rem; font-weight: 700; cursor: pointer;">🎮 By Gaming</button>
+                <button id="fundTab-completed" class="fund-tab-btn" onclick="switchFundTab('completed')" style="background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.7); border: none; border-radius: 9px 9px 0 0; padding: 8px 12px; font-size: 0.75rem; font-weight: 700; cursor: pointer;">🏆 Completed</button>
+                <button id="fundTab-person" class="fund-tab-btn" onclick="switchFundTab('person')" style="background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.7); border: none; border-radius: 9px 9px 0 0; padding: 8px 12px; font-size: 0.75rem; font-weight: 700; cursor: pointer;">👤 Persons</button>
+                <button id="fundTab-messages" class="fund-tab-btn" onclick="switchFundTab('messages')" style="background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.7); border: none; border-radius: 9px 9px 0 0; padding: 8px 12px; font-size: 0.75rem; font-weight: 700; cursor: pointer;">💬 Messages <span id="fundMessagesUnreadBadge" style="margin-left: 6px; background: #ff4444; color: white; border-radius: 10px; padding: 1px 6px; font-size: 0.6rem; display: none;"></span></button>
+                <button id="fundTab-chat" class="fund-tab-btn" onclick="switchFundTab('chat')" style="background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.7); border: none; border-radius: 9px 9px 0 0; padding: 8px 12px; font-size: 0.75rem; font-weight: 700; cursor: pointer;">💬 Cause Chat</button>
+                <button id="fundTab-notifications" class="fund-tab-btn" onclick="switchFundTab('notifications')" style="background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.7); border: none; border-radius: 9px 9px 0 0; padding: 8px 12px; font-size: 0.75rem; font-weight: 700; cursor: pointer;">🔔 Notifications</button>
+            </div>
+
+            <div id="myDonationsSummary" style="color: rgba(255, 255, 255, 0.7); font-size: 0.75rem; margin-bottom: 10px;"></div>
+
+            <!-- Tab 1 & 2: donation lists -->
+            <div id="fundTabPanel-direct" class="fund-tab-panel" style="overflow-y: auto; max-height: 58vh; padding: 4px; display: block;">
+                <div id="myDonationsList">
+                    <!-- Donations will be displayed here -->
+                </div>
+            </div>
+            <div id="fundTabPanel-gaming" class="fund-tab-panel" style="overflow-y: auto; max-height: 58vh; padding: 4px; display: none;">
+                <div id="myGamingDonationsList"></div>
+            </div>
+
+            <!-- Causes that have reached their goal, with receipts for them -->
+            <div id="fundTabPanel-completed" class="fund-tab-panel" style="overflow-y: auto; max-height: 58vh; padding: 4px; display: none;">
+                <div id="fundCompletedList"></div>
+            </div>
+
+            <!-- Tab: switch between the contact people and see their status -->
+            <div id="fundTabPanel-person" class="fund-tab-panel" style="max-height: 58vh; display: none; flex-direction: column;">
+                <div id="fundPersonList" style="overflow-y: auto; max-height: 30vh; padding: 4px;"></div>
+                <div id="fundPersonDetail" style="margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 10px; overflow-y: auto; max-height: 26vh;"></div>
+            </div>
+
+            <!-- Tab 4: live chat with the selected person -->
+            <div id="fundTabPanel-chat" class="fund-tab-panel" style="max-height: 58vh; display: none; flex-direction: column;">
+                <div id="fundChatHeader" style="color: rgba(255,255,255,0.7); font-size: 0.72rem; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.12);"></div>
+                <div id="fundChatLog" style="overflow-y: auto; max-height: 32vh; padding: 4px; display: flex; flex-direction: column; gap: 8px;"></div>
+                <div id="fundChatError" style="display: none; color: #ff8a8a; font-size: 0.7rem; margin-top: 6px;"></div>
+                <form id="fundChatForm" style="display: flex; gap: 8px; margin-top: 10px;" onsubmit="event.preventDefault(); sendFundChat();">
+                    <input type="text" id="fundChatInput" maxlength="2000" placeholder="Type a message..." style="flex: 1; padding: 10px 12px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,215,0,0.35); border-radius: 10px; color: white; font-size: 0.82rem; outline: none;" />
+                    <button type="submit" id="fundChatSend" style="padding: 10px 16px; background: linear-gradient(135deg, #FFD700, #FF8C00); border: none; border-radius: 10px; color: #2a1500; font-weight: 700; font-size: 0.8rem; cursor: pointer;">Send</button>
+                </form>
+            </div>
+
+            <!-- Tab 5: Notifications (completion alerts, etc.) -->
+            <div id="fundTabPanel-notifications" class="fund-tab-panel" style="max-height: 58vh; display: none; flex-direction: column;">
+                <div id="fundNotificationsHeader" style="color: rgba(255,255,255,0.7); font-size: 0.72rem; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.12);">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>🔔 Your Notifications</span>
+                        <button onclick="markAllNotificationsRead()" style="padding: 4px 10px; background: rgba(0, 255, 136, 0.2); border: 1px solid #00FF88; border-radius: 5px; color: #00FF88; font-size: 0.65rem; font-weight: 600; cursor: pointer;">Mark All Read</button>
+                    </div>
+                </div>
+                <div id="fundNotificationsList" style="overflow-y: auto; max-height: 45vh; padding: 4px; display: flex; flex-direction: column; gap: 8px;"></div>
+            </div>
+
+            <!-- Tab 6: Person-to-Person Messages -->
+            <div id="fundTabPanel-messages" class="fund-tab-panel" style="max-height: 58vh; display: none; flex-direction: column;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.12);">
+                    <span style="color: #FFD700; font-size: 0.85rem; font-weight: 700;">💬 Messages</span>
+                    <button onclick="refreshMessagesTab()" style="padding: 4px 10px; background: rgba(0, 229, 255, 0.2); border: 1px solid #00E5FF; border-radius: 5px; color: #00E5FF; font-size: 0.65rem; font-weight: 600; cursor: pointer;">↻ Refresh</button>
+                </div>
+                <div id="fundMessagesList" style="overflow-y: auto; max-height: 28vh; padding: 4px; display: flex; flex-direction: column; gap: 6px;"></div>
+                <div id="fundMessagesChat" style="display: none; flex-direction: column; flex: 1; min-height: 0;">
+                    <div id="fundMessagesChatHeader" style="color: rgba(255,255,255,0.7); font-size: 0.72rem; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: space-between; align-items: center;">
+                        <span></span>
+                        <button onclick="closeMessagesChat()" style="padding: 4px 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 5px; color: white; font-size: 0.65rem; cursor: pointer;">← Back</button>
+                    </div>
+                    <div id="fundMessagesChatLog" style="overflow-y: auto; flex: 1; min-height: 0; padding: 4px; display: flex; flex-direction: column; gap: 8px;"></div>
+                    <div id="fundMessagesChatError" style="display: none; color: #ff8a8a; font-size: 0.7rem; margin-top: 6px;"></div>
+                    <form id="fundMessagesChatForm" style="display: flex; gap: 8px; margin-top: 10px;" onsubmit="event.preventDefault(); sendUserMessage();">
+                        <input type="text" id="fundMessagesChatInput" maxlength="2000" placeholder="Type a message..." style="flex: 1; padding: 10px 12px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,215,0,0.35); border-radius: 10px; color: white; font-size: 0.82rem; outline: none;" />
+                        <button type="submit" id="fundMessagesChatSend" style="padding: 10px 16px; background: linear-gradient(135deg, #FFD700, #FF8C00); border: none; border-radius: 10px; color: #2a1500; font-weight: 700; font-size: 0.8rem; cursor: pointer;">Send</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Funded Amount Popup (opened from the filter bar) -->
+    <div id="myFundAmountPopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.8); z-index: 10000; align-items: center; justify-content: center; padding: 16px;" onclick="if(event.target === this) closeMyFundAmountPopup()">
+        <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #00FF88; border-radius: 15px; padding: 20px; max-width: 620px; width: 100%; max-height: 85vh; display: flex; flex-direction: column; position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; padding-right: 36px;">
+                <h2 style="color: #00FF88; font-size: 1.15rem; font-weight: 700; margin: 0;">My Funded Amount</h2>
+                <button onclick="closeMyFundAmountPopup()" style="background: rgba(255, 0, 0, 0.8); color: white; border: 2px solid #ff4444; border-radius: 50%; width: 30px; height: 30px; font-size: 1.1rem; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; position: absolute; top: 14px; right: 14px;" onmouseover="this.style.background='rgba(255, 0, 0, 1)'" onmouseout="this.style.background='rgba(255, 0, 0, 0.8)'">×</button>
+            </div>
+            <div id="myFundAmountSummary" style="margin-bottom: 12px;"></div>
+            <div id="myFundAmountList" style="overflow-y: auto; max-height: 58vh; padding: 4px;">
+                <!-- Per-cause totals will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Auto-Funding Switcher Confirmation Popup -->
+    <div id="fundAutoConfirmPopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.82); z-index: 10002; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;" onclick="if(event.target === this) closeFundAutoConfirm(false)">
+        <div id="fundAutoConfirmCard" style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #FFD700; border-radius: 15px; padding: 20px; max-width: 430px; width: 100%; box-shadow: 0 12px 40px rgba(0,0,0,0.6); position: relative; margin: auto; flex-shrink: 0;">
+            <button onclick="closeFundAutoConfirm(false)" style="background: rgba(255, 0, 0, 0.8); color: white; border: 2px solid #ff4444; border-radius: 50%; width: 30px; height: 30px; font-size: 1.1rem; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; position: absolute; top: 14px; right: 14px;" onmouseover="this.style.background='rgba(255, 0, 0, 1)'" onmouseout="this.style.background='rgba(255, 0, 0, 0.8)'">×</button>
+
+            <div style="text-align: center; margin-bottom: 14px; padding-right: 36px;">
+                <div id="fundAutoConfirmIcon" style="font-size: 2.2rem; line-height: 1;">⚡</div>
+                <h2 style="color: #FFD700; font-size: 1.05rem; font-weight: 700; margin: 6px 0 3px 0;">Turn On Auto-Funding?</h2>
+                <div id="fundAutoConfirmCause" style="color: rgba(255,255,255,0.6); font-size: 0.75rem;"></div>
+            </div>
+
+            <div class="fund-auto-terms">
+                <ul>
+                    <li id="fundAutoConfirmWinRule">Win contribution: <b id="fundAutoConfirmWinPct">--</b>.</li>
+                    <li id="fundAutoConfirmStakeRule">Stake contribution: <b id="fundAutoConfirmStakePct">--</b>.</li>
+                    <li id="fundAutoConfirmRules">Each active cause uses its own Fund Management rates.</li>
+                    <li id="fundAutoConfirmStopRule">Auto-funding continues until you turn this switch off.</li>
+                </ul>
+            </div>
+
+            <label style="display: flex; align-items: flex-start; gap: 8px; color: rgba(255,255,255,0.8); font-size: 0.72rem; margin-bottom: 16px; cursor: pointer;">
+                <input type="checkbox" id="fundAutoConfirmCheck" checked style="margin-top: 2px;">
+                <span>I understand and want to auto-fund this cause.</span>
+            </label>
+
+            <div style="display: flex; gap: 10px;">
+                <button type="button" onclick="closeFundAutoConfirm(false)" style="flex: 1; padding: 11px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 10px; color: white; font-weight: 600; font-size: 0.85rem; cursor: pointer;" onmouseover="this.style.background='rgba(255, 255, 255, 0.15)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.08)'">Cancel</button>
+                <button type="button" id="fundAutoConfirmOk" onclick="closeFundAutoConfirm(true)" style="flex: 2; padding: 11px; background: linear-gradient(135deg, #FFD700, #FF8C00); border: none; border-radius: 10px; color: #2a1500; font-weight: 700; font-size: 0.88rem; cursor: pointer;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'">⚡ Yes, Turn On</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action confirmation popup; credential fields are used for auto-funding changes only -->
+    <div id="fundCredentialPopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.82); z-index: 10003; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;" onclick="if(event.target === this) closeFundCredential(false)">
+        <div id="fundCredentialCard" style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #FFD700; border-radius: 15px; padding: 20px; max-width: 420px; width: 100%; box-shadow: 0 12px 40px rgba(0,0,0,0.6); position: relative; margin: auto; flex-shrink: 0;">
+            <button onclick="closeFundCredential(false)" style="background: rgba(255, 0, 0, 0.8); color: white; border: 2px solid #ff4444; border-radius: 50%; width: 30px; height: 30px; font-size: 1.1rem; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; position: absolute; top: 14px; right: 14px;" onmouseover="this.style.background='rgba(255, 0, 0, 1)'" onmouseout="this.style.background='rgba(255, 0, 0, 0.8)'">×</button>
+
+            <div style="text-align: center; margin-bottom: 14px; padding-right: 36px;">
+                <div id="fundCredentialIcon" style="font-size: 2.2rem; line-height: 1;">🔐</div>
+                <h2 id="fundCredentialTitle" style="color: #FFD700; font-size: 1.05rem; font-weight: 700; margin: 6px 0 3px 0;">Confirm Your Identity</h2>
+                <div id="fundCredentialSubtitle" style="color: rgba(255,255,255,0.6); font-size: 0.75rem;">Enter your username and password to continue.</div>
+            </div>
+
+            <!-- What is about to happen -->
+            <div id="fundCredentialSummary" style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 10px; padding: 11px 12px; margin-bottom: 14px;">
+                <div class="fund-summary-row"><span>Action</span><strong id="fundSumAction">-</strong></div>
+                <div class="fund-summary-row"><span>Cause</span><strong id="fundSumCause">-</strong></div>
+                <div class="fund-summary-row"><span>Amount</span><strong id="fundSumAmount">-</strong></div>
+                <div class="fund-summary-row"><span>Your wallet</span><strong id="fundSumBalance">-</strong></div>
+                <div class="fund-summary-row" style="border-top: 1px solid rgba(255,255,255,0.12); margin-top: 7px; padding-top: 7px;">
+                    <span>Wallet after</span><strong id="fundSumAfter" style="color: #00FF88;">-</strong>
+                </div>
+            </div>
+
+            <form onsubmit="event.preventDefault(); confirmFundCredentials();">
+                <div id="fundCredentialFields">
+                    <label for="fundCredUser" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.72rem; font-weight: 600; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px;">Username</label>
+                    <input type="text" id="fundCredUser" autocomplete="username" placeholder="Your username" style="width: 100%; padding: 11px 13px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 10px; color: white; font-size: 0.9rem; box-sizing: border-box; outline: none; margin-bottom: 12px;" onfocus="this.style.borderColor='#FFD700'" onblur="this.style.borderColor='rgba(255, 215, 0, 0.35)'" />
+
+                    <label for="fundCredPass" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.72rem; font-weight: 600; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px;">Password</label>
+                    <input type="password" id="fundCredPass" autocomplete="current-password" placeholder="Your password" style="width: 100%; padding: 11px 13px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 10px; color: white; font-size: 0.9rem; box-sizing: border-box; outline: none; margin-bottom: 12px;" onfocus="this.style.borderColor='#FFD700'" onblur="this.style.borderColor='rgba(255, 215, 0, 0.35)'" />
+                </div>
+
+                <div id="fundCredError" style="display: none; color: #ff8a8a; font-size: 0.72rem; margin-bottom: 12px; padding: 8px 10px; background: rgba(255, 68, 68, 0.12); border: 1px solid rgba(255, 68, 68, 0.35); border-radius: 8px;"></div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" onclick="closeFundCredential(false)" style="flex: 1; padding: 11px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 10px; color: white; font-weight: 600; font-size: 0.85rem; cursor: pointer;" onmouseover="this.style.background='rgba(255, 255, 255, 0.15)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.08)'">Cancel</button>
+                    <button type="submit" id="fundCredSubmit" style="flex: 2; padding: 11px; background: linear-gradient(135deg, #FFD700, #FF8C00); border: none; border-radius: 10px; color: #2a1500; font-weight: 700; font-size: 0.88rem; cursor: pointer;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'">🔐 Confirm &amp; Continue</button>
+                </div>
+            </form>
+</div>
+</div>
+
+    <!-- Fund Request Popup - For users to submit cause requests to admin -->
+    <div id="fundRequestPopup" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); z-index: 10004; align-items: center; justify-content: center; padding: 12px; overflow-y: auto; overscroll-behavior: contain;" onclick="if(event.target === this) closeFundRequestPopup()">
+        <div id="fundRequestCard" style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #00E5FF; border-radius: 15px; padding: 14px; max-width: 520px; width: 100%; max-height: min(84vh, 760px); min-height: 0; box-shadow: 0 12px 40px rgba(0, 229, 255, 0.3); position: relative; margin: auto; flex-shrink: 0; display: flex; flex-direction: column;">
+            <button onclick="closeFundRequestPopup()" style="background: rgba(255, 0, 0, 0.8); color: white; border: 2px solid #ff4444; border-radius: 50%; width: 30px; height: 30px; font-size: 1.1rem; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; position: absolute; top: 14px; right: 14px;" onmouseover="this.style.background='rgba(255, 0, 0, 1)'" onmouseout="this.style.background='rgba(255, 0, 0, 0.8)'">×</button>
+
+            <div style="text-align: center; margin-bottom: 16px; padding-right: 36px;">
+                <div style="font-size: 2.2rem; line-height: 1;">📋</div>
+                <h2 style="color: #00E5FF; font-size: 1.1rem; font-weight: 700; margin: 6px 0 3px 0;">Request a New Cause</h2>
+                <div style="color: rgba(255,255,255,0.6); font-size: 0.75rem;">Fill out the form below to request a cause to be posted. Admin will review and approve.</div>
+            </div>
+
+            <form id="fundRequestForm" onsubmit="event.preventDefault(); submitFundRequest();" style="flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 8px;">
+                <!-- Personal Information Section -->
+                <div style="margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <h3 style="color: #00E5FF; font-size: 0.8rem; font-weight: 700; margin: 0 0 12px 0; text-transform: uppercase; letter-spacing: 0.5px;">👤 Personal Information</h3>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                        <div>
+                            <label for="reqUsername" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.65rem; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px;">Username (Primary Key) <span style="color:#FF6B6B">*</span></label>
+                            <input type="text" id="reqUsername" readonly placeholder="Detected from your login" style="width: 100%; padding: 10px 12px; background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(0, 229, 255, 0.2); border-radius: 8px; color: #00E5FF; font-size: 0.85rem; box-sizing: border-box; outline: none; cursor: not-allowed;" />
+                        </div>
+                        <div>
+                            <label for="reqUserPhone" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.65rem; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px;">Phone Number (Primary Key) <span style="color:#FF6B6B">*</span></label>
+                            <input type="tel" id="reqUserPhone" readonly placeholder="Detected from your login" style="width: 100%; padding: 10px 12px; background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(0, 229, 255, 0.2); border-radius: 8px; color: #00E5FF; font-size: 0.85rem; box-sizing: border-box; outline: none; cursor: not-allowed;" />
+                        </div>
+                    </div>
+                    <div style="color: rgba(255,255,255,0.4); font-size: 0.65rem; margin-bottom: 10px;">Filled automatically from the account you are signed in with. Together these are the keys the request is filed under, and they are re-checked against your account on submit.</div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                        <div>
+                            <label for="reqFirstName" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.65rem; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px;">First Name <span style="color:#FF6B6B">*</span></label>
+                            <input type="text" id="reqFirstName" required placeholder="Enter first name" style="width: 100%; padding: 10px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 8px; color: white; font-size: 0.85rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#00E5FF'" onblur="this.style.borderColor='rgba(0, 229, 255, 0.35)'" />
+                        </div>
+                        <div>
+                            <label for="reqLastName" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.65rem; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px;">Last Name <span style="color:#FF6B6B">*</span></label>
+                            <input type="text" id="reqLastName" required placeholder="Enter last name" style="width: 100%; padding: 10px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 8px; color: white; font-size: 0.85rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#00E5FF'" onblur="this.style.borderColor='rgba(0, 229, 255, 0.35)'" />
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                        <div>
+                            <label for="reqAge" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.65rem; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px;">Age <span style="color:#FF6B6B">*</span></label>
+                            <input type="number" id="reqAge" required min="1" max="120" placeholder="Age" style="width: 100%; padding: 10px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 8px; color: white; font-size: 0.85rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#00E5FF'" onblur="this.style.borderColor='rgba(0, 229, 255, 0.35)'" />
+                        </div>
+                        <div>
+                            <label for="reqSex" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.65rem; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px;">Sex <span style="color:#FF6B6B">*</span></label>
+                            <select id="reqSex" required style="width: 100%; padding: 10px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 8px; color: white; font-size: 0.85rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#00E5FF'" onblur="this.style.borderColor='rgba(0, 229, 255, 0.35)'">
+                                <option value="">Select</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="reqCity" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.65rem; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px;">City <span style="color:#FF6B6B">*</span></label>
+                            <input type="text" id="reqCity" required placeholder="City" style="width: 100%; padding: 10px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 8px; color: white; font-size: 0.85rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#00E5FF'" onblur="this.style.borderColor='rgba(0, 229, 255, 0.35)'" />
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div>
+                            <label for="reqNationality" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.65rem; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px;">Nationality <span style="color:#FF6B6B">*</span></label>
+                            <input type="text" id="reqNationality" required placeholder="Nationality" style="width: 100%; padding: 10px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 8px; color: white; font-size: 0.85rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#00E5FF'" onblur="this.style.borderColor='rgba(0, 229, 255, 0.35)'" />
+                        </div>
+                        <div>
+                            <label for="reqNationalId" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.65rem; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px;">National ID No. <span style="color:#FF6B6B">*</span></label>
+                            <input type="text" id="reqNationalId" required placeholder="National ID Number" style="width: 100%; padding: 10px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 8px; color: white; font-size: 0.85rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#00E5FF'" onblur="this.style.borderColor='rgba(0, 229, 255, 0.35)'" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cause Details Section -->
+                <div style="margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <h3 style="color: #00E5FF; font-size: 0.8rem; font-weight: 700; margin: 0 0 12px 0; text-transform: uppercase; letter-spacing: 0.5px;">🎯 Cause Details</h3>
+                    
+                    <div style="margin-bottom: 10px;">
+                        <label for="reqCategory" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.65rem; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px;">Fund Category <span style="color:#FF6B6B">*</span></label>
+                        <select id="reqCategory" required style="width: 100%; padding: 10px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 8px; color: white; font-size: 0.85rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#00E5FF'" onblur="this.style.borderColor='rgba(0, 229, 255, 0.35)'">
+                            <option value="">Select Category</option>
+                            <option value="healthy">🏥 Fund by Healthy</option>
+                            <option value="economy">📉 Fund by Economical Shortage</option>
+                            <option value="education">🎓 Fund to Education</option>
+                            <option value="work">🛠️ Fund to Work Support</option>
+                            <option value="religion">🕌 Fund to Religion</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom: 10px;">
+                        <label for="reqGoalAmount" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.65rem; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px;">Goal Amount (ETB) <span style="color:#FF6B6B">*</span></label>
+                        <input type="number" id="reqGoalAmount" min="1" step="0.01" required placeholder="e.g. 5000" style="width: 100%; padding: 10px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 8px; color: white; font-size: 0.85rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#00E5FF'" onblur="this.style.borderColor='rgba(0, 229, 255, 0.35)'" />
+                        <div style="color: rgba(255,255,255,0.4); font-size: 0.65rem; margin-top: 4px;">The total you are asking the fund to raise for this cause.</div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div>
+                            <label for="reqGamingAmount" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.65rem; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px;">Gaming Amount (ETB)</label>
+                            <input type="number" id="reqGamingAmount" min="0" step="0.01" placeholder="e.g. 0" style="width: 100%; padding: 10px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 8px; color: white; font-size: 0.85rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#00E5FF'" onblur="this.style.borderColor='rgba(0, 229, 255, 0.35)'" />
+                            <div style="color: rgba(255,255,255,0.4); font-size: 0.65rem; margin-top: 4px;">Part received by playing and auto-funding.</div>
+                        </div>
+                        <div>
+                            <label for="reqDirectAmount" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.65rem; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px;">Direct Amount (ETB)</label>
+                            <input type="number" id="reqDirectAmount" min="0" step="0.01" placeholder="e.g. 0" style="width: 100%; padding: 10px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 8px; color: white; font-size: 0.85rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#00E5FF'" onblur="this.style.borderColor='rgba(0, 229, 255, 0.35)'" />
+                            <div style="color: rgba(255,255,255,0.4); font-size: 0.65rem; margin-top: 4px;">Part credited straight to your wallet.</div>
+                        </div>
+                    </div>
+
+                    <div style="color: rgba(0,229,255,0.75); font-size: 0.68rem; margin-bottom: 10px;">Optional. Leave both at 0 and the admin decides the split when approving.</div>
+
+                    <div style="margin-bottom: 10px;">
+                        <label for="reqReason" style="display: block; color: rgba(255,255,255,0.75); font-size: 0.65rem; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px;">Reason for Cause <span style="color:#FF6B6B">*</span></label>
+                        <textarea id="reqReason" required rows="4" placeholder="Explain why this cause needs funding, who it helps, and what the funds will be used for..." style="width: 100%; padding: 10px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 8px; color: white; font-size: 0.85rem; box-sizing: border-box; outline: none; resize: vertical; font-family: inherit;" onfocus="this.style.borderColor='#00E5FF'" onblur="this.style.borderColor='rgba(0, 229, 255, 0.35)'"></textarea>
+                    </div>
+                </div>
+
+                <!-- Required Documents Section -->
+                <div style="margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <h3 style="color: #FFD700; font-size: 0.8rem; font-weight: 700; margin: 0 0 12px 0; text-transform: uppercase; letter-spacing: 0.5px;">📎 Required Documents (PDF Only)</h3>
+                    <div style="color: rgba(255,255,255,0.5); font-size: 0.6rem; margin-bottom: 10px;">Maximum file size: 5MB each. Only PDF files accepted.</div>
+                    
+                    <div style="margin-bottom: 10px;">
+                        <label style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.8); font-size: 0.7rem; font-weight: 600; margin-bottom: 6px; cursor: pointer;">
+                            <span style="color:#FF6B6B">*</span>National ID Document (PDF)
+                        </label>
+                        <input type="file" id="reqIdPdf" accept=".pdf" required style="width: 100%; padding: 8px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 8px; color: white; font-size: 0.75rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#FFD700'" onblur="this.style.borderColor='rgba(255, 215, 0, 0.35)'" />
+                        <div id="reqIdPdfName" style="color: #00E5FF; font-size: 0.65rem; margin-top: 4px; display: none;"></div>
+                    </div>
+
+                    <div style="margin-bottom: 10px;">
+                        <label style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.8); font-size: 0.7rem; font-weight: 600; margin-bottom: 6px; cursor: pointer;">
+                            <span style="color:#FF6B6B">*</span>Photo/Profile Picture (PDF)
+                        </label>
+                        <input type="file" id="reqPhotoPdf" accept=".pdf" required style="width: 100%; padding: 8px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 8px; color: white; font-size: 0.75rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#FFD700'" onblur="this.style.borderColor='rgba(255, 215, 0, 0.35)'" />
+                        <div id="reqPhotoPdfName" style="color: #00E5FF; font-size: 0.65rem; margin-top: 4px; display: none;"></div>
+                    </div>
+                </div>
+
+                <!-- Optional Documents Section -->
+                <div style="margin-bottom: 16px;">
+                    <h3 style="color: #4CAF50; font-size: 0.8rem; font-weight: 700; margin: 0 0 12px 0; text-transform: uppercase; letter-spacing: 0.5px;">📄 Optional Supporting Documents (PDF)</h3>
+                    <div style="color: rgba(255,255,255,0.5); font-size: 0.6rem; margin-bottom: 10px;">Additional documents to support your cause (medical reports, bills, certificates, etc.)</div>
+                    
+                    <div style="margin-bottom: 10px;">
+                        <label style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.8); font-size: 0.7rem; font-weight: 600; margin-bottom: 6px; cursor: pointer;">
+                            Additional Document 1 (PDF)
+                        </label>
+                        <input type="file" id="reqOptionalPdf1" accept=".pdf" style="width: 100%; padding: 8px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(76, 175, 80, 0.35); border-radius: 8px; color: white; font-size: 0.75rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#4CAF50'" onblur="this.style.borderColor='rgba(76, 175, 80, 0.35)'" />
+                        <div id="reqOptionalPdf1Name" style="color: #4CAF50; font-size: 0.65rem; margin-top: 4px; display: none;"></div>
+                    </div>
+
+                    <div style="margin-bottom: 10px;">
+                        <label style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.8); font-size: 0.7rem; font-weight: 600; margin-bottom: 6px; cursor: pointer;">
+                            Additional Document 2 (PDF)
+                        </label>
+                        <input type="file" id="reqOptionalPdf2" accept=".pdf" style="width: 100%; padding: 8px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(76, 175, 80, 0.35); border-radius: 8px; color: white; font-size: 0.75rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#4CAF50'" onblur="this.style.borderColor='rgba(76, 175, 80, 0.35)'" />
+                        <div id="reqOptionalPdf2Name" style="color: #4CAF50; font-size: 0.65rem; margin-top: 4px; display: none;"></div>
+                    </div>
+
+                    <div style="margin-bottom: 10px;">
+                        <label style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.8); font-size: 0.7rem; font-weight: 600; margin-bottom: 6px; cursor: pointer;">
+                            Additional Document 3 (PDF)
+                        </label>
+                        <input type="file" id="reqOptionalPdf3" accept=".pdf" style="width: 100%; padding: 8px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(76, 175, 80, 0.35); border-radius: 8px; color: white; font-size: 0.75rem; box-sizing: border-box; outline: none;" onfocus="this.style.borderColor='#4CAF50'" onblur="this.style.borderColor='rgba(76, 175, 80, 0.35)'" />
+                        <div id="reqOptionalPdf3Name" style="color: #4CAF50; font-size: 0.65rem; margin-top: 4px; display: none;"></div>
+                    </div>
+                </div>
+
+                <!-- Telegram Contact Section -->
+                <div style="margin-bottom: 16px; padding: 12px; background: linear-gradient(135deg, rgba(0, 136, 204, 0.15), rgba(0, 136, 204, 0.05)); border: 1px solid rgba(0, 136, 204, 0.3); border-radius: 10px;">
+                    <h3 style="color: #0088CC; font-size: 0.8rem; font-weight: 700; margin: 0 0 10px 0; text-transform: uppercase; letter-spacing: 0.5px;">📱 Contact Admin via Telegram</h3>
+                    <div style="color: rgba(255,255,255,0.7); font-size: 0.7rem; margin-bottom: 10px;">Click the button below to open a chat with the admin on Telegram for any questions about your request.</div>
+                    <button type="button" onclick="openAdminTelegram()" style="width: 100%; padding: 12px; background: linear-gradient(135deg, #0088CC, #0055AA); border: none; border-radius: 8px; color: white; font-weight: 700; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.3s ease;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 11.944 0zm4.944 10.755l-4.617 2.876a.614.614 0 0 1-.918-.697v-2.614l-3.281-2.051a.619.619 0 0 1 .119-1.095l4.316-3.925a.619.619 0 0 1 1.081.08l3.571 2.737a.62.62 0 0 1-.12 1.088L10.025 9.736v2.599c0 .38.309.692.698.67l4.537-2.765a.62.62 0 0 1 .324-.076.62.62 0 0 1 .319.126z"/></svg>
+                        <span>Open Admin Telegram Chat</span>
+                    </button>
+                </div>
+
+                <div id="reqError" style="display: none; color: #ff8a8a; font-size: 0.7rem; margin-bottom: 12px; padding: 8px 10px; background: rgba(255, 68, 68, 0.12); border: 1px solid rgba(255, 68, 68, 0.35); border-radius: 8px;"></div>
+                <div id="reqSuccess" style="display: none; color: #00FF88; font-size: 0.7rem; margin-bottom: 12px; padding: 8px 10px; background: rgba(0, 255, 136, 0.12); border: 1px solid rgba(0, 255, 136, 0.35); border-radius: 8px;"></div>
+
+                <div style="display: flex; gap: 10px; margin-top: auto; padding-top: 10px;">
+                    <button type="button" onclick="closeFundRequestPopup()" style="flex: 1; padding: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 10px; color: white; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255, 255, 255, 0.15)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.08)'">Cancel</button>
+                    <button type="submit" id="reqSubmitBtn" style="flex: 2; padding: 12px; background: linear-gradient(135deg, #00E5FF, #0088CC); border: none; border-radius: 10px; color: #0B1020; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'">📋 Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        @media (max-width: 560px) {
+            #fundRequestCard [style*="grid-template-columns: 1fr 1fr"],
+            #fundRequestCard [style*="grid-template-columns: 1fr 1fr 1fr"] {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        @keyframes fundSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes fundPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.55; }
+        }
+        @keyframes fundSlideIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ---------- Cause Card Styles (mirrors lucky-card) ---------- */
+        .fund-cause-card {
+            width: 100%;
+            min-width: 0;
+            /* Must clear media + title + desc + progress + stats + the donate
+               button, otherwise the grid shrinks the row and overflow:hidden
+               clips the button out of view. */
+            min-height: 245px;
+            align-self: start;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 7px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        .fund-cause-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 215, 0, 0.5);
+        }
+
+        /* Per-category accents */
+        .fund-cause-card.healthy {
+            border-color: rgba(0, 229, 255, 0.4);
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.15), rgba(0, 155, 204, 0.1));
+        }
+        .fund-cause-card.healthy:hover { border-color: #00E5FF; box-shadow: 0 8px 25px rgba(0, 229, 255, 0.2); }
+        .fund-cause-card.economy {
+            border-color: rgba(255, 152, 0, 0.4);
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.15), rgba(255, 193, 7, 0.1));
+        }
+        .fund-cause-card.economy:hover { border-color: #FF9800; box-shadow: 0 8px 25px rgba(255, 152, 0, 0.2); }
+        .fund-cause-card.education {
+            border-color: rgba(76, 175, 80, 0.4);
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.15), rgba(27, 94, 32, 0.1));
+        }
+        .fund-cause-card.education:hover { border-color: #4CAF50; box-shadow: 0 8px 25px rgba(76, 175, 80, 0.2); }
+        .fund-cause-card.work {
+            border-color: rgba(33, 150, 243, 0.4);
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.15), rgba(21, 101, 192, 0.1));
+        }
+        .fund-cause-card.work:hover { border-color: #2196F3; box-shadow: 0 8px 25px rgba(33, 150, 243, 0.2); }
+        .fund-cause-card.religion {
+            border-color: rgba(156, 39, 176, 0.4);
+            background: linear-gradient(135deg, rgba(156, 39, 176, 0.15), rgba(123, 31, 162, 0.1));
+        }
+        .fund-cause-card.religion:hover { border-color: #CE93D8; box-shadow: 0 8px 25px rgba(156, 39, 176, 0.2); }
+
+        .fund-cause-image {
+            width: 100%;
+            height: 62px;
+            border-radius: 6px;
+            object-fit: cover;
+            margin-bottom: 6px;
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        .fund-cause-card:hover .fund-cause-image {
+            border-color: #FFD700;
+            transform: scale(1.02);
+        }
+        .fund-cause-icon {
+            width: 100%;
+            height: 62px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.1));
+            border: 2px solid rgba(255, 215, 0, 0.2);
+        }
+        .fund-cause-card.healthy .fund-cause-icon { background: linear-gradient(135deg, rgba(0, 229, 255, 0.3), rgba(0, 155, 204, 0.15)); border-color: rgba(0, 229, 255, 0.3); }
+        .fund-cause-card.economy .fund-cause-icon { background: linear-gradient(135deg, rgba(255, 152, 0, 0.3), rgba(255, 193, 7, 0.15)); border-color: rgba(255, 152, 0, 0.3); }
+        .fund-cause-card.education .fund-cause-icon { background: linear-gradient(135deg, rgba(76, 175, 80, 0.3), rgba(27, 94, 32, 0.15)); border-color: rgba(76, 175, 80, 0.3); }
+        .fund-cause-card.work .fund-cause-icon { background: linear-gradient(135deg, rgba(33, 150, 243, 0.3), rgba(21, 101, 192, 0.15)); border-color: rgba(33, 150, 243, 0.3); }
+        .fund-cause-card.religion .fund-cause-icon { background: linear-gradient(135deg, rgba(156, 39, 176, 0.3), rgba(123, 31, 162, 0.15)); border-color: rgba(156, 39, 176, 0.3); }
+
+        .fund-cause-title {
+            color: #FFD700;
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin: 0 0 2px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .fund-cause-card.healthy .fund-cause-title { color: #00E5FF; }
+        .fund-cause-card.economy .fund-cause-title { color: #FF9800; }
+        .fund-cause-card.education .fund-cause-title { color: #4CAF50; }
+        .fund-cause-card.work .fund-cause-title { color: #2196F3; }
+        .fund-cause-card.religion .fund-cause-title { color: #CE93D8; }
+
+        .fund-cause-desc {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.6rem;
+            margin: 0 0 5px 0;
+            line-height: 1.25;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .fund-cause-progress { margin-bottom: 5px; }
+        .fund-cause-progress-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2px;
+            font-size: 0.55rem;
+        }
+        .fund-cause-progress-label { color: rgba(255, 255, 255, 0.6); font-weight: 600; }
+        .fund-cause-progress-value { color: #FFD700; font-weight: 700; }
+        .fund-cause-card.healthy .fund-cause-progress-value { color: #00E5FF; }
+        .fund-cause-card.economy .fund-cause-progress-value { color: #FF9800; }
+        .fund-cause-card.education .fund-cause-progress-value { color: #4CAF50; }
+        .fund-cause-card.work .fund-cause-progress-value { color: #2196F3; }
+        .fund-cause-card.religion .fund-cause-progress-value { color: #CE93D8; }
+
+        .fund-cause-progress-bar {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            height: 4px;
+            overflow: hidden;
+        }
+        .fund-cause-progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            background: linear-gradient(90deg, #FF8C00, #FFD700);
+        }
+        .fund-cause-card.healthy .fund-cause-progress-fill { background: linear-gradient(90deg, #00E5FF, #FFD700); }
+        .fund-cause-card.economy .fund-cause-progress-fill { background: linear-gradient(90deg, #FF9800, #FFD700); }
+        .fund-cause-card.education .fund-cause-progress-fill { background: linear-gradient(90deg, #4CAF50, #FFD700); }
+        .fund-cause-card.work .fund-cause-progress-fill { background: linear-gradient(90deg, #2196F3, #FFD700); }
+        .fund-cause-card.religion .fund-cause-progress-fill { background: linear-gradient(90deg, #CE93D8, #FFD700); }
+
+        .fund-cause-stats {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            padding: 4px;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        .fund-cause-stats-label {
+            color: #FFD700;
+            font-size: 0.5rem;
+            font-weight: 600;
+            margin-bottom: 1px;
+        }
+        .fund-cause-stats-value {
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+        .fund-cause-card.healthy .fund-cause-stats-value { color: #00E5FF; }
+        .fund-cause-card.economy .fund-cause-stats-value { color: #FF9800; }
+        .fund-cause-card.education .fund-cause-stats-value { color: #4CAF50; }
+        .fund-cause-card.work .fund-cause-stats-value { color: #2196F3; }
+        .fund-cause-card.religion .fund-cause-stats-value { color: #CE93D8; }
+        .fund-cause-goal {
+            color: #FFD700;
+            font-size: 0.55rem;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+        .fund-cause-btn {
+            width: 100%;
+            padding: 10px 6px;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.72rem;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+        .fund-cause-card.healthy .fund-cause-btn { background: linear-gradient(135deg, #00E5FF, #FFD700); color: #0B1020; }
+        .fund-cause-card.economy .fund-cause-btn { background: linear-gradient(135deg, #FF9800, #FFD700); color: #0B1020; }
+        .fund-cause-card.education .fund-cause-btn { background: linear-gradient(135deg, #4CAF50, #FFD700); color: #0B1020; }
+        .fund-cause-card.work .fund-cause-btn { background: linear-gradient(135deg, #2196F3, #FFD700); color: #0B1020; }
+        .fund-cause-card.religion .fund-cause-btn { background: linear-gradient(135deg, #CE93D8, #FFD700); color: #0B1020; }
+        .fund-cause-btn:hover {
+            transform: translateY(-2px);
+            border-color: #fff;
+            box-shadow: 0 6px 18px rgba(255, 215, 0, 0.5);
+        }
+        .fund-cause-btn:active { transform: translateY(0); }
+
+        .fund-cause-tag {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            padding: 1px 6px;
+            border-radius: 8px;
+            font-size: 0.45rem;
+            font-weight: 700;
+        }        .fund-cause-card.healthy .fund-cause-tag { background: rgba(0, 229, 255, 0.9); color: #0B1020; }
+        .fund-cause-card.economy .fund-cause-tag { background: rgba(255, 152, 0, 0.9); color: #0B1020; }
+        .fund-cause-card.education .fund-cause-tag { background: rgba(76, 175, 80, 0.9); color: white; }
+        .fund-cause-card.work .fund-cause-tag { background: rgba(33, 150, 243, 0.9); color: white; }
+        .fund-cause-card.religion .fund-cause-tag { background: rgba(156, 39, 176, 0.9); color: white; }
+
+        /* ---------- Auto-funding switcher (on each card) ---------- */
+        .fund-auto-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            padding: 4px 6px;
+            margin-bottom: 5px;
+        }
+        .fund-auto-label {
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.55rem;
+            font-weight: 700;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .fund-auto-rate {
+            display: block;
+            color: #FFD700;
+            font-size: 0.5rem;
+            font-weight: 700;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+         .fund-switch {
+            position: relative;
+            display: inline-block;
+            width: 34px;
+            height: 18px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        /* Larger toggle for the detail popup */
+        #causeDetailAutoRow .fund-switch { width: 46px; height: 24px; }
+        #causeDetailAutoRow .fund-slider::before { top: 2px; left: 2px; width: 18px; height: 18px; }
+        #causeDetailAutoRow .fund-switch input:checked + .fund-slider::before { transform: translateX(22px); }
+        .fund-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+            position: absolute;
+        }
+        .fund-slider {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 18px;
+            transition: all 0.3s ease;
+        }
+        .fund-slider::before {
+            content: "";
+            position: absolute;
+            top: 1px;
+            left: 1px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+        .fund-switch input:checked + .fund-slider {
+            background: linear-gradient(135deg, #FFD700, #FF8C00);
+            border-color: #FFD700;
+        }
+        .fund-switch input:checked + .fund-slider::before {
+            transform: translateX(16px);
+        }
+        .fund-switch input:focus-visible + .fund-slider {
+            outline: 2px solid #00E5FF;
+            outline-offset: 2px;
+        }
+
+        /* Active card = the cause currently receiving auto-funding */
+        .fund-cause-card.auto-active {
+            border-color: #FFD700 !important;
+            box-shadow: 0 0 18px rgba(255, 215, 0, 0.35);
+        }
+        .fund-cause-card.auto-active .fund-auto-row {
+            background: rgba(255, 215, 0, 0.18);
+            border-color: rgba(255, 215, 0, 0.5);
+        }
+        .fund-cause-card.auto-active .fund-auto-label { color: #FFD700; }
+        .fund-auto-flag {
+            position: absolute;
+            bottom: 5px;
+            left: 5px;
+            background: rgba(255, 215, 0, 0.95);
+            color: #2a1500;
+            padding: 1px 6px;
+            border-radius: 8px;
+            font-size: 0.45rem;
+            font-weight: 800;
+            display: none;
+        }
+        .fund-cause-card.auto-active .fund-auto-flag { display: block; }
+
+        /* A cause is complete when direct + gaming donations reach the goal */
+        .fund-cause-card.goal-done { border-color: #10B981 !important; }
+        .fund-goal-done-flag {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #10B981;
+            color: #052e1b;
+            padding: 2px 7px;
+            border-radius: 8px;
+            font-size: 0.45rem;
+            font-weight: 800;
+            z-index: 3;
+        }
+         .fund-cause-card.goal-done .fund-cause-progress-fill {
+             background: linear-gradient(90deg, #10B981, #059669) !important;
+         }
+
+         /* Funding method indicator on each card */
+         .fund-cause-method-badge {
+             position: absolute;
+             top: 30px;
+             right: 5px;
+             background: rgba(255, 215, 0, 0.9);
+             color: #2a1500;
+             padding: 1px 6px;
+             border-radius: 8px;
+             font-size: 0.45rem;
+             font-weight: 800;
+             z-index: 2;
+         }
+         .fund-cause-card.healthy .fund-cause-method-badge { background: rgba(0, 229, 255, 0.9); color: #0B1020; }
+         .fund-cause-card.economy .fund-cause-method-badge { background: rgba(255, 152, 0, 0.9); color: #0B1020; }
+         .fund-cause-card.education .fund-cause-method-badge { background: rgba(76, 175, 80, 0.9); color: white; }
+         .fund-cause-card.work .fund-cause-method-badge { background: rgba(33, 150, 243, 0.9); color: white; }
+         .fund-cause-card.religion .fund-cause-method-badge { background: rgba(156, 39, 176, 0.9); color: white; }
+        .fund-cause-split {
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 5px;
+            padding-top: 5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.5rem;
+        }
+
+        /* Banner that explains where winnings currently go */
+        #fundAutoBanner {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 9px 16px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.22), rgba(255, 140, 0, 0.12));
+            border-bottom: 1px solid rgba(255, 215, 0, 0.45);
+        }
+        #fundAutoBanner .fund-auto-banner-text {
+            color: #fff;
+            font-size: 0.75rem;
+            flex: 1;
+            min-width: 160px;
+        }
+        #fundAutoBanner strong { color: #FFD700; }
+        #fundAutoBanner button {
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 14px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+        #fundAutoBanner button:hover { background: rgba(255, 255, 255, 0.18); }
+
+        /* Credential confirmation summary rows */
+        .fund-summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.65);
+            margin-bottom: 5px;
+        }
+        .fund-summary-row strong {
+            color: #FFD700;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        /* Confirmation modal - hidden until requestFundAutoToggle() opens it */
+        #fundAutoConfirmPopup { display: none; }
+        .fund-auto-terms {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            padding: 11px 12px;
+            margin-bottom: 14px;
+        }
+        .fund-auto-terms ul { margin: 0; padding-left: 18px; }
+        .fund-auto-terms li {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.72rem;
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+        .fund-auto-terms li:last-child { margin-bottom: 0; }
+        .fund-auto-terms b { color: #FFD700; }
+
+        /* ---------- Filter Button Active State ---------- */
+        .fund-filter-btn.active {
+            background: rgba(255, 215, 0, 0.3) !important;
+            border-color: #FFD700 !important;
+            color: #FFD700 !important;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        /* ---------- Causes TV ---------- */
+        .fund-tv-item {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            animation: fundSlideIn 0.5s ease-out;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .fund-tv-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 8px;
+        }
+        .fund-tv-name {
+            color: #FFD700;
+            font-size: 0.7rem;
+            font-weight: 700;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .fund-tv-pct {
+            color: #00FF88;
+            font-size: 0.65rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .fund-tv-bar {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 6px;
+            height: 8px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+        .fund-tv-fill { height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+        .fund-tv-meta {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.6rem;
+        }
+
+        /* ---------- Donation list rows ---------- */
+        .fund-donation-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 9px;
+            padding: 9px 11px;
+            margin-bottom: 7px;
+        }
+        .fund-donation-icon {
+            flex-shrink: 0;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            background: rgba(255, 215, 0, 0.15);
+        }
+        .fund-donation-info { flex: 1; min-width: 0; }
+        .fund-donation-name {
+            color: #FFD700;
+            font-size: 0.72rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .fund-donation-date { color: rgba(255, 255, 255, 0.45); font-size: 0.6rem; }
+        .fund-donation-amount {
+            color: #00FF88;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .fund-donation-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+        .fund-donation-done {
+            color: #047857;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-radius: 6px;
+            padding: 1px 6px;
+            font-size: 0.58rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 3px;
+        }
+        .fund-donation-row.completed { border-left: 3px solid #10B981; }
+        .fund-donation-receipts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+        .fund-receipt-btn {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            padding: 3px 9px;
+            font-size: 0.58rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+        }
+        .fund-receipt-btn:hover { filter: brightness(1.12); }
+        .fund-receipt-btn:disabled { opacity: 0.5; cursor: default; }
+
+        /* Unread chat counters */
+        .fund-unread-badge,
+        .fund-unread-total,
+        .fund-unread-dot {
+            background: #EF4444;
+            color: #fff;
+            border-radius: 999px;
+            font-weight: 800;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        .fund-unread-badge,
+        .fund-unread-dot {
+            min-width: 17px;
+            height: 17px;
+            padding: 0 5px;
+            font-size: 0.58rem;
+            margin-left: 6px;
+        }
+        .fund-unread-dot { position: absolute; top: 7px; right: 8px; margin: 0; }
+        .fund-unread-total {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            font-size: 0.6rem;
+            border: 2px solid #0f172a;
+        }
+        .fund-donation-note {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.62rem;
+            font-style: italic;
+            margin-top: 2px;
+        }
+
+        /* ---------- Quick amount chips ---------- */
+        .fund-quick-amount {
+            padding: 6px 12px;
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            border-radius: 16px;
+            color: #FFD700;
+            font-weight: 700;
+            font-size: 0.72rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .fund-quick-amount:hover { background: rgba(255, 215, 0, 0.3); }
+        .fund-quick-amount.selected { background: #FFD700; color: #2a1500; }
+
+        /* ---------- Empty state ---------- */
+        .fund-empty-state {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.4);
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .fund-empty-state .icon { font-size: 3rem; margin-bottom: 12px; }
+        .fund-empty-state p { margin: 0; font-size: 0.85rem; }
+
+        /* ---------- Responsive column counts - 6 cards per row on desktop ---------- */
+        @media (max-width: 1500px) {
+            #fundCardsContainer { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        }
+        @media (max-width: 1280px) {
+            #fundCardsContainer { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+        @media (max-width: 1024px) {
+            #fundCardsContainer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 820px) {
+            #fundCardsContainer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        /* ================= MOBILE RESPONSIVE ================= */
+
+        /* Global guard: nothing on this page may cause a sideways scroll */
+        #page-fund,
+        #page-fund * { max-width: 100%; }
+        #fundMainContent,
+        #fundCardsSection { min-width: 0; }
+        #page-fund h2,
+        #page-fund h3,
+        #page-fund p,
+        #page-fund span { overflow-wrap: anywhere; }
+
+        /* Tablet - stack the TV under the cards and let the page scroll */
+        @media (max-width: 900px) {
+            #fundFilterTabs { padding: 10px 12px !important; gap: 6px !important; }
+            #fundFilterTabs > div:first-child { display: none; }
+            .fund-filter-btn { padding: 7px 13px !important; font-size: 0.72rem !important; }
+
+            #fundMainContent {
+                flex-direction: column !important;
+                height: auto !important;
+                min-height: 0 !important;
+                padding: 12px !important;
+                gap: 12px !important;
+            }
+
+            /* Cards first, causes TV second */
+            #fundCardsSection {
+                order: 1 !important;
+                width: 100%;
+                overflow: visible !important;
+            }
+            #fundTVSection {
+                order: 2 !important;
+                width: 100% !important;
+                height: auto !important;
+            }
+            #fundTVScreen {
+                position: static !important;
+                max-height: 260px !important;
+                height: 260px;
+            }
+
+            #fundCardsContainer {
+                overflow-y: visible !important;
+                overflow-x: hidden;
+                max-height: none !important;
+            }
+
+            #fundSectionTitle { font-size: 1.05rem !important; }
+        }
+
+        /* Phone - filter bar becomes a tidy 3-across grid of touch targets */
+        @media (max-width: 768px) {
+            #fundFilterTabs { padding: 10px 10px !important; gap: 6px !important; }
+            #fundFilterTabs > div[style*="flex: 1"] { display: none !important; }
+            #fundFilterTabs > button {
+                flex: 1 1 30% !important;
+                min-width: 30%;
+                padding: 9px 6px !important;
+                font-size: 0.7rem !important;
+                border-radius: 14px !important;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                text-align: center;
+                line-height: 1.2;
+            }
+            .fund-filter-btn { padding: 9px 6px !important; font-size: 0.7rem !important; }
+
+            #fundMainContent { padding: 10px !important; gap: 10px !important; }
+
+            #fundCardsContainer {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+                padding: 2px 2px 10px 2px !important;
+            }
+
+            /* Compact the cards so two fit comfortably on a phone */
+            .fund-cause-card { padding: 6px !important; border-radius: 9px !important; min-height: 228px !important; }
+            .fund-cause-image { height: 54px !important; border-width: 1px !important; }
+            .fund-cause-title { font-size: 0.72rem !important; }
+            .fund-cause-desc { font-size: 0.62rem !important; }
+            .fund-cause-btn { padding: 9px 4px !important; font-size: 0.64rem !important; }
+            .fund-cause-tag { font-size: 0.5rem !important; padding: 2px 5px !important; }
+
+            #fundTVScreen { height: 220px !important; max-height: 220px !important; }
+            #fundQuickStats { grid-template-columns: 1fr 1fr !important; }
+
+            /* Popups must fit a small viewport with room to scroll */
+            #myDonationsList,
+            #myFundAmountList { max-height: 52vh !important; }
+
+            /* Donation rows wrap the amount onto its own line on a phone */
+            .fund-donation-row { flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
+            .fund-donation-info { flex: 1 1 100%; }
+            .fund-donation-amount { width: 100%; text-align: right; }
+        }
+
+        /* Small phone */
+        @media (max-width: 480px) {
+            #fundFilterTabs { padding: 8px 8px !important; gap: 5px !important; }
+            #fundFilterTabs > button { flex: 1 1 45% !important; min-width: 45%; padding: 8px 5px !important; font-size: 0.66rem !important; }
+            .fund-filter-btn { padding: 8px 5px !important; font-size: 0.66rem !important; }
+
+            #fundMainContent { padding: 8px !important; }
+            #fundCardsContainer { gap: 6px !important; }
+            .fund-cause-card { padding: 5px !important; min-height: 212px !important; }
+            .fund-cause-image { height: 46px !important; }
+            .fund-cause-title { font-size: 0.66rem !important; }
+            .fund-cause-desc { font-size: 0.58rem !important; }
+            .fund-cause-btn { padding: 8px 3px !important; font-size: 0.6rem !important; }
+
+            #fundSectionTitle { font-size: 0.95rem !important; }
+            #fundCardsCount { font-size: 0.68rem !important; }
+
+            #fundTVScreen { height: 190px !important; max-height: 190px !important; }
+            #fundQuickStats { gap: 6px !important; }
+            #fundQuickStats > div { padding: 8px !important; }
+        }
+
+        /* Respect devices that report a short dynamic viewport (mobile URL bar) */
+        @media (max-width: 900px) {
+            #fundMainContent { min-height: calc(100dvh - 210px); }
+        }
+
+        /* Pointer-coarse devices get bigger tap targets */
+        @media (hover: none) and (pointer: coarse) {
+            .fund-cause-card:active { transform: scale(0.97); }
+            .fund-cause-btn { min-height: 40px; }
+            #fundFilterTabs > button { min-height: 36px; }
+        }
+
+        /* Landscape phones - keep the two-column split but shrink the TV */
+        @media (max-height: 500px) and (orientation: landscape) {
+            #fundMainContent { flex-direction: row !important; height: auto !important; }
+            #fundCardsSection { order: 1 !important; }
+            #fundTVSection { order: 2 !important; width: 190px !important; }
+            #fundTVScreen { position: static !important; max-height: 170px !important; height: 170px; }
+        }
+
+        /* Match Lucky's full-width, compact card-and-TV layout. */
+        #app-content:has(#page-fund) {
+            width: 100% !important;
+            max-width: none !important;
+            padding: 0 !important;
+        }
+
+        #page-fund {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        #fundTabPanels,
+        #fundTabPanel-cause-cards,
+        #fundMainContent {
+            height: auto !important;
+            min-height: 0 !important;
+            overflow: visible !important;
+        }
+
+        #fundMainContent {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px !important;
+            gap: 12px !important;
+        }
+
+        #fundCardsSection {
+            overflow: visible !important;
+        }
+
+        #fundCardsContainer {
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 12px !important;
+            padding: 6px 6px 14px !important;
+        }
+
+        .fund-cause-card {
+            min-height: 0;
+            padding: 10px;
+            border-width: 1px;
+            border-radius: 12px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        .fund-cause-image,
+        .fund-cause-icon {
+            height: 124px !important;
+            min-height: 124px;
+            border-radius: 9px;
+            flex-shrink: 0;
+        }
+
+        #fundTVSection {
+            width: 310px !important;
+            max-width: 310px;
+            flex: 0 0 310px !important;
+            height: auto !important;
+            align-self: flex-start;
+        }
+
+        #fundTVScreen {
+            width: 100%;
+            height: 320px !important;
+            min-height: 320px;
+            max-height: none !important;
+            flex: 0 0 auto !important;
+            border-radius: 10px !important;
+        }
+
+        #fundTVContent {
+            min-height: 0;
+            flex: 1 1 auto;
+            align-items: stretch !important;
+            justify-content: flex-start !important;
+            overflow-x: hidden;
+            overflow-y: auto !important;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 215, 0, 0.45) rgba(0, 0, 0, 0.2);
+        }
+
+        .fund-tv-item {
+            flex: 0 0 auto;
+            box-sizing: border-box;
+            width: 100%;
+            padding: 8px !important;
+            margin-bottom: 6px !important;
+        }
+
+        #fundSectionTitle {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+            padding: 5px 12px;
+            border: 1px solid rgba(255, 215, 0, 0.65);
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 140, 0, 0.12));
+            box-shadow: inset 0 1px rgba(255, 255, 255, 0.12), 0 2px 10px rgba(255, 180, 0, 0.12);
+            font-weight: 800 !important;
+            letter-spacing: 0.02em;
+        }
+
+        .fund-cause-title {
+            display: table;
+            max-width: 100%;
+            box-sizing: border-box;
+            padding: 5px 9px;
+            border: 1px solid rgba(255, 215, 0, 0.48);
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.17), rgba(255, 140, 0, 0.12));
+            box-shadow: inset 0 1px rgba(255, 255, 255, 0.1), 0 2px 8px rgba(255, 180, 0, 0.12);
+            color: #fff2bd !important;
+            font-size: 0.82rem !important;
+            font-weight: 800 !important;
+            line-height: 1.25;
+            text-align: center;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .fund-cause-stats {
+            padding: 8px !important;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px !important;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(0, 0, 0, 0.2)) !important;
+        }
+
+        .fund-cause-stats-label {
+            margin-bottom: 5px;
+            font-size: 0.68rem !important;
+            font-weight: 800 !important;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .fund-cause-stats-value,
+        .fund-cause-goal {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 100%;
+            box-sizing: border-box;
+            padding: 5px 9px;
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            border-radius: 999px;
+            background: rgba(255, 215, 0, 0.14);
+            color: #ffe47a !important;
+            font-size: 0.82rem !important;
+            font-weight: 800 !important;
+            line-height: 1.2;
+            overflow-wrap: anywhere;
+        }
+
+        .fund-cause-goal {
+            margin-top: 5px;
+            border-color: rgba(0, 229, 255, 0.4);
+            background: rgba(0, 229, 255, 0.1);
+            color: #a9f4ff !important;
+            font-size: 0.68rem !important;
+        }
+
+        @media (max-width: 1280px) {
+            #fundCardsContainer {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            }
+        }
+
+        @media (max-width: 900px) {
+            #fundMainContent {
+                flex-direction: column !important;
+                padding: 8px !important;
+                gap: 8px !important;
+            }
+
+            #fundCardsSection {
+                order: 1 !important;
+                width: 100%;
+            }
+
+            #fundCardsContainer {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+                padding: 4px 2px 8px !important;
+            }
+
+            .fund-cause-card {
+                min-height: 0;
+                padding: 8px !important;
+                border-radius: 10px;
+            }
+
+            #fundTVSection {
+                order: 2 !important;
+                width: 100% !important;
+                max-width: 380px;
+                flex: 0 0 auto !important;
+                align-self: center;
+            }
+
+            #page-fund #fundTVScreen {
+                height: 320px !important;
+                min-height: 320px !important;
+                max-height: none !important;
+            }
+        }
+
+        @media (max-width: 900px) {
+            #fundMainTabs,
+            #fundFilterTabs {
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                overscroll-behavior-x: contain;
+                touch-action: pan-x;
+                scroll-snap-type: x proximity;
+            }
+
+            #fundMainTabs::-webkit-scrollbar,
+            #fundFilterTabs::-webkit-scrollbar {
+                display: none;
+            }
+
+            #fundMainTabs > div,
+            #fundFilterTabs > div {
+                display: none !important;
+            }
+
+            #fundMainTabs > button,
+            #fundFilterTabs > button {
+                flex: 0 0 auto !important;
+                min-width: 0 !important;
+                max-width: 220px;
+                padding: 7px 9px !important;
+                font-size: 0.68rem !important;
+                line-height: 1.2;
+                scroll-snap-align: start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #fundMainTabs,
+            #fundFilterTabs {
+                padding: 6px !important;
+                gap: 5px !important;
+            }
+
+            #fundMainTabs > button,
+            #fundFilterTabs > button {
+                padding: 7px 8px !important;
+                font-size: 0.66rem !important;
+            }
+
+            #fundMainContent {
+                padding: 6px !important;
+                gap: 7px !important;
+            }
+
+            #fundSectionTitle {
+                font-size: 0.88rem !important;
+            }
+
+            #fundCardsCount {
+                font-size: 0.62rem !important;
+            }
+
+            #fundCardsContainer {
+                gap: 6px !important;
+            }
+
+            .fund-cause-card {
+                padding: 6px !important;
+            }
+
+            .fund-cause-image,
+            .fund-cause-icon {
+                height: 106px !important;
+                min-height: 106px;
+            }
+
+            .fund-cause-title {
+                padding: 4px 7px;
+                font-size: 0.72rem !important;
+            }
+
+            #fundTVSection {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-height: 500px) and (orientation: landscape) {
+            #fundMainContent {
+                flex-direction: row !important;
+                height: auto !important;
+                padding: 6px !important;
+                gap: 8px !important;
+            }
+
+            #fundCardsSection {
+                order: 1 !important;
+            }
+
+            #fundTVSection {
+                width: 240px !important;
+                max-width: 240px;
+                flex: 0 0 240px !important;
+            }
+
+            #page-fund #fundTVScreen {
+                height: 260px !important;
+                min-height: 260px !important;
+                max-height: none !important;
+            }
+        }
+
+        /* Tighten card layout without changing the posted image dimensions. */
+        .fund-cause-card {
+            min-height: 0 !important;
+            padding: 5px !important;
+            border-width: 1px;
+            border-radius: 10px;
+        }
+
+        #fundCardsContainer {
+            grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+            gap: 8px !important;
+        }
+
+        .fund-cause-title {
+            padding: 2px 5px;
+            margin-bottom: 3px;
+            font-size: 0.7rem !important;
+            line-height: 1.2;
+            border-radius: 8px;
+        }
+
+        .fund-cause-desc {
+            margin-bottom: 4px;
+        }
+
+        .fund-auto-row {
+            padding: 3px 5px;
+            margin-bottom: 4px;
+        }
+
+        .fund-cause-progress {
+            margin-bottom: 4px;
+        }
+
+        .fund-cause-stats {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            align-items: center;
+            gap: 3px;
+            padding: 4px !important;
+            margin-bottom: 4px;
+        }
+
+        .fund-cause-stats-label {
+            margin-bottom: 0;
+            font-size: 0.55rem !important;
+        }
+
+        .fund-cause-stats-value {
+            grid-column: 2;
+            justify-self: end;
+            padding: 2px 6px;
+            font-size: 0.68rem !important;
+        }
+
+        .fund-cause-goal,
+        .fund-cause-split {
+            grid-column: 1 / -1;
+        }
+
+        .fund-cause-goal {
+            margin-top: 3px;
+            padding: 2px 5px;
+            font-size: 0.58rem !important;
+        }
+
+        .fund-cause-split {
+            margin-top: 3px;
+            padding-top: 3px;
+            font-size: 0.46rem;
+        }
+
+        .fund-cause-btn {
+            padding: 6px 4px !important;
+            font-size: 0.64rem;
+        }
+
+        .fund-cause-method-badge {
+            top: 5px;
+            left: 5px;
+            right: auto;
+        }
+
+        .fund-cause-card:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 1280px) {
+            #fundCardsContainer {
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            }
+        }
+
+        @media (max-width: 900px) {
+            #fundCardsContainer {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fund-cause-card {
+                padding: 6px !important;
+            }
+        }
+
+        #fundCardsContainer {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+            gap: 18px !important;
+            padding: 8px 8px 16px !important;
+        }
+
+        .fund-cause-card {
+            min-height: 0 !important;
+            padding: 0 0 14px !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 20px !important;
+            background: #ffffff !important;
+            color: #172033 !important;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, .08) !important;
+        }
+
+        .fund-cause-card:hover {
+            transform: translateY(-4px);
+            border-color: #cbd5e1 !important;
+            box-shadow: 0 16px 34px rgba(15, 23, 42, .14) !important;
+        }
+
+        .fund-cause-image,
+        .fund-cause-icon {
+            width: 100% !important;
+            height: 176px !important;
+            min-height: 176px !important;
+            margin: 0 0 14px !important;
+            border: 0 !important;
+            border-radius: 19px 19px 0 0 !important;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+
+        .fund-cause-image {
+            object-fit: cover;
+        }
+
+        .fund-cause-icon {
+            background: #f1f5f9 !important;
+            font-size: 3rem !important;
+        }
+
+        .fund-cause-title {
+            display: block !important;
+            max-width: none !important;
+            margin: 0 16px 6px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            color: #172033 !important;
+            font-size: 1.08rem !important;
+            font-weight: 700 !important;
+            line-height: 1.3 !important;
+            text-align: left !important;
+            white-space: normal !important;
+        }
+
+        .fund-cause-card.healthy .fund-cause-title { color: #087f8c !important; }
+        .fund-cause-card.economy .fund-cause-title { color: #a85400 !important; }
+        .fund-cause-card.education .fund-cause-title { color: #237a39 !important; }
+        .fund-cause-card.work .fund-cause-title { color: #1557a0 !important; }
+        .fund-cause-card.religion .fund-cause-title { color: #73439d !important; }
+
+        .fund-cause-owner {
+            margin: 0 16px 6px !important;
+            color: #64748b !important;
+            font-size: .78rem !important;
+        }
+
+        .fund-cause-desc {
+            margin: 0 16px 12px !important;
+            color: #64748b !important;
+            font-size: .82rem !important;
+            line-height: 1.5 !important;
+            -webkit-line-clamp: 2;
+        }
+
+        .fund-cause-tag,
+        .fund-cause-method-badge {
+            top: 12px !important;
+            bottom: auto !important;
+            padding: 6px 10px !important;
+            border: 0 !important;
+            border-radius: 999px !important;
+            background: rgba(255, 255, 255, .95) !important;
+            color: #334155 !important;
+            font-size: .68rem !important;
+            font-weight: 700 !important;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, .12);
+        }
+
+        .fund-cause-tag { right: 12px !important; }
+        .fund-cause-method-badge { left: 12px !important; right: auto !important; }
+
+        .fund-auto-row {
+            margin: 0 16px 12px !important;
+            padding: 9px 10px !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            background: #f8fafc !important;
+        }
+
+        .fund-auto-label {
+            color: #334155 !important;
+            font-size: .72rem !important;
+        }
+
+        .fund-auto-rate {
+            margin-top: 3px;
+            color: #64748b !important;
+            font-size: .68rem !important;
+        }
+
+        .fund-cause-progress {
+            margin: 0 16px 12px !important;
+        }
+
+        .fund-cause-progress-row {
+            margin-bottom: 6px !important;
+            font-size: .75rem !important;
+        }
+
+        .fund-cause-progress-label { color: #64748b !important; }
+        .fund-cause-progress-value { color: #172033 !important; }
+        .fund-cause-card.healthy .fund-cause-progress-value { color: #087f8c !important; }
+        .fund-cause-card.economy .fund-cause-progress-value { color: #a85400 !important; }
+        .fund-cause-card.education .fund-cause-progress-value { color: #237a39 !important; }
+        .fund-cause-card.work .fund-cause-progress-value { color: #1557a0 !important; }
+        .fund-cause-card.religion .fund-cause-progress-value { color: #73439d !important; }
+
+        .fund-cause-progress-bar {
+            height: 7px !important;
+            border-radius: 999px !important;
+            background: #e2e8f0 !important;
+        }
+
+        .fund-cause-stats {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) auto !important;
+            gap: 5px 8px !important;
+            margin: 0 16px 12px !important;
+            padding: 12px !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 14px !important;
+            background: #f8fafc !important;
+            text-align: left !important;
+        }
+
+        .fund-cause-stats-label {
+            align-self: center;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
+            background: transparent !important;
+            color: #64748b !important;
+            font-size: .72rem !important;
+            font-weight: 600 !important;
+        }
+
+        .fund-cause-stats-value {
+            grid-column: 2 !important;
+            grid-row: 1;
+            justify-self: end !important;
+            padding: 0 !important;
+            color: #172033 !important;
+            font-size: 1rem !important;
+            font-weight: 800 !important;
+        }
+
+        .fund-cause-goal,
+        .fund-cause-split {
+            grid-column: 1 / -1 !important;
+        }
+
+        .fund-cause-goal {
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
+            background: transparent !important;
+            color: #64748b !important;
+            font-size: .7rem !important;
+            line-height: 1.4 !important;
+        }
+
+        .fund-cause-split {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px 12px;
+            margin: 3px 0 0 !important;
+            padding-top: 8px !important;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b !important;
+            font-size: .68rem !important;
+        }
+
+        .fund-cause-btn {
+            width: calc(100% - 32px) !important;
+            margin: auto 16px 0 !important;
+            padding: 11px 14px !important;
+            border: 0 !important;
+            border-radius: 999px !important;
+            color: #172033 !important;
+            font-size: .82rem !important;
+            font-weight: 700 !important;
+            box-shadow: none !important;
+        }
+
+        .fund-auto-flag {
+            top: 46px !important;
+            right: auto !important;
+            bottom: auto !important;
+            left: 12px !important;
+            padding: 5px 9px !important;
+            border-radius: 999px !important;
+            font-size: .62rem !important;
+        }
+
+        @media (max-width: 560px) {
+            #fundCardsContainer {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+            }
+
+            .fund-cause-image,
+            .fund-cause-icon {
+                height: 96px !important;
+                min-height: 96px !important;
+            }
+        }
+
+        /* Compact, aligned cause cards with actions matching the reference layout. */
+        .fund-cause-card {
+            position: relative;
+            padding: 0 0 10px !important;
+            border-radius: 14px !important;
+            overflow: hidden;
+        }
+
+        #page-fund .fund-cause-card > .fund-cause-image,
+        #page-fund .fund-cause-card > .fund-cause-icon {
+            position: relative !important;
+            inset: auto !important;
+            width: 100% !important;
+            height: 118px !important;
+            min-height: 118px !important;
+            margin: 0 0 9px !important;
+            border-radius: 13px 13px 0 0 !important;
+        }
+
+        @media (max-width: 560px) {
+            #page-fund .fund-cause-card > .fund-cause-image,
+            #page-fund .fund-cause-card > .fund-cause-icon {
+                height: 96px !important;
+                min-height: 96px !important;
+            }
+        }
+
+        .fund-card-badges {
+            position: absolute !important;
+            z-index: 2;
+            top: 9px;
+            left: 9px;
+            right: 76px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            min-width: 0;
+            pointer-events: none;
+        }
+
+        .fund-card-badges .fund-cause-tag,
+        .fund-card-badges .fund-cause-method-badge {
+            position: static !important;
+            display: inline-flex;
+            align-items: center;
+            min-width: 0;
+            max-width: 50%;
+            overflow: hidden;
+            padding: 5px 8px !important;
+            border-radius: 999px !important;
+            background: rgba(255, 255, 255, .95) !important;
+            color: #334155 !important;
+            font-size: .62rem !important;
+            line-height: 1.1;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, .16);
+        }
+
+        .fund-card-tools {
+            position: absolute !important;
+            z-index: 3;
+            top: 8px;
+            right: 8px;
+            display: flex;
+            gap: 6px;
+        }
+
+        .fund-card-verified {
+            position: absolute;
+            z-index: 4;
+            top: 48px;
+            right: 10px;
+            margin: 0;
+        }
+
+        .fund-card-tool {
+            display: grid;
+            width: 34px;
+            height: 34px;
+            place-items: center;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: #fff;
+            color: #172033;
+            font-size: 1.1rem;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, .2);
+            transition: transform .18s ease, background .18s ease, color .18s ease;
+        }
+
+        .fund-card-tool:hover { transform: scale(1.08); }
+        .fund-card-tool.is-favorite { background: #fff0f3; color: #e11d48; }
+        .fund-card-tool-details { background: #111827; color: #fff; font-size: 1.15rem; }
+        .fund-card-tool:focus-visible { outline: 3px solid #FFD700; outline-offset: 2px; }
+
+        #page-fund .fund-cause-card > .fund-auto-flag,
+        #page-fund .fund-cause-card > .fund-goal-done-flag { position: absolute !important; }
+
+        .fund-cause-title {
+            margin: 0 12px 5px !important;
+            font-size: .88rem !important;
+            line-height: 1.25 !important;
+            text-align: left !important;
+        }
+
+        .fund-cause-owner { margin: 0 12px 5px !important; }
+        .fund-cause-desc {
+            margin: 0 12px 8px !important;
+            font-size: .72rem !important;
+            line-height: 1.35 !important;
+        }
+
+        .fund-auto-row,
+        .fund-cause-progress { margin-left: 12px !important; margin-right: 12px !important; }
+        .fund-cause-stats { margin: 0 12px 8px !important; padding: 8px !important; }
+        .fund-cause-btn {
+            width: calc(100% - 24px) !important;
+            margin-right: 12px !important;
+            margin-left: 12px !important;
+            padding: 9px 10px !important;
+            font-size: .72rem !important;
+        }
+
+        #donatePopup { padding: 16px !important; }
+
+        #donatePopupCard {
+            display: grid !important;
+            grid-template-columns: minmax(210px, .85fr) minmax(0, 1.15fr);
+            gap: 0 12px;
+            width: min(760px, 94vw) !important;
+            max-width: 760px !important;
+            max-height: min(82vh, 680px) !important;
+        }
+
+        #donatePopupCard > div:first-of-type,
+        #donatePopupProgress,
+        #donateWalletLine { grid-column: 1; }
+
+        #donatePopupCard > form {
+            grid-column: 2;
+            grid-row: 1 / span 3;
+            align-self: stretch;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        #causeDetailPopup { padding: 16px !important; }
+
+        #causeDetailCard {
+            display: grid !important;
+            grid-template-columns: minmax(250px, .82fr) minmax(0, 1.18fr);
+            width: min(940px, 94vw) !important;
+            max-width: 940px !important;
+            max-height: min(86vh, 760px) !important;
+            border-radius: 18px !important;
+        }
+
+        #causeDetailMedia {
+            grid-column: 1;
+            grid-row: 1;
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 300px !important;
+            max-height: none !important;
+            aspect-ratio: auto !important;
+        }
+
+        #causeDetailBody {
+            grid-column: 2;
+            grid-row: 1;
+            max-height: min(86vh, 760px);
+        }
+
+        @media (max-width: 700px) {
+            #donatePopup { align-items: flex-end !important; padding: 8px !important; }
+            #donatePopupCard {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 0;
+                width: min(100%, 520px) !important;
+                max-width: 520px !important;
+                max-height: min(82dvh, 620px) !important;
+                margin: 0 auto;
+                padding: 14px !important;
+                overflow-y: auto;
+            }
+
+            #causeDetailPopup { align-items: flex-end !important; padding: 8px !important; }
+            #causeDetailCard {
+                display: flex !important;
+                flex-direction: column !important;
+                width: min(100%, 560px) !important;
+                max-width: 560px !important;
+                max-height: min(82dvh, 640px) !important;
+                margin: 0 auto !important;
+                border-radius: 16px !important;
+            }
+
+            #causeDetailMedia {
+                width: 100% !important;
+                height: 92px !important;
+                min-height: 92px !important;
+                max-height: 92px !important;
+                aspect-ratio: auto !important;
+            }
+
+            #causeDetailBody {
+                max-height: calc(82dvh - 92px);
+                padding: 9px 10px !important;
+            }
+
+            #causeDetailBody > div:first-child {
+                text-align: left !important;
+                padding-right: 30px;
+            }
+
+            #causeDetailBody > div:first-child > h2 { font-size: .98rem !important; }
+            #causeDetailDescription { font-size: .72rem !important; padding: 7px !important; }
+            #causeDetailBody > div[style*="grid-template-columns: repeat(3"] { gap: 4px !important; }
+            #causeDetailBody > div[style*="grid-template-columns: repeat(3"] > div { padding: 5px !important; }
+            #causeDetailBody > div[style*="grid-template-columns: repeat(3"] > div > div:last-child { font-size: .88rem !important; }
+            #causeDetailBody > div:last-child button { padding: 9px 7px !important; font-size: .72rem !important; }
+        }
+
+        @media (max-width: 400px) {
+            .fund-card-tool { width: 30px; height: 30px; font-size: 1rem; }
+            .fund-card-tools { gap: 4px; top: 6px; right: 6px; }
+            .fund-card-badges { top: 7px; left: 7px; right: 68px; gap: 3px; }
+            .fund-card-badges .fund-cause-tag,
+            .fund-card-badges .fund-cause-method-badge { padding: 4px 6px !important; font-size: .55rem !important; }
+            .fund-cause-title { margin-left: 9px !important; margin-right: 9px !important; font-size: .8rem !important; }
+            .fund-cause-desc { margin-left: 9px !important; margin-right: 9px !important; }
+        }
+
+        @media (max-height: 500px) and (orientation: landscape) {
+            #causeDetailPopup { align-items: center !important; padding: 6px !important; }
+            #causeDetailCard {
+                grid-template-columns: minmax(150px, .55fr) minmax(0, 1.45fr);
+                max-height: calc(100dvh - 12px) !important;
+            }
+            #causeDetailMedia { min-height: 0 !important; }
+            #causeDetailBody { max-height: calc(100dvh - 12px); }
+            #causeDetailBody > div:first-child > button { margin-top: 4px !important; padding: 5px 8px !important; }
+        }
+    </style>
+
+    <!-- Cause Detail Popup (zoom modal with image, details, copy link, share) -->
+    <div id="causeDetailPopup" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); z-index: 10001; align-items: center; justify-content: center; padding: 12px; overflow-y: auto; overscroll-behavior: contain;" onclick="if(event.target === this) closeCauseDetailPopup()">
+        <div id="causeDetailCard" style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #FFD700; border-radius: 16px; padding: 0; max-width: 520px; width: 100%; max-height: min(82vh, 760px); min-height: 0; display: flex; flex-direction: column; position: relative; margin: auto; box-shadow: 0 16px 50px rgba(0,0,0,0.7); overflow: hidden;">
+            <button onclick="closeCauseDetailPopup()" style="background: rgba(255, 0, 0, 0.8); color: white; border: 2px solid #ff4444; border-radius: 50%; width: 28px; height: 28px; font-size: 1rem; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; position: absolute; top: 12px; right: 12px; z-index: 10;" onmouseover="this.style.background='rgba(255, 0, 0, 1)'" onmouseout="this.style.background='rgba(255, 0, 0, 0.8)'">×</button>
+
+            <!-- Image / Media Header -->
+            <div id="causeDetailMedia" style="width: 100%; aspect-ratio: 16/9; min-height: 80px; max-height: 112px; background: #0f0f1e; overflow: hidden; position: relative; flex-shrink: 0;">
+                <img id="causeDetailImage" src="" alt="" style="width: 100%; height: 100%; object-fit: cover; display: none;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div id="causeDetailIcon" class="fund-cause-icon" style="display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; font-size: 3rem;"></div>
+                <div id="causeDetailCategoryBadge" style="position: absolute; top: 8px; left: 8px; padding: 4px 10px; border-radius: 15px; font-size: 0.65rem; font-weight: 700; background: rgba(0,0,0,0.7); color: #FFD700; border: 1px solid #FFD700;"></div>
+                <div id="causeDetailAutoFlag" style="position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 15px; font-size: 0.6rem; font-weight: 700; background: rgba(255, 215, 0, 0.9); color: #2a1500; display: none;">⚡ AUTO ON</div>
+            </div>
+
+            <!-- Content -->
+            <div id="causeDetailBody" style="padding: 10px 12px; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;">
+                <div style="text-align: center; margin-bottom: 8px;">
+                    <h2 id="causeDetailTitle" style="color: #FFD700; font-size: 1.1rem; font-weight: 700; margin: 0 0 2px 0;"></h2>
+                    <div id="causeDetailCategory" style="color: rgba(255,255,255,0.6); font-size: 0.75rem;"></div>
+                    <button onclick="closeCauseDetailPopup(); openFundRequestPopup()" style="margin-top: 8px; padding: 7px 12px; background: linear-gradient(135deg, #00E5FF, #0088CC); border: none; border-radius: 8px; color: #0B1020; font-weight: 700; font-size: 0.72rem; cursor: pointer;">📋 Request a Cause</button>
+                </div>
+
+                <div id="causeDetailDescription" style="color: rgba(255,255,255,0.85); font-size: 0.78rem; line-height: 1.4; margin-bottom: 10px; padding: 8px; background: rgba(255,255,255,0.03); border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);"></div>
+
+                <!-- Auto-Funding Switcher -->
+                <div id="causeDetailAutoRow" style="background: rgba(255, 215, 0, 0.1); border: 1px solid rgba(255, 215, 0, 0.25); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="flex: 1; min-width: 0;">
+                        <div style="color: #FFD700; font-size: 0.75rem; font-weight: 700;">⚡ Auto-Fund This Cause</div>
+                        <div id="causeDetailAutoRates" style="color: rgba(255,255,255,0.55); font-size: 0.65rem; margin-top: 2px;">Uses Fund Management rates</div>
+                    </div>
+                    <label class="fund-switch" style="margin: 0; width: 46px; height: 24px;" title="Toggle auto-funding for this cause">
+                        <input type="checkbox" id="causeDetailAutoToggle" onchange="toggleCauseDetailAutoFund(this.checked)" aria-label="Auto fund this cause">
+                        <span class="fund-slider"></span>
+                    </label>
+                </div>
+
+                <!-- Progress Section -->
+                <div id="causeDetailProgress" style="margin-bottom: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.7rem;">
+                        <span style="color: rgba(255,255,255,0.6);">Funded</span>
+                        <span id="causeDetailPercent" style="color: #FFD700; font-weight: 700; font-size: 0.8rem;">0%</span>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.4); height: 8px; border-radius: 4px; overflow: hidden;">
+                        <div id="causeDetailProgressFill" style="height: 100%; width: 0%; border-radius: 4px; transition: width 0.5s ease;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 6px; font-size: 0.7rem; color: rgba(255,255,255,0.5);">
+                        <span id="causeDetailRaised">0 ETB</span>
+                        <span id="causeDetailGoal">Goal: 0 ETB</span>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px;">
+                    <div style="background: rgba(255, 215, 0, 0.1); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 8px; padding: 7px; text-align: center;">
+                        <div style="color: rgba(255,255,255,0.5); font-size: 0.6rem; font-weight: 600;">Donors</div>
+                        <div id="causeDetailDonors" style="color: #FFD700; font-size: 1.1rem; font-weight: 700;">0</div>
+                    </div>
+                    <div style="background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.3); border-radius: 8px; padding: 7px; text-align: center;">
+                        <div style="color: rgba(255,255,255,0.5); font-size: 0.6rem; font-weight: 600;">Direct</div>
+                        <div id="causeDetailDirect" style="color: #FF69B4; font-size: 1.1rem; font-weight: 700;">0 ETB</div>
+                    </div>
+                    <div style="background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 8px; padding: 7px; text-align: center;">
+                        <div style="color: rgba(255,255,255,0.5); font-size: 0.6rem; font-weight: 600;">Gaming</div>
+                        <div id="causeDetailGaming" style="color: #00E5FF; font-size: 1.1rem; font-weight: 700;">0 ETB</div>
+                    </div>
+                </div>
+
+                <!-- Share & Copy Link Section -->
+                <div style="margin-bottom: 10px; padding: 10px; background: linear-gradient(135deg, rgba(255, 20, 147, 0.15), rgba(255, 140, 0, 0.1)); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 10px;">
+                    <div style="color: #FFD700; font-size: 0.7rem; font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">📤 Share & Earn Referral</div>
+                    <div style="display: flex; gap: 6px; margin-bottom: 10px;">
+                        <input type="text" id="causeDetailShareLink" readonly style="flex: 1; padding: 8px 10px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,215,0,0.4); border-radius: 6px; color: #FFD700; font-size: 0.72rem; font-family: monospace;" placeholder="Share link will appear here">
+                        <button onclick="copyCauseShareLink()" id="causeDetailCopyBtn" style="padding: 8px 14px; background: linear-gradient(135deg, #FFD700, #FF8C00); border: none; border-radius: 6px; color: #2a1500; font-weight: 700; font-size: 0.75rem; cursor: pointer; white-space: nowrap;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'">📋 Copy</button>
+                    </div>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                        <button onclick="shareCauseToTelegram()" style="flex: 1; min-width: 120px; padding: 10px 8px; background: linear-gradient(135deg, #0088cc, #00a8e8); border: none; border-radius: 8px; color: white; font-weight: 700; font-size: 0.72rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'">
+                            <span>📱</span> Telegram
+                        </button>
+                        <button onclick="shareCauseToWhatsApp()" style="flex: 1; min-width: 120px; padding: 10px 8px; background: linear-gradient(135deg, #25D366, #128C7E); border: none; border-radius: 8px; color: white; font-weight: 700; font-size: 0.72rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'">
+                            <span>💬</span> WhatsApp
+                        </button>
+                        <button onclick="shareCauseToSocial()" style="flex: 1; min-width: 120px; padding: 10px 8px; background: linear-gradient(135deg, #667eea, #764ba2); border: none; border-radius: 8px; color: white; font-weight: 700; font-size: 0.72rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'">
+                            <span>🔗</span> More
+                        </button>
+                    </div>
+                    <div id="causeDetailShareStatus" style="margin-top: 8px; font-size: 0.65rem; color: rgba(255,255,255,0.6); text-align: center;"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button onclick="closeCauseDetailPopup()" style="flex: 1; padding: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 10px; color: white; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255, 255, 255, 0.15)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.08)'">Close</button>
+                    <button onclick="openCauserProfile(causeDetailCauser)" id="causeDetailCauserBtn" style="flex: 1; padding: 12px; background: linear-gradient(135deg, #4CAF50, #2E7D32); border: none; border-radius: 10px; color: white; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'">🎯 View Causer</button>
+                    <button onclick="openDonatePopupFromDetail()" id="causeDetailDonateBtn" style="flex: 2; padding: 12px; background: linear-gradient(135deg, #FFD700, #FF8C00); border: none; border-radius: 10px; color: #2a1500; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'">💝 Donate Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Causer Profile Popup - shows a causer's completed funds and balance -->
+<div id="causerProfilePopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.85); z-index: 10000; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;" onclick="if(event.target === this) closeCauserProfilePopup()">
+    <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #FFD700; border-radius: 15px; padding: 20px; max-width: 620px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; position: relative; margin: auto;">
+        <button onclick="closeCauserProfilePopup()" style="background: rgba(255, 0, 0, 0.8); color: white; border: 2px solid #ff4444; border-radius: 50%; width: 30px; height: 30px; font-size: 1.1rem; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; position: absolute; top: 14px; right: 14px;" onmouseover="this.style.background='rgba(255, 0, 0, 1)'" onmouseout="this.style.background='rgba(255, 0, 0, 0.8)'">×</button>
+
+        <div style="text-align: center; margin-bottom: 16px; padding-right: 36px;">
+            <div id="causerProfileAvatar" style="font-size: 3rem; line-height: 1; margin-bottom: 8px;">🎯</div>
+            <h2 id="causerProfileName" style="color: #FFD700; font-size: 1.3rem; font-weight: 700; margin: 0;">Causer Profile</h2>
+            <div id="causerProfileUsername" style="color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-top: 4px;"></div>
+        </div>
+
+        <div id="causerProfileSummary" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px;">
+            <div style="background: rgba(255, 215, 0, 0.1); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 10px; padding: 10px; text-align: center;">
+                <div style="color: rgba(255,255,255,0.5); font-size: 0.55rem; font-weight: 600;">Total Funded</div>
+                <div id="causerTotalFunded" style="color: #FFD700; font-size: 1rem; font-weight: 700;">0 ETB</div>
+            </div>
+            <div style="background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.3); border-radius: 10px; padding: 10px; text-align: center;">
+                <div style="color: rgba(255,255,255,0.5); font-size: 0.55rem; font-weight: 600;">Wallet Balance</div>
+                <div id="causerWalletBalance" style="color: #00FF88; font-size: 1rem; font-weight: 700;">0 ETB</div>
+            </div>
+            <div style="background: rgba(76, 175, 80, 0.1); border: 1px solid rgba(76, 175, 80, 0.3); border-radius: 10px; padding: 10px; text-align: center;">
+                <div style="color: rgba(255,255,255,0.5); font-size: 0.55rem; font-weight: 600;">Completed</div>
+                <div id="causerCompletedCount" style="color: #4CAF50; font-size: 1rem; font-weight: 700;">0</div>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h3 style="color: #FFD700; font-size: 0.95rem; font-weight: 700; margin: 0;">✅ Completed Funds</h3>
+            <button onclick="loadCompletedFunds()" style="padding: 6px 14px; background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 200, 136, 0.1)); border: 1px solid #00FF88; border-radius: 20px; color: #00FF88; font-weight: 600; font-size: 0.72rem; cursor: pointer;">🔄 Refresh</button>
+        </div>
+
+        <div id="causerCompletedList" style="overflow-y: auto; flex: 1; max-height: 45vh; padding: 4px;">
+            <div style="text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.4);">
+                <div style="font-size: 3rem; margin-bottom: 12px;">✅</div>
+                <p>Click Refresh to load completed funds</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="../../public/css/fund-lucky-theme.css?v=20261114-compact-cause-modals">
+
+<!-- Universal Theme Script -->
+<script src="../../public/js/universal-theme.js?v=20261112180000"></script>
+<script src="fund.js?v=20261206-verified-badges-1"></script>

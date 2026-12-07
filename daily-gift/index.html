@@ -1,0 +1,148 @@
+<!-- Daily Gift Page -->
+<main class="page-content" id="page-daily-gift" style="padding: 0; min-height: calc(100vh - 140px);">
+
+    <!-- Header with Daily Streak -->
+    <div id="dailyGiftHeader" style="display: flex; gap: 12px; padding: 16px; background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 165, 0, 0.1)); border-bottom: 1px solid rgba(255, 215, 0, 0.3); flex-wrap: wrap; align-items: center;">
+        <div style="flex: 1; min-width: 200px;">
+            <h2 style="color: #FFD700; font-size: 1.3rem; font-weight: 700; margin: 0 0 4px 0;">📅 Daily Gift</h2>
+            <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.8rem; margin: 0;">Claim your daily reward every 24 hours</p>
+        </div>
+        <div id="dailyStreakDisplay" style="display: flex; align-items: center; gap: 12px; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 12px; padding: 10px 16px;">
+            <div style="font-size: 2rem;">🔥</div>
+            <div>
+                <div style="color: #FFD700; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Daily Streak</div>
+                <div id="streakCount" style="color: #FFD700; font-size: 1.8rem; font-weight: 700; line-height: 1;">0</div>
+            </div>
+            <div style="width: 1px; height: 40px; background: rgba(255, 215, 0, 0.3);"></div>
+            <div id="nextRewardPreview" style="text-align: right;">
+                <div style="color: rgba(255, 255, 255, 0.6); font-size: 0.6rem; font-weight: 600; text-transform: uppercase;">Next Reward</div>
+                <div id="nextRewardText" style="color: #00FF88; font-size: 0.9rem; font-weight: 700;">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Bar for Weekly Cycle -->
+    <div id="weeklyProgressSection" style="padding: 12px 16px; background: rgba(0, 0, 0, 0.3); border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span style="color: #FFD700; font-weight: 600; font-size: 0.8rem;">Weekly Progress</span>
+            <span id="weeklyProgressText" style="color: rgba(255, 255, 255, 0.7); font-size: 0.75rem;">Day 1 of 7</span>
+        </div>
+        <div style="height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 4px; overflow: hidden;">
+            <div id="weeklyProgressBar" style="height: 100%; width: 14%; background: linear-gradient(90deg, #FFD700, #FF8C00); border-radius: 4px; transition: width 0.5s ease;"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 6px; font-size: 0.6rem; color: rgba(255, 255, 255, 0.5);">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+    </div>
+
+    <!-- Main Gift Card -->
+    <div id="dailyGiftMainCard" style="padding: 16px; height: calc(100vh - 280px); min-height: 400px; display: flex; align-items: center; justify-content: center;">
+        <div style="width: 100%; max-width: 400px;">
+            <div id="dailyGiftCard" class="daily-gift-card" style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid rgba(255, 215, 0, 0.3); border-radius: 20px; overflow: hidden; position: relative; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);">
+                
+                <!-- Card Top Decoration -->
+                <div style="height: 6px; background: linear-gradient(90deg, #FFD700, #FF8C00, #FFD700); background-size: 200% 100%; animation: giftShimmer 2s linear infinite;"></div>
+                
+                <!-- Card Content -->
+                <div style="padding: 32px 24px; text-align: center; position: relative;">
+                    
+                    <!-- Gift Icon -->
+                    <div id="dailyGiftIcon" style="font-size: 5rem; margin-bottom: 16px; filter: drop-shadow(0 4px 12px rgba(255, 215, 0, 0.4));">🎁</div>
+                    
+                    <!-- Day Label -->
+                    <div id="dailyDayLabel" style="color: #FFD700; font-size: 1rem; font-weight: 700; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Day 1</div>
+                    
+                    <!-- Reward Amount -->
+                    <div id="dailyRewardAmount" style="color: #FFD700; font-size: 3rem; font-weight: 700; margin-bottom: 4px; text-shadow: 0 4px 20px rgba(255, 215, 0, 0.5);">+100</div>
+                    <div id="dailyRewardType" style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">BALANCE</div>
+                    
+                    <!-- Claim Button -->
+                    <button id="dailyClaimBtn" class="daily-claim-btn" onclick="claimDailyGift()" 
+                        style="width: 100%; padding: 16px 32px; background: linear-gradient(135deg, #FFD700, #FFA500); border: none; border-radius: 50px; color: #2a1500; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);"
+                        onmouseover="this.style.transform='scale(1.02)'; this.style.boxShadow='0 6px 25px rgba(255, 215, 0, 0.6)'"
+                        onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 20px rgba(255, 215, 0, 0.4)'">
+                        CLAIM DAILY GIFT
+                    </button>
+                    
+                    <!-- Timer -->
+                    <div id="dailyTimer" style="margin-top: 20px; padding: 12px; background: rgba(0, 0, 0, 0.3); border-radius: 12px; border: 1px solid rgba(255, 215, 0, 0.2);">
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 8px; color: rgba(255, 255, 255, 0.6); font-size: 0.75rem; margin-bottom: 8px;">
+                            <span>⏰</span>
+                            <span>Next gift available in:</span>
+                        </div>
+                        <div id="timerDisplay" style="display: flex; justify-content: center; gap: 8px; font-family: 'Courier New', monospace;">
+                            <div class="timer-unit">
+                                <div class="timer-value" id="timerHours">00</div>
+                                <div class="timer-label">HRS</div>
+                            </div>
+                            <div class="timer-separator">:</div>
+                            <div class="timer-unit">
+                                <div class="timer-value" id="timerMinutes">00</div>
+                                <div class="timer-label">MIN</div>
+                            </div>
+                            <div class="timer-separator">:</div>
+                            <div class="timer-unit">
+                                <div class="timer-value" id="timerSeconds">00</div>
+                                <div class="timer-label">SEC</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Already Claimed State -->
+                    <div id="dailyClaimedState" style="display: none; text-align: center;">
+                        <div style="font-size: 4rem; margin-bottom: 12px;">✅</div>
+                        <div style="color: #00FF88; font-size: 1.2rem; font-weight: 700; margin-bottom: 8px;">ALREADY CLAIMED</div>
+                        <div style="color: rgba(255, 255, 255, 0.6); font-size: 0.85rem;">Come back tomorrow for your next reward!</div>
+                    </div>
+                </div>
+                
+                <!-- Card Bottom Decoration -->
+                <div style="height: 4px; background: linear-gradient(90deg, #FFD700, #FF8C00, #FFD700); background-size: 200% 100%; animation: giftShimmer 2s linear infinite reverse;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Rewards Preview -->
+    <div id="upcomingRewardsSection" style="padding: 0 16px 16px 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h3 style="color: #FFD700; font-size: 1rem; font-weight: 700; margin: 0;">🎁 Upcoming Rewards This Week</h3>
+            <button onclick="openFullSchedulePopup()" style="padding: 6px 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: rgba(255, 255, 255, 0.7); font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">View All</button>
+        </div>
+        <div id="upcomingRewardsGrid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;">
+            <!-- Filled by JS -->
+        </div>
+    </div>
+
+    <!-- Full Schedule Popup -->
+    <div id="fullSchedulePopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.85); z-index: 10000; align-items: center; justify-content: center; padding: 16px;" onclick="if(event.target === this) closeFullSchedulePopup()">
+        <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #FFD700; border-radius: 15px; padding: 20px; max-width: 500px; width: 100%; max-height: 85vh; display: flex; flex-direction: column; position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h2 style="color: #FFD700; font-size: 1.2rem; font-weight: 700; margin: 0;">📅 Weekly Reward Schedule</h2>
+                <button onclick="closeFullSchedulePopup()" style="background: rgba(255, 0, 0, 0.8); color: white; border: 2px solid #ff4444; border-radius: 50%; width: 36px; height: 36px; font-size: 1.3rem; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255, 0, 0, 1)'" onmouseout="this.style.background='rgba(255, 0, 0, 0.8)'">×</button>
+            </div>
+            <div id="fullScheduleList" style="overflow-y: auto; max-height: 65vh; padding: 4px;">
+            </div>
+            <div style="margin-top: 16px; padding: 12px; background: rgba(255, 215, 0, 0.1); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 8px; text-align: center;">
+                <p style="color: #FFD700; font-size: 0.75rem; margin: 0; font-weight: 600;">💡 Complete 7 consecutive days for a SPECIAL BONUS!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Claim Success Popup -->
+    <div id="claimSuccessPopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.85); z-index: 10001; align-items: center; justify-content: center; padding: 16px;">
+        <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #00FF88; border-radius: 20px; padding: 40px 32px; max-width: 400px; width: 100%; text-align: center; position: relative; animation: popupBounce 0.5s ease-out;">
+            <div style="font-size: 4rem; margin-bottom: 16px; animation: popIn 0.5s ease-out 0.2s both;">🎉</div>
+            <h2 style="color: #FFD700; font-size: 1.5rem; font-weight: 700; margin: 0 0 8px 0;">GIFT CLAIMED!</h2>
+            <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; margin: 0 0 20px 0;">You received your daily reward</p>
+            <div id="claimRewardDisplay" style="display: inline-flex; align-items: center; gap: 12px; padding: 16px 24px; background: rgba(0, 255, 136, 0.15); border: 2px solid #00FF88; border-radius: 16px; margin-bottom: 24px;">
+                <span id="claimRewardIcon" style="font-size: 2.5rem;">🎁</span>
+                <div>
+                    <div style="color: #00FF88; font-size: 1.8rem; font-weight: 700;">+100</div>
+                    <div style="color: rgba(255, 255, 255, 0.7); font-size: 0.75rem; text-transform: uppercase;">BALANCE</div>
+                </div>
+            </div>
+            <div style="color: rgba(255, 255, 255, 0.6); font-size: 0.75rem; margin-bottom: 20px;">Day <span id="claimDayNumber">1</span> of 7 completed</div>
+            <button onclick="closeClaimSuccessPopup()" style="padding: 14px 40px; background: linear-gradient(135deg, #FFD700, #FF8C00); border: none; border-radius: 50px; color: #2a1500; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.5px;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">AWESOME!</button>
+        </div>
+    </div>
+</main>

@@ -1,0 +1,78 @@
+<main class="family-earn-page">
+  <section class="family-earn-header">
+    <div>
+      <span class="family-earn-eyebrow" data-translate="family_reward_center">FAMILY REWARD CENTER</span>
+      <h1 data-translate="family_earn_title">Family Earn</h1>
+      <p id="familyParentName" data-translate="family_account">Family account</p>
+    </div>
+    <button type="button" class="family-earn-share" id="familyShareBtn" data-translate="share_child_invitation">Share child invitation</button>
+  </section>
+
+  <section class="family-earn-summary" id="familySummary">
+    <article><span data-translate="family_children">Children</span><strong id="familyChildCount">0</strong></article>
+    <article><span data-translate="family_daily_plays">Daily plays</span><strong id="familyDailyPlays">0</strong></article>
+    <article><span data-translate="family_earned">Family earned</span><strong id="familyEarned">0 ETB</strong></article>
+  </section>
+
+  <section class="family-earn-section">
+    <div class="family-earn-section-heading">
+      <div><span data-translate="family_game_unlocks">GAME UNLOCKS</span><h2 data-translate="family_playing_cards">Playing cards</h2></div>
+    </div>
+    <div class="family-unlock-instructions">
+      <strong data-translate="family_unlock_instructions">How unlocking works</strong>
+      <p id="familyUnlockRule"></p>
+    </div>
+    <div class="family-game-cards" id="familyGameCards"></div>
+    <div class="family-duration-section">
+      <div class="family-duration-heading">
+        <strong data-translate="family_earning_period">Earning period</strong>
+        <span data-translate="family_period_hint">Longer periods unlock as game cards unlock.</span>
+      </div>
+      <div class="family-duration-cards" id="familyDurationCards"></div>
+    </div>
+  </section>
+
+  <section class="family-earn-grid">
+    <article class="family-earn-panel">
+      <div class="family-earn-section-heading">
+        <div><span data-translate="family_child_accounts">CHILD ACCOUNTS</span><h2 data-translate="family_players">Family players</h2></div>
+        <button type="button" id="familyCreateBtn" data-translate="family_create_child">Create child</button>
+      </div>
+      <div id="familyChildrenList" class="family-children-list"></div>
+    </article>
+
+    <article class="family-earn-panel">
+      <div class="family-earn-section-heading">
+        <div><span data-translate="family_earn_history">EARN HISTORY</span><h2 data-translate="family_recent_rewards">Recent rewards</h2></div>
+        <span id="familyHistoryStatus"></span>
+      </div>
+      <div id="familyHistoryList" class="family-history-list"></div>
+      <nav id="familyHistoryPagination" class="family-history-pagination" aria-label="Family earning history pages" data-translate-aria-label="family_history_pages"></nav>
+    </article>
+  </section>
+
+  <div class="family-share-dialog" id="familyShareDialog" hidden>
+    <button class="family-share-backdrop" type="button" data-family-share-close aria-label="Close invitation dialog" data-translate-aria-label="family_close_dialog"></button>
+    <section class="family-share-modal" role="dialog" aria-modal="true" aria-labelledby="familyShareTitle" tabindex="-1">
+      <button class="family-share-close" type="button" data-family-share-close aria-label="Close" data-translate-aria-label="family_close">×</button>
+      <span class="family-earn-eyebrow" data-translate="family_invite_child">INVITE A CHILD</span>
+      <h2 id="familyShareTitle" data-translate="family_share_link_title">Share your invitation link</h2>
+      <p data-translate="family_share_link_help">Copy this link and share it with the person creating a child account.</p>
+      <label for="familyShareLink" data-translate="family_invitation_link">Invitation link</label>
+      <input id="familyShareLink" type="text" readonly>
+      <button type="button" id="familyCopyInviteBtn" data-translate="family_copy_invitation">Copy invitation link</button>
+      <span id="familyShareStatus" role="status" aria-live="polite"></span>
+    </section>
+  </div>
+
+  <div class="family-share-dialog" id="familyNoticeDialog" hidden>
+    <button class="family-share-backdrop" type="button" data-family-notice-close aria-label="Close confirmation" data-translate-aria-label="family_close_confirmation"></button>
+    <section class="family-share-modal" role="dialog" aria-modal="true" aria-labelledby="familyNoticeTitle" tabindex="-1">
+      <button class="family-share-close" type="button" data-family-notice-close aria-label="Close" data-translate-aria-label="family_close">×</button>
+      <span class="family-earn-eyebrow" data-translate="family_reward_center">FAMILY REWARD CENTER</span>
+      <h2 id="familyNoticeTitle"></h2>
+      <p id="familyNoticeMessage"></p>
+      <button type="button" data-family-notice-close data-translate="family_close">Close</button>
+    </section>
+  </div>
+</main>

@@ -1,0 +1,114 @@
+TROUBLESHOOTING GUIDE
+=====================
+
+DATABASE_URL IS REQUIRED
+------------------------
+Cause:
+- .env is missing.
+- DATABASE_URL is missing or blank.
+
+Solution:
+1. Copy .env.example to .env.
+2. Set DATABASE_URL to a valid PostgreSQL connection string.
+3. Restart the server.
+
+CONNECTION REFUSED TO POSTGRESQL
+--------------------------------
+Check:
+- PostgreSQL service is running.
+- Host and port are correct.
+- Database name exists.
+- Username and password are correct.
+- PostgreSQL authentication permits the connection.
+
+Example connection string:
+
+postgresql://postgres:password@localhost:5432/betki_bet_db
+
+NODE IS NOT RECOGNIZED
+----------------------
+Install Node.js LTS and reopen Command Prompt.
+Verify:
+
+    node --version
+    npm --version
+
+PORT 3000 IS ALREADY IN USE
+---------------------------
+An existing server or another application is using port 3000.
+
+Options:
+1. Stop the existing server process.
+2. Set a different PORT in .env and restart.
+3. Update launchers and URLs to use the new port.
+
+To find the process using port 3000:
+
+    netstat -ano | findstr :3000
+
+PAGE DOES NOT LOAD
+------------------
+1. Confirm the server window displays no startup error.
+2. Open http://localhost:3000.
+3. Try http://127.0.0.1:3000.
+4. Verify PostgreSQL is running and DATABASE_URL is correct.
+5. Check the browser console and server terminal for errors.
+
+MOBILE DEVICE CANNOT CONNECT
+----------------------------
+1. Connect both devices to the same WiFi network.
+2. Use the IP address displayed by START-SERVER-MOBILE.bat.
+3. Allow TCP port 3000 through Windows Firewall.
+4. Disable VPNs or hotspots temporarily.
+5. Confirm the computer firewall profile is Private, if appropriate.
+
+Run this command from an Administrator PowerShell:
+
+    New-NetFirewallRule -DisplayName "Kasa Games Port 3000" -Direction Inbound -Protocol TCP -LocalPort 3000 -Profile Private -RemoteAddress LocalSubnet -Action Allow
+
+ROOT ADMIN LOGIN FAILS
+----------------------
+1. Verify ROOT_ADMIN_CREDENTIALS is valid JSON.
+2. Match the username and password exactly.
+3. Restart the server after changing credentials.
+4. Clear site cookies if an old session remains.
+
+Do not put quotation marks around the full value incorrectly.
+The .env.example shows the expected JSON format.
+
+PDF, QR, OR IMAGE UPLOAD FAILS
+------------------------------
+Check server logs for the exact provider error.
+For external storage, verify all Cloudinary credentials or all S3/R2 credentials.
+If no external provider is configured, confirm the media folders are writable.
+
+REDIS ERRORS
+------------
+Redis is optional. Check REDIS_URL or REDIS_HOST/REDIS_PORT only if Redis is
+intentionally enabled. The application should continue with a local cache
+when Redis is unavailable.
+
+SILENT PRINTER DOES NOT WORK
+----------------------------
+Silent printing has these requirements:
+- Google Chrome must be installed.
+- The printer must be set as the Windows default printer.
+- START.bat must launch Chrome.
+- The page must be opened in that dedicated Chrome instance.
+
+If Chrome opens a normal print dialog, close it and start the app again with
+START.bat. Verify the URL contains silentPrint=1.
+
+DATABASE INITIALIZATION FAILS
+-----------------------------
+Run:
+
+    npm run init-db
+
+Review the reported PostgreSQL SQL error. Common causes include:
+- Missing database privileges
+- Invalid DATABASE_URL
+- PostgreSQL service offline
+- Database or schema already conflicting with an existing object
+
+Do not delete existing database data to resolve an initialization error.

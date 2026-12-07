@@ -1,0 +1,67 @@
+RUNNING THE SERVER
+==================
+
+LOCAL DEVELOPMENT
+-----------------
+In the project root:
+
+    npm start
+
+Stop the server with Ctrl+C in the Command Prompt window.
+
+For automatic restarts while editing JavaScript:
+
+    npm run dev
+
+This requires nodemon, which is included as a development dependency.
+
+ACCESS URLS
+-----------
+- Website:             http://localhost:3000
+- API:                 http://localhost:3000/api/promotions
+- Root portal:         http://localhost:3000/root/portal/index.html
+- Root dashboard:      http://localhost:3000/root/portal/dashboard/index.html
+- Red Keno cashier:    http://localhost:3000/cashier/redkeno/
+
+If PORT is changed in .env, replace 3000 with that value.
+
+WINDOWS LAUNCHERS
+-----------------
+START-SERVER.bat
+    Starts node server.js on port 3000 and keeps the window open.
+
+START-SERVER-MOBILE.bat
+    Checks Node.js and dependencies, detects local network addresses,
+    configures an inbound firewall rule when permitted, and starts the server.
+    It creates MOBILE-ACCESS-INFO.txt with the detected address.
+
+START.bat
+    Starts the server and opens Red Keno cashier in a dedicated Chrome window
+    with kiosk printing enabled.
+
+MOBILE ACCESS
+-------------
+1. Connect the computer and mobile device to the same WiFi network.
+2. Start START-SERVER-MOBILE.bat.
+3. Read the displayed local address, for example:
+
+       http://192.168.1.20:3000
+
+4. Enter that address in the mobile browser.
+5. Allow Node.js or the server port in Windows Firewall if it is blocked.
+
+The IP address can change after reconnecting to the network.
+
+CHECK SERVER STATUS
+-------------------
+Open:
+
+    http://localhost:3000
+
+If the server is ready, the main page should load.
+
+To check a listening port in Command Prompt:
+
+    netstat -ano | findstr :3000
+
+Stop an old server process only after confirming which process is safe to stop.

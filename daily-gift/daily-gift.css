@@ -1,0 +1,546 @@
+/* Daily Gift Page Styles */
+
+#page-daily-gift {
+    font-family: 'Poppins', sans-serif;
+}
+
+.daily-gift-card {
+    overflow: hidden;
+    position: relative;
+}
+
+.daily-gift-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 2px;
+    background: linear-gradient(45deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.4), rgba(255, 215, 0, 0.2));
+    background-size: 300% 300%;
+    animation: cardGlow 4s ease-in-out infinite;
+    -webkit-mask: 
+        linear-gradient(#fff 0%) content-box, 
+        linear-gradient(#fff 0%) padding-box, 
+        linear-gradient(#000 0%) border-box;
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes cardGlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.daily-gift-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Timer unit styling */
+.timer-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 40px;
+}
+
+.timer-value {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 6px;
+    padding: 6px 10px;
+    color: #FFD700;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    min-width: 40px;
+    text-align: center;
+}
+
+.timer-label {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.55rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+}
+
+.timer-separator {
+    color: #FFD700;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+}
+
+/* Claim button active state */
+.daily-claim-btn.enabled {
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+}
+
+.daily-claim-btn.enabled:hover {
+    transform: scale(1.02) !important;
+    box-shadow: 0 6px 25px rgba(255, 215, 0, 0.6) !important;
+}
+
+.daily-claim-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Upcoming rewards grid items */
+.upcoming-reward-item {
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(15, 15, 30, 0.9));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 10px 6px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.upcoming-reward-item:hover {
+    border-color: rgba(255, 215, 0, 0.3);
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
+}
+
+.upcoming-reward-item.today {
+    border: 2px solid #FFD700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.upcoming-reward-item.claimed {
+    border-color: #00FF88;
+    opacity: 0.8;
+}
+
+.upcoming-reward-item .reward-day {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.upcoming-reward-item .reward-icon {
+    font-size: 1.3rem;
+}
+
+.upcoming-reward-item .reward-amount {
+    color: #FFD700;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.upcoming-reward-item .reward-type {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.55rem;
+    text-transform: uppercase;
+}
+
+/* Popups */
+@keyframes popupBounce {
+    0% { opacity: 0; transform: scale(0.5); }
+    70% { opacity: 1; transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes giftShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+#claimSuccessPopup > div {
+    animation: popupBounce 0.5s ease-out;
+}
+
+#fullScheduleList .schedule-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 215, 0, 0.15);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#fullScheduleList .schedule-item:hover {
+    border-color: rgba(255, 215, 0, 0.4);
+    background: rgba(255, 215, 0, 0.05);
+}
+
+.schedule-item .schedule-day {
+    color: #FFD700;
+    font-weight: 700;
+    font-size: 0.9rem;
+    min-width: 50px;
+    text-align: center;
+}
+
+.schedule-item .schedule-reward {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.schedule-item .schedule-icon {
+    font-size: 1.5rem;
+    min-width: 40px;
+    text-align: center;
+}
+
+.schedule-item .schedule-details {
+    flex: 1;
+}
+
+.schedule-item .schedule-reward-amount {
+    color: #00FF88;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.schedule-item .schedule-reward-type {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+.schedule-item .schedule-status {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.schedule-item .schedule-status.claimed {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00FF88;
+    border: 1px solid #00FF88;
+}
+
+.schedule-item .schedule-status.current {
+    background: rgba(255, 215, 0, 0.2);
+    color: #FFD700;
+    border: 1px solid #FFD700;
+}
+
+.schedule-item .schedule-status.upcoming {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Special bonus day mark */
+.schedule-item .special-bonus {
+    position: relative;
+}
+
+.schedule-item .special-bonus::after {
+    content: '⭐ SPECIAL BONUS ⭐';
+    position: absolute;
+    top: -22px;
+    right: -8px;
+    background: linear-gradient(135deg, #FF1493, #FF69B4);
+    color: white;
+    font-size: 0.55rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    #upcomingRewardsGrid {
+        grid-template-columns: repeat(4, 1fr) !important;
+    }
+    .daily-gift-card > div > * {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+    #dailyGiftIcon {
+        font-size: 4rem !important;
+    }
+    #dailyRewardAmount {
+        font-size: 2.5rem !important;
+    }
+    .timer-unit {
+        min-width: 32px;
+    }
+    .timer-value {
+        font-size: 1rem !important;
+        padding: 4px 6px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #upcomingRewardsGrid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+    #dailyGiftIcon {
+        font-size: 3rem !important;
+    }
+}
+
+/* ===== COMPACT MODE ===== */
+@media (max-width: 360px) {
+    #upcomingRewardsGrid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 1024px) {
+    #dailyGiftMainCard {
+        padding: 12px !important;
+    }
+    #dailyGiftCard {
+        border-radius: 14px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    #dailyGiftHeader {
+        flex-direction: column !important;
+        gap: 8px !important;
+        padding: 12px !important;
+    }
+    #dailyStreakDisplay {
+        width: 100% !important;
+    }
+    #dailyGiftIcon {
+        font-size: 3.5rem !important;
+    }
+    #dailyRewardAmount {
+        font-size: 2rem !important;
+    }
+    #dailyRewardType {
+        font-size: 0.7rem !important;
+    }
+    #dailyClaimBtn {
+        font-size: 0.8rem !important;
+        padding: 12px 20px !important;
+    }
+}
+
+/* Keep the daily reward layout compact and consistent with the gift cards. */
+#page-daily-gift,
+#page-daily-gift * {
+    box-sizing: border-box;
+}
+
+#dailyGiftHeader {
+    gap: 10px !important;
+    padding: 12px 14px !important;
+}
+
+#dailyGiftHeader h2 {
+    font-size: 1.15rem !important;
+}
+
+#dailyStreakDisplay {
+    padding: 8px 12px !important;
+}
+
+#weeklyProgressSection {
+    padding: 10px 14px !important;
+}
+
+#dailyGiftMainCard {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 14px !important;
+}
+
+#dailyGiftMainCard > div {
+    max-width: 420px;
+}
+
+#dailyGiftCard {
+    border-radius: 14px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+}
+
+#dailyGiftCard > div:nth-child(2) {
+    padding: 22px 20px !important;
+}
+
+#dailyGiftIcon {
+    font-size: 3.8rem !important;
+    margin-bottom: 10px !important;
+}
+
+#dailyRewardAmount {
+    font-size: clamp(2rem, 7vw, 2.6rem) !important;
+}
+
+#dailyRewardType {
+    margin-bottom: 14px !important;
+}
+
+#dailyClaimBtn {
+    min-height: 44px;
+    padding: 11px 20px !important;
+    font-size: 0.85rem !important;
+}
+
+#dailyTimer {
+    margin-top: 14px !important;
+    padding: 9px !important;
+}
+
+#upcomingRewardsSection {
+    display: block !important;
+    padding: 0 14px 14px !important;
+}
+
+#upcomingRewardsSection h3 {
+    font-size: 0.9rem !important;
+}
+
+#upcomingRewardsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)) !important;
+    gap: 8px !important;
+}
+
+.upcoming-reward-item {
+    min-height: 76px;
+    padding: 8px 6px;
+}
+
+@media (max-width: 768px) {
+    #dailyGiftHeader {
+        align-items: stretch !important;
+    }
+
+    #dailyGiftHeader > div:first-child {
+        min-width: 0 !important;
+    }
+
+    #dailyStreakDisplay {
+        justify-content: center;
+        width: 100%;
+    }
+
+    #dailyGiftIcon {
+        font-size: 3.2rem !important;
+    }
+
+    #dailyRewardAmount {
+        font-size: 2.1rem !important;
+    }
+
+    #dailyGiftCard > div:nth-child(2) {
+        padding: 18px 14px !important;
+    }
+
+    #upcomingRewardsGrid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 420px) {
+    #upcomingRewardsGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    #dailyStreakDisplay {
+        gap: 8px !important;
+        padding: 8px !important;
+    }
+}
+
+#page-daily-gift {
+    --dg-accent: var(--theme-accent, #ffd700);
+    --dg-surface: var(--theme-surface, #1a1f3a);
+    --dg-surface-alt: var(--theme-surface-alt, #16213e);
+    --dg-text: var(--theme-text, #ffffff);
+    --dg-muted: var(--theme-muted, #b0b0b0);
+    --dg-border: var(--theme-border, rgba(255, 215, 0, 0.3));
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    min-height: calc(100vh - var(--shell-total-h, 88px) - var(--shell-bottom-nav-h, 50px));
+    background: var(--theme-page, #0b1020);
+    color: var(--dg-text);
+}
+
+body[data-page="daily-gift"] #app-content {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#page-daily-gift :is(#dailyGiftHeader, #weeklyProgressSection) {
+    background: var(--dg-surface) !important;
+    border-color: var(--dg-border) !important;
+}
+
+#page-daily-gift #dailyGiftCard,
+#page-daily-gift #fullSchedulePopup > div,
+#page-daily-gift #claimSuccessPopup > div {
+    background: linear-gradient(135deg, var(--dg-surface), var(--dg-surface-alt)) !important;
+    border-color: var(--dg-border) !important;
+    color: var(--dg-text);
+}
+
+#page-daily-gift :is(h2, #dailyDayLabel, #dailyRewardAmount, #nextRewardText,
+    .schedule-item .schedule-day, .schedule-item .schedule-reward-amount) {
+    color: var(--dg-accent) !important;
+}
+
+#page-daily-gift :is(#dailyStreakDisplay, #dailyTimer, .upcoming-reward-item,
+    #fullScheduleList .schedule-item) {
+    background: color-mix(in srgb, var(--dg-surface) 88%, var(--dg-accent)) !important;
+    border-color: var(--dg-border) !important;
+}
+
+#page-daily-gift #dailyClaimBtn,
+#page-daily-gift #claimSuccessPopup button {
+    background: var(--dg-accent) !important;
+    color: var(--theme-on-accent, #111) !important;
+}
+
+#page-daily-gift :is(p, .timer-label, .upcoming-reward-item .reward-day,
+    .upcoming-reward-item .reward-type, .schedule-item .schedule-reward-type) {
+    color: var(--dg-muted) !important;
+}
+
+@media (max-width: 768px) {
+    #page-daily-gift {
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    #dailyGiftMainCard {
+        height: auto !important;
+        min-height: 0 !important;
+    }
+}
