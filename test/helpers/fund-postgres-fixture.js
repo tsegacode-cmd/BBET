@@ -1,5 +1,6 @@
 const crypto = require('node:crypto');
 const { Client } = require('pg');
+const { getPostgresConfig } = require('../../database/postgres-config');
 
 async function createFundPostgresFixture() {
     require('dotenv').config();
@@ -8,7 +9,7 @@ async function createFundPostgresFixture() {
         throw new Error('DATABASE_URL is required for Fund PostgreSQL tests');
     }
 
-    const admin = new Client({ connectionString: originalDatabaseUrl });
+    const admin = new Client(getPostgresConfig(originalDatabaseUrl));
     await admin.connect();
     const schema = `fund_test_${crypto.randomBytes(8).toString('hex')}`;
     await admin.query(`CREATE SCHEMA "${schema}"`);
