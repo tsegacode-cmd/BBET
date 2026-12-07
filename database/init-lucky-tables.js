@@ -1,12 +1,13 @@
 // Initialize Lucky Tables in PostgreSQL
 require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
 const { Pool } = require('pg');
+const { getPostgresConfig } = require('./postgres-config');
 
 if (!process.env.DATABASE_URL) {
     throw new Error('DATABASE_URL is required');
 }
 
-const db = new Pool({ connectionString: process.env.DATABASE_URL });
+const db = new Pool(getPostgresConfig());
 
 console.log('🔄 Initializing Lucky tables...');
 
