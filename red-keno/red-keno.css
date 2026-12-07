@@ -1,0 +1,4944 @@
+/* ============================================
+   RED KENO - lottery-machine theme (red / black / gold)
+   Wide desktop matrix, responsive controls and tickets
+   ============================================ */
+
+.fk-page {
+    --fk-green: #ff2020;
+    --fk-green-dim: #c41414;
+    /* Amber is the one warning colour in the theme, kept for the insufficient
+       balance dialog so a shortfall never reads as a win. */
+    --fk-amber: #ffb020;
+    --fk-green-soft: rgba(255, 20, 20, 0.55);
+    --fk-green-ghost: rgba(255, 20, 20, 0.08);
+    --fk-green-line: rgba(255, 20, 20, 0.22);
+    --fk-panel-bg: rgba(0, 12, 6, 0.42);
+    --fk-panel-bg-solid: rgba(2, 16, 9, 0.92);
+    --fk-text: #b6ffcf;
+    --fk-text-dim: rgba(255, 20, 20, 0.55);
+    --fk-font: "Consolas", "SF Mono", "Roboto Mono", "Courier New", monospace;
+    /* Board cell width and row height, resized per breakpoint in the responsive
+       blocks. Row height derives from the width so a breakpoint only has to set
+       one value. Widths stay capped so 10 columns plus gaps fit the narrowest
+       supported viewport: board width = 10 x cell + 9 x gap + panel padding. */
+    --fk-cell: 34px;
+    --fk-row: calc(var(--fk-cell) + 6px);
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6px 8px calc(var(--shell-bottom-nav-h, 50px) + 8px);
+    font-family: var(--fk-font);
+    color: var(--fk-text);
+    font-size: 12px;
+    line-height: 1.35;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.fk-page *,
+.fk-page *::before,
+.fk-page *::after {
+    box-sizing: inherit;
+}
+
+/* Lottery backdrop: dark base plus a faint grid. The base colour is painted here
+   rather than on the page element so the red palette survives the site light
+   theme, and it stays under the site shell because the shell sits at z-index 10000. */
+.fk-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-color: #03170b;
+    background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 20, 20, 0.07), transparent 60%),
+        linear-gradient(rgba(255, 20, 20, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 20, 20, 0.035) 1px, transparent 1px);
+    background-size: auto, 26px 26px, 26px 26px;
+}
+
+.fk-page > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== HEADER ===== */
+.fk-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 3px 6px;
+    background: var(--fk-panel-bg);
+    border: 1px solid var(--fk-green-line);
+    border-radius: 7px;
+    margin-bottom: 4px;
+    }
+
+.fk-header-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+/* Header icon: transparent hacker-theme keno ball showing 80 */
+.fk-logo {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--fk-green);
+    background:
+        radial-gradient(circle at 32% 28%, rgba(255, 20, 20, 0.30), rgba(255, 20, 20, 0.06) 55%, transparent 72%),
+        rgba(0, 12, 6, 0.35);
+    color: var(--fk-green);
+    font-family: var(--fk-mono);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    box-shadow:
+        0 0 10px rgba(255, 20, 20, 0.35),
+        inset 0 0 8px rgba(255, 20, 20, 0.18);
+    text-shadow: 0 0 6px rgba(255, 20, 20, 0.7);
+    }
+
+/* soft outer ring so it reads like a drawn lottery ball */
+.fk-logo::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 20, 20, 0.30);
+    pointer-events: none;
+}
+
+.fk-header-text {
+    min-width: 0;
+}
+
+.fk-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+}
+
+.fk-title {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--fk-green);
+    text-shadow: 0 0 10px rgba(255, 20, 20, 0.45);
+    }
+
+/* Small numbered balls (80 / 60 / 30) sitting next to the title */
+.fk-title-balls {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.fk-mini-ball {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 20, 20, 0.75);
+    background:
+        radial-gradient(circle at 34% 30%, rgba(255, 20, 20, 0.28), rgba(255, 20, 20, 0.04) 60%, transparent 75%),
+        rgba(0, 12, 6, 0.30);
+    color: var(--fk-green);
+    font-family: var(--fk-mono);
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    box-shadow:
+        0 0 6px rgba(255, 20, 20, 0.30),
+        inset 0 0 5px rgba(255, 20, 20, 0.15);
+}
+
+/* Only "RED" turns white; KENO keeps the existing stroked green look */
+.fk-title-fast {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 20, 20, 0.55);
+}
+
+.fk-title-accent {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--fk-green);
+}
+
+.fk-subtitle {
+    display: block;
+    font-size: 8px;
+    color: var(--fk-text-dim);
+    letter-spacing: 0.6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fk-header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.fk-balance {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 1px 6px;
+    background: var(--fk-green-ghost);
+    border: 1px solid var(--fk-green-line);
+    border-radius: 5px;
+    }
+
+.fk-balance-label {
+    font-size: 7.5px;
+    letter-spacing: 1px;
+    color: var(--fk-text-dim);
+}
+
+.fk-balance-value {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--fk-green);
+    white-space: nowrap;
+    }
+
+.fk-icon-btn {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--fk-green-ghost);
+    border: 1px solid var(--fk-green-line);
+    border-radius: 6px;
+    color: var(--fk-green);
+    font-family: var(--fk-font);
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.fk-sound-toggle svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.fk-sound-toggle .fk-sound-off {
+    display: none;
+}
+
+.fk-sound-toggle.muted .fk-sound-on {
+    display: none;
+}
+
+.fk-sound-toggle.muted .fk-sound-off {
+    display: block;
+}
+
+.fk-icon-btn:hover,
+.fk-icon-btn:active {
+    background: rgba(255, 20, 20, 0.18);
+}
+
+.fk-icon-btn[aria-pressed="true"] {
+    background: rgba(255, 20, 20, 0.28);
+    color: #04180b;
+}
+
+/* A disabled control reads as unavailable rather than broken: dimmed, no hover. */
+.fk-icon-btn:disabled {
+    opacity: 0.32;
+    cursor: default;
+    background: transparent;
+}
+
+/* The games menu asks for full screen on the click that opens this game, and that
+   request is granted on the body, because the page is not in the document until the
+   route change that follows the click has finished. A fullscreen request on the page
+   itself would have taken the shell with it; on the body the shell is still around
+   the game, so the shell takes itself out instead. Those rules live in
+   /public/css/site-shell.css, with the rest of the shell, because the shell is what
+   has to give up the room and because that stylesheet is still loaded when the game
+   page's own is not. */
+
+/* ===== FULLSCREEN =====
+   The fullscreen target is the game panel itself, so the site shell, its topbar and
+   its bottom nav drop out and the game gets the whole screen. Everything scales up
+   to use that space: bigger cells with a heavier fill and border, a taller matrix,
+   and taller DRAW_ID and MY_TICKET panels. PLACE BET stays pinned to the bottom of
+   the screen as a bar, exactly as it is on a phone, and the page reserves the same
+   measured height for it.
+
+   Every rule below is written twice: once for the real :fullscreen pseudo class and
+   once for .fk-fs, the class the script sets. The games menu asks for full screen on
+   the click that opens this game, which is the only moment a browser accepts the
+   request, and at that moment this page is not in the document yet, so the grant lands
+   on the body instead of on .fk-page. The script therefore mirrors the same layout
+   onto the class, and the two are identical. */
+.fk-page:fullscreen,
+.fk-page:-webkit-full-screen {
+    --fk-cell: 46px;
+    --fk-row: 48px;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    overflow: auto;
+    background: #160305;
+    padding: 8px 10px 8px;
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+}
+.fk-page.fk-fs {
+    --fk-cell: 46px;
+    --fk-row: 48px;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    overflow: auto;
+    background: #160305;
+    padding: 8px 10px 8px;
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* The header, the status strip and the game grid share what is left after the
+   pinned bar, and the grid itself takes all of it: the panels stretch rather than
+   leaving dead space under a short matrix. */
+.fk-page:fullscreen .fk-body,
+.fk-page:-webkit-full-screen .fk-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    /* The bar sits 10px above the bottom of the screen, so the reserve is its
+       measured height plus that offset and a small gap, otherwise the last row of
+       panels ends up underneath it. */
+    padding-bottom: calc(var(--fk-betbar-h, 96px) + 18px);
+    /* Two columns under the two full width blocks, so the matrix can have the entire
+       width to itself: that is what makes the cells as large as the screen allows
+       instead of being squeezed next to the panels. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* The matrix is the block that wants the height: it is eight rows of cells plus a
+       title bar and the SPOT row, while the panels below it are lists that scroll.
+       Its row is weighted well above theirs, because the panels lose nothing by
+       being short and the cells lose a third of their size every row given away. */
+    grid-template-rows: auto minmax(0, 3.2fr) minmax(0, 0.6fr) minmax(0, 0.6fr);
+    gap: 8px;
+    align-items: stretch;
+}
+.fk-page.fk-fs .fk-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    /* The bar sits 10px above the bottom of the screen, so the reserve is its
+       measured height plus that offset and a small gap, otherwise the last row of
+       panels ends up underneath it. */
+    padding-bottom: calc(var(--fk-betbar-h, 96px) + 18px);
+    /* Two columns under the two full width blocks, so the matrix can have the entire
+       width to itself: that is what makes the cells as large as the screen allows
+       instead of being squeezed next to the panels. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* The matrix is the block that wants the height: it is eight rows of cells plus a
+       title bar and the SPOT row, while the panels below it are lists that scroll.
+       Its row is weighted well above theirs, because the panels lose nothing by
+       being short and the cells lose a third of their size every row given away. */
+    grid-template-rows: auto minmax(0, 3.2fr) minmax(0, 0.6fr) minmax(0, 0.6fr);
+    gap: 8px;
+    align-items: stretch;
+}
+
+/* The side rail has to go display:contents here, exactly as it does on a phone:
+   otherwise its panels stay inside their own two column grid and never reach the
+   fullscreen areas of .fk-body. */
+.fk-page:fullscreen .fk-side,
+.fk-page:-webkit-full-screen .fk-side {
+    display: contents;
+}
+.fk-page.fk-fs .fk-side {
+    display: contents;
+}
+
+/* The board takes the widest column it can, with its cells scaled by the variables
+   above: the digit, the fill and the border all grow together. */
+.fk-page:fullscreen .fk-board,
+.fk-page:-webkit-full-screen .fk-board,
+.fk-page:fullscreen .fk-spot-row,
+.fk-page:-webkit-full-screen .fk-spot-row {
+    gap: 5px;
+}
+.fk-page.fk-fs .fk-board,
+.fk-page.fk-fs .fk-spot-row {
+    gap: 5px;
+}
+
+.fk-page:fullscreen .fk-num,
+.fk-page:-webkit-full-screen .fk-num {
+    font-size: 17px;
+    font-weight: 700;
+    border-width: 2px;
+    border-radius: 8px;
+    background: rgba(255, 20, 20, 0.1);
+}
+.fk-page.fk-fs .fk-num {
+    font-size: 17px;
+    font-weight: 700;
+    border-width: 2px;
+    border-radius: 8px;
+    background: rgba(255, 20, 20, 0.1);
+}
+
+.fk-page:fullscreen .fk-spot,
+.fk-page:-webkit-full-screen .fk-spot {
+    font-size: 14px;
+    border-width: 2px;
+    min-height: 40px;
+}
+.fk-page.fk-fs .fk-spot {
+    font-size: 14px;
+    border-width: 2px;
+    min-height: 40px;
+}
+
+.fk-page:fullscreen .fk-body > .fk-board-panel,
+.fk-page:-webkit-full-screen .fk-body > .fk-board-panel {
+    grid-area: 2 / 1 / 5 / 2;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+}
+.fk-page.fk-fs .fk-body > .fk-board-panel {
+    grid-area: 2 / 1 / 5 / 2;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+}
+
+/* MY_TICKET and DRAW_ID use the lower grid rows in fullscreen. */
+/* Placement is written as explicit grid lines rather than named areas: the phone
+   and landscape blocks both use the grid-template shorthand, and going through
+   lines keeps the fullscreen layout independent of which named areas happen to be
+   in effect at the time.
+     row 1  DRAW_OUTPUT spanning both columns
+     row 2  NUMBER_MATRIX spanning both columns, the whole width to itself
+     row 3  MY_TICKET | DRAW_ID
+     row 4  MY_TICKET | (empty) */
+.fk-page:fullscreen .fk-body > .fk-side > .fk-draw-panel,
+.fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-draw-panel {
+    grid-area: 1 / 1 / 2 / 3;
+}
+.fk-page.fk-fs .fk-body > .fk-side > .fk-draw-panel {
+    grid-area: 1 / 1 / 2 / 3;
+}
+
+.fk-page:fullscreen .fk-body > .fk-side > .fk-ticket-panel,
+.fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-ticket-panel {
+    grid-area: 3 / 1 / 5 / 2;
+    align-self: stretch;
+    min-height: 0;
+    max-height: none;
+}
+.fk-page.fk-fs .fk-body > .fk-side > .fk-ticket-panel {
+    grid-area: 3 / 1 / 5 / 2;
+    align-self: stretch;
+    min-height: 0;
+    max-height: none;
+}
+
+.fk-page:fullscreen .fk-body > .fk-side > .fk-drawid-panel,
+.fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-drawid-panel {
+    grid-area: 3 / 2 / 4 / 3;
+    min-height: 0;
+    max-height: none;
+    margin-bottom: 0;
+    border-radius: var(--fk-radius, 8px);
+    border-bottom-left-radius: var(--fk-radius, 8px);
+    border-bottom-right-radius: var(--fk-radius, 8px);
+}
+.fk-page.fk-fs .fk-body > .fk-side > .fk-drawid-panel {
+    grid-area: 3 / 2 / 4 / 3;
+    min-height: 0;
+    max-height: none;
+    margin-bottom: 0;
+    border-radius: var(--fk-radius, 8px);
+    border-bottom-left-radius: var(--fk-radius, 8px);
+    border-bottom-right-radius: var(--fk-radius, 8px);
+}
+
+/* The ticket and DRAW_ID lists can use the full height available in their
+   fullscreen grid areas. */
+.fk-page:fullscreen .fk-body > .fk-side > .fk-ticket-panel .fk-ticket-list,
+.fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-ticket-panel .fk-ticket-list,
+.fk-page:fullscreen .fk-drawid-panel .fk-draw-list,
+.fk-page:-webkit-full-screen .fk-drawid-panel .fk-draw-list,
+.fk-page:fullscreen .fk-draw-current,
+.fk-page:-webkit-full-screen .fk-draw-current {
+    max-height: none;
+    flex: 1 1 auto;
+}
+.fk-page.fk-fs .fk-body > .fk-side > .fk-ticket-panel .fk-ticket-list,
+.fk-page.fk-fs .fk-drawid-panel .fk-draw-list,
+.fk-page.fk-fs .fk-draw-current {
+    max-height: none;
+    flex: 1 1 auto;
+}
+
+/* The matrix is ten columns by eight rows, because the board holds 80 numbers, and
+   the SPOT row matches its width, so the two read as one block. The cell size itself
+   is measured at runtime (see syncFullscreenBoard) because the correct value depends
+   on how much height is left after the header, the status strip and the pinned bar;
+   a fixed value either squashes the rows or leaves the panel half empty. */
+.fk-page:fullscreen .fk-body > .fk-board-panel,
+.fk-page:-webkit-full-screen .fk-body > .fk-board-panel {
+    grid-area: 2 / 1 / 3 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+}
+.fk-page.fk-fs .fk-body > .fk-board-panel {
+    grid-area: 2 / 1 / 3 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+}
+
+.fk-page:fullscreen .fk-board,
+.fk-page:-webkit-full-screen .fk-board,
+.fk-page:fullscreen .fk-spot-row,
+.fk-page:-webkit-full-screen .fk-spot-row {
+    width: calc(var(--fk-fs-cell, 46px) * 10 + var(--fk-fs-gap, 5px) * 9);
+    max-width: 100%;
+}
+.fk-page.fk-fs .fk-board,
+.fk-page.fk-fs .fk-spot-row {
+    width: calc(var(--fk-fs-cell, 46px) * 10 + var(--fk-fs-gap, 5px) * 9);
+    max-width: 100%;
+}
+
+/* The columns cannot be written as repeat(10, var(--fk-fs-cell)): a variable is not
+   allowed inside repeat(), so the browser drops the whole declaration. The board is
+   given the exact pixel width for that many cells instead and the columns are 1fr,
+   which makes each one land on --fk-fs-cell. The rows are eight, because 80 numbers
+   in ten columns is eight rows, not a square ten by ten. */
+.fk-page:fullscreen .fk-board,
+.fk-page:-webkit-full-screen .fk-board {
+    flex: 0 0 auto;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-auto-rows: var(--fk-fs-cell, 46px);
+    gap: var(--fk-fs-gap, 5px);
+}
+.fk-page.fk-fs .fk-board {
+    flex: 0 0 auto;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-auto-rows: var(--fk-fs-cell, 46px);
+    gap: var(--fk-fs-gap, 5px);
+}
+
+.fk-page:fullscreen .fk-spot,
+.fk-page:-webkit-full-screen .fk-spot {
+    width: 100%;
+    font-size: calc(var(--fk-fs-cell, 46px) * 0.28);
+    border-width: 2px;
+    min-height: calc(var(--fk-fs-cell, 46px) * 0.7);
+}
+.fk-page.fk-fs .fk-spot {
+    width: 100%;
+    font-size: calc(var(--fk-fs-cell, 46px) * 0.28);
+    border-width: 2px;
+    min-height: calc(var(--fk-fs-cell, 46px) * 0.7);
+}
+
+.fk-page:fullscreen .fk-num,
+.fk-page:-webkit-full-screen .fk-num {
+    /* The cells fill their grid track instead of a fixed --fk-cell width, so the
+       measured cell size is what actually lands on screen. */
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    font-size: max(9px, calc(var(--fk-fs-cell, 46px) * 0.4));
+    font-weight: 700;
+    border-width: 2px;
+    border-radius: 8px;
+    background: rgba(255, 20, 20, 0.1);
+}
+.fk-page.fk-fs .fk-num {
+    /* The cells fill their grid track instead of a fixed --fk-cell width, so the
+       measured cell size is what actually lands on screen. */
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    font-size: max(9px, calc(var(--fk-fs-cell, 46px) * 0.4));
+    font-weight: 700;
+    border-width: 2px;
+    border-radius: 8px;
+    background: rgba(255, 20, 20, 0.1);
+}
+
+/* PLACE BET keeps the phone treatment: a bar pinned to the bottom of the screen.
+   It is measured by the same script, so the reserve follows its real height.
+   The selectors carry the .fk-body > .fk-side path because the phone rules do, and
+   a phone in fullscreen is still inside those breakpoints: without the extra path
+   the fullscreen shapes would lose on source order. */
+.fk-page:fullscreen .fk-body > .fk-side > .fk-bet-panel,
+.fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-bet-panel {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 30;
+    box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.65);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(150px, auto);
+    grid-template-areas:
+        "stake  play"
+        "amount amount";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 6px;
+    flex-direction: initial;
+    padding: 8px 10px;
+}
+.fk-page.fk-fs .fk-body > .fk-side > .fk-bet-panel {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 30;
+    box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.65);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(150px, auto);
+    grid-template-areas:
+        "stake  play"
+        "amount amount";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 6px;
+    flex-direction: initial;
+    padding: 8px 10px;
+}
+
+.fk-page:fullscreen .fk-body > .fk-side > .fk-bet-panel > .fk-panel-head,
+.fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-bet-panel > .fk-panel-head,
+.fk-page:fullscreen .fk-body > .fk-side > .fk-bet-panel .fk-label,
+.fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-bet-panel .fk-label,
+.fk-page:fullscreen .fk-body > .fk-side > .fk-bet-panel .fk-note,
+.fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-bet-panel .fk-note {
+    display: none;
+}
+.fk-page.fk-fs .fk-body > .fk-side > .fk-bet-panel > .fk-panel-head,
+.fk-page.fk-fs .fk-body > .fk-side > .fk-bet-panel .fk-label,
+.fk-page.fk-fs .fk-body > .fk-side > .fk-bet-panel .fk-note {
+    display: none;
+}
+
+.fk-page:fullscreen .fk-body > .fk-side > .fk-bet-panel .fk-bet-row,
+.fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-bet-panel .fk-bet-row {
+    grid-area: stake;
+    min-width: 0;
+}
+.fk-page.fk-fs .fk-body > .fk-side > .fk-bet-panel .fk-bet-row {
+    grid-area: stake;
+    min-width: 0;
+}
+
+.fk-page:fullscreen .fk-body > .fk-side > .fk-bet-panel .fk-presets,
+.fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-bet-panel .fk-presets {
+    grid-area: amount;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+    overflow: visible;
+    margin-top: 0;
+}
+.fk-page.fk-fs .fk-body > .fk-side > .fk-bet-panel .fk-presets {
+    grid-area: amount;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+    overflow: visible;
+    margin-top: 0;
+}
+
+.fk-page:fullscreen .fk-body > .fk-side > .fk-bet-panel .fk-presets > .fk-mini-btn,
+.fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-bet-panel .fk-presets > .fk-mini-btn {
+    min-width: 0;
+    min-height: 40px;
+    font-size: 14px;
+}
+.fk-page.fk-fs .fk-body > .fk-side > .fk-bet-panel .fk-presets > .fk-mini-btn {
+    min-width: 0;
+    min-height: 40px;
+    font-size: 14px;
+}
+
+.fk-page:fullscreen .fk-body > .fk-side > .fk-bet-panel .fk-play-btn,
+.fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-bet-panel .fk-play-btn {
+    grid-area: play;
+    width: auto;
+    margin-top: 0;
+    min-height: 44px;
+    font-size: 15px;
+}
+.fk-page.fk-fs .fk-body > .fk-side > .fk-bet-panel .fk-play-btn {
+    grid-area: play;
+    width: auto;
+    margin-top: 0;
+    min-height: 44px;
+    font-size: 15px;
+}
+
+.fk-page:fullscreen .fk-body > .fk-side > .fk-bet-panel .fk-input,
+.fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-bet-panel .fk-input,
+.fk-page:fullscreen .fk-body > .fk-side > .fk-bet-panel .fk-mini-btn,
+.fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-bet-panel .fk-mini-btn {
+    min-height: 40px;
+    font-size: 15px;
+}
+.fk-page.fk-fs .fk-body > .fk-side > .fk-bet-panel .fk-input,
+.fk-page.fk-fs .fk-body > .fk-side > .fk-bet-panel .fk-mini-btn {
+    min-height: 40px;
+    font-size: 15px;
+}
+
+.fk-page:fullscreen .fk-balls,
+.fk-page:-webkit-full-screen .fk-balls {
+    gap: 6px;
+}
+.fk-page.fk-fs .fk-balls {
+    gap: 6px;
+}
+
+.fk-page:fullscreen .fk-ball,
+.fk-page:-webkit-full-screen .fk-ball {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+}
+.fk-page.fk-fs .fk-ball {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+}
+
+/* ===== STATUS STRIP =====
+   The title strip and the figures below it are one step narrower than the board +
+   rail grid underneath: they read as a console header rather than two full-bleed
+   bars, and every value still fits on one line. */
+.fk-header,
+.fk-status {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.fk-status {
+    display: grid;
+    /* SPOT, PICKED, DRAW, HITS, STAKE, MAX WIN */
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 3px;
+    margin-bottom: 5px;
+    }
+
+.fk-stat {
+    background: var(--fk-panel-bg);
+    border: 1px solid var(--fk-green-line);
+    border-radius: 5px;
+    padding: 2px 4px;
+    text-align: center;
+    min-width: 0;
+}
+
+.fk-stat-label {
+    display: block;
+    font-size: 7px;
+    letter-spacing: 0.8px;
+    color: var(--fk-text-dim);
+}
+
+.fk-stat-value {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--fk-green);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fk-stat-win .fk-stat-value {
+    color: #7dffc0;
+    text-shadow: 0 0 8px rgba(255, 20, 20, 0.5);
+}
+
+/* ===== LAYOUT ===== */
+/* The shell reserves padding for the bottom nav on every page, both on .page-content
+   and on body. This page already reserves the same space itself (see the .fk-page
+   padding rules), so those reserves are pure dead height and were the only thing
+   forcing a second screen on short phones and on landscape. The selectors repeat
+   the theme class so they outrank the shell's own body/page-content rules. */
+body:has(.fk-page),
+body.dark-theme:has(.fk-page),
+.page-content:has(.fk-page),
+body:has(.fk-page) main,
+body:has(.fk-page) #app-content {
+    /* !important because the shell states this padding in several layers
+       (plain body, .page-content, and a shared #app-content/main rule), and the
+       plain-CSS override loses to at least one of them. */
+    padding-bottom: 0 !important;
+}
+
+.fk-body {
+    display: grid;
+    /* auto lets the board column shrink to the grid width instead of stretching
+       a 10-column grid across the whole page */
+    grid-template-columns: auto minmax(0, 372px);
+    gap: 6px;
+    align-items: start;
+    justify-content: center;
+}
+
+.fk-board-panel {
+    width: fit-content;
+    max-width: 100%;
+}
+
+/* Two columns on compact desktop:
+   column 1 = DRAW_OUTPUT, BET_CONTROL
+   column 2 = MY_TICKET, DRAW_ID
+   align-items: stretch (not start) so both panels in a row share the same
+   height instead of leaving a ragged gap under the shorter one. */
+.fk-side {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px;
+    align-items: stretch;
+    min-width: 0;
+}
+
+.fk-side > .fk-panel {
+    grid-column: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.fk-side > .fk-draw-panel {
+    grid-row: 1;
+}
+
+.fk-side > .fk-bet-panel {
+    grid-row: 2;
+}
+
+.fk-side > .fk-ticket-panel {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.fk-side > .fk-drawid-panel {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+/* ===== PANELS ===== */
+.fk-panel {
+    background: var(--fk-panel-bg);
+    border: 1px solid var(--fk-green-line);
+    border-radius: 8px;
+    padding: 6px;
+    backdrop-filter: blur(3px);
+}
+
+.fk-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+    padding-bottom: 3px;
+    border-bottom: 1px dashed var(--fk-green-line);
+}
+
+.fk-panel-title {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--fk-green);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fk-round-tag {
+    font-size: 8px;
+    letter-spacing: 0.8px;
+    color: var(--fk-text-dim);
+    white-space: nowrap;
+}
+
+/* ===== BOARD =====
+   Cell edge length is fixed instead of fluid: with 10 fluid columns and a square
+   aspect ratio the cells grew to ~60px on desktop, which made the 8-row grid far
+   taller than the rest of the page. --fk-cell is declared on .fk-page so the board
+   grid and the sibling spot row resolve the same value, and every breakpoint only
+   needs to resize that one variable. */
+.fk-board {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(10, var(--fk-cell));
+    gap: 3px;
+    justify-content: center;
+    padding: 6px;
+    /* Transparent glass over the page backdrop, so the terminal grid shows through */
+    background:
+        linear-gradient(rgba(255, 20, 20, 0.07), rgba(255, 20, 20, 0.02)),
+        rgba(0, 24, 12, 0.22);
+    border: 1px solid rgba(255, 20, 20, 0.4);
+    border-radius: 6px;
+    box-shadow:
+        inset 0 0 22px rgba(255, 20, 20, 0.12),
+        0 0 12px rgba(255, 20, 20, 0.12);
+    overflow: hidden;
+}
+
+/* Scan sweep across the matrix; purely decorative */
+.fk-board::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 40%;
+    pointer-events: none;
+    background: linear-gradient(rgba(255, 20, 20, 0.09), transparent);
+    animation: fkScan 4.5s linear infinite;
+}
+
+@keyframes fkScan {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(250%); }
+}
+
+.fk-num {
+    position: relative;
+    width: var(--fk-cell);
+    /* Row height is tracked separately from the column width so the matrix can
+       grow taller one step without widening the board. The explicit min-height
+       beats the shared site rule button { min-height: 40px }, which otherwise
+       forced a 40px row on a 27px phone and made the board 85px too tall. */
+    height: var(--fk-row, calc(var(--fk-cell) + 6px));
+    min-height: var(--fk-row, calc(var(--fk-cell) + 6px));
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Transparent glass cell: a faint green wash plus a thin neon frame, so the
+       terminal backdrop stays visible through every digit */
+    background: linear-gradient(rgba(255, 20, 20, 0.07), rgba(255, 20, 20, 0.02));
+    border: 1px solid rgba(255, 20, 20, 0.45);
+    border-radius: 5px;
+    box-shadow: inset 0 0 8px rgba(255, 20, 20, 0.08);
+    color: #00ff9d;
+    font-family: var(--fk-font);
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1;
+    /* Neon green digit on the transparent cell, with a layered CRT bloom */
+    text-shadow:
+        0 0 3px rgba(0, 255, 157, 0.95),
+        0 0 9px rgba(255, 20, 20, 0.55);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease,
+        box-shadow 0.12s ease, transform 0.08s ease;
+}
+
+.fk-num:hover {
+    background: rgba(255, 20, 20, 0.16);
+    border-color: rgba(255, 20, 20, 0.9);
+    box-shadow:
+        inset 0 0 10px rgba(255, 20, 20, 0.2),
+        0 0 10px rgba(255, 20, 20, 0.45);
+}
+
+.fk-num:active {
+    transform: scale(0.92);
+}
+
+/* Number the player has marked. The board carries no mark until a number is
+   actually clicked, and the mark is the transparent green fill. */
+.fk-num.chosen {
+    background: linear-gradient(rgba(255, 20, 20, 0.26), rgba(255, 20, 20, 0.13));
+    border: 1px dashed rgba(255, 20, 20, 0.75);
+    color: #d6ffe6;
+    text-shadow: 0 0 5px rgba(0, 255, 157, 0.8);
+    box-shadow: inset 0 0 8px rgba(255, 20, 20, 0.22);
+}
+
+/* A placed bet owns this number: same green fill, now solid and lit, because the
+   stake behind it has been taken from the wallet. */
+.fk-num.selected {
+    background: linear-gradient(rgba(255, 20, 20, 0.38), rgba(255, 20, 20, 0.2));
+    border: 1px solid var(--fk-green);
+    color: #e6fff1;
+    text-shadow: 0 0 6px rgba(0, 255, 157, 1), 0 0 14px rgba(255, 20, 20, 0.8);
+    box-shadow:
+        inset 0 0 10px rgba(255, 20, 20, 0.35),
+        0 0 12px rgba(255, 20, 20, 0.6);
+}
+
+/* Drawn number: light blue, matching the draw balls so a hit reads instantly. */
+.fk-num.hit {
+    background: linear-gradient(rgba(116, 206, 255, 0.26), rgba(74, 168, 235, 0.16));
+    border-color: #9fdcff;
+    color: #eaf8ff;
+    font-weight: 700;
+    text-shadow: 0 0 6px rgba(140, 216, 255, 0.95), 0 0 14px rgba(90, 190, 255, 0.7);
+    box-shadow:
+        inset 0 0 12px rgba(120, 200, 255, 0.35),
+        0 0 14px rgba(110, 200, 255, 0.55);
+}
+
+/* Bet number that landed on the draw: the same light blue, locked in at full
+   strength so settled tickets stand out from the other 20 balls. */
+.fk-num.hit.locked {
+    background: linear-gradient(rgba(150, 220, 255, 0.55), rgba(96, 180, 245, 0.42));
+    border-color: #d8f2ff;
+    color: #ffffff;
+    box-shadow:
+        inset 0 0 14px rgba(190, 235, 255, 0.55),
+        0 0 18px rgba(130, 210, 255, 0.85);
+}
+
+.fk-num.miss {
+    background: transparent;
+    border-color: rgba(255, 20, 20, 0.12);
+    color: rgba(0, 255, 157, 0.28);
+    text-shadow: none;
+    box-shadow: none;
+    opacity: 0.6;
+}
+
+.fk-num.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ===== SPOT SELECTOR ===== */
+/* Label so the 1-10 selector is not mistaken for a repeat of the board's first row */
+.fk-spot-label {
+    margin-top: 6px;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--fk-text-dim);
+}
+
+/* Spot buttons track the board cell so both rows stay the same width */
+.fk-spot-row {
+    display: grid;
+    grid-template-columns: repeat(10, var(--fk-cell, 26px));
+    gap: 3px;
+    justify-content: center;
+    margin-top: 3px;
+}
+
+.fk-spot {
+    height: 18px;
+    /* Beats the shared site rule button { min-height: 40px }, which stretched the
+       spot row to 40px and pushed the matrix panel past the fold on a phone. */
+    min-height: 18px;
+    padding: 0;
+    background: var(--fk-green-ghost);
+    border: 1px solid var(--fk-green-line);
+    border-radius: 5px;
+    color: var(--fk-text-dim);
+    font-family: var(--fk-font);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.fk-spot:hover {
+    color: var(--fk-green);
+}
+
+.fk-spot.active {
+    background: rgba(255, 20, 20, 0.26);
+    border-color: var(--fk-green);
+    color: #eafff2;
+    box-shadow: 0 0 8px rgba(255, 20, 20, 0.35);
+}
+
+/* ===== BUTTONS ===== */
+.fk-mini-btn {
+    padding: 3px 7px;
+    /* Same shared button min-height override as the matrix cells */
+    min-height: 20px;
+    background: var(--fk-green-ghost);
+    border: 1px solid var(--fk-green-line);
+    border-radius: 5px;
+    color: var(--fk-green);
+    font-family: var(--fk-font);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+}
+
+.fk-mini-btn:hover,
+.fk-mini-btn:active {
+    background: rgba(255, 20, 20, 0.2);
+}
+
+.fk-mini-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.fk-quick {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+/* ===== DRAW PANEL ===== */
+/* The 20 balls sit in a fixed 10 x 2 grid so a draw reads as two horizontal
+   rows instead of a tall vertical stack. */
+.fk-balls {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 4px;
+    align-content: start;
+    /* takes up the slack so the panel matches the ticket panel beside it */
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.fk-balls-empty {
+    grid-column: 1 / -1;
+    font-size: 9px;
+    color: var(--fk-text-dim);
+    letter-spacing: 0.6px;
+    align-self: center;
+}
+
+.fk-ball {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    max-width: 24px;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Every ball is a draw number, so the tray keeps the same light blue as the
+       board and only the bet matches step up to full brightness. */
+    background: linear-gradient(rgba(140, 212, 255, 0.34), rgba(80, 170, 235, 0.22));
+    border: 1px solid rgba(159, 220, 255, 0.8);
+    border-radius: 50%;
+    color: #eaf8ff;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    text-shadow: 0 0 6px rgba(140, 216, 255, 0.9);
+    box-shadow: inset 0 0 8px rgba(120, 200, 255, 0.3);
+    animation: fkPop 0.25s ease;
+}
+
+.fk-ball.hit {
+    background: linear-gradient(rgba(178, 232, 255, 0.85), rgba(110, 190, 250, 0.8));
+    border-color: #e6f7ff;
+    color: #06263f;
+    text-shadow: none;
+    box-shadow: 0 0 12px rgba(150, 220, 255, 0.9);
+}
+
+@keyframes fkPop {
+    from { transform: scale(0.3); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.fk-result {
+    margin-top: 5px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--fk-green-line);
+    font-size: 9.5px;
+    letter-spacing: 0.4px;
+    color: var(--fk-text-dim);
+    min-height: 14px;
+}
+
+.fk-result.win {
+    color: var(--fk-green);
+    text-shadow: 0 0 8px rgba(255, 20, 20, 0.5);
+}
+
+.fk-result.lose {
+    color: #ff6b6b;
+}
+
+/* ===== BET PANEL ===== */
+.fk-side > .fk-bet-panel .fk-selection-section,
+.fk-body > .fk-side > .fk-bet-panel .fk-selection-section {
+    grid-area: selection;
+}
+
+.fk-selection-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "head send"
+        "numbers send";
+    align-items: center;
+    gap: 4px 6px;
+    padding: 5px;
+    border: 1px solid var(--fk-green-line);
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.22);
+}
+
+.fk-selection-section[hidden] {
+    display: none;
+}
+
+.fk-selection-head {
+    grid-area: head;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+}
+
+.fk-selection-label {
+    color: var(--fk-text-dim);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.fk-selection-numbers {
+    grid-area: numbers;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3px;
+    min-width: 0;
+    min-height: 20px;
+}
+
+.fk-selection-send {
+    grid-area: send;
+    min-width: 76px;
+    min-height: 32px;
+    padding: 4px 7px;
+    font-size: 8px;
+}
+
+.fk-selection-clear {
+    min-height: 22px;
+    padding: 2px 6px;
+    font-size: 7px;
+}
+
+.fk-selection-section .fk-mini-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.fk-selection-section .fk-ticket-empty {
+    padding: 0;
+}
+
+.fk-label {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--fk-text-dim);
+    margin-bottom: 3px;
+}
+
+.fk-bet-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    gap: 3px;
+}
+
+.fk-input {
+    width: 100%;
+    min-width: 0;
+    padding: 4px 6px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--fk-green-line);
+    border-radius: 5px;
+    color: var(--fk-green);
+    font-family: var(--fk-font);
+    font-size: 11px;
+    font-weight: 700;
+    outline: none;
+}
+
+.fk-input:focus {
+    border-color: var(--fk-green);
+    box-shadow: 0 0 8px rgba(255, 20, 20, 0.3);
+}
+
+.fk-presets {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+    margin-top: 4px;
+}
+
+/* The bet panel shares its row with the much taller DRAW_ID panel. Pushing the
+   PLACE BET button to the bottom makes the stretched panel look deliberate
+   instead of leaving dead space under the note. */
+.fk-bet-panel .fk-play-btn {
+    margin-top: auto;
+}
+
+.fk-play-btn {
+    width: 100%;
+    margin-top: 6px;
+    padding: 7px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: rgba(255, 20, 20, 0.2);
+    border: 1px solid var(--fk-green);
+    border-radius: 7px;
+    color: #eafff2;
+    font-family: var(--fk-font);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(255, 20, 20, 0.25);
+    transition: background 0.15s ease, transform 0.08s ease;
+}
+
+.fk-play-btn:hover:not(:disabled) {
+    background: rgba(255, 20, 20, 0.34);
+}
+
+.fk-play-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.fk-play-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.fk-play-cost {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--fk-green);
+    letter-spacing: 0.5px;
+}
+
+.fk-note {
+    margin-top: 4px;
+    font-size: 8.5px;
+    color: var(--fk-text-dim);
+    letter-spacing: 0.3px;
+    min-height: 12px;
+}
+
+.fk-note.warn {
+    color: #ffd166;
+}
+
+.fk-note.error {
+    color: #ff6b6b;
+}
+
+/* ===== AUTO DRAW CLOCK =====
+   LCD record style chip in the panel header: inset dark face, white glowing
+   digits, with a thin rail under the header that drains each round. */
+.fk-clock {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 2px 5px;
+    background: linear-gradient(rgba(0, 20, 10, 0.6), rgba(0, 8, 4, 0.85));
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+        0 0 8px rgba(255, 255, 255, 0.12);
+}
+
+.fk-clock-label {
+    font-size: 7px;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.fk-clock-digits {
+    font-family: var(--fk-font);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+    text-shadow:
+        0 0 4px rgba(255, 255, 255, 0.9),
+        0 0 10px rgba(255, 20, 20, 0.5);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Thin rail that empties as the round approaches */
+.fk-clock-bar {
+    display: block;
+    height: 3px;
+    margin-bottom: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.fk-clock-fill {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(255, 20, 20, 0.85), rgba(255, 255, 255, 0.9));
+    transition: width 1s linear;
+}
+
+/* Blink the countdown during the final 10 seconds. */
+.fk-clock.urgent .fk-clock-digits {
+    animation: fkBlink 1s steps(2, end) infinite;
+}
+
+@keyframes fkBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+/* Bets waiting for the next automatic draw */
+.fk-ticket.pending {
+    border-style: dashed;
+}
+
+.fk-ticket.pending .fk-ticket-id {
+    color: #ffffff;
+}
+
+/* ===== TICKET LIST ===== */
+.fk-ticket-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-height: 132px;
+    overflow-y: auto;
+    /* fills the panel so both row panels end at the same height */
+    flex: 1 1 auto;
+    min-height: 0;
+    }
+
+.fk-slip-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    margin-bottom: 5px;
+}
+
+.fk-slip-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    padding: 5px 2px;
+    border: 1px solid var(--fk-green-line);
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--fk-text-dim);
+    font: inherit;
+    font-size: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.fk-slip-tab.active {
+    border-color: var(--fk-green);
+    background: var(--fk-green-ghost);
+    color: #fff;
+}
+
+.fk-slip-tab-count {
+    color: var(--fk-green);
+    font-size: 7px;
+}
+
+.fk-slip-content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 5px;
+    min-height: 0;
+}
+
+.fk-slip-picks {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 4px;
+    min-height: 28px;
+    overflow-y: auto;
+}
+
+.fk-slip-picks .fk-ticket-empty {
+    align-self: center;
+}
+
+.fk-slip-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.fk-slip-actions .fk-mini-btn {
+    min-height: 24px;
+    padding: 3px 6px;
+    font-size: 8px;
+}
+
+.fk-slip-actions .fk-mini-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.fk-slip-printout {
+    display: none;
+}
+
+.fk-print-notice {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 10050;
+    max-width: min(420px, calc(100vw - 32px));
+    padding: 10px 14px;
+    border: 1px solid #16a34a;
+    border-radius: 8px;
+    background: #14532d;
+    color: #dcfce7;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+    font: 600 12px/1.4 Arial, sans-serif;
+}
+
+.fk-print-notice.error {
+    border-color: #dc2626;
+    background: #7f1d1d;
+    color: #fee2e2;
+}
+
+.fk-ticket-empty {
+    padding: 6px 2px;
+    font-size: 9px;
+    color: var(--fk-text-dim);
+    letter-spacing: 0.5px;
+}
+
+.fk-ticket {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 5px;
+    background: var(--fk-green-ghost);
+    border: 1px solid var(--fk-green-line);
+    border-radius: 5px;
+}
+
+.fk-ticket-id {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--fk-text-dim);
+    white-space: nowrap;
+}
+
+.fk-ticket-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.fk-ticket-spot {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 0.5px;
+    color: var(--fk-green);
+}
+
+.fk-ticket-nums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-top: 2px;
+    }
+
+/* One chip per picked number. On a settled ticket the drawn numbers come back
+   light blue, the same colour the board uses for that draw. */
+.fk-tk-num {
+    min-width: 13px;
+    padding: 1px 2px;
+    text-align: center;
+    font-size: 8.5px;
+    line-height: 1.2;
+    color: #e6fff1;
+    background: linear-gradient(rgba(255, 20, 20, 0.3), rgba(255, 20, 20, 0.16));
+    border: 1px solid rgba(255, 20, 20, 0.7);
+    border-radius: 3px;
+}
+
+.fk-tk-num.hit {
+    color: #ffffff;
+    background: linear-gradient(rgba(150, 220, 255, 0.6), rgba(96, 180, 245, 0.45));
+    border-color: #d8f2ff;
+    box-shadow: 0 0 8px rgba(130, 210, 255, 0.75);
+}
+
+.fk-tk-num.miss {
+    color: rgba(0, 255, 157, 0.32);
+    background: transparent;
+    border-color: rgba(255, 20, 20, 0.14);
+    box-shadow: none;
+}
+
+.fk-ticket-stake {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--fk-green);
+    white-space: nowrap;
+}
+
+/* A settled ticket keeps a solid frame so it reads apart from the bets still
+   waiting for the next automatic draw */
+.fk-ticket.settled {
+    border-color: rgba(116, 206, 255, 0.45);
+    background: rgba(10, 40, 60, 0.35);
+}
+
+.fk-ticket.settled .fk-ticket-stake {
+    color: #9fdcff;
+}
+
+/* A number that is both drawn and picked for the next bet. The blue fill keeps the
+   draw result readable and the green ring shows the pick, so a marked number from the
+   previous round never looks locked. */
+.fk-num.hit.chosen,
+.fk-num.hit.selected {
+    border-style: dashed;
+    border-color: var(--fk-green);
+    box-shadow:
+        inset 0 0 12px rgba(120, 200, 255, 0.35),
+        0 0 12px rgba(255, 20, 20, 0.55);
+}
+
+.fk-num.miss.chosen,
+.fk-num.miss.selected {
+    border-style: dashed;
+    border-color: rgba(255, 20, 20, 0.7);
+    color: #d6ffe6;
+    opacity: 1;
+}
+
+/* ===== DRAW ID =====
+   The current draw plus the previous ones, each with all 20 numbers. */
+.fk-draw-current {
+    padding: 4px 5px;
+    margin-bottom: 4px;
+    background: rgba(255, 20, 20, 0.06);
+    border: 1px solid var(--fk-green-line);
+    border-radius: 5px;
+}
+
+.fk-draw-current-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    margin-bottom: 3px;
+}
+
+.fk-draw-current-label {
+    font-size: 7.5px;
+    letter-spacing: 1px;
+    color: var(--fk-text-dim);
+}
+
+.fk-draw-current-id {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    /* White while the round has not started, green once a draw exists */
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+}
+
+.fk-draw-current:not(.filled) .fk-draw-current-id {
+    color: #ffffff;
+}
+
+.fk-draw-current.filled .fk-draw-current-id {
+    color: var(--fk-green);
+    text-shadow: 0 0 8px rgba(255, 20, 20, 0.5);
+}
+
+/* Between rounds the block points at the draw that is being waited for, so it reads
+   as a pending round rather than a finished one. */
+.fk-draw-current.waiting {
+    background: rgba(255, 20, 20, 0.03);
+    border-style: dashed;
+}
+
+.fk-draw-current.waiting .fk-draw-current-id {
+    color: var(--fk-green);
+    text-shadow: 0 0 8px rgba(255, 20, 20, 0.45);
+}
+
+.fk-draw-current.waiting .fk-draw-current-empty {
+    color: var(--fk-green);
+    opacity: 0.9;
+}
+
+.fk-draw-current-nums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    min-height: 16px;
+}
+
+.fk-draw-current-num {
+    min-width: 15px;
+    height: 15px;
+    padding: 0 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 20, 20, 0.14);
+    border: 1px solid rgba(255, 20, 20, 0.4);
+    border-radius: 3px;
+    color: #ffffff;
+    font-size: 8.5px;
+    font-weight: 700;
+    line-height: 1;
+    text-shadow: 0 0 5px rgba(255, 20, 20, 0.6);
+}
+
+.fk-draw-current-empty {
+    font-size: 8.5px;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    opacity: 0.8;
+    align-self: center;
+}
+
+.fk-draw-actions {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.fk-draw-page {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+    color: var(--fk-text-dim);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.fk-draw-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 206px;
+    overflow-y: auto;
+    /* fills the panel so it matches BET_CONTROL beside it */
+    flex: 1 1 auto;
+    min-height: 0;
+    }
+
+.fk-draw-empty {
+    padding: 6px 2px;
+    font-size: 9px;
+    color: var(--fk-text-dim);
+    letter-spacing: 0.5px;
+}
+
+.fk-draw-row {
+    padding: 3px 5px;
+    background: var(--fk-green-ghost);
+    border: 1px solid var(--fk-green-line);
+    border-radius: 5px;
+}
+
+.fk-draw-row.current {
+    border-color: var(--fk-green);
+    background: rgba(255, 20, 20, 0.16);
+    box-shadow: 0 0 10px rgba(255, 20, 20, 0.3);
+}
+
+.fk-draw-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    margin-bottom: 2px;
+}
+
+.fk-draw-id {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--fk-green);
+    text-shadow: 0 0 6px rgba(255, 20, 20, 0.45);
+}
+
+.fk-draw-tag {
+    font-size: 7.5px;
+    letter-spacing: 0.5px;
+    color: var(--fk-text-dim);
+    white-space: nowrap;
+}
+
+.fk-draw-row.current .fk-draw-tag {
+    color: var(--fk-green);
+}
+
+.fk-draw-nums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+}
+
+.fk-draw-num {
+    min-width: 14px;
+    height: 14px;
+    padding: 0 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 20, 20, 0.12);
+    border: 1px solid rgba(255, 20, 20, 0.3);
+    border-radius: 3px;
+    color: rgba(0, 255, 157, 0.9);
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.fk-draw-row.current .fk-draw-num {
+    background: rgba(255, 20, 20, 0.3);
+    border-color: var(--fk-green);
+    color: #ffffff;
+    box-shadow: 0 0 6px rgba(255, 20, 20, 0.45);
+}
+
+/* ===== HISTORY ===== */
+.fk-history {
+    margin-top: 6px;
+}
+
+.fk-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-height: 190px;
+    overflow-y: auto;
+}
+
+.fk-history-empty {
+    font-size: 9px;
+    color: var(--fk-text-dim);
+    padding: 8px 2px;
+}
+
+.fk-history-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 3px 6px;
+    background: var(--fk-green-ghost);
+    border: 1px solid var(--fk-green-line);
+    border-radius: 5px;
+    font-size: 9.5px;
+}
+
+.fk-history-row.win {
+    border-color: var(--fk-green);
+    background: rgba(255, 20, 20, 0.18);
+}
+
+.fk-history-row.loss .fk-history-amount {
+    color: #ff6b6b;
+}
+
+.fk-history-amount {
+    color: var(--fk-green);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.fk-history-meta {
+    color: var(--fk-text-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===== OVERLAY ===== */
+/* ===== INSUFFICIENT BALANCE =====
+   The note that used to report a shortfall is hidden in fullscreen, and fullscreen is
+   how this game is played, so a shortfall the player cannot afford to miss gets a
+   dialog. It follows the win overlay: a fixed full screen backdrop inside the page, so
+   it is inside whichever element is fullscreen, and a centred card. Amber rather than
+   green, because nothing has been won here. */
+.fk-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10060;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    background: rgba(0, 6, 3, 0.84);
+    backdrop-filter: blur(4px);
+}
+
+.fk-modal[hidden] {
+    display: none;
+}
+
+.fk-modal-backdrop {
+    position: absolute;
+    inset: 0;
+}
+
+.fk-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    padding: 14px;
+    text-align: center;
+    background: var(--fk-panel-bg-solid);
+    border: 1px solid var(--fk-amber);
+    border-radius: 10px;
+    box-shadow: 0 0 34px rgba(255, 176, 32, 0.3);
+    animation: fkWinPop 260ms ease-out;
+}
+
+.fk-modal-head {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--fk-amber);
+    text-shadow: 0 0 8px rgba(255, 176, 32, 0.5);
+}
+
+.fk-modal-text {
+    margin-top: 8px;
+    font-size: 9px;
+    line-height: 1.5;
+    color: var(--fk-text);
+}
+
+/* Needed and available are shown as their own rows rather than a sentence: the
+   player is here to find out by how much they are short. */
+.fk-modal-amounts {
+    margin-top: 10px;
+    border-top: 1px solid var(--fk-green-line);
+    border-bottom: 1px solid var(--fk-green-line);
+}
+
+.fk-modal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 2px;
+    font-size: 9px;
+    letter-spacing: 0.5px;
+    color: var(--fk-text-dim);
+}
+
+.fk-modal-row + .fk-modal-row {
+    border-top: 1px solid rgba(255, 20, 20, 0.1);
+}
+
+.fk-modal-row b {
+    font-size: 11px;
+    color: var(--fk-text);
+}
+
+.fk-modal-row:first-child b {
+    color: var(--fk-amber);
+}
+
+.fk-modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.fk-modal-actions .fk-mini-btn {
+    flex: 1 1 0;
+    min-height: 28px;
+    font-size: 10px;
+}
+
+.fk-modal-fund {
+    background: rgba(255, 176, 32, 0.16);
+    border-color: rgba(255, 176, 32, 0.55);
+    color: var(--fk-amber);
+}
+
+.fk-modal-fund:hover,
+.fk-modal-fund:active {
+    background: rgba(255, 176, 32, 0.28);
+}
+
+.fk-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    background: rgba(0, 6, 3, 0.82);
+    backdrop-filter: blur(4px);
+}
+
+.fk-overlay[hidden] {
+    display: none;
+}
+
+.fk-overlay-card {
+    width: 100%;
+    max-width: 330px;
+    padding: 14px;
+    text-align: center;
+    background: var(--fk-panel-bg-solid);
+    border: 1px solid var(--fk-green);
+    border-radius: 10px;
+    box-shadow: 0 0 34px rgba(255, 20, 20, 0.32);
+}
+
+.fk-overlay-head {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--fk-text-dim);
+}
+
+.fk-overlay-hits {
+    margin-top: 4px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--fk-green);
+    text-shadow: 0 0 14px rgba(255, 20, 20, 0.55);
+}
+
+.fk-overlay-nums {
+    margin: 7px 0;
+    font-size: 11px;
+    color: var(--fk-text);
+    word-break: break-word;
+    letter-spacing: 0.5px;
+}
+
+.fk-overlay-amount {
+    font-size: 15px;
+    font-weight: 700;
+    color: #7dffc0;
+    margin-bottom: 9px;
+}
+
+.fk-overlay-close {
+    padding: 5px 16px;
+}
+
+/* ===== WIN CELEBRATION ===== */
+.fk-overlay-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.fk-overlay.is-win {
+    background: radial-gradient(circle at 50% 42%, rgba(255, 20, 20, 0.16), rgba(0, 6, 3, 0.86) 62%);
+}
+
+.fk-overlay.is-win .fk-overlay-card {
+    border-color: #7dffc0;
+    box-shadow:
+        0 0 44px rgba(255, 20, 20, 0.45),
+        0 0 14px rgba(125, 255, 192, 0.35);
+    animation: fkWinPop 420ms ease-out;
+}
+
+@keyframes fkWinPop {
+    0% {
+        transform: scale(0.82);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.04);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* rotating rays behind the winning card */
+.fk-overlay-fx {
+    position: absolute;
+    inset: -40%;
+    background: conic-gradient(
+        from 0deg,
+        rgba(255, 20, 20, 0.00) 0deg,
+        rgba(255, 20, 20, 0.20) 10deg,
+        rgba(255, 20, 20, 0.00) 20deg,
+        rgba(255, 20, 20, 0.00) 30deg,
+        rgba(255, 20, 20, 0.18) 42deg,
+        rgba(255, 20, 20, 0.00) 54deg,
+        rgba(255, 20, 20, 0.00) 70deg,
+        rgba(255, 20, 20, 0.22) 84deg,
+        rgba(255, 20, 20, 0.00) 98deg,
+        rgba(255, 20, 20, 0.00) 120deg,
+        rgba(255, 20, 20, 0.16) 136deg,
+        rgba(255, 20, 20, 0.00) 152deg,
+        rgba(255, 20, 20, 0.00) 180deg,
+        rgba(255, 20, 20, 0.20) 196deg,
+        rgba(255, 20, 20, 0.00) 212deg,
+        rgba(255, 20, 20, 0.00) 240deg,
+        rgba(255, 20, 20, 0.00) 270deg,
+        rgba(255, 20, 20, 0.18) 288deg,
+        rgba(255, 20, 20, 0.00) 306deg,
+        rgba(255, 20, 20, 0.00) 360deg
+    );
+    animation: fkWinSpin 9s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fkWinSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.fk-overlay-content {
+    position: relative;
+    z-index: 1;
+}
+
+.fk-overlay.is-win .fk-overlay-head {
+    color: #7dffc0;
+    text-shadow: 0 0 12px rgba(125, 255, 192, 0.6);
+    animation: fkWinBlink 1.4s ease-in-out infinite;
+}
+
+@keyframes fkWinBlink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.55;
+    }
+}
+
+.fk-overlay.is-win .fk-overlay-hits {
+    color: #ffffff;
+    text-shadow: 0 0 18px rgba(255, 20, 20, 0.85);
+    animation: fkWinPulse 1s ease-in-out infinite;
+}
+
+@keyframes fkWinPulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.07);
+    }
+}
+
+.fk-overlay.is-win .fk-overlay-amount {
+    color: #7dffc0;
+    text-shadow: 0 0 16px rgba(125, 255, 192, 0.7);
+}
+
+/* winning payout shown as a drawn keno ball inside the celebration modal */
+.fk-win-ball {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 96px;
+    margin: 6px auto 2px;
+    border-radius: 50%;
+    border: 2px solid #7dffc0;
+    background:
+        radial-gradient(circle at 34% 28%, rgba(255, 20, 20, 0.35), rgba(255, 20, 20, 0.08) 55%, transparent 74%),
+        rgba(0, 12, 6, 0.55);
+    box-shadow:
+        0 0 34px rgba(255, 20, 20, 0.5),
+        inset 0 0 22px rgba(255, 20, 20, 0.22);
+    animation: fkWinBallFloat 2.2s ease-in-out infinite;
+}
+
+.fk-win-ball[hidden] {
+    display: none;
+}
+
+.fk-win-ball-num {
+    font-family: var(--fk-mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(255, 20, 20, 0.85);
+    word-break: break-all;
+}
+
+@keyframes fkWinBallFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* sparkle particles around the card */
+.fk-sparkles {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.fk-sparkles span {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #7dffc0;
+    box-shadow: 0 0 8px rgba(125, 255, 192, 0.9);
+    animation: fkSparkle 1.5s ease-in-out infinite;
+    opacity: 0;
+}
+
+@keyframes fkSparkle {
+    0% {
+        opacity: 0;
+        transform: scale(0.4) translateY(0);
+    }
+    40% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.1) translateY(-16px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fk-overlay-fx,
+    .fk-overlay.is-win .fk-overlay-head,
+    .fk-overlay.is-win .fk-overlay-hits,
+    .fk-sparkles span {
+        animation: none;
+    }
+}
+
+/* ===== SCROLLBARS ===== */
+.fk-history-list::-webkit-scrollbar,
+.fk-page ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+
+.fk-history-list::-webkit-scrollbar-thumb,
+.fk-page ::-webkit-scrollbar-thumb {
+    background: var(--fk-green-line);
+    border-radius: 2px;
+}
+
+/* ============================================
+   SHELL RECOLOUR
+   The site shell is gold by default, which fights the Red Keno palette. Two scopes
+   are used: body[data-page="red-keno"] for router navigation, and body:has()
+   so the theme still applies when the page renders without the router having set
+   data-page. Nothing outside this page changes.
+   ============================================ */
+body[data-page="red-keno"],
+body:has(#page-red-keno) {
+    --shell-bg: #160305;
+    --shell-border: #ff4545;
+    --shell-text: #ffe8e8;
+    --shell-text-muted: rgba(255, 205, 205, 0.68);
+    --shell-accent: #ff4545;
+    --shell-accent-hover: #c51e25;
+    /* main.css tokens the page inherits, gold by default */
+    --text-accent: #ff4545;
+    --accent-primary: #ff4545;
+}
+
+/* data-theme is set on <html>, not <body> (see public/js/universal-theme.js),
+   so the light cases are written as ancestor-qualified selectors. */
+[data-theme="light"] body[data-page="red-keno"] .site-shell,
+[data-theme="light"] body:has(#page-red-keno) .site-shell,
+body[data-page="red-keno"] .site-shell,
+body:has(#page-red-keno) .site-shell {
+    background: rgba(22, 3, 5, 0.97);
+}
+
+[data-theme="light"] body[data-page="red-keno"] .site-topbar,
+[data-theme="light"] body:has(#page-red-keno) .site-topbar,
+body[data-page="red-keno"] .site-topbar,
+body:has(#page-red-keno) .site-topbar {
+    background: rgba(22, 3, 5, 0.95);
+    border-bottom-color: rgba(255, 20, 20, 0.2);
+}
+
+[data-theme="light"] body[data-page="red-keno"] .site-secondary-bar,
+[data-theme="light"] body:has(#page-red-keno) .site-secondary-bar,
+body[data-page="red-keno"] .site-secondary-bar,
+body:has(#page-red-keno) .site-secondary-bar {
+    background: rgba(22, 3, 5, 0.92);
+    border-bottom-color: rgba(255, 20, 20, 0.2);
+}
+
+body[data-page="red-keno"] .site-secondary-bar .site-secondary-link:hover,
+body[data-page="red-keno"] .site-nav-link:hover,
+body[data-page="red-keno"] .site-nav-link.active,
+body[data-page="red-keno"] .site-bottom-nav-item:hover,
+body[data-page="red-keno"] .site-bottom-nav-item.active,
+body[data-page="red-keno"] .site-btn[aria-label="Toggle theme"],
+body[data-page="red-keno"] .site-help-btn,
+body[data-page="red-keno"] .site-refresh-btn,
+body:has(#page-red-keno) .site-secondary-bar .site-secondary-link:hover,
+body:has(#page-red-keno) .site-nav-link:hover,
+body:has(#page-red-keno) .site-nav-link.active,
+body:has(#page-red-keno) .site-bottom-nav-item:hover,
+body:has(#page-red-keno) .site-bottom-nav-item.active,
+body:has(#page-red-keno) .site-btn[aria-label="Toggle theme"],
+body:has(#page-red-keno) .site-help-btn,
+body:has(#page-red-keno) .site-refresh-btn {
+    background: rgba(255, 20, 20, 0.14);
+    border-color: rgba(255, 20, 20, 0.35);
+}
+
+@media (min-width: 769px) {
+
+    body[data-page="red-keno"] .site-bottom-nav,
+    body:has(#page-red-keno) .site-bottom-nav {
+        background: rgba(22, 3, 5, 0.98);
+        box-shadow: 0 8px 30px rgba(255, 20, 20, 0.2);
+    }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+/* Tablet-width desktop: put the board above a full-width side rail so DRAW_OUTPUT
+   and MY_TICKET still have room to sit beside each other. */
+@media (max-width: 900px) {
+    .fk-page {
+        font-size: 11.5px;
+    }
+
+    .fk-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fk-board-panel {
+        justify-self: center;
+    }
+
+    .fk-side {
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    }
+
+    .fk-side > .fk-draw-panel,
+    .fk-side > .fk-bet-panel {
+        grid-column: 1;
+    }
+
+    .fk-side > .fk-ticket-panel,
+    .fk-side > .fk-drawid-panel {
+        grid-column: 2;
+    }
+
+    .fk-page {
+        --fk-cell: 36px;
+    }
+}
+
+/* Mobile: single column stack */
+@media (max-width: 768px) {
+    .fk-page {
+        padding: 5px 5px calc(var(--shell-bottom-nav-h, 48px) + 6px);
+    }
+
+    .fk-title {
+        font-size: 11px;
+    }
+
+    .fk-mini-ball {
+        width: 14px;
+        height: 14px;
+        font-size: 7px;
+    }
+
+    .fk-logo {
+        width: 23px;
+        height: 23px;
+        font-size: 10px;
+    }
+
+    .fk-subtitle {
+        font-size: 7px;
+    }
+
+    .fk-balance-value {
+        font-size: 11px;
+    }
+
+    .fk-status {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .fk-stat-win {
+        grid-column: span 1;
+    }
+
+    /* Phones keep the two-column panel split instead of collapsing to one long
+       column:
+       top row    = DRAW_OUTPUT | MY_TICKET
+       full width = NUMBER_MATRIX [1-80]
+       bottom row = DRAW_ID
+       bottom     = PLACE BET, pinned to the bottom of the screen above the nav
+      PLACE BET leaves the grid on a phone: it becomes a fixed bar so it is always
+      reachable without scrolling, and the page reserves the same height at the
+      bottom so no panel hides behind it. .fk-side goes display:contents so its
+      panels become grid items of .fk-body and can be placed in either column. */
+    .fk-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        /* DRAW_OUTPUT and MY_TICKET stay together at the top; the matrix spans the full
+           width beneath them and DRAW_ID follows it. */
+        grid-template-areas:
+            "draw    ticket"
+            "board   board"
+            "drawid  drawid";
+        column-gap: 4px;
+        row-gap: 4px;
+        align-items: start;
+        justify-items: stretch;
+    }
+
+    /* Corner to corner: DRAW_OUTPUT and the 1-80 matrix each span the full width.
+       The grid tracks the panel width instead of a fixed cell, and the panel
+       itself fills the viewport; --fk-row still sets the height. */
+    .fk-body > .fk-board-panel {
+        width: 100%;
+    }
+
+    .fk-board,
+    .fk-spot-row {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+
+    .fk-side {
+        display: contents;
+        gap: 0;
+        width: auto;
+        max-width: none;
+    }
+
+    .fk-body > .fk-board-panel {
+        grid-area: board;
+    }
+
+    .fk-body > .fk-side > .fk-draw-panel {
+        grid-area: draw;
+    }
+
+    /* PLACE BET is pinned to the bottom of the viewport, above the bottom nav, so
+       the bet controls stay in thumb reach on every screen. It leaves the grid
+       flow, and the page reserves its height (--fk-betbar-h) so nothing sits
+       underneath it. It is position:fixed rather than sticky so it never scrolls
+       away with the rest of the page. */
+    .fk-bet-panel {
+        position: fixed;
+        left: 4px;
+        right: 4px;
+        bottom: calc(var(--shell-bottom-nav-h, 48px) + 4px);
+        z-index: 30;
+        box-sizing: border-box;
+        box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.65);
+    }
+
+/* The reserve for the fixed bar lives on .fk-body, not on .fk-page: this element
+       is the shell's .page-content, whose bottom padding is reset above because the
+       page already reserves the nav space itself. */
+    .fk-body {
+        padding-bottom: var(--fk-betbar-h, 62px);
+    }
+
+    /* DRAW_ID sits above MY_TICKET as one attached block. */
+    .fk-body > .fk-side > .fk-drawid-panel {
+        grid-area: drawid;
+        margin-bottom: -4px;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        min-height: 92px;
+        max-height: 92px;
+    }
+
+    .fk-drawid-panel .fk-draw-list {
+        max-height: 42px;
+    }
+
+    .fk-body > .fk-side > .fk-ticket-panel {
+        grid-area: ticket;
+        align-self: stretch;
+        min-height: 0;
+        max-height: none;
+    }
+
+    .fk-body > .fk-side > .fk-ticket-panel .fk-ticket-list {
+        max-height: none;
+        flex: 1 1 auto;
+    }
+
+    /* Compact bet panel: it is a fixed bottom bar now, so the section title and the note
+       go, and the stake field and PLACE BET share one line with the preset amounts in a
+       scrollable strip underneath.
+       The selectors carry the .fk-side > prefix because
+       .fk-side > .fk-panel sets a column flex with higher specificity, which would
+       otherwise stack the rows and triple the bar height. */
+    .fk-side > .fk-bet-panel,
+    .fk-body > .fk-side > .fk-bet-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(84px, auto);
+        grid-template-areas:
+            "stake  play"
+            "amount amount";
+        align-items: center;
+        column-gap: 6px;
+        row-gap: 4px;
+        flex-direction: initial;
+        padding: 5px 7px;
+    }
+
+    .fk-bet-panel > .fk-panel-head,
+    .fk-bet-panel .fk-label,
+    .fk-bet-panel .fk-note {
+        display: none;
+    }
+
+    .fk-bet-panel .fk-bet-row {
+        grid-area: stake;
+        min-width: 0;
+    }
+
+    /* The preset amounts, laid out as one horizontally scrollable strip so all eight
+       stay reachable on a 320px screen without wrapping the bar onto a third row. */
+    .fk-bet-panel .fk-presets {
+        grid-area: amount;
+        display: flex;
+        gap: 4px;
+        margin-top: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .fk-bet-panel .fk-presets::-webkit-scrollbar {
+        display: none;
+    }
+
+    .fk-bet-panel .fk-presets > .fk-mini-btn {
+        flex: 0 0 auto;
+        min-width: 38px;
+        padding: 0 6px;
+    }
+
+    .fk-bet-panel .fk-play-btn {
+        grid-area: play;
+        width: auto;
+        margin-top: 0;
+    }
+
+    .fk-bet-panel .fk-input,
+    .fk-bet-panel .fk-mini-btn,
+    .fk-bet-panel .fk-play-btn {
+        min-height: 30px;
+    }
+
+    /* A two column phone only has ~170px per column, so the matrix is far smaller than
+       the desktop 34px cell: 10 x 23 + 9 x 3 = 257px, which still fits a 320px
+       viewport beside the right column, with 25px rows so the digits stay legible. */
+    .fk-page {
+        --fk-cell: 23px;
+        --fk-row: 25px;
+        padding: 4px 4px 4px;
+        font-size: 10.5px;
+    }
+
+    /* Draw-id list scrolls inside its own box rather than growing the page */
+    .fk-drawid-panel .fk-draw-list {
+        max-height: 96px;
+    }
+
+    .fk-ticket-list {
+        max-height: 74px;
+    }
+
+    /* DRAW_ID is the tallest panel on a phone: the current-draw block shows the same 20
+       balls that DRAW_OUTPUT already shows above the matrix, so on a phone it shrinks
+       to a single compact line and the list below it keeps the scrolling. */
+    .fk-draw-current {
+        padding: 2px 4px;
+        margin-bottom: 2px;
+        max-height: 26px;
+        overflow: hidden;
+    }
+
+    .fk-draw-current-head {
+        margin-bottom: 1px;
+    }
+
+    .fk-draw-current-num {
+        min-height: 10px;
+        font-size: 7px;
+    }
+
+    .fk-draw-actions {
+        margin-top: 2px;
+    }
+
+    .fk-drawid-panel .fk-draw-list {
+        max-height: 24px;
+    }
+
+    .fk-ticket-list {
+        max-height: 24px;
+    }
+
+    .fk-panel {
+        padding: 3px;
+        border-radius: 6px;
+    }
+
+    .fk-panel-head {
+        margin-bottom: 3px;
+        padding-bottom: 2px;
+    }
+
+    /* The status strip becomes a single 6-across row on a phone, saving ~30px */
+    .fk-status {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 2px;
+        margin-bottom: 4px;
+    }
+
+    .fk-stat {
+        padding: 1px 2px;
+    }
+
+    .fk-stat-label {
+        font-size: 6.5px;
+    }
+
+    .fk-stat-value {
+        font-size: 9px;
+    }
+
+    .fk-num {
+        border-radius: 4px;
+    }
+
+    .fk-balls {
+        gap: 3px;
+    }
+
+    /* The cell width drives the ball size, so only the type shrinks here */
+    .fk-ball {
+        font-size: 8.5px;
+    }
+
+    .fk-play-btn {
+        padding: 7px 6px;
+        font-size: 11px;
+    }
+
+    .fk-history-list {
+        max-height: 150px;
+    }
+}
+
+/* Small phones: tighter cells and gap so the board still fits.
+   10 x 27px + 9 x 2px gap = 288px, safe down to a 320px viewport. */
+@media (max-width: 480px) {
+    /* The two column phone layout leaves ~150px per column, so the matrix steps
+       down again: 10 x 20px + 9 x 2px = 218px. */
+    .fk-page {
+        --fk-cell: 20px;
+        --fk-row: 22px;
+    }
+
+    .fk-board,
+    .fk-spot-row {
+        gap: 2px;
+    }
+
+    .fk-num {
+        font-size: 8.5px;
+    }
+
+    .fk-spot {
+        font-size: 8px;
+        height: 18px;
+    }
+
+    .fk-status {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 2px;
+    }
+
+    .fk-stat-value {
+        font-size: 8.5px;
+    }
+
+    /* The header is already narrower than the grid, so on a phone it just fills
+       the viewport instead of keeping the desktop cap. */
+    .fk-header,
+    .fk-status {
+        max-width: 100%;
+    }
+
+    .fk-mini-btn {
+        padding: 3px 5px;
+    }
+}
+
+/* Touch targets: grow the cell rather than min-height so the grid stays square.
+   Only above the phone breakpoint: under 768px the matrix shares the width with a
+   second column, and 34px cells no longer fit side by side. */
+@media (hover: none) and (pointer: coarse) and (min-width: 769px) {
+    .fk-page {
+        --fk-cell: 34px;
+    }
+
+    .fk-spot {
+        height: 22px;
+    }
+
+    .fk-mini-btn,
+    .fk-icon-btn {
+        min-height: 28px;
+    }
+
+    .fk-play-btn {
+        min-height: 40px;
+    }
+
+    /* Kill the grey flash a tap paints over the glass cells, drop the 300ms
+       double-tap wait, and stop a long press selecting the digits. */
+    .fk-num,
+    .fk-spot,
+    .fk-mini-btn,
+    .fk-icon-btn,
+    .fk-play-btn {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+}
+
+/* The same tap behaviour on phones, where the cells are compact */
+@media (hover: none) and (pointer: coarse) and (max-width: 768px) {
+    .fk-mini-btn,
+    .fk-icon-btn {
+        min-height: 24px;
+    }
+
+    .fk-play-btn {
+        min-height: 36px;
+    }
+
+    .fk-num,
+    .fk-spot,
+    .fk-mini-btn,
+    .fk-icon-btn,
+    .fk-play-btn {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+}
+
+/* A phone is short as well as narrow, so both columns get one last squeeze and the
+   whole game fits above the bottom nav without page scrolling. */
+@media (max-width: 768px) and (max-height: 800px) {
+    .fk-page {
+        --fk-cell: 17px;
+        --fk-row: 19px;
+        font-size: 9px;
+    }
+
+    .fk-num {
+        font-size: 7px;
+    }
+
+    .fk-ball {
+        width: 12px;
+        height: 12px;
+        font-size: 6.5px;
+    }
+
+    /* The matrix spans the full width and keeps its height; the panels below give
+       back the last pixels and scroll their own rows instead. */
+    .fk-draw-current {
+        max-height: 18px;
+    }
+
+    .fk-drawid-panel .fk-draw-list {
+        max-height: 18px;
+    }
+
+    .fk-ticket-list {
+        max-height: 18px;
+    }
+
+    .fk-draw-actions {
+        margin-top: 1px;
+    }
+
+    .fk-panel {
+        padding: 3px;
+    }
+
+    .fk-header,
+    .fk-status {
+        margin-bottom: 2px;
+    }
+
+    /* The spot row is self explanatory next to the matrix */
+    .fk-spot-label {
+        display: none;
+    }
+
+    .fk-spot-row {
+        margin-top: 2px;
+    }
+
+    .fk-play-btn {
+        min-height: 32px;
+        padding: 5px 6px;
+    }
+
+    .fk-note {
+        font-size: 7.5px;
+    }
+}
+
+/* Stop the matrix sweep for users who ask for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .fk-board::after {
+        display: none;
+    }
+
+    .fk-num,
+    .fk-ball {
+        transition: none;
+        animation: none;
+    }
+
+    .fk-clock.urgent .fk-clock-digits {
+        animation: none;
+    }
+}
+
+/* The 480px width block also sets --fk-cell, so the short-viewport size has to be
+    declared after it or a short phone keeps the wide matrix. */
+@media (max-width: 480px) and (max-height: 800px) {
+    .fk-page {
+        --fk-cell: 15px;
+        --fk-row: 17px;
+    }
+
+    .fk-num {
+        font-size: 6.5px;
+    }
+
+    .fk-ball {
+        width: 11px;
+        height: 11px;
+        font-size: 6px;
+    }
+}
+
+@media (max-width: 480px) and (max-height: 700px) {
+    /* On the tightest short phones the rows give up 2px each, ten rows is 20px handed
+       back to the left column, and that is where DRAW_ID's extra height comes from
+       without touching the digit size. */
+    .fk-page {
+        --fk-cell: 14px;
+        --fk-row: 11px;
+    }
+
+    /* The last pixels come off the two list panels and the ball row. The matrix
+       keeps its width; DRAW_ID and MY_TICKET scroll their own rows instead. */
+    .fk-draw-current {
+        max-height: 16px;
+    }
+
+    .fk-drawid-panel .fk-draw-list {
+        max-height: 16px;
+    }
+
+    .fk-ticket-list {
+        max-height: 14px;
+    }
+
+    .fk-ball {
+        width: 11px;
+        height: 11px;
+        font-size: 6px;
+    }
+
+    .fk-note {
+        display: none;
+    }
+}
+
+/* A 320px phone in portrait has the least height of all */
+@media (max-width: 360px) and (max-height: 640px) {
+    .fk-page {
+        --fk-cell: 12px;
+        --fk-row: 10px;
+        font-size: 8px;
+    }
+
+    /* Same trick: the board panel title bar goes, the matrix is the point */
+    .fk-board-panel > .fk-panel-head {
+        display: none;
+    }
+
+    /* A 20 ball row is what makes DRAW_OUTPUT tall; one smaller pass wraps the
+       same 20 numbers into fewer lines and gives the panels below it room. */
+    .fk-ball {
+        width: 9px;
+        height: 9px;
+        font-size: 5.5px;
+    }
+
+    .fk-balls {
+        gap: 1px;
+    }
+
+    .fk-board,
+    .fk-spot-row {
+        gap: 2px;
+    }
+
+    .fk-board {
+        padding: 3px;
+    }
+
+    .fk-panel {
+        padding: 2px;
+    }
+
+    .fk-panel-head {
+        margin-bottom: 2px;
+        padding-bottom: 1px;
+    }
+
+    /* DRAW_ID's current-draw strip and its history list each get about half a step
+       back, which is what keeps the
+       bottom of the attached block clear of the two-row PLACE BET bar. */
+    .fk-draw-current {
+        max-height: 16px;
+    }
+
+    .fk-drawid-panel .fk-draw-list {
+        max-height: 16px;
+    }
+
+    .fk-ticket-list {
+        max-height: 12px;
+    }
+
+    /* The bar is pinned just above the nav with a 2px gap. The shared 40px control
+       height comes off here: at 320x568 the ticket area and the bar together no longer
+       fit above the nav unless the bar is about 20px shorter. */
+    .fk-bet-panel {
+        bottom: calc(var(--shell-bottom-nav-h, 48px) + 2px);
+    }
+
+    .fk-bet-panel {
+        bottom: calc(var(--shell-bottom-nav-h, 48px) + 2px);
+    }
+
+    .fk-bet-panel .fk-input,
+    .fk-bet-panel .fk-mini-btn,
+    .fk-bet-panel .fk-play-btn {
+        min-height: 26px;
+    }
+
+    .fk-bet-panel .fk-mini-btn {
+        padding: 0 4px;
+    }
+
+    .fk-bet-panel .fk-mini-btn {
+        padding: 0 4px;
+    }
+
+    .fk-bet-panel .fk-play-label {
+        font-size: 9.5px;
+    }
+
+    .fk-bet-panel .fk-play-cost {
+        font-size: 8px;
+    }
+
+    .fk-draw-actions {
+        margin-top: 0;
+    }
+
+    /* On a 320x568 screen the two panel rows share about 108px, so DRAW_ID takes
+       back a little of its phone height and MY_TICKET gives up the rest. Both
+       keep their own scrolling lists, so nothing is lost, only folded. */
+    .fk-body > .fk-side > .fk-drawid-panel {
+        min-height: 78px;
+        max-height: 78px;
+    }
+
+    .fk-label {
+        display: none;
+    }
+
+    .fk-note {
+        display: none;
+    }
+}
+
+/* Landscape phone: 360px of height cannot hold a matrix and a rail in two columns,
+   so the layout goes to three: the matrix spans the full height on the left, the
+   draw and bet controls sit in the middle and MY_TICKET and DRAW_ID
+   lists stack on the right. */
+@media (max-height: 560px) and (orientation: landscape) {
+    .fk-page {
+        font-size: 9px;
+        --fk-cell: 20px;
+        --fk-row: 17px;
+        padding: 3px 3px 3px;
+    }
+
+    /* Mobile drawers keep the board visible while moving the controls and draw
+       information into compact, independently scrollable side panels. */
+    .fk-side {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 6px;
+        align-items: stretch;
+        min-width: 0;
+    }
+
+    .fk-side .fk-drawer {
+        display: contents;
+    }
+
+    .fk-side .fk-panel {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .fk-side .fk-draw-panel {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .fk-side .fk-bet-panel {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .fk-side .fk-ticket-panel:not(.fk-ticket-mirror-panel) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .fk-side .fk-drawid-panel {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .fk-ticket-mirror-panel,
+    .fk-drawer-heading,
+    .fk-drawer-backdrop,
+    .fk-drawer-toggle {
+        display: none;
+    }
+
+    @media (max-width: 900px) {
+        .fk-side {
+            grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+        }
+    }
+
+    /* Preserve the full-screen layout after the panel sections are grouped into
+       drawer wrappers, which are display:contents outside the mobile view. */
+    .fk-page:fullscreen .fk-side .fk-draw-panel,
+    .fk-page:-webkit-full-screen .fk-side .fk-draw-panel,
+    .fk-page.fk-fs .fk-side .fk-draw-panel {
+        grid-area: 1 / 1 / 2 / 3;
+    }
+
+    .fk-page:fullscreen .fk-side .fk-ticket-panel:not(.fk-ticket-mirror-panel),
+    .fk-page:-webkit-full-screen .fk-side .fk-ticket-panel:not(.fk-ticket-mirror-panel),
+    .fk-page.fk-fs .fk-side .fk-ticket-panel:not(.fk-ticket-mirror-panel) {
+        grid-area: 3 / 1 / 5 / 2;
+        min-height: 0;
+        max-height: none;
+    }
+
+    .fk-page:fullscreen .fk-side .fk-drawid-panel,
+    .fk-page:-webkit-full-screen .fk-side .fk-drawid-panel,
+    .fk-page.fk-fs .fk-side .fk-drawid-panel {
+        grid-area: 3 / 2 / 4 / 3;
+        min-height: 0;
+        max-height: none;
+        margin-bottom: 0;
+    }
+
+    .fk-page:fullscreen .fk-side .fk-bet-panel,
+    .fk-page:-webkit-full-screen .fk-side .fk-bet-panel,
+    .fk-page.fk-fs .fk-side .fk-bet-panel {
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        z-index: 30;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(150px, auto);
+        grid-template-areas: "stake play" "amount amount";
+        align-items: center;
+        gap: 6px 10px;
+        padding: 8px 10px;
+    }
+
+    .fk-page:fullscreen .fk-side .fk-bet-panel > .fk-panel-head,
+    .fk-page:fullscreen .fk-side .fk-bet-panel .fk-label,
+    .fk-page:fullscreen .fk-side .fk-bet-panel .fk-note,
+    .fk-page:-webkit-full-screen .fk-side .fk-bet-panel > .fk-panel-head,
+    .fk-page:-webkit-full-screen .fk-side .fk-bet-panel .fk-label,
+    .fk-page:-webkit-full-screen .fk-side .fk-bet-panel .fk-note,
+    .fk-page.fk-fs .fk-side .fk-bet-panel > .fk-panel-head,
+    .fk-page.fk-fs .fk-side .fk-bet-panel .fk-label,
+    .fk-page.fk-fs .fk-side .fk-bet-panel .fk-note {
+        display: none;
+    }
+
+    .fk-page:fullscreen .fk-side .fk-bet-panel .fk-bet-row,
+    .fk-page:-webkit-full-screen .fk-side .fk-bet-panel .fk-bet-row,
+    .fk-page.fk-fs .fk-side .fk-bet-panel .fk-bet-row {
+        grid-area: stake;
+    }
+
+    .fk-page:fullscreen .fk-side .fk-bet-panel .fk-presets,
+    .fk-page:-webkit-full-screen .fk-side .fk-bet-panel .fk-presets,
+    .fk-page.fk-fs .fk-side .fk-bet-panel .fk-presets {
+        grid-area: amount;
+        display: grid;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        overflow: visible;
+        margin-top: 0;
+    }
+
+    .fk-page:fullscreen .fk-side .fk-bet-panel .fk-play-btn,
+    .fk-page:-webkit-full-screen .fk-side .fk-bet-panel .fk-play-btn,
+    .fk-page.fk-fs .fk-side .fk-bet-panel .fk-play-btn {
+        grid-area: play;
+        width: auto;
+        margin-top: 0;
+    }
+
+    @media (max-width: 768px) {
+        .fk-page {
+            padding-bottom: calc(var(--shell-bottom-nav-h, 48px) + 72px);
+        }
+
+        .fk-header-left {
+            flex: 1 1 auto;
+        }
+
+        .fk-header-right {
+            gap: 4px;
+        }
+
+        .fk-drawer-toggle {
+            position: fixed;
+            z-index: 1100;
+            bottom: calc(var(--shell-bottom-nav-h, 48px) + 90px);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 66px;
+            height: 27px;
+            min-height: 0;
+            padding: 3px 6px;
+            border: 1px solid var(--fk-green);
+            border-bottom: 0;
+            border-radius: 8px 8px 0 0;
+            background: var(--fk-panel-bg);
+            color: var(--fk-green);
+            box-shadow: 0 0 10px rgba(255, 20, 20, 0.3);
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 0.25px;
+            line-height: 1.15;
+            cursor: pointer;
+        }
+
+        .fk-drawer-toggle-left {
+            left: 10px;
+            margin: 0;
+        }
+
+        .fk-drawer-toggle-right {
+            right: 10px;
+            order: initial;
+        }
+
+        .fk-drawer-open .fk-drawer-toggle {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .fk-drawer-toggle:focus-visible,
+        .fk-drawer-close:focus-visible {
+            outline: 2px solid var(--fk-green);
+            outline-offset: 2px;
+        }
+
+        .fk-body {
+            padding-bottom: 4px;
+            grid-template-areas: "board board";
+        }
+
+        .fk-side {
+            display: contents;
+        }
+
+        .fk-side .fk-drawer {
+            position: fixed;
+            z-index: 1102;
+            top: auto;
+            bottom: calc(var(--shell-bottom-nav-h, 48px) + 74px + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: min(88vw, 360px);
+            max-height: min(80vh, calc(100vh - var(--shell-bottom-nav-h, 48px) - 88px));
+            padding: 10px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            background: var(--fk-panel-bg);
+            border: 1px solid var(--fk-green-line);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7);
+            visibility: hidden;
+            transition: transform 180ms ease, visibility 180ms ease;
+        }
+
+        .fk-side .fk-draw-drawer {
+            left: 0;
+            border-radius: 12px;
+            transform: translateY(12px) scale(0.96);
+        }
+
+        .fk-side .fk-bet-drawer {
+            right: 0;
+            border-radius: 12px;
+            transform: translateY(12px) scale(0.96);
+        }
+
+        .fk-side .fk-drawer.is-open {
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .fk-drawer-heading {
+            position: sticky;
+            z-index: 2;
+            top: -10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex: 0 0 auto;
+            min-height: 42px;
+            margin: -10px -10px 0;
+            padding: 6px 10px;
+            border-bottom: 1px solid var(--fk-green-line);
+            background: var(--fk-panel-bg);
+            color: var(--fk-green);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .fk-drawer-close {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--fk-green-line);
+            border-radius: 50%;
+            background: transparent;
+            color: var(--fk-green);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .fk-drawer-backdrop:not([hidden]) {
+            position: fixed;
+            z-index: 1101;
+            inset: 0;
+            display: block;
+            border: 0;
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        .fk-drawer-backdrop[hidden] {
+            display: none;
+        }
+
+        .fk-side .fk-drawer > .fk-panel {
+            position: static;
+            flex: 0 0 auto;
+            width: 100%;
+            min-height: 0;
+            max-height: none;
+            margin: 0;
+            padding: 8px;
+            border-radius: 7px;
+        }
+
+        .fk-side .fk-draw-panel {
+            grid-column: auto;
+            grid-row: auto;
+        }
+
+        .fk-side .fk-bet-panel {
+            display: flex;
+            grid-column: auto;
+            grid-row: auto;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+            padding: 8px;
+            box-shadow: none;
+        }
+
+        .fk-side .fk-bet-panel > .fk-panel-head,
+        .fk-side .fk-bet-panel .fk-label,
+        .fk-side .fk-bet-panel .fk-note {
+            display: flex;
+        }
+
+        .fk-side .fk-bet-panel .fk-label {
+            display: block;
+        }
+
+        .fk-side .fk-bet-panel .fk-bet-row {
+            display: flex;
+            grid-area: auto;
+            gap: 5px;
+        }
+
+        .fk-side .fk-bet-panel .fk-input {
+            flex: 1 1 80px;
+            min-width: 70px;
+        }
+
+        .fk-side .fk-bet-panel .fk-presets {
+            display: flex;
+            grid-area: auto;
+            flex-wrap: wrap;
+            overflow: visible;
+        }
+
+        .fk-side .fk-bet-panel .fk-play-btn {
+            width: 100%;
+            min-height: 44px;
+            margin-top: 0;
+        }
+
+        .fk-side .fk-bet-panel .fk-mini-btn,
+        .fk-side .fk-bet-panel .fk-input {
+            min-height: 38px;
+        }
+
+        .fk-side .fk-drawid-panel,
+        .fk-side .fk-ticket-panel:not(.fk-ticket-mirror-panel) {
+            grid-column: auto;
+            grid-row: auto;
+        }
+
+        .fk-side .fk-drawid-panel .fk-draw-list,
+        .fk-side .fk-ticket-list {
+            max-height: 30vh;
+            overflow-y: auto;
+        }
+
+        .fk-ticket-mirror-panel {
+            display: flex;
+        }
+
+        .fk-drawer-open {
+            overflow: hidden;
+        }
+    }
+
+    /* Landscape phone: only ~180px of height is left once the site header is counted,
+       so a 2-column stack cannot fit. Two columns of roughly equal total height do:
+       column 1 keeps DRAW_OUTPUT above the matrix, column 2 is MY_TICKET above
+       DRAW_ID. PLACE BET is the fixed bottom bar from the phone
+       layout and takes no grid cell here. Each panel scrolls its own lists rather
+       than pushing the page to a second screen. */
+    .fk-body {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        grid-template-areas:
+            "draw   ."
+            "board  ticket"
+            "board  drawid";
+        gap: 3px;
+    }
+
+    /* The matrix is the tall element, so it spans the lower two rows */
+    .fk-body > .fk-board-panel {
+        grid-area: board;
+        grid-row: 2 / 4;
+    }
+
+    .fk-body > .fk-side > .fk-ticket-panel {
+        grid-area: ticket;
+    }
+
+    .fk-body > .fk-side > .fk-draw-panel {
+        grid-area: draw;
+    }
+
+    /* The fixed bottom bar must not carry the attached-block margins from the
+       portrait phone layout: here MY_TICKET is its own row, not fused to the
+       panel above it. */
+    .fk-body > .fk-side > .fk-ticket-panel {
+        margin-top: 0;
+        border-top-left-radius: var(--fk-radius, 8px);
+        border-top-right-radius: var(--fk-radius, 8px);
+    }
+
+    .fk-body > .fk-side > .fk-drawid-panel {
+        grid-area: drawid;
+        margin-bottom: 0;
+        border-bottom-left-radius: var(--fk-radius, 8px);
+        border-bottom-right-radius: var(--fk-radius, 8px);
+    }
+
+    /* Only ~100px of height is left above the fixed bar. Row 1 holds DRAW_OUTPUT beside
+       MY_TICKET and row 3 holds DRAW_ID, so each panel is
+       capped to its share and scrolls its own list. Without these caps DRAW_ID ends
+       underneath PLACE BET. */
+    .fk-body > .fk-side > .fk-ticket-panel {
+        max-height: 90px;
+    }
+
+    .fk-body > .fk-side > .fk-drawid-panel {
+        min-height: 0;
+        max-height: 28px;
+    }
+
+    .fk-body > .fk-board-panel {
+        max-height: 61px;
+    }
+
+    .fk-body > .fk-side > .fk-draw-panel {
+        max-height: 34px;
+    }
+
+    .fk-body > .fk-side > .fk-ticket-panel .fk-ticket-list {
+        max-height: none;
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    .fk-slip-tabs {
+        gap: 2px;
+        margin-bottom: 2px;
+    }
+
+    .fk-slip-tab {
+        padding: 2px 1px;
+        font-size: 7px;
+    }
+
+    .fk-slip-actions .fk-mini-btn {
+        min-height: 20px;
+        padding: 2px 4px;
+    }
+
+    /* .fk-side must stay display:contents so its panels keep belonging to the
+       .fk-body grid areas; only the areas themselves change here. The bet panel
+       is a fixed bottom bar in this range, so it takes no grid cell. */
+    .fk-side {
+        display: contents;
+    }
+
+    .fk-num {
+        font-size: 8px;
+    }
+
+    .fk-balls {
+        gap: 2px;
+    }
+
+    .fk-ball {
+        width: 12px;
+        height: 12px;
+        font-size: 6.5px;
+    }
+
+    .fk-drawid-panel .fk-draw-list {
+        max-height: 34px;
+    }
+
+    .fk-ticket-list {
+        max-height: 30px;
+    }
+
+    .fk-spot-label {
+        display: none;
+    }
+
+    /* The note line is the first thing to go when height runs out */
+    .fk-note {
+        display: none;
+    }
+
+    /* The status strip is still useful but the panels matter more here */
+    .fk-status {
+        display: none;
+    }
+
+    .fk-play-btn {
+        min-height: 30px;
+        padding: 4px 6px;
+    }
+}
+
+/* A short landscape phone, e.g. 740x360, drops to the smallest matrix so the whole
+    game clears the bottom nav on the first screen. */
+@media (max-height: 400px) and (orientation: landscape) {
+.fk-page {
+        --fk-cell: 12px;
+        --fk-row: 9px;
+        font-size: 7px;
+        /* Every panel already ends above the site bottom nav here, so the page must
+           not reserve the nav height a second time: that double gap is what pushed
+           a 360px-tall landscape phone onto a second screen. */
+        padding: 3px 3px 3px;
+    }
+
+    /* Only ~185px of height is left below the site header, so the board panel drops
+       its title bar: the caption above the grid already names the section. */
+    .fk-board-panel > .fk-panel-head {
+        display: none;
+    }
+
+    /* The spot row is a second matrix of buttons; the SPOT stat in the status
+       strip still shows the value and RANDOM fills it on a 10 spot board. */
+    .fk-spot-row {
+        display: none;
+    }
+
+    .fk-clock-bar {
+        display: none;
+    }
+
+    /* Only ~180px of height is left once the site header is accounted for, so the
+       three panels in the right column share it and their lists scroll inside. */
+    .fk-body > .fk-side > .fk-bet-panel,
+    .fk-body > .fk-side > .fk-ticket-panel,
+    .fk-body > .fk-side > .fk-drawid-panel {
+        min-height: 0;
+    }
+
+    .fk-panel-head {
+        padding-bottom: 0;
+        margin-bottom: 2px;
+    }
+
+    .fk-panel-title,
+    .fk-round-tag {
+        font-size: 7px;
+    }
+
+    .fk-drawid-panel .fk-draw-list {
+        max-height: 14px;
+    }
+
+    .fk-ticket-list {
+        max-height: 14px;
+    }
+
+    .fk-ball {
+        width: 9px;
+        height: 9px;
+        font-size: 5.5px;
+    }
+
+    .fk-balls {
+        gap: 1px;
+    }
+
+    .fk-board,
+    .fk-spot-row {
+        gap: 2px;
+    }
+
+    .fk-board {
+        padding: 3px;
+    }
+
+    .fk-panel {
+        padding: 2px;
+    }
+
+    .fk-panel-head {
+        margin-bottom: 2px;
+        padding-bottom: 1px;
+    }
+
+    .fk-drawid-panel .fk-draw-list {
+        max-height: 18px;
+    }
+}
+
+/* Red lottery-machine treatment layered over the shared Keno game layout. */
+.fk-page {
+    --fk-green: #ff4545;
+    --fk-green-dim: #c51e25;
+    --fk-amber: #ffd34e;
+    --fk-green-soft: rgba(255, 54, 60, 0.62);
+    --fk-green-ghost: rgba(255, 42, 48, 0.1);
+    --fk-green-line: rgba(255, 82, 88, 0.32);
+    --fk-panel-bg: rgba(26, 5, 7, 0.82);
+    --fk-panel-bg-solid: rgba(27, 4, 7, 0.97);
+    --fk-text: #ffe8e8;
+    --fk-text-dim: rgba(255, 205, 205, 0.68);
+    background: #160305;
+}
+
+.fk-page::before {
+    background-color: #160305;
+    background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 31, 45, 0.18), transparent 62%),
+        linear-gradient(rgba(255, 52, 62, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 52, 62, 0.035) 1px, transparent 1px);
+}
+
+.fk-red-stage {
+    display: grid;
+    grid-template-columns: minmax(100px, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 8px;
+    min-height: 126px;
+    padding: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 65, 75, 0.28);
+    border-radius: 8px;
+    background:
+        radial-gradient(ellipse at 25% 35%, rgba(255, 28, 42, 0.16), transparent 58%),
+        linear-gradient(145deg, rgba(34, 5, 8, 0.94), rgba(7, 3, 5, 0.96));
+}
+
+.fk-red-machine {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+    height: 110px;
+}
+
+.fk-machine-neck {
+    position: absolute;
+    top: 0;
+    width: 38px;
+    height: 23px;
+    border: 2px solid #aa171f;
+    border-bottom: 0;
+    border-radius: 9px 9px 0 0;
+    background: linear-gradient(90deg, #5b0d13, #df2630 48%, #50090e);
+    box-shadow: 0 0 14px rgba(255, 35, 45, 0.22);
+}
+
+.fk-machine-glass {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 94px;
+    height: 82px;
+    margin-top: 15px;
+    overflow: hidden;
+    border: 3px solid #db2630;
+    border-radius: 50% 50% 45% 45%;
+    background:
+        radial-gradient(ellipse at 32% 20%, rgba(255, 255, 255, 0.2), transparent 34%),
+        radial-gradient(ellipse at center, rgba(137, 16, 25, 0.76), rgba(22, 4, 8, 0.98) 72%);
+    box-shadow:
+        inset 0 0 19px rgba(255, 47, 58, 0.2),
+        0 0 14px rgba(255, 37, 48, 0.23);
+}
+
+.fk-machine-orb {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    border: 1px solid rgba(255, 226, 130, 0.9);
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 27%, #fff8cc, #ffc52d 58%, #b76008);
+    color: #381108;
+    font: 700 7px var(--fk-font);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.fk-machine-orb.orb-one { left: 17px; top: 39px; }
+.fk-machine-orb.orb-two { right: 15px; top: 48px; }
+.fk-machine-orb.orb-three { left: 37px; bottom: 11px; }
+
+.fk-machine-ball {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 2px solid #fff0a0;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 32% 24%, #fffde0, #ffdb4a 48%, #e49312 78%, #8d4007);
+    color: #40120b;
+    font: 800 17px var(--fk-font);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.62), 0 0 16px rgba(255, 195, 44, 0.36);
+    transition: transform 0.2s ease;
+}
+
+.fk-red-stage.drawing .fk-machine-ball {
+    animation: fkBallPulse 0.75s ease-in-out infinite alternate;
+}
+
+.fk-red-stage.shuffling .fk-machine-glass,
+.fk-red-stage.drawing .fk-machine-glass {
+    animation: fkMachineShuffleSpin 0.6s linear infinite;
+    transform-origin: center;
+}
+
+@keyframes fkMachineShuffleSpin {
+    to { transform: rotate(360deg); }
+}
+
+.fk-machine-collar {
+    position: relative;
+    z-index: 2;
+    width: 76px;
+    height: 9px;
+    margin-top: -3px;
+    border: 1px solid #f0444c;
+    border-radius: 4px;
+    background: linear-gradient(#f0444c, #711018);
+}
+
+.fk-machine-base {
+    position: relative;
+    z-index: 1;
+    width: 88px;
+    height: 10px;
+    border: 1px solid #a91620;
+    border-radius: 3px 3px 10px 10px;
+    background: linear-gradient(90deg, #500a11, #d52530 50%, #4b080e);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.fk-red-output {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.fk-red-output .fk-balls {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.fk-red-output .fk-ball {
+    max-width: 25px;
+    background: radial-gradient(circle at 33% 26%, #fff9d8, #ffd33f 58%, #b76a0b);
+    border-color: #ffe59a;
+    color: #42130c;
+    text-shadow: none;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+}
+
+.fk-red-output .fk-ball.hit {
+    background: radial-gradient(circle at 33% 26%, #fff, #ff6b5d 54%, #a5101c);
+    border-color: #fff0e8;
+    color: #fff;
+    text-shadow: 0 0 7px rgba(255, 255, 255, 0.7);
+}
+
+.fk-machine-progress {
+    display: grid;
+    gap: 4px;
+    color: #ffd6d7;
+    font: 700 8px var(--fk-font);
+    letter-spacing: 0.5px;
+}
+
+.fk-machine-progress-track {
+    height: 4px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.13);
+}
+
+.fk-machine-progress-track span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #f32d38, #ffd249);
+    box-shadow: 0 0 8px rgba(255, 74, 65, 0.7);
+    transition: width 0.25s ease;
+}
+
+@keyframes fkBallPulse {
+    from { transform: translateY(1px) scale(0.96); }
+    to { transform: translateY(-2px) scale(1.04); }
+}
+
+@media (max-width: 480px) {
+    .fk-red-stage {
+        grid-template-columns: minmax(92px, 0.72fr) minmax(0, 1.28fr);
+        gap: 4px;
+        min-height: 114px;
+        padding: 5px;
+    }
+
+    .fk-red-machine {
+        transform: scale(0.9);
+        transform-origin: center;
+    }
+
+    .fk-red-output .fk-balls {
+        gap: 3px;
+    }
+
+    .fk-red-output .fk-ball {
+        max-width: 22px;
+        font-size: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fk-red-stage.drawing .fk-machine-ball {
+        animation: none;
+    }
+
+    .fk-red-stage.shuffling .fk-machine-glass,
+    .fk-red-stage.drawing .fk-machine-glass {
+        animation: none;
+    }
+
+    .fk-ticket-list {
+        max-height: 16px;
+    }
+
+    .fk-label {
+        display: none;
+    }
+
+    .fk-ball {
+        width: 10px;
+        height: 10px;
+        font-size: 5.5px;
+    }
+}
+
+.fk-page:fullscreen,
+.fk-page:-webkit-full-screen,
+.fk-page.fk-fs {
+    background: #160305;
+}
+
+.fk-num {
+    text-shadow: 0 0 3px rgba(255, 235, 235, 0.88), 0 0 9px rgba(255, 30, 40, 0.6);
+}
+
+.fk-num.chosen,
+.fk-num.selected {
+    color: #fff1f1;
+    text-shadow: 0 0 6px rgba(255, 220, 220, 0.86), 0 0 14px rgba(255, 35, 45, 0.85);
+}
+
+.fk-num.hit {
+    background: linear-gradient(rgba(255, 170, 83, 0.34), rgba(195, 40, 31, 0.32));
+    border-color: #ffc96a;
+    color: #fff8df;
+    text-shadow: 0 0 7px rgba(255, 139, 45, 0.95), 0 0 14px rgba(255, 45, 35, 0.72);
+    box-shadow: inset 0 0 12px rgba(255, 167, 63, 0.3), 0 0 14px rgba(255, 89, 39, 0.58);
+}
+
+.fk-num.hit.locked {
+    background: linear-gradient(rgba(255, 222, 113, 0.76), rgba(245, 139, 35, 0.7));
+    border-color: #fff0ab;
+    color: #47170c;
+    text-shadow: none;
+}
+
+.fk-num.miss {
+    color: rgba(255, 205, 205, 0.32);
+}
+
+.fk-result.win {
+    color: #ffd34e;
+}
+
+.fk-clock.drawing .fk-clock-digits {
+    color: #ffd34e;
+}
+
+.fk-clock.sync .fk-clock-digits {
+    color: var(--fk-text-dim);
+}
+
+@media (min-width: 769px) {
+    .fk-page:fullscreen .fk-body,
+    .fk-page:-webkit-full-screen .fk-body,
+    .fk-page.fk-fs .fk-body {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(240px, .72fr);
+        grid-template-rows: minmax(140px, .8fr) minmax(160px, 1fr);
+        grid-template-areas:
+            "draw   draw   ticket"
+            "board  board  drawid";
+        align-items: stretch;
+    }
+
+    .fk-page:fullscreen .fk-side,
+    .fk-page:-webkit-full-screen .fk-side,
+    .fk-page.fk-fs .fk-side {
+        display: contents;
+    }
+
+    .fk-page:fullscreen .fk-body > .fk-board-panel,
+    .fk-page:-webkit-full-screen .fk-body > .fk-board-panel,
+    .fk-page.fk-fs .fk-body > .fk-board-panel {
+        grid-area: 2 / 1 / 3 / 3;
+        width: 100%;
+        max-width: none;
+        min-height: 0;
+        max-height: none;
+    }
+
+    .fk-page:fullscreen .fk-body > .fk-side > .fk-draw-panel,
+    .fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-draw-panel,
+    .fk-page.fk-fs .fk-body > .fk-side > .fk-draw-panel {
+        grid-area: 1 / 1 / 2 / 3;
+        max-height: none;
+    }
+
+    .fk-page:fullscreen .fk-body > .fk-side > .fk-ticket-panel,
+    .fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-ticket-panel,
+    .fk-page.fk-fs .fk-body > .fk-side > .fk-ticket-panel {
+        grid-area: 1 / 3 / 2 / 4;
+        min-width: 0;
+        min-height: 0;
+        max-height: none;
+        align-self: stretch;
+    }
+
+    .fk-page:fullscreen .fk-body > .fk-side > .fk-ticket-panel .fk-ticket-list,
+    .fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-ticket-panel .fk-ticket-list,
+    .fk-page.fk-fs .fk-body > .fk-side > .fk-ticket-panel .fk-ticket-list {
+        min-height: 0;
+        max-height: none;
+        flex: 1 1 auto;
+    }
+
+    .fk-page:fullscreen .fk-body > .fk-side > .fk-drawid-panel,
+    .fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-drawid-panel,
+    .fk-page.fk-fs .fk-body > .fk-side > .fk-drawid-panel {
+        grid-area: 2 / 3 / 3 / 4;
+        min-width: 0;
+        min-height: 0;
+        max-height: none;
+        margin: 0;
+        align-self: stretch;
+    }
+
+    .fk-page:fullscreen .fk-body > .fk-side > .fk-bet-panel,
+    .fk-page:-webkit-full-screen .fk-body > .fk-side > .fk-bet-panel,
+    .fk-page.fk-fs .fk-body > .fk-side > .fk-bet-panel {
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        z-index: 30;
+    }
+}
+
+@media (min-width: 901px) {
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-header,
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-status {
+        max-width: none;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-body {
+        grid-template-columns: minmax(0, 1fr);
+        justify-content: stretch;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-board-panel {
+        width: 100%;
+        max-width: none;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-board {
+        width: 100%;
+        height: clamp(280px, 35vw, 420px);
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        grid-template-rows: repeat(8, minmax(0, 1fr));
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-num {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-spot-row {
+        width: 100%;
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-spot {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (min-width: 1101px) {
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-side {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-side > .fk-draw-panel {
+        grid-area: 1 / 1;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-side > .fk-bet-panel {
+        grid-area: 1 / 2;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-side > .fk-ticket-panel {
+        grid-area: 1 / 3;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-side > .fk-drawid-panel {
+        grid-area: 1 / 4;
+    }
+}
+
+@media (max-width: 768px) {
+    .fk-page:not(:fullscreen):not(.fk-fs) {
+        --fk-cell: clamp(22px, 7.8vw, 34px);
+        --fk-row: clamp(24px, 8.6vw, 36px);
+        width: 100%;
+        max-width: none;
+        padding: 5px 5px 6px;
+        font-size: 11px;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-header,
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-status {
+        width: 100%;
+        max-width: none;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-header {
+        flex-wrap: wrap;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-header-right {
+        gap: 3px;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-status {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 3px;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-stat {
+        padding: 3px 4px;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-stat-label {
+        font-size: 7px;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-stat-value {
+        font-size: 10px;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "board"
+            "draw"
+            "ticket"
+            "drawid";
+        gap: 6px;
+        justify-content: stretch;
+        padding-bottom: calc(var(--fk-betbar-h, 82px) + 10px);
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-side {
+        display: contents;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-body > .fk-board-panel {
+        grid-area: board;
+        width: 100%;
+        max-width: none;
+        justify-self: stretch;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-board {
+        width: 100%;
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        grid-auto-rows: var(--fk-row);
+        gap: 3px;
+        justify-content: stretch;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-num {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        padding: 0;
+        font-size: clamp(9px, 3vw, 12px);
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-spot-row {
+        width: 100%;
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        gap: 3px;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-spot {
+        width: 100%;
+        min-width: 0;
+        height: 28px;
+        min-height: 28px;
+        font-size: 9px;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-body > .fk-side > .fk-draw-panel {
+        grid-area: draw;
+        max-height: none;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-body > .fk-side > .fk-ticket-panel {
+        grid-area: ticket;
+        min-height: 0;
+        max-height: none;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-body > .fk-side > .fk-drawid-panel {
+        grid-area: drawid;
+        min-height: 0;
+        max-height: none;
+        margin: 0;
+        border-radius: var(--fk-radius, 8px);
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-draw-current,
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-drawid-panel .fk-draw-list,
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-ticket-list {
+        max-height: 220px;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-draw-current {
+        overflow: visible;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-body > .fk-side > .fk-bet-panel {
+        position: fixed;
+        left: 5px;
+        right: 5px;
+        bottom: calc(var(--shell-bottom-nav-h, 48px) + 4px);
+        z-index: 30;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(116px, auto);
+        grid-template-areas:
+            "message message"
+            "stake play"
+            "amount amount";
+        align-items: center;
+        gap: 4px 6px;
+        margin: 0;
+        padding: 6px 8px;
+        box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.65);
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-bet-panel > .fk-panel-head,
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-bet-panel .fk-label {
+        display: none;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-bet-panel .fk-note {
+        display: block;
+        grid-area: message;
+        min-height: 0;
+        margin: 0;
+        overflow-wrap: anywhere;
+        font-size: 9px;
+        line-height: 1.25;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-bet-panel .fk-note:empty {
+        display: none;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-bet-panel .fk-bet-row {
+        grid-area: stake;
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-bet-panel .fk-input,
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-bet-panel .fk-mini-btn,
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-bet-panel .fk-play-btn {
+        min-height: 34px;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-bet-panel .fk-mini-btn {
+        padding-right: 5px;
+        padding-left: 5px;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-bet-panel .fk-presets {
+        grid-area: amount;
+        display: flex;
+        gap: 4px;
+        margin-top: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-bet-panel .fk-presets::-webkit-scrollbar {
+        display: none;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-bet-panel .fk-presets > .fk-mini-btn {
+        flex: 0 0 auto;
+        min-width: 40px;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-bet-panel .fk-play-btn {
+        grid-area: play;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 6px;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+    }
+}
+
+@media (max-width: 400px) {
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-title-balls {
+        display: none;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-title {
+        font-size: 11px;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-balance {
+        padding-right: 3px;
+        padding-left: 3px;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-balance-value {
+        font-size: 10px;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-bet-panel .fk-play-label {
+        font-size: 9px;
+    }
+
+    .fk-page:not(:fullscreen):not(.fk-fs) .fk-bet-panel .fk-play-cost {
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .fk-board-panel > .fk-panel-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "title quick"
+            "clock clock";
+        align-items: center;
+        gap: 4px;
+    }
+
+    .fk-board-panel > .fk-panel-head > .fk-panel-title {
+        grid-area: title;
+    }
+
+    .fk-board-panel > .fk-panel-head > .fk-clock {
+        grid-area: clock;
+        justify-self: start;
+    }
+
+    .fk-board-panel > .fk-panel-head > .fk-quick {
+        grid-area: quick;
+    }
+}
+
+@media (max-height: 400px) and (orientation: landscape) {
+    .fk-board-panel > .fk-panel-head {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .fk-board-panel > .fk-panel-head > .fk-panel-title,
+    .fk-board-panel > .fk-panel-head > .fk-quick {
+        display: none;
+    }
+
+    .fk-board-panel > .fk-panel-head > .fk-clock {
+        padding: 1px 4px;
+    }
+}
+
+@media print {
+    @page {
+        size: 80mm auto;
+        margin: 0;
+    }
+
+    html,
+    body {
+        width: 80mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    .fk-slip-printout,
+    .fk-slip-printout * {
+        visibility: visible !important;
+    }
+
+    .fk-slip-printout {
+        position: static;
+        display: block !important;
+        box-sizing: border-box;
+        width: 80mm;
+        min-height: 0;
+        padding: 4mm;
+        overflow: visible;
+        background: #fff;
+        color: #111;
+        font: 9pt/1.35 Arial, sans-serif;
+    }
+
+    .fk-print-ticket {
+        display: block;
+        width: 100%;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .fk-print-ticket:not(:last-of-type) {
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .fk-print-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 2mm;
+        margin-bottom: 2mm;
+    }
+
+    .fk-print-brand {
+        display: block;
+        margin-bottom: 2mm;
+        font-size: 8pt;
+        letter-spacing: .5mm;
+    }
+
+    .fk-slip-printout h1 {
+        margin: 0;
+        font-size: 13pt;
+        text-align: left;
+    }
+
+    .fk-ticket-qr {
+        display: block;
+        flex: 0 0 24mm;
+        width: 24mm;
+        height: 24mm;
+    }
+
+    .fk-print-details {
+        padding: 1mm 0;
+        border-top: 1px dashed #555;
+        border-bottom: 1px dashed #555;
+    }
+
+    .fk-slip-print-numbers {
+        margin: 3mm 0;
+        padding: 2mm;
+        border: 1px solid #222;
+        font-size: 12pt;
+        font-weight: 700;
+        letter-spacing: .4mm;
+        overflow-wrap: anywhere;
+    }
+
+    .fk-slip-print-meta,
+    .fk-slip-print-total,
+    .fk-slip-print-code {
+        margin: 1.5mm 0;
+        overflow-wrap: anywhere;
+    }
+
+    .fk-slip-print-total,
+    .fk-slip-print-code,
+    .fk-slip-print-status {
+        font-weight: 700;
+    }
+
+    .fk-slip-print-code {
+        text-align: center;
+        letter-spacing: .2mm;
+    }
+
+    .fk-ticket-barcode {
+        display: block;
+        width: 100%;
+        height: 12mm;
+        margin: 2mm 0;
+    }
+
+    .fk-print-check,
+    .fk-print-timestamp {
+        display: block;
+        margin-top: 1mm;
+        text-align: center;
+    }
+
+    .fk-print-divider {
+        display: none;
+    }
+
+    .fk-print-notice {
+        display: none !important;
+    }
+}
+
+/* Red Keno launchers and compact popups are fixed to the viewport on both
+   desktop and mobile. */
+.fk-page {
+    padding-bottom: calc(var(--shell-bottom-nav-h, 48px) + 72px);
+}
+
+.fk-page > .fk-header,
+.fk-page > .fk-body,
+.fk-page > .fk-status {
+    z-index: auto;
+}
+
+.fk-side {
+    display: contents;
+}
+
+.fk-side .fk-drawer {
+    position: fixed;
+    z-index: 10022;
+    top: auto;
+    bottom: calc(var(--shell-bottom-nav-h, 48px) + 74px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(88vw, 360px);
+    max-height: min(58vh, 380px);
+    padding: 10px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--fk-green-line);
+    border-radius: 12px;
+    background: var(--fk-panel-bg-solid);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7);
+    visibility: hidden;
+    transform: translateY(12px) scale(0.96);
+    transition: transform 180ms ease, visibility 180ms ease;
+}
+
+.fk-side .fk-draw-drawer {
+    left: 10px;
+}
+
+.fk-side .fk-bet-drawer {
+    right: 10px;
+}
+
+.fk-side .fk-drawer.is-open {
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.fk-side .fk-drawer > .fk-panel {
+    position: static;
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 8px;
+}
+
+@supports (height: 100dvh) {
+    .fk-side .fk-drawer {
+        max-height: min(80dvh, calc(100dvh - var(--shell-bottom-nav-h, 48px) - 88px));
+    }
+}
+
+.fk-side .fk-bet-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: none;
+}
+
+.fk-side .fk-bet-panel > .fk-panel-head,
+.fk-side .fk-bet-panel .fk-label,
+.fk-side .fk-bet-panel .fk-note {
+    display: block;
+}
+
+.fk-side .fk-bet-panel .fk-bet-row {
+    display: flex;
+    gap: 5px;
+}
+
+.fk-side .fk-bet-panel .fk-presets {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: visible;
+}
+
+.fk-side .fk-bet-panel .fk-play-btn {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 0;
+}
+
+.fk-side .fk-drawid-panel .fk-draw-list,
+.fk-side .fk-ticket-list {
+    max-height: 30vh;
+    overflow-y: auto;
+}
+
+.fk-ticket-mirror-panel,
+.fk-drawer-heading {
+    display: flex;
+}
+
+.fk-drawer-heading {
+    position: sticky;
+    z-index: 2;
+    top: -10px;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    min-height: 42px;
+    margin: -10px -10px 0;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--fk-green-line);
+    background: var(--fk-panel-bg-solid);
+    color: var(--fk-green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.fk-drawer-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--fk-green-line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--fk-green);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.fk-drawer-backdrop:not([hidden]) {
+    position: fixed;
+    z-index: 10021;
+    inset: 0;
+    display: block;
+    border: 0;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.fk-drawer-backdrop[hidden] {
+    display: none;
+}
+
+.fk-page > #fkDrawerBackdrop {
+    z-index: 10021;
+}
+
+.fk-drawer-toggle {
+    position: fixed;
+    z-index: 10023;
+    bottom: calc(var(--shell-bottom-nav-h, 48px) + 90px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 66px;
+    height: 27px;
+    min-height: 0;
+    padding: 3px 6px;
+    border: 1px solid var(--fk-green);
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+    background: var(--fk-panel-bg-solid);
+    color: var(--fk-green);
+    box-shadow: 0 0 10px rgba(255, 20, 20, 0.4);
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+    line-height: 1.15;
+    cursor: pointer;
+}
+
+.fk-drawer-toggle-left {
+    right: 160px;
+}
+
+.fk-drawer-toggle-right {
+    right: 86px;
+}
+
+.fk-drawer-open .fk-drawer-toggle {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .fk-page {
+        padding-bottom: calc(var(--shell-bottom-nav-h, 48px) + 72px);
+    }
+
+    .fk-drawer-toggle {
+        bottom: calc(var(--shell-bottom-nav-h, 48px) + 62px + env(safe-area-inset-bottom));
+    }
+
+    .fk-drawer-toggle-left {
+        left: 10px;
+        right: auto;
+    }
+
+    .fk-drawer-toggle-right {
+        right: 86px;
+    }
+
+    .fk-side .fk-bet-panel .fk-input,
+    .fk-side .fk-bet-panel .fk-mini-btn {
+        min-height: 38px;
+    }
+}
+
+.fk-side .fk-draw-drawer {
+    width: min(94vw, 420px);
+}
+
+.fk-draw-drawer > .fk-panel {
+    align-self: stretch;
+    width: 100%;
+    min-width: 0;
+}
+
+.fk-draw-drawer .fk-draw-panel,
+.fk-draw-drawer .fk-drawid-panel,
+.fk-draw-drawer .fk-ticket-panel {
+    width: 100%;
+    min-width: 0;
+}
+
+.fk-draw-drawer .fk-panel-head {
+    min-height: 30px;
+    align-items: center;
+}
+
+.fk-draw-drawer .fk-red-stage {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(96px, 0.75fr) minmax(0, 1.25fr);
+    align-items: center;
+}
+
+.fk-draw-drawer .fk-red-machine,
+.fk-draw-drawer .fk-red-output {
+    width: 100%;
+    min-width: 0;
+}
+
+.fk-draw-drawer .fk-red-output {
+    align-items: stretch;
+}
+
+.fk-draw-drawer .fk-red-output .fk-balls {
+    width: 100%;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    justify-items: center;
+}
+
+.fk-draw-drawer .fk-result {
+    width: 100%;
+    text-align: center;
+}
+
+.fk-draw-drawer .fk-draw-actions {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.fk-draw-drawer .fk-draw-actions .fk-mini-btn:last-child {
+    justify-self: end;
+}
+
+@media (max-width: 420px) {
+    .fk-draw-drawer .fk-red-stage {
+        grid-template-columns: minmax(88px, 0.72fr) minmax(0, 1.28fr);
+        gap: 5px;
+        padding: 6px;
+    }
+
+    .fk-draw-drawer .fk-red-machine {
+        transform: scale(0.9);
+    }
+}
+
+.fk-launcher-badge {
+    position: absolute;
+    top: -7px;
+    right: -8px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    border: 1px solid #fff0e8;
+    border-radius: 999px;
+    background: #d7192d;
+    color: #fff;
+    font-size: 8px;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.fk-launcher-badge[hidden],
+.fk-draw-status-badge[hidden] {
+    display: none;
+}
+
+.fk-draw-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 22px;
+    padding: 2px 7px;
+    border: 1px solid rgba(255, 211, 78, 0.7);
+    border-radius: 999px;
+    background: rgba(215, 25, 45, 0.8);
+    color: #fff8df;
+    font-size: 8px;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.fk-red-output .fk-ball.hit {
+    position: relative;
+    overflow: visible;
+}
+
+.fk-red-output .fk-ball.hit::after {
+    content: "HIT";
+    position: absolute;
+    z-index: 2;
+    top: -5px;
+    right: -9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 9px;
+    padding: 0 2px;
+    border: 1px solid #fff0e8;
+    border-radius: 6px;
+    background: #c51e25;
+    color: #fff;
+    font-size: 5px;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+.fk-standard-odds-panel {
+    flex: 0 0 auto;
+    margin-top: 6px;
+    border: 1px solid var(--fk-green-line, rgba(255, 20, 20, .35));
+    border-radius: 6px;
+    background: rgba(0, 0, 0, .28);
+    color: var(--fk-text, #fff);
+    font-family: var(--fk-mono, monospace);
+    font-size: 10px;
+}
+.fk-standard-odds-panel summary {
+    padding: 7px 9px;
+    color: var(--fk-green, #ff3333);
+    cursor: pointer;
+    font-weight: 700;
+    list-style-position: inside;
+}
+.fk-standard-odds-scroll {
+    max-height: 150px;
+    overflow: auto;
+    border-top: 1px solid var(--fk-green-line, rgba(255, 20, 20, .25));
+}
+.fk-standard-odds-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+.fk-standard-odds-table th,
+.fk-standard-odds-table td {
+    padding: 5px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.fk-standard-odds-table th {
+    position: sticky;
+    top: 0;
+    background: #101510;
+    color: var(--fk-text-dim, #aaa);
+}
+.fk-standard-odds-table tr.is-current td {
+    color: var(--fk-green, #ff3333);
+    font-weight: 700;
+}

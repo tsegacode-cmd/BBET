@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Red Keno Ticket Check | Gobez Games</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Arial, sans-serif;
+      background: #10151d;
+      color: #f3f4f6;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px 14px; }
+    main { max-width: 520px; margin: 0 auto; }
+    .card {
+      padding: 22px;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      background: #18212d;
+      box-shadow: 0 16px 40px #0005;
+    }
+    h1 { margin: 0; font-size: 23px; }
+    .brand { margin: 0 0 6px; color: #fca5a5; font-weight: 700; letter-spacing: 1.5px; }
+    p { line-height: 1.5; }
+    form { display: flex; gap: 8px; margin: 18px 0; }
+    input, button { min-height: 44px; border-radius: 7px; font: inherit; }
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 0 12px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: inherit;
+    }
+    button {
+      padding: 0 15px;
+      border: 0;
+      background: #dc2626;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    .message { min-height: 24px; color: #cbd5e1; }
+    .message.error { color: #fca5a5; }
+    .result { margin-top: 16px; }
+    .result[hidden] { display: none; }
+    .status {
+      display: inline-block;
+      margin: 12px 0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #334155;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .status.won { background: #166534; }
+    .status.lost, .status.expired { background: #7f1d1d; }
+    dl { display: grid; grid-template-columns: minmax(110px, 1fr) 2fr; gap: 10px 12px; }
+    dt { color: #94a3b8; }
+    dd { margin: 0; overflow-wrap: anywhere; text-align: right; }
+    .footnote { color: #94a3b8; font-size: 12px; }
+    @media (max-width: 420px) {
+      .card { padding: 17px; }
+      form { flex-direction: column; }
+      dl { grid-template-columns: 1fr; gap: 4px; }
+      dd { margin-bottom: 8px; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card">
+      <p class="brand">GOBEZ GAMES</p>
+      <h1>Red Keno Ticket Check</h1>
+      <p>Scan the ticket QR code or enter its 19-digit number to check the draw result and redemption status.</p>
+      <form id="ticketForm">
+        <input id="ticketCode" name="ticketCode" inputmode="numeric" autocomplete="off"
+          maxlength="32" placeholder="Scan barcode or enter 19-digit number" aria-label="Scan ticket barcode or enter the 19-digit ticket number" required>
+        <button id="checkButton" type="submit">CHECK TICKET</button>
+      </form>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+      <section id="ticketResult" class="result" aria-live="polite" hidden>
+        <span id="ticketStatus" class="status"></span>
+        <dl id="ticketDetails"></dl>
+        <p class="footnote">A ticket must be redeemed at the issuing cashier within 14 days after its draw result.</p>
+      </section>
+    </section>
+  </main>
+  <script src="/public/js/site-settings.js?v=20261115143430"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('ticketForm');
+      var input = document.getElementById('ticketCode');
+      var button = document.getElementById('checkButton');
+      var message = document.getElementById('message');
+      var result = document.getElementById('ticketResult');
+      var status = document.getElementById('ticketStatus');
+      var details = document.getElementById('ticketDetails');
+
+      function dateLabel(value) {
+        var date = value ? new Date(value) : null;
+        return date && Number.isFinite(date.getTime()) ? date.toLocaleString() : 'Not available yet';
+      }
+
+      function normalizeScannedTicketCode(value) {
+        var code = String(value || '').trim().replace(/^\](?:A0?|C[012])/, '').replace(/^\*+|\*+$/g, '');
+        if (code.length === 20 && code39CheckCharacter(code.slice(0, -1)) === code.slice(-1)) {
+          code = code.slice(0, -1);
+        }
+        return code;
+      }
+
+      function code39CheckCharacter(value) {
+        var characters = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-. $/+%';
+        var total = Array.prototype.reduce.call(value, function (sum, character) {
+          var characterValue = characters.indexOf(character);
+          return characterValue < 0 ? NaN : sum + characterValue;
+        }, 0);
+        return Number.isFinite(total) ? characters[total % characters.length] : '';
+      }
+
+      function statusLabel(ticket) {
+        if (ticket.status === 'redeemed') return 'Redeemed';
+        if (ticket.status === 'expired' || ticket.expired) return 'Expired - not redeemable';
+        if (ticket.status === 'open') return 'Waiting for draw result';
+        return ticket.status === 'won' ? 'Win - not redeemed' : 'No win';
+      }
+
+      function addDetail(label, value) {
+        var term = document.createElement('dt');
+        term.textContent = label;
+        var description = document.createElement('dd');
+        description.textContent = String(value);
+        details.append(term, description);
+      }
+
+      function checkTicket(code) {
+        code = normalizeScannedTicketCode(code);
+        input.value = code;
+        result.hidden = true;
+        details.replaceChildren();
+        message.classList.remove('error');
+        if (!/^[0-9]{19}$/.test(code)) {
+          message.textContent = 'Enter a valid 19-digit ticket number.';
+          message.classList.add('error');
+          return Promise.resolve();
+        }
+
+        button.disabled = true;
+        message.textContent = 'Checking ticket...';
+        return fetch('/api/cashier/redkeno/tickets/check/' + encodeURIComponent(code), {
+          cache: 'no-store',
+          headers: { Accept: 'application/json' }
+        }).then(function (response) {
+          return response.json().then(function (data) {
+            if (!response.ok || !data.success || !data.ticket) {
+              throw new Error(data.message || 'Could not find this ticket.');
+            }
+            return data.ticket;
+          });
+        }).then(function (ticket) {
+          var label = statusLabel(ticket);
+          status.textContent = label;
+          status.className = 'status';
+          if (ticket.status === 'won') status.classList.add('won');
+          if (ticket.status === 'lost') status.classList.add('lost');
+          if (ticket.status === 'expired' || ticket.expired) status.classList.add('expired');
+          addDetail('Ticket ID', ticket.ticketCode);
+          addDetail('Game', ticket.gameName);
+          addDetail('Draw ID', '#' + String(ticket.round).padStart(6, '0'));
+          addDetail('Slip', ticket.slipNumber);
+          addDetail('Numbers', (ticket.picks || []).join(' · '));
+          if (Array.isArray(ticket.slips) && ticket.slips.length > 1) {
+            addDetail('Sub-slips', ticket.slips.map(function (slip) {
+              return '#' + slip.spot + ': ' + (slip.picks || []).join(', ') +
+                ' · ODDS ' + (Number(slip.stake) > 0
+                  ? (Number(slip.potentialWin) / Number(slip.stake)).toFixed(2) + 'x'
+                  : '0.00x') +
+                ' · STAKE ' + Number(slip.stake).toFixed(2) + ' ETB' +
+                ' · POSSIBLE WIN ' + Number(slip.potentialWin).toFixed(2) + ' ETB';
+            }).join(' | '));
+          }
+          addDetail('Hits', ticket.status === 'open' ? 'Pending' :
+            (ticket.hits || []).join(' · ') || 'None');
+          addDetail('Stake', Number(ticket.stake).toFixed(2) + ' ETB');
+          addDetail('Odds', Number(ticket.odds).toFixed(2) + 'x');
+          addDetail('Win amount', Number(ticket.payout).toFixed(2) + ' ETB');
+          addDetail('Possible win', Number(ticket.potentialWin).toFixed(2) + ' ETB');
+          addDetail('Cashier', ticket.cashierName);
+          addDetail('Shop / location', [ticket.shopName, ticket.location].filter(Boolean).join(' · ') || '—');
+          addDetail('Issued', dateLabel(ticket.issuedAt));
+          addDetail('Valid until', dateLabel(ticket.expiresAt));
+          addDetail('Redeemed', ticket.redeemedAt ? dateLabel(ticket.redeemedAt) : 'No');
+          result.hidden = false;
+          message.textContent = 'Ticket information loaded.';
+        }).catch(function (error) {
+          message.textContent = error.message || 'Could not check the ticket. Try again.';
+          message.classList.add('error');
+        }).finally(function () {
+          button.disabled = false;
+        });
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        checkTicket(input.value);
+      });
+
+      var code = new URLSearchParams(window.location.search).get('code');
+      if (code) checkTicket(code);
+    }());
+  </script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!-- Opened directly (e.g. http://localhost:3000/red-keno) this fragment renders
+     outside the SPA shell, where the router never injects red-keno.css and
+     red-keno.js, so nothing on the page reacts to clicks. Bounce those visits to
+     the hash route. Inline scripts stay inert when the router injects this markup
+     through innerHTML, so the in-app navigation is untouched. -->
+<script>
+    if (!document.getElementById('app-content')) {
+        window.location.replace('/index.html#/red-keno');
+    }
+</script>
+
+<main class="page-content fk-page" id="page-red-keno">
+
+    <!-- ===== HEADER STRIP ===== -->
+    <div class="fk-header">
+        <div class="fk-header-left">
+            <span class="fk-logo" aria-hidden="true">80</span>
+            <div class="fk-header-text">
+                <div class="fk-title-row">
+                    <h1 class="fk-title"><span class="fk-title-fast">RED</span><span class="fk-title-accent">KENO</span></h1>
+                    <span class="fk-title-balls" aria-hidden="true">
+                        <span class="fk-mini-ball">80</span>
+                        <span class="fk-mini-ball">60</span>
+                        <span class="fk-mini-ball">30</span>
+                    </span>
+                </div>
+                <span class="fk-subtitle" id="fkStatusLine">ready &mdash; pick your numbers</span>
+            </div>
+            <button class="fk-drawer-toggle fk-drawer-toggle-left" id="fkDrawToggle" type="button"
+                aria-label="Open TV display" aria-controls="fkDrawDrawer" aria-expanded="false" title="TV display">
+                <span aria-hidden="true">TV<br>DISPLAY</span>
+                <span class="fk-launcher-badge" id="fkTvBadge" aria-live="polite" hidden></span>
+            </button>
+        </div>
+        <div class="fk-header-right">
+            <button class="fk-drawer-toggle fk-drawer-toggle-right" id="fkBetToggle" type="button"
+                aria-label="Open Place Bet controls and tickets" aria-controls="fkBetDrawer" aria-expanded="false" title="Place Bet">
+                <span aria-hidden="true">PLACE<br>BET</span>
+                <span class="fk-launcher-badge" id="fkBetBadge" aria-live="polite" hidden></span>
+            </button>
+            <div class="fk-balance">
+                <span class="fk-balance-label">BALANCE</span>
+                <span class="fk-balance-value" data-wallet-display>0.00 ETB</span>
+            </div>
+            <button class="fk-icon-btn" id="fkFullscreenBtn" type="button" title="Fullscreen game" aria-label="Fullscreen game" aria-pressed="false">&#9974;</button>
+            <button class="fk-icon-btn fk-sound-toggle" id="fkSoundToggle" type="button"
+                title="Mute sound" aria-label="Mute sound" aria-pressed="true">
+                <svg class="fk-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 9v6h4l5 4V5L8 9H4z"></path>
+                    <path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"></path>
+                </svg>
+                <svg class="fk-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 9v6h4l5 4V5L8 9H4z"></path>
+                    <path d="m17 9 5 6m0-6-5 6"></path>
+                </svg>
+            </button>
+            <button class="fk-icon-btn" id="fkHistoryToggle" type="button" title="Round history">&#9776;</button>
+        </div>
+    </div>
+
+    <!-- ===== STATUS BAR ===== -->
+    <div class="fk-status">
+        <div class="fk-stat">
+            <span class="fk-stat-label">SPOT</span>
+            <span class="fk-stat-value" id="fkStatSpot">10</span>
+        </div>
+        <div class="fk-stat">
+            <span class="fk-stat-label">PICKED</span>
+            <span class="fk-stat-value" id="fkStatPicked">0/10</span>
+        </div>
+        <div class="fk-stat">
+            <span class="fk-stat-label">DRAW</span>
+            <span class="fk-stat-value" id="fkStatDraw">#000001</span>
+        </div>
+        <div class="fk-stat">
+            <span class="fk-stat-label">HITS</span>
+            <span class="fk-stat-value" id="fkStatHits">-</span>
+        </div>
+        <div class="fk-stat">
+            <span class="fk-stat-label">STAKE</span>
+            <span class="fk-stat-value" id="fkStatStake">0 ETB</span>
+        </div>
+        <div class="fk-stat fk-stat-win">
+            <span class="fk-stat-label">MAX WIN</span>
+            <span class="fk-stat-value" id="fkStatMaxWin">0 ETB</span>
+        </div>
+    </div>
+
+    <!-- ===== GAME BODY ===== -->
+    <div class="fk-body">
+
+        <!-- LEFT: BOARD -->
+        <section class="fk-panel fk-board-panel">
+            <div class="fk-panel-head">
+                <span class="fk-panel-title">&gt; NUMBER_MATRIX [1-80]</span>
+                <span class="fk-clock" id="fkClock">
+                    <span class="fk-clock-label">NEXT DRAW</span>
+                    <span class="fk-clock-digits" id="fkCountdown">01:00</span>
+                </span>
+                <div class="fk-quick">
+                    <button class="fk-mini-btn" id="fkQuickPick" type="button">RANDOM</button>
+                    <button class="fk-mini-btn" id="fkQuickClear" type="button">CLEAR</button>
+                </div>
+            </div>
+            <div class="fk-clock-bar"><span class="fk-clock-fill" id="fkClockFill"></span></div>
+
+            <div class="fk-board" id="fkBoard" role="group" aria-label="Keno number board"></div>
+
+            <div class="fk-spot-label">SPOT &mdash; how many numbers to pick</div>
+            <div class="fk-spot-row" id="fkSpotRow" role="group" aria-label="Spot count"></div>
+            <details class="fk-standard-odds-panel">
+                <summary>STANDARD HIT ODDS | SPOT <span id="fkStandardOddsCurrentSpot">-</span> | <strong id="fkStandardOddsCurrentMultiplier">-</strong> | RTP <span id="fkStandardOddsRtp">-</span></summary>
+                <div class="fk-standard-odds-scroll">
+                    <table class="fk-standard-odds-table">
+                        <thead><tr><th>Spot</th><th>All picks hit</th><th>Payout multiplier</th></tr></thead>
+                        <tbody id="fkStandardOddsRows"></tbody>
+                    </table>
+                </div>
+            </details>
+        </section>
+
+        <!-- RIGHT: PANEL -->
+        <aside class="fk-side">
+
+            <div class="fk-drawer fk-draw-drawer" id="fkDrawDrawer" aria-label="Draw display">
+            <div class="fk-drawer-heading">
+                <span>DRAW DISPLAY</span>
+                <span class="fk-draw-status-badge" id="fkDrawStatusBadge" aria-live="polite" hidden></span>
+                <button class="fk-drawer-close" type="button" data-drawer-close aria-label="Close draw display">&times;</button>
+            </div>
+            <section class="fk-panel fk-draw-panel">
+                <div class="fk-panel-head">
+                    <span class="fk-panel-title">&gt; DRAW_OUTPUT</span>
+                </div>
+                <div class="fk-red-stage" id="fkMachineStage" data-drawn="0">
+                    <div class="fk-red-machine" aria-label="Red Keno draw machine">
+                        <div class="fk-machine-neck"></div>
+                        <div class="fk-machine-glass">
+                            <span class="fk-machine-orb orb-one">12</span>
+                            <span class="fk-machine-orb orb-two">38</span>
+                            <span class="fk-machine-orb orb-three">71</span>
+                            <div class="fk-machine-ball"><span id="fkMachineBallNum">--</span></div>
+                        </div>
+                        <div class="fk-machine-collar"></div>
+                        <div class="fk-machine-base"></div>
+                    </div>
+                    <div class="fk-red-output">
+                        <div class="fk-balls" id="fkBalls">
+                            <span class="fk-balls-empty">awaiting draw...</span>
+                        </div>
+                        <div class="fk-machine-progress">
+                            <span id="fkMachineProgress" aria-live="polite">WAITING FOR NEXT DRAW</span>
+                            <div class="fk-machine-progress-track" aria-hidden="true">
+                                <span id="fkMachineProgressFill"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fk-result" id="fkResultLine">20 balls reveal one by one every 1.5 seconds</div>
+            </section>
+            </div>
+
+            <div class="fk-drawer fk-bet-drawer" id="fkBetDrawer" aria-label="Bet controls and tickets">
+            <div class="fk-drawer-heading">
+                <span>BET CONTROL</span>
+                <button class="fk-drawer-close" type="button" data-drawer-close aria-label="Close bet controls">&times;</button>
+            </div>
+            <section class="fk-panel fk-bet-panel">
+                <div class="fk-panel-head">
+                    <span class="fk-panel-title">&gt; BET_CONTROL</span>
+                </div>
+
+                <label class="fk-label" for="fkBetAmount">STAKE (ETB)</label>
+                <div class="fk-bet-row">
+                    <input class="fk-input" id="fkBetAmount" type="number" min="0.01" max="1000000" step="0.01" value="50" inputmode="decimal">
+                    <button class="fk-mini-btn" type="button" data-bet="half">/2</button>
+                    <button class="fk-mini-btn" type="button" data-bet="double">X2</button>
+                    <button class="fk-mini-btn" type="button" data-bet="max">MAX</button>
+                </div>
+
+                <div class="fk-presets" id="fkPresets"></div>
+
+                <button class="fk-play-btn" id="fkPlayBtn" type="button">
+                    <span class="fk-play-label">PLACE BET</span>
+                    <span class="fk-play-cost" id="fkPlayCost">10 ETB</span>
+                </button>
+
+                <div class="fk-note" id="fkNote">Pick your numbers, then PLACE BET before the next auto draw.</div>
+            </section>
+
+            <section class="fk-panel fk-ticket-panel" aria-label="My ticket">
+                <div class="fk-panel-head">
+                    <span class="fk-panel-title">&gt; MY_TICKET</span>
+                    <span class="fk-round-tag" id="fkTicketCount">0 TICKETS</span>
+                </div>
+                <div class="fk-ticket-list" id="fkTicketList" aria-live="polite"></div>
+            </section>
+            </div>
+
+            <section class="fk-panel fk-drawid-panel">
+                <div class="fk-panel-head">
+                    <span class="fk-panel-title">&gt; DRAW_ID</span>
+                    <span class="fk-round-tag" id="fkRoundId">#000000</span>
+                </div>
+
+                <div class="fk-draw-current" id="fkDrawCurrent">
+                    <div class="fk-draw-current-head">
+                        <span class="fk-draw-current-label">CURRENT DRAW</span>
+                        <span class="fk-draw-current-id" id="fkDrawCurrentId">NO DRAW YET</span>
+                    </div>
+                    <div class="fk-draw-current-nums" id="fkDrawCurrentNums">
+                        <span class="fk-draw-current-empty">round not started</span>
+                    </div>
+                </div>
+
+                <div class="fk-draw-list" id="fkDrawList">
+                    <div class="fk-draw-empty">no draws yet</div>
+                </div>
+
+                <div class="fk-draw-actions">
+                    <button class="fk-mini-btn" id="fkDrawPrev" type="button">PREV</button>
+                    <span class="fk-draw-page" id="fkDrawPage">1/1</span>
+                    <button class="fk-mini-btn" id="fkDrawNext" type="button">NEXT</button>
+                </div>
+            </section>
+
+            <section class="fk-panel fk-ticket-panel fk-ticket-mirror-panel" aria-label="My ticket">
+                <div class="fk-panel-head">
+                    <span class="fk-panel-title">&gt; MY_TICKET</span>
+                    <span class="fk-round-tag" id="fkTicketMirrorCount">0 TICKETS</span>
+                </div>
+                <div class="fk-ticket-list" id="fkTicketMirrorList" aria-live="polite"></div>
+            </section>
+
+        </aside>
+    </div>
+
+    <button class="fk-drawer-backdrop" id="fkDrawerBackdrop" type="button" aria-label="Close drawer" hidden></button>
+    <div class="fk-print-notice" id="fkPrintNotice" role="status" aria-live="polite" hidden></div>
+    <div class="fk-slip-printout" id="fkSlipPrintout" aria-hidden="true"></div>
+    <dialog class="fk-slip-detail-dialog" id="fkSlipDetailDialog" aria-labelledby="fkSlipDetailTitle">
+        <section class="fk-slip-detail-card">
+            <header class="fk-slip-detail-heading">
+                <div>
+                    <p class="fk-slip-detail-eyebrow">CURRENT SLIP DETAILS</p>
+                    <h2 id="fkSlipDetailTitle">Slip details</h2>
+                </div>
+                <button class="fk-mini-btn fk-slip-detail-close" id="fkSlipDetailClose" type="button" aria-label="Close slip details">×</button>
+            </header>
+            <div class="fk-slip-detail-numbers" id="fkSlipDetailNumbers" aria-label="Selected slip numbers"></div>
+            <label class="fk-slip-detail-stake-label" for="fkSlipDetailStake">STAKE (ETB)</label>
+            <input class="fk-slip-detail-stake" id="fkSlipDetailStake" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal">
+            <div class="fk-slip-detail-summary" id="fkSlipDetailSummary" aria-live="polite"></div>
+            <footer class="fk-slip-detail-actions">
+                <button class="fk-mini-btn fk-slip-detail-cancel" id="fkSlipDetailCancel" type="button">CANCEL SUB-SLIP</button>
+                <button class="fk-mini-btn fk-slip-detail-close-action" id="fkSlipDetailCloseAction" type="button">DONE</button>
+            </footer>
+        </section>
+    </dialog>
+
+    <!-- ===== HISTORY DRAWER ===== -->
+    <div class="fk-history" id="fkHistory" hidden>
+        <div class="fk-panel">
+            <div class="fk-panel-head">
+                <span class="fk-panel-title">&gt; ROUND_HISTORY</span>
+                <button class="fk-icon-btn" id="fkHistoryClose" type="button">&#10005;</button>
+            </div>
+            <div class="fk-history-list" id="fkHistoryList">
+                <div class="fk-history-empty">no rounds played yet</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== WIN OVERLAY ===== -->
+    <div class="fk-overlay" id="fkOverlay" hidden>
+        <div class="fk-overlay-card">
+            <div class="fk-overlay-fx" aria-hidden="true"></div>
+            <div class="fk-sparkles" id="fkOverlaySparkles" aria-hidden="true"></div>
+            <div class="fk-overlay-content">
+                <div class="fk-overlay-head" id="fkOverlayTitle">ROUND COMPLETE</div>
+                <div class="fk-overlay-hits" id="fkOverlayHits">0 HITS</div>
+                <div class="fk-overlay-nums" id="fkOverlayNums"></div>
+                <div class="fk-win-ball" id="fkOverlayBall" hidden>
+                    <span class="fk-win-ball-num" id="fkOverlayBallNum">+0.00</span>
+                </div>
+
+                <div class="fk-overlay-amount" id="fkOverlayAmount">0.00 ETB</div>
+                <button class="fk-mini-btn fk-overlay-close" id="fkOverlayClose" type="button">CONTINUE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== INSUFFICIENT BALANCE =====
+         The note that used to carry this is hidden in fullscreen, and fullscreen is
+         how the game is played, so the shortfall gets a dialog of its own. It lives
+         inside the page so it is inside whatever element is fullscreen, and it is
+         built here rather than in the script because it is markup, not state. -->
+    <div class="fk-modal" id="fkBalanceModal" hidden>
+        <div class="fk-modal-backdrop" id="fkBalanceBackdrop"></div>
+        <div class="fk-modal-card" role="alertdialog" aria-modal="true" aria-labelledby="fkBalanceTitle" aria-describedby="fkBalanceText">
+            <div class="fk-modal-head" id="fkBalanceTitle">INSUFFICIENT BALANCE</div>
+            <div class="fk-modal-text" id="fkBalanceText">Your wallet does not have enough for this bet.</div>
+            <div class="fk-modal-amounts">
+                <div class="fk-modal-row"><span>NEEDED</span><b id="fkBalanceNeed">0.00 ETB</b></div>
+                <div class="fk-modal-row"><span>AVAILABLE</span><b id="fkBalanceHave">0.00 ETB</b></div>
+            </div>
+            <div class="fk-modal-actions">
+                <button class="fk-mini-btn fk-modal-fund" id="fkBalanceFund" type="button">FUND</button>
+                <button class="fk-mini-btn fk-modal-close" id="fkBalanceClose" type="button">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<div hidden aria-hidden="true">
+    <span id="fkPaySpotTag"></span>
+    <span id="fkPayRtp"></span>
+    <div id="fkPayTable"></div>
+</div>
