@@ -1,0 +1,117 @@
+<script>
+    if (!document.getElementById('app-content')) {
+        window.location.replace('/index.html#/slot-machine-casino');
+    }
+</script>
+
+<main class="smc-page" id="page-slot-machine-casino">
+    <header class="smc-header">
+        <a class="smc-back" href="#/home" aria-label="Back to games">‹</a>
+        <div class="smc-title">
+            <p class="smc-eyebrow">BETKI BET · CASINO</p>
+            <h1>Slot Machine Casino</h1>
+        </div>
+        <div class="smc-wallet">
+            <span>WALLET BALANCE</span>
+            <strong id="smcBalance">— ETB</strong>
+        </div>
+    </header>
+
+    <section class="smc-layout" aria-label="Slot machine game">
+        <section class="smc-play-area" aria-label="Reels and stake controls">
+            <div class="smc-machine">
+                <div class="smc-machine-top">
+                    <span class="smc-machine-name">777 · LUCKY REELS</span>
+                    <span class="smc-rtp" id="smcRtp">RTP —%</span>
+                </div>
+                <div class="smc-round-stats" aria-label="Last spin amounts" aria-live="polite">
+                    <div class="smc-round-stat">
+                        <span>STAKE DEDUCTED</span>
+                        <strong id="smcLastStake">— ETB</strong>
+                    </div>
+                    <div class="smc-round-stat">
+                        <span>WIN PAYOUT</span>
+                        <strong id="smcWinAmount">— ETB</strong>
+                    </div>
+                    <div class="smc-round-stat">
+                        <span>NET RESULT</span>
+                        <strong id="smcNetAmount">—</strong>
+                    </div>
+                </div>
+                <div class="smc-frame">
+                    <div class="smc-payline" aria-hidden="true"></div>
+                    <div class="smc-reels" id="smcReels" role="grid" aria-label="Five reels and three rows">
+                        <span role="gridcell">🍋</span><span role="gridcell">🍇</span><span role="gridcell">🔔</span><span role="gridcell">💎</span><span role="gridcell">🍉</span>
+                        <span role="gridcell">7️⃣</span><span role="gridcell">7️⃣</span><span role="gridcell">7️⃣</span><span role="gridcell">7️⃣</span><span role="gridcell">7️⃣</span>
+                        <span role="gridcell">🍇</span><span role="gridcell">🍉</span><span role="gridcell">🍀</span><span role="gridcell">🍋</span><span role="gridcell">🔔</span>
+                    </div>
+                </div>
+                <p class="smc-result" id="smcResult" role="status" aria-live="polite">Set your stake and spin.</p>
+            </div>
+
+            <form class="smc-controls" id="smcBetForm" novalidate>
+                <div class="smc-control-heading">
+                    <div><span class="smc-eyebrow">YOUR BET</span><h2>Place a stake</h2></div>
+                    <span class="smc-limit-pill" id="smcLimits">1–5,000 ETB</span>
+                </div>
+                <label class="smc-stake-label" for="smcStake">Stake amount <span>ETB</span></label>
+                <div class="smc-stake-row">
+                    <button class="smc-step" type="button" data-adjust="-1" aria-label="Decrease stake">−</button>
+                    <input id="smcStake" type="number" min="1" step="0.01" value="10" inputmode="decimal" aria-describedby="smcStakeHelp">
+                    <button class="smc-step" type="button" data-adjust="1" aria-label="Increase stake">+</button>
+                </div>
+                <div class="smc-presets" aria-label="Choose a stake">
+                    <button type="button" data-stake="10">10</button>
+                    <button type="button" data-stake="25">25</button>
+                    <button type="button" data-stake="50">50</button>
+                    <button type="button" data-stake="100">100</button>
+                </div>
+                <p class="smc-stake-help" id="smcStakeHelp">Your stake is deducted only when the server accepts the spin.</p>
+                <button class="smc-spin" id="smcSpin" type="submit">
+                    <span class="smc-spin-icon" aria-hidden="true">⟳</span>
+                    <span id="smcSpinLabel">SPIN</span>
+                </button>
+                <div class="smc-autoplay">
+                    <label class="smc-autoplay-limit" for="smcAutoRounds">
+                        Auto-play limit
+                        <span class="smc-autoplay-limit-input"><input id="smcAutoRounds" type="number" min="1" max="50" step="1" value="10" inputmode="numeric" disabled> spins</span>
+                    </label>
+                    <button class="smc-autoplay-toggle" id="smcAutoToggle" type="button" aria-pressed="false" disabled>Start auto-play</button>
+                    <p class="smc-autoplay-status" id="smcAutoStatus" role="status">Sign in to enable auto-play. Each spin deducts your selected stake.</p>
+                </div>
+                <p class="smc-responsible">21+ · Play responsibly.</p>
+            </form>
+
+            <aside class="smc-paytable">
+                <div class="smc-section-heading"><div><span class="smc-eyebrow">GAME GUIDE</span><h2>Paytable</h2></div></div>
+                <p class="smc-guide-copy">Matching symbols on the center line return the displayed multiple of your stake.</p>
+                <div class="smc-pay-row"><span>🍒 🍒 <small>Pair</small></span><b>0.5×</b></div>
+                <div class="smc-pay-row"><span>🍊 🍊 🍊 <small>3 in a row</small></span><b>1×</b></div>
+                <div class="smc-pay-row"><span>🔔 🔔 🔔 <small>3 in a row</small></span><b>2×</b></div>
+                <div class="smc-pay-row"><span>👑 × 4 <small>4 in a row</small></span><b>5×</b></div>
+                <div class="smc-pay-row"><span>💎 × 4 <small>4 in a row</small></span><b>10×</b></div>
+                <div class="smc-pay-row"><span>7️⃣ × 5 <small>Jackpot</small></span><b>25×</b></div>
+            </aside>
+        </section>
+
+        <section class="smc-history">
+            <div class="smc-history-heading">
+                <div><span class="smc-eyebrow">SPIN HISTORY</span><h2>Recent results</h2></div>
+                <span id="smcSpinCount">0 spins</span>
+            </div>
+            <div id="smcHistory" class="smc-history-list">
+                <p class="smc-empty">Your spins will appear here.</p>
+            </div>
+        </section>
+    </section>
+
+    <dialog class="smc-dialog" id="smcMessageDialog" aria-labelledby="smcDialogTitle" aria-describedby="smcDialogMessage">
+        <div class="smc-dialog-card">
+            <span class="smc-dialog-icon" id="smcDialogIcon" aria-hidden="true">!</span>
+            <h2 id="smcDialogTitle">Notice</h2>
+            <p id="smcDialogMessage"></p>
+            <p class="smc-dialog-balance" id="smcDialogBalance" hidden></p>
+            <button type="button" class="smc-dialog-close" id="smcDialogClose">Continue</button>
+        </div>
+    </dialog>
+</main>

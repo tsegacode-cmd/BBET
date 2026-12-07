@@ -1,0 +1,204 @@
+<!-- Opened directly (e.g. http://localhost:3000/sportbet) this fragment renders
+     outside the SPA shell, where the router never injects sportbet.css and
+     sportbet.js, so nothing on the page reacts to clicks. Bounce those visits
+     to the hash route. Inline scripts stay inert when the router injects this
+     markup through innerHTML, so in-app navigation is untouched. -->
+<script>
+    if (!document.getElementById('app-content')) {
+        window.location.replace('/index.html#/sportbet');
+    }
+</script>
+
+<main class="page-content sportbet-page" id="page-sportbet">
+
+    <!-- ===== HEADER (fixed) ===== -->
+    <header class="sb-header">
+        <div class="sb-head-left">
+            <span class="sb-logo" aria-hidden="true">⚽</span>
+            <div class="sb-head-text">
+                <h1 class="sb-title">SPORT<span>BET</span></h1>
+                <span class="sb-status" id="sbStatus">loading provider fixtures…</span>
+            </div>
+        </div>
+        <div class="sb-head-right">
+            <button class="sb-mobile-menu" id="sbLeaguesToggle" type="button"
+                aria-controls="sbQuickFilters sbLeagues" aria-expanded="false">Leagues</button>
+            <button class="sb-mobile-menu" id="sbSlipToggle" type="button"
+                aria-controls="sbBetSlip" aria-expanded="false">Bet slip</button>
+            <div class="sb-balance">
+                <span class="sb-balance-label">BALANCE</span>
+                <span class="sb-balance-value" data-wallet-display>0.00 ETB</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== 3-COLUMN LAYOUT (all bars fixed, scroll inside each) ===== -->
+    <div class="sb-layout">
+
+        <!-- ===== LEFT BAR: TODAY'S FOOTBALL LEAGUE TABS ===== -->
+        <aside class="sb-leftbar">
+            <div class="sb-bar-head">
+                <span class="sb-bar-title">SPORTS &amp; LEAGUES</span>
+            </div>
+            <nav class="sb-quick-filters" id="sbQuickFilters" aria-label="Fixture status">
+                <button class="sb-league-tab active" type="button" data-feed="all">ALL MATCHES</button>
+                <button class="sb-league-tab" type="button" data-feed="upcoming">UPCOMING</button>
+                <button class="sb-league-tab" type="button" data-feed="live">IN PLAY</button>
+            </nav>
+            <nav class="sb-leagues" id="sbLeagues" role="tablist" aria-label="Leagues"></nav>
+        </aside>
+
+        <!-- ===== MIDDLE BAR: MATCH LIST + FILTER BAR ===== -->
+        <section class="sb-middlebar">
+            <div class="sb-filterbar">
+                <div class="sb-filter-group">
+                    <span class="sb-filter-label">DATE</span>
+                    <div class="sb-filter-tabs" id="sbDateFilters">
+                        <button class="sb-filter-tab active" type="button" data-date="all">ALL</button>
+                        <button class="sb-filter-tab" type="button" data-date="today">TODAY</button>
+                        <button class="sb-filter-tab" type="button" data-date="tomorrow">TOMORROW</button>
+                    </div>
+                </div>
+                <span class="sb-market-hint">SELECT A MATCH, THEN A MARKET TO VIEW ODDS</span>
+                <div class="sb-provider-bar">
+                    <span class="sb-provider-tag">SPORTSBOOK</span>
+                    <span class="sb-provider-name" id="sbProviderName">Published fixtures</span>
+                    <span class="sb-provider-status" id="sbProviderStatus">LOADING</span>
+                </div>
+            </div>
+
+            <div class="sb-matchlist" id="sbMatchList">
+                <section class="sb-section">
+                    <div class="sb-section-head">
+                        <span class="sb-section-title">> FIXTURES &amp; MARKETS</span>
+                        <span class="sb-badge" id="sbCount">0</span>
+                    </div>
+                    <div class="sb-fixture-list" id="sbCards" aria-live="polite"></div>
+                </section>
+            </div>
+        </section>
+
+        <!-- ===== RIGHT BAR: BET SLIP ===== -->
+        <aside class="sb-rightbar">
+            <div class="sb-bar-head">
+                <span class="sb-bar-title">BET SLIP</span>
+                <button class="sb-my-bets" id="sbMyBets" type="button">MY BETS</button>
+                <span class="sb-bet-count" id="sbBetCount">0</span>
+                <button class="sb-slip-close" id="sbSlipClose" type="button" aria-label="Close bet slip">&times;</button>
+            </div>
+            <div class="sb-betslip" id="sbBetSlip">
+                <div class="sb-empty">
+                    <span class="empty-icon">🎟️</span>
+                    <div>No bets selected<br>Click odds to add</div>
+                </div>
+            </div>
+            <div class="sb-slip-footer">
+                <div class="sb-slip-total">
+                    <span>TOTAL ODDS</span>
+                    <b id="sbTotalOdds">1.00</b>
+                </div>
+                <div class="sb-slip-total">
+                    <span>POSSIBLE WIN</span>
+                    <b id="sbPotentialWin">0.00 ETB</b>
+                </div>
+                <div class="sb-slip-stake">
+                    <label for="sbStake">STAKE (ETB)</label>
+                    <input type="number" id="sbStake" class="form-input" placeholder="Enter stake" min="1" step="1" value="10">
+                </div>
+                <div class="sb-slip-actions">
+                    <button class="sb-clear-bet" id="sbClearBet" type="button" disabled>CLEAR</button>
+                    <button class="sb-place-bet" id="sbPlaceBet" type="button" disabled>PLACE BET</button>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <button class="sb-slip-dock" id="sbSlipDock" type="button" aria-label="Open bet slip" aria-controls="sbBetSlip" aria-expanded="false">
+        <span class="sb-slip-dock-icon" aria-hidden="true">🧾</span>
+        <span class="sb-slip-dock-label">BETSLIP</span>
+        <span class="sb-slip-dock-count" id="sbSlipDockCount" hidden>0</span>
+    </button>
+    <button class="sb-slip-backdrop" id="sbSlipBackdrop" type="button" aria-label="Close bet slip" hidden></button>
+
+    <div class="sb-toast" id="sbToast" hidden></div>
+
+    <section class="sb-bet-modal" id="sbBetReviewModal" hidden>
+        <button class="sb-bet-modal-backdrop" id="sbBetReviewBackdrop" type="button" aria-label="Close bet review"></button>
+        <div class="sb-bet-dialog" role="dialog" aria-modal="true" aria-labelledby="sbBetReviewTitle">
+            <header class="sb-bet-dialog-head">
+                <div>
+                    <h2 id="sbBetReviewTitle">Confirm your bet</h2>
+                    <p>Review your selections and choose how to place this bet.</p>
+                </div>
+                <button class="sb-bet-dialog-close" id="sbBetReviewClose" type="button" aria-label="Close bet review">×</button>
+            </header>
+            <div class="sb-bet-dialog-body">
+                <div class="sb-bet-id-row">
+                    <div><strong>Paper Bet ID</strong><code id="sbBetReviewPaperId"></code></div>
+                    <button class="sb-bet-copy" id="sbBetReviewCopy" type="button">Save &amp; Copy ID</button>
+                </div>
+                <p class="sb-bet-copy-status" id="sbBetReviewCopyStatus" role="status" aria-live="polite"></p>
+                <div class="sb-bet-summary" id="sbBetReviewSummary"></div>
+                <p class="sb-bet-choice-note">Online bets charge your wallet now. A Paper Bet ID is only searchable by the cashier after you save it with “Save &amp; Copy ID” or “Create Paper Bet ID”; pay and book it at the cashier.</p>
+                <div class="sb-bet-review-selections" id="sbBetReviewSelections"></div>
+                <p class="sb-bet-message" id="sbBetReviewMessage" role="status" aria-live="polite"></p>
+            </div>
+            <footer class="sb-bet-dialog-actions">
+                <button class="sb-bet-button secondary" id="sbBetReviewCancel" type="button">Back to slip</button>
+                <button class="sb-bet-button paper" id="sbBetReviewPaper" type="button">Create Paper Bet ID</button>
+                <button class="sb-bet-button primary" id="sbBetReviewOnline" type="button">Place Online Bet</button>
+            </footer>
+        </div>
+    </section>
+
+    <section class="sb-bet-modal" id="sbBetResultModal" hidden>
+        <button class="sb-bet-modal-backdrop" id="sbBetResultBackdrop" type="button" aria-label="Close bet confirmation"></button>
+        <div class="sb-bet-dialog" role="dialog" aria-modal="true" aria-labelledby="sbBetResultTitle">
+            <header class="sb-bet-dialog-head">
+                <div>
+                    <h2 id="sbBetResultTitle">Bet confirmation</h2>
+                    <p id="sbBetResultNote"></p>
+                </div>
+                <button class="sb-bet-dialog-close" id="sbBetResultClose" type="button" aria-label="Close bet confirmation">×</button>
+            </header>
+            <div class="sb-bet-dialog-body">
+                <div class="sb-bet-id-row">
+                    <div><strong id="sbBetResultIdLabel">Bet ID</strong><code id="sbBetResultId"></code></div>
+                    <button class="sb-bet-copy" id="sbBetResultCopy" type="button">Copy ID</button>
+                </div>
+                <p class="sb-bet-copy-status" id="sbBetResultCopyStatus" role="status" aria-live="polite"></p>
+                <div class="sb-bet-summary" id="sbBetResultSummary"></div>
+                <div class="sb-bet-review-selections" id="sbBetResultSelections"></div>
+            </div>
+            <footer class="sb-bet-dialog-actions">
+                <button class="sb-bet-button secondary" id="sbBetResultHistory" type="button">View bet history</button>
+                <button class="sb-bet-button primary" id="sbBetResultDone" type="button">Done</button>
+            </footer>
+        </div>
+    </section>
+
+    <section class="sb-history-modal" id="sbBetHistoryModal" hidden>
+        <button class="sb-history-backdrop" type="button" data-history-close aria-label="Close bet history"></button>
+        <div class="sb-history-dialog" role="dialog" aria-modal="true" aria-labelledby="sbHistoryTitle">
+            <header class="sb-history-header">
+                <div>
+                    <h2 id="sbHistoryTitle">My Bets</h2>
+                    <p>Track open and settled sportsbook slips.</p>
+                </div>
+                <button class="sb-history-close" type="button" data-history-close aria-label="Close">×</button>
+            </header>
+            <nav class="sb-history-tabs" id="sbHistoryTabs" role="tablist" aria-label="Bet history filters">
+                <button class="active" type="button" role="tab" aria-selected="true" data-history-filter="open">OPEN</button>
+                <button type="button" role="tab" aria-selected="false" data-history-filter="won">WON</button>
+                <button type="button" role="tab" aria-selected="false" data-history-filter="lost">LOST</button>
+                <button type="button" role="tab" aria-selected="false" data-history-filter="history">HISTORY</button>
+            </nav>
+            <p class="sb-history-message" id="sbHistoryStatus" role="status"></p>
+            <div class="sb-history-list" id="sbHistoryList" aria-live="polite"></div>
+            <footer class="sb-history-footer">
+                <button class="sb-history-refresh" id="sbHistoryRefresh" type="button">Refresh</button>
+            </footer>
+        </div>
+    </section>
+</main>

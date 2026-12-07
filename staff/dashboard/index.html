@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#063522">
+    <title>Staff Dashboard - Gobez Games</title>
+    <link rel="stylesheet" href="/public/css/staff-dashboard.css?v=20261204-theme-aware-1">
+    <link rel="stylesheet" href="/root/portal/dialogs.css?v=20261204-theme-aware-1">
+    <script src="/public/js/theme-presets.js?v=20261119-staff-dashboard-2"></script>
+</head>
+<body>
+    <div class="staff-shell">
+        <aside class="staff-sidebar" id="staffSidebar">
+            <a class="staff-brand" href="/staff/dashboard/" aria-label="Staff dashboard home">
+                <img src="/media/logo22.png" alt="" data-site-brand-logo>
+                <span><small data-site-brand-name>Gobez Games</small><strong>Staff Portal</strong></span>
+            </a>
+            <p class="staff-workspace-label">WORKSPACE</p>
+            <nav id="staffNavigation" class="staff-navigation" aria-label="Staff sections">
+                <a class="staff-nav-link active" href="#home" data-section="home" aria-label="Home" title="Home">
+                    <span aria-hidden="true">⌂</span><b>Home</b>
+                </a>
+            </nav>
+            <div class="staff-sidebar-footer">
+                <details class="staff-theme-picker" id="staffThemePicker">
+                    <summary>
+                        <span aria-hidden="true">🎨</span>
+                        <b>Theme</b>
+                        <span id="staffThemeSwatch" class="staff-theme-swatch" aria-hidden="true"></span>
+                    </summary>
+                    <div id="staffThemeMenu" class="staff-theme-menu" role="radiogroup" aria-label="Dashboard theme"></div>
+                </details>
+                <div class="staff-identity">
+                    <span id="staffAvatar" class="staff-avatar">S</span>
+                    <span><strong id="staffName">Loading…</strong><small id="staffRole">Staff</small></span>
+                </div>
+                <button id="staffLogout" class="staff-logout" type="button" aria-label="Sign out" title="Sign out">Sign out</button>
+            </div>
+        </aside>
+        <button id="staffSidebarBackdrop" class="staff-sidebar-backdrop" type="button" aria-label="Close navigation" hidden></button>
+
+        <main class="staff-main">
+            <header class="staff-topbar">
+                <div class="staff-topbar-title">
+                    <button id="staffSidebarToggle" class="staff-sidebar-toggle" type="button" aria-label="Hide sidebar" aria-expanded="true">☰</button>
+                    <div>
+                        <small>STAFF DASHBOARD</small>
+                        <h1 id="staffPageTitle">Home</h1>
+                    </div>
+                </div>
+                <div class="staff-topbar-actions">
+                    <button id="staffAdminDashboard" class="staff-refresh" type="button" hidden>Admin Dashboard</button>
+                    <button id="staffRefresh" class="staff-refresh" type="button">Refresh</button>
+                </div>
+            </header>
+            <div id="staffLoading" class="staff-loading" role="status">Loading staff permissions…</div>
+            <iframe
+                id="staffDashboardFrame"
+                class="staff-dashboard-frame"
+                title="Staff dashboard content"
+                src="/root/portal/dashboard/index.html?embedded=1#home"
+                hidden
+            ></iframe>
+        </main>
+    </div>
+    <script src="/root/portal/dialogs.js"></script>
+    <script src="/staff/dashboard/dashboard.js?v=20261120-staff-dashboard-10"></script>
+</body>
+</html>

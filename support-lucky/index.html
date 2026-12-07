@@ -1,0 +1,162 @@
+<!-- Support Lucky Page -->
+<main class="page-content" id="page-support-lucky" style="padding: 0; min-height: calc(100vh - 140px);">
+
+    <!-- Page Header -->
+    <div style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 140, 0, 0.08)); border-bottom: 2px solid rgba(255, 215, 0, 0.4); padding: 18px 16px;">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <h1 style="color: #FFD700; font-size: 1.4rem; font-weight: 800; margin: 0 0 4px 0;">🍀 Support Lucky</h1>
+            <p style="color: rgba(255, 255, 255, 0.65); font-size: 0.82rem; margin: 0;">
+                Everything you need to book, check, and claim a Lucky prize.
+            </p>
+        </div>
+    </div>
+
+    <div style="max-width: 900px; margin: 0 auto; padding: 16px;">
+
+        <!-- Quick actions -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 20px;">
+            <button onclick="location.hash = '#/lucky'" style="padding: 14px 10px; background: linear-gradient(135deg, rgba(255, 215, 0, 0.22), rgba(255, 165, 0, 0.1)); border: 1px solid #FFD700; border-radius: 12px; color: #FFD700; font-weight: 700; font-size: 0.82rem; cursor: pointer;">
+                🎰 Go to Lucky
+            </button>
+            <button onclick="location.hash = '#/lucky'" style="padding: 14px 10px; background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(0, 229, 255, 0.08)); border: 1px solid #00E5FF; border-radius: 12px; color: #00E5FF; font-weight: 700; font-size: 0.82rem; cursor: pointer;">
+                🔎 Check a Ticket
+            </button>
+            <button onclick="location.hash = '#/lucky'" style="padding: 14px 10px; background: linear-gradient(135deg, rgba(0, 255, 136, 0.22), rgba(0, 255, 136, 0.08)); border: 1px solid #00FF88; border-radius: 12px; color: #00FF88; font-weight: 700; font-size: 0.82rem; cursor: pointer;">
+                Your Lucky Amount (ETB)
+            </button>
+            <button onclick="location.hash = '#/lucky'" style="padding: 14px 10px; background: linear-gradient(135deg, rgba(255, 20, 147, 0.22), rgba(255, 20, 147, 0.08)); border: 1px solid #FF1493; border-radius: 12px; color: #FF1493; font-weight: 700; font-size: 0.82rem; cursor: pointer;">
+                🎫 My Booked Tickets
+            </button>
+        </div>
+
+        <!-- How it works -->
+        <section style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 215, 0, 0.25); border-radius: 14px; padding: 16px; margin-bottom: 16px;">
+            <h2 style="color: #FFD700; font-size: 1rem; font-weight: 700; margin: 0 0 12px 0;">📖 How Lucky Works</h2>
+            <div id="supportSteps" style="display: flex; flex-direction: column; gap: 10px;">
+                <!-- Steps are rendered by support-lucky.js -->
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(0, 229, 255, 0.25); border-radius: 14px; padding: 16px; margin-bottom: 16px;">
+            <h2 style="color: #00E5FF; font-size: 1rem; font-weight: 700; margin: 0 0 12px 0;">❓ Common Questions</h2>
+            <div id="supportFaq" style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- FAQ is rendered by support-lucky.js -->
+            </div>
+        </section>
+
+        <!-- Balance / winnings summary -->
+        <section style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(0, 255, 136, 0.25); border-radius: 14px; padding: 16px; margin-bottom: 16px;">
+            <h2 style="color: #00FF88; font-size: 1rem; font-weight: 700; margin: 0 0 12px 0;">📊 Your Lucky Summary</h2>
+            <div id="supportSummary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px;">
+                <!-- Summary is rendered by support-lucky.js -->
+            </div>
+        </section>
+
+        <!-- Still stuck -->
+        <section style="background: rgba(255, 68, 68, 0.07); border: 1px solid rgba(255, 68, 68, 0.35); border-radius: 14px; padding: 16px; margin-bottom: 24px;">
+            <h2 style="color: #ff8a8a; font-size: 1rem; font-weight: 700; margin: 0 0 10px 0;">🛟 Still need help?</h2>
+            <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.8rem; margin: 0 0 12px 0; line-height: 1.5;">
+                If your ticket result looks wrong or a claim has been pending for too long, contact support with your
+                <strong>ticket number</strong> and the <strong>draw date</strong>. Please never share your password or full payment details.
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button onclick="copyTicketPrompt()" style="padding: 10px 16px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 10px; color: white; font-weight: 600; font-size: 0.82rem; cursor: pointer;">
+                    📋 Copy My Ticket Numbers
+                </button>
+                <button onclick="location.hash = '#/fund'" style="padding: 10px 16px; background: rgba(255, 215, 0, 0.15); border: 1px solid rgba(255, 215, 0, 0.4); border-radius: 10px; color: #FFD700; font-weight: 600; font-size: 0.82rem; cursor: pointer;">
+                    💳 Go to Wallet
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Support Lucky Styles -->
+    <style>
+        .support-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 11px 12px;
+            background: rgba(0, 0, 0, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+        }
+        .support-step-num {
+            flex-shrink: 0;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #FFD700, #FF8C00);
+            color: #2a1500;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 0.75rem;
+        }
+        .support-step-title {
+            color: #FFD700;
+            font-weight: 700;
+            font-size: 0.86rem;
+            margin: 0 0 2px 0;
+        }
+        .support-step-text {
+            color: rgba(255, 255, 255, 0.62);
+            font-size: 0.76rem;
+            margin: 0;
+            line-height: 1.45;
+        }
+
+        .support-faq-item {
+            background: rgba(0, 0, 0, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .support-faq-q {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 12px;
+            background: none;
+            border: none;
+            color: #00E5FF;
+            font-weight: 700;
+            font-size: 0.82rem;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .support-faq-arrow {
+            flex-shrink: 0;
+            color: rgba(255, 255, 255, 0.4);
+            transition: transform 0.25s ease;
+            font-size: 0.7rem;
+        }
+        .support-faq-item.open .support-faq-arrow {
+            transform: rotate(90deg);
+        }
+        .support-faq-a {
+            display: none;
+            padding: 0 12px 11px 12px;
+            color: rgba(255, 255, 255, 0.62);
+            font-size: 0.76rem;
+            line-height: 1.5;
+        }
+        .support-faq-item.open .support-faq-a {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .support-step-num { width: 22px; height: 22px; font-size: 0.68rem; }
+            .support-step-title { font-size: 0.8rem; }
+            .support-step-text { font-size: 0.72rem; }
+            .support-faq-q { font-size: 0.78rem; padding: 10px; }
+            .support-faq-a { font-size: 0.72rem; }
+        }
+    </style>
+</main>
