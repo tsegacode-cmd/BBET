@@ -1,0 +1,136 @@
+<!-- Bingo Bonus Page -->
+<main class="page-content" id="page-bingo-bonus" style="padding: 0; min-height: calc(100vh - 140px);">
+
+    <!-- Horizontal Filter Tabs -->
+    <div id="bingoBonusFilterTabs" style="display: flex; gap: 8px; padding: 12px 16px; background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 165, 0, 0.05)); border-bottom: 1px solid rgba(255, 215, 0, 0.3); flex-wrap: wrap; align-items: center;">
+        <div style="color: #FFD700; font-weight: 700; font-size: 0.85rem; margin-right: 8px; white-space: nowrap;">Bingo Type:</div>
+        <button onclick="setBingoBonusFilter('all')" id="bb-filter-all" class="bingo-bonus-filter-btn active" style="padding: 8px 16px; background: rgba(255, 215, 0, 0.2); border: 1px solid #FFD700; border-radius: 20px; color: #FFD700; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.background='rgba(255, 215, 0, 0.3)'" onmouseout="this.style.background='rgba(255, 215, 0, 0.2)'">🎱 All Bingo</button>
+        <button onclick="setBingoBonusFilter('bingo')" id="bb-filter-bingo" class="bingo-bonus-filter-btn" style="padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: white; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.borderColor='#00E5FF'; this.style.color='#00E5FF'" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.2)'; this.style.color='white'">🎱 Bingo</button>
+        <button onclick="setBingoBonusFilter('speed-bingo')" id="bb-filter-speed" class="bingo-bonus-filter-btn" style="padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: white; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.borderColor='#FF69B4'; this.style.color='#FF69B4'" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.2)'; this.style.color='white'">⚡ Speed Bingo</button>
+        <button onclick="setBingoBonusFilter('level-bingo')" id="bb-filter-level" class="bingo-bonus-filter-btn" style="padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; color: white; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.borderColor='#9C27B0'; this.style.color='#CE93D8'" onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.2)'; this.style.color='white'">🏆 Level Bingo</button>
+
+        <div style="flex: 1;"></div>
+        <button onclick="openBingoBonusHistoryPopup()" style="padding: 8px 16px; background: linear-gradient(135deg, rgba(0, 229, 255, 0.25), rgba(0, 229, 255, 0.1)); border: 1px solid #00E5FF; border-radius: 20px; color: #00E5FF; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.background='rgba(0, 229, 255, 0.35)'" onmouseout="this.style.background='linear-gradient(135deg, rgba(0, 229, 255, 0.25), rgba(0, 229, 255, 0.1))'">📜 History</button>
+        <button onclick="openBingoBonusClaimedPopup()" style="padding: 8px 16px; background: linear-gradient(135deg, rgba(0, 255, 136, 0.25), rgba(0, 255, 136, 0.1)); border: 1px solid #00FF88; border-radius: 20px; color: #00FF88; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;" onmouseover="this.style.background='rgba(0, 255, 136, 0.35)'" onmouseout="this.style.background='linear-gradient(135deg, rgba(0, 255, 136, 0.25), rgba(0, 255, 136, 0.1))'">✅ Claimed</button>
+    </div>
+
+    <!-- Main Content Area -->
+    <div id="bingoBonusMainContent" style="display: flex; gap: 16px; padding: 16px; height: calc(100vh - 200px); min-height: 500px; position: relative;">
+
+        <!-- Left Section: Bingo Bonus Cards Grid -->
+        <div id="bingoBonusCardsSection" style="flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 4px;">
+                <h2 id="bingoBonusSectionTitle" style="color: #FFD700; font-size: 1.2rem; font-weight: 700; margin: 0;">All Bingo Bonuses</h2>
+                <div id="bingoBonusCardsCount" style="color: rgba(255, 255, 255, 0.6); font-size: 0.75rem;">0 items</div>
+            </div>
+
+            <!-- Bingo Bonus Cards Grid - 4 cards per row -->
+            <div id="bingoBonusCardsContainer" style="flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-content: start; overflow-y: auto; overflow-x: hidden; padding: 4px 4px 12px 4px; min-height: 0;">
+                <!-- Cards will be rendered here by JavaScript -->
+                <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.4);">
+                    <div style="font-size: 3rem; margin-bottom: 12px;">🎱</div>
+                    <p>Loading bingo bonuses...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Section: TV Screen / Info Panel -->
+        <div id="bingoBonusInfoSection" style="width: 300px; flex-shrink: 0; display: flex; flex-direction: column; height: 100%;">
+            <div id="bingoBonusInfoCard" style="flex: 1; background: linear-gradient(135deg, #1a1a2e, #0f0f1e); border: 2px solid #FFD700; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3); display: flex; flex-direction: column; position: sticky; top: 16px; max-height: calc(100vh - 220px);">
+                <!-- Info Header -->
+                <div style="background: rgba(255, 140, 0, 0.3); padding: 10px; text-align: center; border-bottom: 2px solid rgba(255, 140, 0, 0.5); position: relative;">
+                    <div id="bingoBonusTVStatus" style="position: absolute; top: 8px; right: 10px; background: rgba(255, 0, 0, 0.8); color: white; padding: 2px 8px; border-radius: 10px; font-weight: 700; font-size: 0.6rem; animation: pulse 2s infinite;">🔄 LOADING</div>
+                    <h3 style="color: #FFD700; font-size: 0.85rem; font-weight: 700; margin: 0;">🎱 BINGO BONUS TV</h3>
+                </div>
+                
+                <!-- Info Content -->
+                <div id="bingoBonusTVContent" style="flex: 1; background: rgba(0, 0, 0, 0.5); padding: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-y: auto;">
+                    <div style="text-align: center; color: #888;">
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">🎱</div>
+                        <p style="font-size: 0.8rem; margin-bottom: 8px;">Select a bonus to see details</p>
+                    </div>
+                </div>
+                
+                <!-- Info Footer -->
+                <div style="background: rgba(255, 140, 0, 0.2); padding: 8px; text-align: center; border-top: 1px solid rgba(255, 140, 0, 0.3);">
+                    <p style="color: #FFD700; font-size: 0.65rem; margin: 0; font-weight: 600;">🎲 Active Bonuses Updated Live</p>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div id="bingoBonusQuickStats" style="margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <div style="background: linear-gradient(135deg, rgba(255, 140, 0, 0.2), rgba(255, 165, 0, 0.1)); border: 1px solid rgba(255, 140, 0, 0.3); border-radius: 8px; padding: 10px; text-align: center;">
+                    <div style="color: #FF8C00; font-size: 0.6rem; font-weight: 600; margin-bottom: 4px;">Active</div>
+                    <div id="statActiveCount" style="color: #FFD700; font-size: 1.2rem; font-weight: 700;">0</div>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(221, 0, 119, 0.2), rgba(156, 39, 176, 0.1)); border: 1px solid rgba(221, 0, 119, 0.3); border-radius: 8px; padding: 10px; text-align: center;">
+                    <div style="color: #FF006E; font-size: 0.6rem; font-weight: 600; margin-bottom: 4px;">Claimed</div>
+                    <div id="statClaimedCount" style="color: #FFD700; font-size: 1.2rem; font-weight: 700;">0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bonus Claim Popup -->
+    <div id="bonusClaimPopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.85); z-index: 10001; align-items: center; justify-content: center; padding: 16px;">
+        <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #FFD700; border-radius: 20px; padding: 32px; max-width: 420px; width: 100%; text-align: center; position: relative;">
+            <h2 id="bonusPopupTitle" style="color: #FFD700; font-size: 1.3rem; font-weight: 700; margin: 0 0 16px 0;">Claim Bingo Bonus?</h2>
+            <div id="bonusPopupContent" style="color: rgba(255, 255, 255, 0.8); margin-bottom: 24px;">
+            </div>
+            <div style="display: flex; gap: 16px; justify-content: center; margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; gap: 8px; padding: 12px 20px; background: rgba(255, 215, 0, 0.1); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 12px;">
+                    <span id="bonusPopupIcon" style="font-size: 2rem;">🎁</span>
+                    <div style="text-align: left;">
+                        <div style="color: #FFD700; font-size: 0.7rem; font-weight: 600;">Reward</div>
+                        <div id="bonusPopupReward" style="color: #00FF88; font-size: 1.3rem; font-weight: 700;">+100 Coins</div>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 12px;">
+                <button onclick="cancelBonusClaim()" style="flex: 1; padding: 14px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; color: rgba(255, 255, 255, 0.7); font-weight: 600; cursor: pointer; transition: all 0.3s ease;">Cancel</button>
+                <button onclick="confirmBonusClaim()" id="confirmBonusBtn" style="flex: 1; padding: 14px; background: linear-gradient(135deg, #FFD700, #FF8C00); border: none; border-radius: 12px; color: #2a1500; font-weight: 700; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase;">Claim Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bonus Claimed Popup -->
+    <div id="bonusClaimedPopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.85); z-index: 10002; align-items: center; justify-content: center; padding: 16px;">
+        <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #00FF88; border-radius: 20px; padding: 40px; max-width: 400px; width: 100%; text-align: center;">
+            <div style="font-size: 4rem; margin-bottom: 16px;">🎉</div>
+            <h2 style="color: #FFD700; font-size: 1.4rem; font-weight: 700; margin: 0 0 8px 0;">BONUS CLAIMED!</h2>
+            <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; margin: 0 0 20px 0;">Your bonus has been added to your account</p>
+            <div id="bonusClaimedReward" style="display: inline-flex; align-items: center; gap: 12px; padding: 16px 28px; background: rgba(0, 255, 136, 0.15); border: 2px solid #00FF88; border-radius: 16px; margin-bottom: 24px;">
+                <span style="font-size: 2.5rem;">🎁</span>
+                <div>
+                    <div id="bonusClaimedAmount" style="color: #00FF88; font-size: 1.8rem; font-weight: 700;"></div>
+                    <div style="color: rgba(255, 255, 255, 0.7); font-size: 0.75rem; text-transform: uppercase;"></div>
+                </div>
+            </div>
+            <button onclick="document.getElementById('bonusClaimedPopup').style.display='none'" style="padding: 14px 40px; background: linear-gradient(135deg, #FFD700, #FF8C00); border: none; border-radius: 50px; color: #2a1500; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">AWESOME!</button>
+        </div>
+    </div>
+
+    <!-- Bingo Bonus History Popup -->
+    <div id="bingoBonusHistoryPopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.8); z-index: 10000; align-items: center; justify-content: center; padding: 16px;" onclick="if(event.target === this) closeBingoBonusHistoryPopup()">
+        <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #00E5FF; border-radius: 15px; padding: 20px; max-width: 700px; width: 100%; max-height: 85vh; display: flex; flex-direction: column; position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h2 style="color: #FFD700; font-size: 1.15rem; font-weight: 700; margin: 0;">📜 Bingo Bonus History</h2>
+                <button onclick="closeBingoBonusHistoryPopup()" style="background: rgba(255, 0, 0, 0.8); color: white; border: 2px solid #ff4444; border-radius: 50%; width: 32px; height: 32px; font-size: 1.2rem; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255, 0, 0, 1)'" onmouseout="this.style.background='rgba(255, 0, 0, 0.8)'">×</button>
+            </div>
+            <div id="bingoBonusHistoryList" style="overflow-y: auto; max-height: 62vh; padding: 4px;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Claimed Bonuses Popup -->
+    <div id="bingoBonusClaimedPopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.8); z-index: 10000; align-items: center; justify-content: center; padding: 16px;" onclick="if(event.target === this) closeBingoBonusClaimedPopup()">
+        <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #00FF88; border-radius: 15px; padding: 20px; max-width: 700px; width: 100%; max-height: 85vh; display: flex; flex-direction: column; position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h2 style="color: #FFD700; font-size: 1.15rem; font-weight: 700; margin: 0;">✅ Claimed Bingo Bonuses</h2>
+                <button onclick="closeBingoBonusClaimedPopup()" style="background: rgba(255, 0, 0, 0.8); color: white; border: 2px solid #ff4444; border-radius: 50%; width: 32px; height: 32px; font-size: 1.2rem; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255, 0, 0, 1)'" onmouseout="this.style.background='rgba(255, 0, 0, 0.8)'">×</button>
+            </div>
+            <div id="bingoBonusClaimedList" style="overflow-y: auto; max-height: 62vh; padding: 4px;">
+            </div>
+        </div>
+    </div>
+</main>

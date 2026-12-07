@@ -1,0 +1,1223 @@
+/* ============================================
+   BOOM MINES - compact amber/mine theme
+   Scoped under .bm-page so it cannot leak into the
+   site shell or the other games.
+   ============================================ */
+
+.bm-page {
+    --bm-amber: #ffb020;
+    --bm-amber-dim: #c97d0a;
+    --bm-amber-soft: rgba(255, 176, 32, 0.55);
+    --bm-amber-ghost: rgba(255, 176, 32, 0.08);
+    --bm-amber-line: rgba(255, 176, 32, 0.22);
+    --bm-red: #ff4444;
+    --bm-green: #2ee86a;
+    --bm-panel-bg: rgba(18, 12, 2, 0.46);
+    --bm-panel-solid: rgba(24, 16, 4, 0.94);
+    --bm-text: #ffdca8;
+    --bm-text-dim: rgba(255, 176, 32, 0.5);
+    --bm-font: "Consolas", "SF Mono", "Roboto Mono", "Courier New", monospace;
+    /* Tile width drives the 5x5 grid; each breakpoint only has to set one value.
+       5 tiles + 4 gaps + panel padding stay inside the narrowest supported width. */
+    --bm-tile: 46px;
+    --bm-gap: 5px;
+
+    box-sizing: border-box;
+    width: 100%;
+    /* Board panel + side column + gap + page padding, so the strip stops
+       stretching once the viewport is wider than the game. */
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 6px 8px calc(var(--shell-bottom-nav-h, 50px) + 8px);
+    font-family: var(--bm-font);
+    color: var(--bm-text);
+    font-size: 12px;
+    line-height: 1.35;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.bm-page *,
+.bm-page *::before,
+.bm-page *::after {
+    box-sizing: inherit;
+}
+
+/* Backdrop is painted on the page rather than the body so the look survives the
+   site light theme, and it sits under the shell, which is z-index 10000. */
+.bm-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-color: #150c02;
+    background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 176, 32, 0.08), transparent 62%),
+        linear-gradient(rgba(255, 176, 32, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 176, 32, 0.03) 1px, transparent 1px);
+    background-size: auto, 24px 24px, 24px 24px;
+}
+
+.bm-page > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== HEADER ===== */
+
+.bm-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 7px;
+    background: var(--bm-panel-bg);
+    border: 1px solid var(--bm-amber-line);
+    border-radius: 8px;
+    margin-bottom: 4px;
+}
+
+.bm-header-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.bm-logo {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--bm-amber);
+    background:
+        radial-gradient(circle at 32% 28%, rgba(255, 176, 32, 0.3), rgba(255, 176, 32, 0.05) 55%, transparent 72%),
+        rgba(20, 12, 2, 0.4);
+    font-size: 13px;
+    box-shadow: 0 0 10px rgba(255, 176, 32, 0.32);
+}
+
+.bm-header-text {
+    min-width: 0;
+}
+
+.bm-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.1;
+}
+
+.bm-title-fast {
+    color: var(--bm-text);
+}
+
+.bm-title-accent {
+    color: var(--bm-amber);
+    text-shadow: 0 0 10px rgba(255, 176, 32, 0.55);
+}
+
+.bm-subtitle {
+    display: block;
+    font-size: 9.5px;
+    color: var(--bm-text-dim);
+    letter-spacing: 0.4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bm-header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+
+.bm-balance {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.1;
+}
+
+.bm-balance-label {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+    color: var(--bm-text-dim);
+}
+
+.bm-balance-value {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--bm-amber);
+}
+
+.bm-icon-btn {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bm-amber-ghost);
+    border: 1px solid var(--bm-amber-line);
+    border-radius: 5px;
+    color: var(--bm-amber);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.bm-icon-btn:hover {
+    background: rgba(255, 176, 32, 0.16);
+}
+
+/* ===== STATUS STRIP ===== */
+
+.bm-status {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3px;
+    padding: 4px;
+    background: var(--bm-panel-bg);
+    border: 1px solid var(--bm-amber-line);
+    border-radius: 7px;
+    margin-bottom: 4px;
+}
+
+.bm-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.2;
+    min-width: 0;
+}
+
+.bm-stat-label {
+    font-size: 7.5px;
+    letter-spacing: 1px;
+    color: var(--bm-text-dim);
+}
+
+.bm-stat-value {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--bm-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.bm-stat-win .bm-stat-value {
+    color: var(--bm-green);
+}
+
+/* ===== LAYOUT ===== */
+
+.bm-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 232px;
+    gap: 5px;
+    align-items: start;
+}
+
+.bm-side {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+/* ===== PANEL ===== */
+
+.bm-panel {
+    background: var(--bm-panel-bg);
+    border: 1px solid var(--bm-amber-line);
+    border-radius: 8px;
+    padding: 6px;
+    min-width: 0;
+}
+
+.bm-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+}
+
+.bm-panel-title {
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    color: var(--bm-amber-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bm-round-tag,
+.bm-pay-tag {
+    flex: 0 0 auto;
+    font-size: 8.5px;
+    letter-spacing: 0.8px;
+    color: var(--bm-amber);
+    background: var(--bm-amber-ghost);
+    border: 1px solid var(--bm-amber-line);
+    border-radius: 4px;
+    padding: 1px 5px;
+}
+
+/* ===== BOARD ===== */
+
+.bm-grid {
+    display: grid;
+    grid-template-columns: repeat(5, var(--bm-tile));
+    gap: var(--bm-gap);
+    justify-content: center;
+    padding: 4px 0;
+}
+
+.bm-tile {
+    width: var(--bm-tile);
+    height: var(--bm-tile);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    line-height: 1;
+    border: 1px solid var(--bm-amber-line);
+    border-radius: 7px;
+    background:
+        linear-gradient(180deg, rgba(255, 176, 32, 0.10), rgba(255, 176, 32, 0.03)),
+        rgba(22, 14, 3, 0.7);
+    color: var(--bm-amber-soft);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    user-select: none;
+}
+
+.bm-tile:hover:not(:disabled) {
+    background:
+        linear-gradient(180deg, rgba(255, 176, 32, 0.2), rgba(255, 176, 32, 0.06)),
+        rgba(28, 18, 4, 0.8);
+    border-color: var(--bm-amber);
+}
+
+.bm-tile:active:not(:disabled) {
+    transform: scale(0.94);
+}
+
+.bm-tile:disabled {
+    cursor: default;
+}
+
+/* Gems stay face up; the only thing the server ever reveals. */
+.bm-tile.bm-gem {
+    background:
+        radial-gradient(circle at 50% 42%, rgba(46, 232, 106, 0.30), transparent 70%),
+        rgba(10, 34, 18, 0.75);
+    border-color: rgba(46, 232, 106, 0.5);
+    color: var(--bm-green);
+    font-size: 18px;
+}
+
+/* Mines only render after the round is over, when the layout is released. */
+.bm-tile.bm-mine {
+    background:
+        radial-gradient(circle at 50% 42%, rgba(255, 68, 68, 0.30), transparent 70%),
+        rgba(38, 8, 8, 0.78);
+    border-color: rgba(255, 68, 68, 0.55);
+    color: var(--bm-red);
+}
+
+.bm-tile.bm-hit {
+    animation: bm-blow 0.45s ease;
+}
+
+@keyframes bm-blow {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.28); box-shadow: 0 0 22px rgba(255, 68, 68, 0.8); }
+    100% { transform: scale(1); }
+}
+
+.bm-tile.bm-gem.bm-pop {
+    animation: bm-pop 0.3s ease;
+}
+
+@keyframes bm-pop {
+    0% { transform: scale(0.86); }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.bm-board-msg {
+    margin-top: 5px;
+    padding: 4px 6px;
+    font-size: 9.5px;
+    color: var(--bm-text-dim);
+    background: var(--bm-amber-ghost);
+    border-radius: 5px;
+    text-align: center;
+    min-height: 22px;
+}
+
+/* ===== BET CONTROLS ===== */
+
+.bm-label,
+.bm-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 8.5px;
+    letter-spacing: 1.1px;
+    color: var(--bm-text-dim);
+    margin: 5px 0 3px;
+}
+
+.bm-label-value {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--bm-amber);
+}
+
+.bm-mines-row {
+    display: grid;
+    /* Six columns keeps all 24 mine buttons on three short rows in the 232px
+       side column; the grid reflows on its own if the column narrows. */
+    grid-template-columns: repeat(6, 1fr);
+    gap: 3px;
+}
+
+.bm-mine-btn {
+    padding: 4px 0;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: var(--bm-font);
+    color: var(--bm-text-dim);
+    background: var(--bm-amber-ghost);
+    border: 1px solid var(--bm-amber-line);
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.bm-mine-btn:hover {
+    background: rgba(255, 176, 32, 0.16);
+    color: var(--bm-amber);
+}
+
+.bm-mine-btn.active {
+    background: rgba(255, 176, 32, 0.26);
+    border-color: var(--bm-amber);
+    color: #fff;
+    box-shadow: 0 0 8px rgba(255, 176, 32, 0.35);
+}
+
+.bm-bet-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    gap: 3px;
+}
+
+.bm-input {
+    width: 100%;
+    min-width: 0;
+    padding: 5px 6px;
+    font-family: var(--bm-font);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--bm-amber);
+    background: rgba(10, 6, 1, 0.6);
+    border: 1px solid var(--bm-amber-line);
+    border-radius: 5px;
+    outline: none;
+}
+
+.bm-input:focus {
+    border-color: var(--bm-amber);
+}
+
+.bm-mini-btn {
+    padding: 5px 7px;
+    font-family: var(--bm-font);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: var(--bm-amber);
+    background: var(--bm-amber-ghost);
+    border: 1px solid var(--bm-amber-line);
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.bm-mini-btn:hover {
+    background: rgba(255, 176, 32, 0.18);
+}
+
+.bm-mini-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.bm-presets {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+    margin: 4px 0 5px;
+}
+
+.bm-preset-btn {
+    padding: 4px 0;
+    font-family: var(--bm-font);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--bm-text-dim);
+    background: rgba(10, 6, 1, 0.5);
+    border: 1px solid var(--bm-amber-line);
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.bm-preset-btn:hover {
+    color: var(--bm-amber);
+    border-color: var(--bm-amber);
+}
+
+.bm-play-btn,
+.bm-cash-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 8px 10px;
+    font-family: var(--bm-font);
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+/* `display: flex` above beats the user-agent `[hidden] { display: none }`, so
+   the phones' live-round button swap would not actually hide PLACE BET. */
+.bm-play-btn[hidden],
+.bm-cash-btn[hidden] {
+    display: none;
+}
+
+.bm-play-btn {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    color: #1a0f00;
+    background: linear-gradient(135deg, var(--bm-amber), var(--bm-amber-dim));
+    border: 1px solid var(--bm-amber);
+    box-shadow: 0 0 12px rgba(255, 176, 32, 0.28);
+}
+
+.bm-play-cost {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+}
+
+.bm-play-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+    box-shadow: none;
+}
+
+/* Cash out is the money moment, so it gets its own colour and stays hidden
+   until a gem is on the board. */
+.bm-cash-btn {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    color: #04140a;
+    background: linear-gradient(135deg, var(--bm-green), #1a9c48);
+    border: 1px solid var(--bm-green);
+    box-shadow: 0 0 12px rgba(46, 232, 106, 0.3);
+}
+
+.bm-cash-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+    box-shadow: none;
+}
+
+.bm-cash-value {
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.bm-note {
+    margin-top: 5px;
+    padding: 4px 6px;
+    font-size: 9px;
+    line-height: 1.4;
+    color: var(--bm-text-dim);
+    background: var(--bm-amber-ghost);
+    border-radius: 5px;
+    min-height: 24px;
+}
+
+.bm-note.warn {
+    color: #ffcf7a;
+    background: rgba(255, 176, 32, 0.14);
+}
+
+.bm-note.bad {
+    color: #ff9a9a;
+    background: rgba(255, 68, 68, 0.14);
+}
+
+.bm-note.good {
+    color: #9df0b8;
+    background: rgba(46, 232, 106, 0.14);
+}
+
+/* ===== PAYTABLE ===== */
+
+.bm-pay-table {
+    max-height: 132px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+}
+
+.bm-pay-cell {
+    padding: 3px 2px;
+    text-align: center;
+    border-radius: 3px;
+    background: rgba(10, 6, 1, 0.5);
+    border: 1px solid transparent;
+    line-height: 1.2;
+}
+
+.bm-pay-picks {
+    display: block;
+    font-size: 7.5px;
+    color: var(--bm-text-dim);
+}
+
+.bm-pay-mult {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--bm-amber);
+}
+
+.bm-pay-cell.reached {
+    border-color: var(--bm-green);
+    background: rgba(46, 232, 106, 0.14);
+}
+
+.bm-pay-cell.reached .bm-pay-mult {
+    color: var(--bm-green);
+}
+
+/* ===== FAIR SEED ===== */
+
+.bm-fair-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-bottom: 4px;
+}
+
+.bm-fair-label {
+    font-size: 7.5px;
+    letter-spacing: 1px;
+    color: var(--bm-text-dim);
+}
+
+.bm-fair-value {
+    font-size: 8.5px;
+    color: var(--bm-amber-soft);
+    word-break: break-all;
+    line-height: 1.3;
+}
+
+/* ===== HISTORY ===== */
+
+.bm-history {
+    margin-top: 5px;
+}
+
+.bm-history-list {
+    max-height: 190px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.bm-history-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 6px;
+    align-items: center;
+    padding: 4px 6px;
+    font-size: 9.5px;
+    background: rgba(10, 6, 1, 0.45);
+    border: 1px solid var(--bm-amber-line);
+    border-radius: 5px;
+}
+
+.bm-history-row span:nth-child(2),
+.bm-history-row span:nth-child(3),
+.bm-history-row span:nth-child(4) {
+    white-space: nowrap;
+}
+
+.bm-history-win {
+    color: var(--bm-green);
+    font-weight: 700;
+}
+
+.bm-history-loss {
+    color: var(--bm-red);
+    font-weight: 700;
+}
+
+.bm-history-empty {
+    padding: 12px;
+    text-align: center;
+    font-size: 9.5px;
+    color: var(--bm-text-dim);
+}
+
+/* ===== OVERLAY ===== */
+
+.bm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(8, 4, 0, 0.72);
+    backdrop-filter: blur(2px);
+    padding: 16px;
+}
+
+/* The overlay is a full-screen fixed layer, and the `display: flex` above beats
+   the user-agent `[hidden] { display: none }` rule. Without this the transparent
+   overlay sat on top of the board and swallowed every click on the page. */
+.bm-overlay[hidden],
+.bm-history[hidden] {
+    display: none;
+}
+
+.bm-overlay-card {
+    width: 100%;
+    max-width: 300px;
+    background: var(--bm-panel-solid);
+    border: 1px solid var(--bm-amber);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 0 32px rgba(0, 0, 0, 0.7);
+    animation: bm-in 0.25s ease;
+}
+
+@keyframes bm-in {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.bm-overlay-head {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--bm-red);
+    text-shadow: 0 0 16px rgba(255, 68, 68, 0.5);
+}
+
+.bm-overlay-head.win {
+    color: var(--bm-green);
+    text-shadow: 0 0 16px rgba(46, 232, 106, 0.5);
+}
+
+.bm-overlay-sub {
+    margin-top: 3px;
+    font-size: 10px;
+    color: var(--bm-text-dim);
+}
+
+.bm-overlay-amount {
+    margin: 10px 0;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--bm-amber);
+}
+
+.bm-overlay-stats {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 9px;
+    color: var(--bm-text-dim);
+    margin-bottom: 12px;
+}
+
+.bm-overlay-close {
+    width: 100%;
+    padding: 8px;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+}
+
+/* ===== INSUFFICIENT BALANCE DIALOG ===== */
+
+.bm-balance-head {
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    color: var(--bm-amber);
+    text-shadow: 0 0 14px rgba(255, 176, 32, 0.4);
+}
+
+.bm-balance-rows {
+    margin: 10px 0 12px;
+    font-size: 10px;
+    color: var(--bm-text-dim);
+}
+
+.bm-balance-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 6px;
+    border-radius: 4px;
+}
+
+.bm-balance-row + .bm-balance-row {
+    margin-top: 3px;
+    background: rgba(10, 6, 1, 0.45);
+}
+
+.bm-balance-row span:last-child {
+    font-weight: 700;
+    color: var(--bm-amber);
+    white-space: nowrap;
+}
+
+.bm-balance-row.short span:last-child {
+    color: var(--bm-red);
+}
+
+.bm-sound-btn {
+    padding: 3px 7px;
+    font-size: 8.5px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* The paytable is a reference table, and the status strip already carries the
+   live multiplier, so phones fold it away by default. Above the phone
+   breakpoint it stays open and the toggle is hidden.
+
+   Only `display` on the table itself and the toggle are touched here. The
+   table's own `display: grid` layout must survive, so the rules restore that
+   same value rather than falling back to `block`. */
+@media (max-width: 700px) {
+    .bm-pay-panel:not(.expanded) .bm-pay-table {
+        display: none;
+    }
+
+    .bm-pay-panel .bm-panel-head .bm-mini-btn {
+        display: inline-block;
+    }
+}
+
+html[data-theme-palette] .bm-page {
+    --bm-amber: var(--theme-accent);
+    --bm-amber-dim: var(--theme-accent-hover);
+    --bm-amber-soft: var(--theme-text);
+    --bm-amber-ghost: var(--theme-border);
+    --bm-amber-line: var(--theme-border);
+    --bm-text: var(--theme-text);
+    --bm-text-dim: color-mix(in srgb, var(--theme-muted) 80%, var(--theme-text));
+    --bm-panel-bg: var(--theme-surface);
+    --bm-panel-solid: var(--theme-surface);
+}
+
+html[data-theme-palette] .bm-page::before {
+    background-color: var(--theme-page);
+    background-image:
+        radial-gradient(ellipse at 50% 0%, var(--shell-accent-soft), transparent 62%),
+        linear-gradient(var(--shell-accent-soft) 1px, transparent 1px),
+        linear-gradient(90deg, var(--shell-accent-soft) 1px, transparent 1px);
+}
+
+html[data-theme-palette] .bm-page :is(
+    .bm-title,
+    .bm-title-fast,
+    .bm-title-accent,
+    .bm-subtitle,
+    .bm-balance-label,
+    .bm-balance-value,
+    .bm-stat-label,
+    .bm-stat-value,
+    .bm-panel-title,
+    .bm-round-tag,
+    .bm-pay-tag,
+    .bm-board-msg,
+    .bm-label,
+    .bm-label-value,
+    .bm-note,
+    .bm-pay-picks,
+    .bm-pay-mult,
+    .bm-fair-label,
+    .bm-fair-value,
+    .bm-history-empty,
+    .bm-overlay-sub,
+    .bm-overlay-amount,
+    .bm-overlay-stats,
+    .bm-balance-rows
+) {
+    color: var(--theme-text);
+    text-shadow: none;
+}
+
+html[data-theme-palette] .bm-page :is(
+    .bm-header,
+    .bm-status,
+    .bm-panel,
+    .bm-balance-card,
+    .bm-overlay-card
+) {
+    border-color: var(--theme-border);
+    background-color: var(--theme-surface);
+    color: var(--theme-text);
+}
+
+html[data-theme-palette] .bm-page :is(
+    .bm-tile:not(.bm-gem):not(.bm-mine),
+    .bm-input,
+    .bm-pay-cell,
+    .bm-history-row,
+    .bm-balance-row + .bm-balance-row
+) {
+    background: var(--theme-surface-alt);
+    border-color: var(--theme-border);
+    color: var(--theme-text);
+}
+
+html[data-theme-palette] .bm-page :is(
+    .bm-icon-btn,
+    .bm-mini-btn,
+    .bm-mine-btn,
+    .bm-preset-btn,
+    .bm-panel-head .bm-mini-btn
+) {
+    background: var(--theme-surface-alt);
+    border-color: var(--theme-border);
+    color: var(--theme-text);
+}
+
+html[data-theme-palette] .bm-page :is(
+    .bm-mine-btn.active,
+    .bm-panel-head .bm-mini-btn.on,
+    .bm-play-btn
+) {
+    background: var(--theme-accent);
+    border-color: var(--theme-accent);
+    color: var(--theme-on-accent);
+}
+
+html[data-theme-palette] .bm-page .bm-play-cost {
+    color: var(--theme-on-accent);
+}
+
+html[data-theme-palette] .bm-page .bm-logo {
+    border-color: var(--theme-accent);
+    color: var(--theme-accent);
+}
+
+html[data-theme-palette] .bm-page .bm-board-msg,
+html[data-theme-palette] .bm-page .bm-note {
+    background: var(--theme-surface-alt);
+}
+
+html[data-theme-palette] .bm-page .bm-pay-cell.reached {
+    border-color: var(--bm-green);
+}
+
+html[data-theme-palette] .bm-overlay {
+    background: color-mix(in srgb, var(--theme-page) 82%, transparent);
+}
+
+@media (min-width: 701px) {
+    .bm-pay-panel .bm-panel-head .bm-mini-btn {
+        display: none;
+    }
+}
+
+.bm-panel-head .bm-mini-btn {
+    padding: 2px 7px;
+    font-size: 9px;
+    letter-spacing: 0.6px;
+    line-height: 1.4;
+}
+
+.bm-panel-head .bm-mini-btn.on {
+    border-color: var(--bm-amber);
+    color: var(--bm-amber);
+}
+
+/* ---- phones ---- */
+
+@media (max-width: 700px) {
+    .bm-page {
+        --bm-tile: 46px;
+        --bm-gap: 5px;
+        font-size: 11.5px;
+        /* Reserve the docked controls and quiz bar plus the fixed bottom nav, so the last panel in
+           the column can never end up permanently trapped under the bar. */
+        padding-bottom: calc(var(--shell-bottom-nav-h, 50px) + 194px);
+    }
+
+    /* Below this width the side column no longer fits beside a 5x5 board at a
+       readable tile size, so the controls stack under it. */
+    .bm-body {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .bm-side {
+        gap: 6px;
+    }
+
+    .bm-panel {
+        padding: 6px 7px;
+        border-radius: 8px;
+    }
+
+    .bm-panel-head {
+        padding: 0 0 4px;
+        margin-bottom: 4px;
+    }
+
+    .bm-header {
+        padding: 5px 8px;
+        gap: 6px;
+    }
+
+    .bm-logo {
+        font-size: 15px;
+    }
+
+    .bm-sub {
+        display: none;
+    }
+
+    .bm-status {
+        padding: 4px 7px;
+        gap: 6px;
+        font-size: 10px;
+    }
+
+    /* One scrollable strip of mine counts instead of a four-row block. */
+    .bm-mines-row {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 1px;
+    }
+
+    .bm-mines-row::-webkit-scrollbar {
+        display: none;
+    }
+
+    .bm-mine-btn {
+        flex: 1 0 auto;
+        min-width: 28px;
+        padding: 5px 0;
+    }
+
+    .bm-label-row {
+        margin-bottom: 3px;
+    }
+
+    .bm-note {
+        font-size: 9px;
+        min-height: 0;
+        margin-top: 5px;
+    }
+
+    .bm-presets {
+        margin-top: 5px;
+    }
+}
+
+/* The stake and the two round actions dock to the bottom of the screen, so
+   PLACE BET is reachable before any scrolling and CASH OUT stays under the
+   thumb for the whole round. The fold-first measurement showed the button
+   sitting 870px down a 360px phone otherwise. */
+@media (max-width: 700px) {
+    .bm-actions {
+        position: fixed;
+        left: 6px;
+        right: 6px;
+        bottom: calc(var(--shell-bottom-nav-h, 50px) + 62px);
+        z-index: 9000;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 6px 7px;
+        background: var(--bm-panel-solid);
+        box-shadow: 0 -3px 16px rgba(0, 0, 0, 0.55);
+    }
+
+    .bm-actions .bm-label {
+        display: none;
+    }
+
+    /* Stake, the amount chooser, then the round actions as a third column. The
+       presets occupy the same two rows the stake already spans, so bringing
+       them into the bar costs no extra height, and the actions are held to a
+       fixed narrow width instead of soaking up all the leftover space. */
+    .bm-actions {
+        display: grid;
+        grid-template-columns: minmax(64px, 78px) minmax(0, 1fr) 104px;
+        grid-template-areas:
+            "stake presets play"
+            "stake presets cash"
+            "note note note";
+        align-items: center;
+        gap: 4px 5px;
+    }
+
+    .bm-actions .bm-bet-row { grid-area: stake; }
+
+    /* Input on top with the three quick multipliers beneath it. Laid out side by
+       side they needed 108px, which crushed the input to 14px inside this
+       column, so the stake field was effectively unusable. */
+    .bm-actions .bm-bet-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-areas:
+            "input input input"
+            "half  dbl   max";
+        gap: 3px;
+        align-content: center;
+        margin-top: 0;
+    }
+
+    .bm-actions .bm-bet-row .bm-input {
+        grid-area: input;
+        height: 30px;
+        padding: 4px 2px;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    .bm-actions .bm-bet-row .bm-mini-btn {
+        min-width: 0;
+        /* main.css puts a bare `button { min-height: 40px }` on phones. A plain
+           height cannot beat a min-height, so the floor has to be lowered here
+           or every button in the bar stays 40px tall. */
+        min-height: 22px;
+        padding: 0;
+        font-size: 8.5px;
+        letter-spacing: 0;
+    }
+
+    .bm-actions .bm-bet-row .bm-mini-btn[data-bet="half"] { grid-area: half; }
+    .bm-actions .bm-bet-row .bm-mini-btn[data-bet="double"] { grid-area: dbl; }
+    .bm-actions .bm-bet-row .bm-mini-btn[data-bet="max"] { grid-area: max; }
+
+    .bm-actions .bm-play-btn { grid-area: play; margin: 0; min-height: 34px; }
+    .bm-actions .bm-cash-btn { grid-area: cash; margin: 0; min-height: 34px; }
+    .bm-actions .bm-note { grid-area: note; margin: 0; }
+
+    /* The eight amounts as 4x2, centred against the two button rows. Height is
+       capped so the two rows stay inside the space the stake column spans. */
+    .bm-actions .bm-presets {
+        grid-area: presets;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3px;
+        margin: 0;
+        align-self: center;
+    }
+
+    .bm-actions .bm-preset-btn {
+        min-height: 32px;
+        padding: 0 1px;
+        font-size: 9px;
+        letter-spacing: 0;
+        min-width: 0;
+    }
+
+    /* Stacked label over value: at this width the two cannot sit side by side. */
+    .bm-actions .bm-play-btn,
+    .bm-actions .bm-cash-btn {
+        flex-direction: column;
+        justify-content: center;
+        padding: 3px 4px;
+        font-size: 10px;
+        letter-spacing: 0.4px;
+        gap: 1px;
+        text-align: center;
+    }
+
+    .bm-actions .bm-play-cost,
+    .bm-actions .bm-cash-value {
+        font-size: 8.5px;
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+}
+
+/* Narrow phones: shrink the board rather than the touch targets on the
+   action bar, which stay at 34px. */
+@media (max-width: 380px) {
+    .bm-page {
+        --bm-tile: 40px;
+        --bm-gap: 4px;
+    }
+
+    .bm-status {
+        font-size: 9px;
+    }
+
+    .bm-actions {
+        grid-template-columns: minmax(58px, 68px) minmax(0, 1fr) 92px;
+        gap: 4px 4px;
+    }
+
+    .bm-actions .bm-preset-btn {
+        font-size: 8.5px;
+    }
+}
+
+/* Landscape phones have almost no height, so the board shrinks hard and the
+   reference panels drop out entirely to keep CASH OUT on screen. */
+@media (max-height: 480px) and (orientation: landscape) {
+    .bm-page {
+        --bm-tile: 30px;
+        --bm-gap: 4px;
+    }
+
+    .bm-body {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .bm-pay-table,
+    .bm-fair {
+        display: none;
+    }
+}

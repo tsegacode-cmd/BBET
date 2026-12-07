@@ -1,0 +1,20 @@
+{
+  "id": "/bingo-cards-app/",
+  "name": "Selam Bingo Player Cards",
+  "short_name": "Bingo Cards",
+  "description": "Player app to choose and manually mark up to four permanent Selam Bingo cards.",
+  "start_url": "/bingo-cards-app/",
+  "scope": "/bingo-cards-app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c1714",
+  "theme_color": "#10251f",
+  "icons": [
+    {
+      "src": "/bingo-cards-app/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

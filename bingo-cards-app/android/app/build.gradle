@@ -1,0 +1,42 @@
+plugins {
+    id "com.android.application"
+}
+
+def playerWebApp = rootProject.projectDir.parentFile
+
+android {
+    namespace "com.selamgames.bingocards"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.selamgames.bingocards"
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    sourceSets {
+        main.assets.srcDir(layout.buildDirectory.dir("generated/playerAssets"))
+    }
+}
+
+dependencies {
+    implementation "androidx.webkit:webkit:1.12.1"
+}
+
+def copyPlayerWebApp = tasks.register("copyPlayerWebApp", Copy) {
+    from(playerWebApp) {
+        include "index.html"
+        include "app.css"
+        include "app.js"
+        include "manifest.json"
+        include "icon.svg"
+        into "bingo-cards-app"
+    }
+    into(layout.buildDirectory.dir("generated/playerAssets"))
+}
+
+tasks.named("preBuild").configure {
+    dependsOn(copyPlayerWebApp)
+}

@@ -1,0 +1,89 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background: #0c1714;
+  color: #eef7f2;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(32, 174, 121, .18), transparent 55%),
+    #0c1714;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #82f4bd; outline-offset: 2px; }
+
+.app-shell { width: min(1120px, 100%); margin: 0 auto; padding: 14px 18px 26px; }
+.app-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0 14px; border-bottom: 1px solid #263c33; }
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+.brand-mark { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 12px; background: linear-gradient(145deg, #24c58e, #087752); font-size: 22px; font-weight: 950; }
+.brand strong, .brand small { display: block; }
+.brand strong { font-size: 11px; letter-spacing: .13em; }
+.brand small { margin-top: 4px; color: #91a99c; font-size: 9px; letter-spacing: .15em; }
+.install-button { min-height: 38px; padding: 8px 13px; border: 1px solid #49d69e; border-radius: 9px; background: #123b2c; color: #b7ffdc; font-size: 12px; font-weight: 800; }
+.install-button[hidden] { display: none; }
+.intro { padding: 20px 0 16px; }
+.eyebrow { margin: 0 0 5px; color: #79cba4; font-size: 9px; font-weight: 850; letter-spacing: .15em; }
+.intro h1 { margin: 0; font-size: clamp(24px, 5vw, 36px); letter-spacing: -.04em; }
+.intro > p:not(.eyebrow) { max-width: 620px; margin: 8px 0 0; color: #a7b9b0; font-size: 13px; line-height: 1.5; }
+.app-status { min-height: 18px; margin-top: 8px; color: #91f0bd; font-size: 11px; }
+.app-status.error { color: #ff9a9a; }
+.cards-section, .catalog-section { margin-top: 14px; padding: 14px; border: 1px solid #263d33; border-radius: 14px; background: rgba(18, 35, 29, .92); box-shadow: 0 10px 28px #0002; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.section-heading h2 { margin: 0; font-size: 16px; }
+.count-badge { padding: 6px 9px; border: 1px solid #3c7259; border-radius: 20px; background: #153a2b; color: #a8f4cb; font-size: 10px; white-space: nowrap; }
+.selected-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.empty-state { grid-column: 1 / -1; margin: 0; padding: 20px 10px; border: 1px dashed #355244; border-radius: 10px; color: #91a99c; font-size: 12px; text-align: center; }
+.bingo-card-panel { min-width: 0; padding: 9px; border: 1px solid #42644f; border-radius: 11px; background: linear-gradient(145deg, #152b22, #101e18); }
+.bingo-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+.bingo-card-head strong { color: #e8fff1; font-size: 11px; }
+.remove-card { min-height: 27px; padding: 4px 7px; border: 1px solid #704447; border-radius: 6px; background: #321c20; color: #ffb8b8; font-size: 9px; font-weight: 800; }
+.bingo-card-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+.bingo-cell { display: grid; min-width: 0; aspect-ratio: 1; place-items: center; border: 1px solid #365246; border-radius: 6px; background: #192e25; color: #e5f3e9; font-size: clamp(10px, 2.4vw, 17px); font-weight: 850; user-select: none; }
+button.bingo-cell { width: 100%; padding: 0; }
+.bingo-cell.header { aspect-ratio: auto; min-height: 25px; border-color: #227b55; background: #176442; color: white; font-size: 11px; }
+.bingo-cell.free { border-color: #438d66; background: #224d36; color: #9af0bc; font-size: 8px; }
+.bingo-cell.marked { border-color: #ffda7a; background: radial-gradient(circle at 30% 25%, #fff1b7, #ffc943 70%, #b77713); color: #302006; box-shadow: inset 0 1px 3px #fff9, 0 0 8px #ffc94355; }
+.clear-marks { margin-top: 11px; min-height: 34px; padding: 7px 10px; border: 1px solid #385347; border-radius: 8px; background: #172a21; color: #cde2d4; font-size: 10px; font-weight: 750; }
+.clear-marks:disabled { cursor: not-allowed; opacity: .45; }
+.search-label { display: grid; gap: 5px; color: #a5b8ad; font-size: 10px; font-weight: 750; }
+.search-label input { width: 100%; min-height: 39px; padding: 8px 11px; border: 1px solid #385347; border-radius: 8px; background: #0d1a14; color: #f1fff5; }
+.catalog-hint { margin: 9px 0; color: #91a99c; font-size: 10px; }
+.card-catalog { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; max-height: 330px; overflow: auto; overscroll-behavior: contain; padding: 2px; }
+.catalog-card { min-width: 0; min-height: 34px; border: 1px solid #3d5a4b; border-radius: 7px; background: #1a3025; color: #e2f2e7; font-size: 11px; font-weight: 850; }
+.catalog-card.selected { border-color: #55e5a5; background: #128057; color: white; box-shadow: inset 0 1px 2px #ffffff38; }
+.catalog-card:disabled:not(.selected) { cursor: not-allowed; opacity: .38; }
+.app-footer { display: flex; justify-content: space-between; gap: 10px; padding: 17px 3px 4px; color: #81958a; font-size: 10px; }
+.app-footer a { color: #8ee6b5; text-decoration: none; }
+
+@media (min-width: 760px) {
+  .app-shell { padding-top: 22px; }
+  .intro { padding-top: 27px; }
+  .selected-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .bingo-card-panel { padding: 11px; }
+  .bingo-cell { border-radius: 7px; }
+  .catalog-section { margin-top: 18px; }
+}
+
+@media (max-width: 420px) {
+  .app-shell { padding: 10px 10px 20px; }
+  .cards-section, .catalog-section { padding: 10px; border-radius: 11px; }
+  .selected-cards { gap: 7px; }
+  .bingo-card-panel { padding: 6px; border-radius: 8px; }
+  .bingo-card-head strong { font-size: 9px; }
+  .remove-card { min-height: 24px; padding: 3px 5px; font-size: 8px; }
+  .bingo-card-grid { gap: 2px; }
+  .bingo-cell { border-radius: 4px; font-size: clamp(9px, 3vw, 13px); }
+  .bingo-cell.header { min-height: 21px; font-size: 10px; }
+  .bingo-cell.free { font-size: 7px; }
+  .card-catalog { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; max-height: 270px; }
+  .catalog-card { min-height: 32px; font-size: 10px; }
+}

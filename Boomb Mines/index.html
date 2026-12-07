@@ -1,0 +1,181 @@
+<!-- Opened directly (e.g. http://localhost:3000/Boomb%20Mines) this fragment renders
+     outside the SPA shell, where the router never injects boom-mines.css and
+     boom-mines.js, so nothing on the page reacts to clicks. Bounce those visits to
+     the hash route. Inline scripts stay inert when the router injects this markup
+     through innerHTML, so in-app navigation is untouched. -->
+<script>
+    if (!document.getElementById('app-content')) {
+        window.location.replace('/index.html#/boom-mines');
+    }
+</script>
+
+<main class="page-content bm-page" id="page-boom-mines">
+
+    <!-- ===== HEADER ===== -->
+    <div class="bm-header">
+        <div class="bm-header-left">
+            <span class="bm-logo" aria-hidden="true">💣</span>
+            <div class="bm-header-text">
+                <h1 class="bm-title"><span class="bm-title-fast">BOOM</span><span class="bm-title-accent">MINES</span></h1>
+                <span class="bm-subtitle" id="bmStatus">ready &mdash; place your bet</span>
+            </div>
+        </div>
+        <div class="bm-header-right">
+            <div class="bm-balance">
+                <span class="bm-balance-label">BALANCE</span>
+                <span class="bm-balance-value" data-wallet-display>0.00 ETB</span>
+            </div>
+            <button class="bm-mini-btn bm-sound-btn" id="bmSoundBtn" type="button" title="Round sounds" aria-pressed="true">SOUND ON</button>
+            <button class="bm-icon-btn" id="bmHistoryToggle" type="button" title="Round history">&#9776;</button>
+        </div>
+    </div>
+
+    <!-- ===== STATUS STRIP ===== -->
+    <div class="bm-status">
+        <div class="bm-stat">
+            <span class="bm-stat-label">MINES</span>
+            <span class="bm-stat-value" id="bmStatMines">3</span>
+        </div>
+        <div class="bm-stat">
+            <span class="bm-stat-label">GEMS</span>
+            <span class="bm-stat-value" id="bmStatGems">0/22</span>
+        </div>
+        <div class="bm-stat">
+            <span class="bm-stat-label">MULT</span>
+            <span class="bm-stat-value" id="bmStatMult">1.00x</span>
+        </div>
+        <div class="bm-stat">
+            <span class="bm-stat-label">STAKE</span>
+            <span class="bm-stat-value" id="bmStatStake">0 ETB</span>
+        </div>
+        <div class="bm-stat bm-stat-win">
+            <span class="bm-stat-label">ON BOARD</span>
+            <span class="bm-stat-value" id="bmStatWin">0 ETB</span>
+        </div>
+    </div>
+
+    <!-- ===== BODY ===== -->
+    <div class="bm-body">
+
+        <!-- LEFT: BOARD -->
+        <section class="bm-panel bm-board-panel">
+            <div class="bm-panel-head">
+                <span class="bm-panel-title">&gt; FIELD [5x5]</span>
+                <span class="bm-round-tag" id="bmRoundTag">NO ROUND</span>
+            </div>
+
+            <div class="bm-grid" id="bmGrid" role="group" aria-label="Mine field"></div>
+
+            <div class="bm-board-msg" id="bmBoardMsg">Tap any tile to open it. Every gem raises the multiplier.</div>
+        </section>
+
+        <!-- RIGHT: CONTROLS -->
+        <aside class="bm-side">
+
+            <section class="bm-panel bm-bet-panel">
+                <div class="bm-panel-head">
+                    <span class="bm-panel-title">&gt; BET_CONTROL</span>
+                </div>
+
+                <div class="bm-label-row">
+                    <span class="bm-label">MINES</span>
+                    <span class="bm-label-value" id="bmMinesValue">3</span>
+                </div>
+                <div class="bm-mines-row" id="bmMinesRow" role="group" aria-label="Mine count"></div>
+            </section>
+
+            <!-- Everything the player needs mid-round, kept in one block so the
+                 phone layout can dock it to the bottom of the screen. -->
+            <section class="bm-panel bm-actions">
+                <label class="bm-label" for="bmBetAmount">STAKE (ETB)</label>
+                <div class="bm-bet-row">
+                    <input class="bm-input" id="bmBetAmount" type="number" min="5" step="1" value="10" inputmode="numeric" placeholder="ETB" aria-label="Stake in ETB">
+                    <button class="bm-mini-btn" type="button" data-bet="half">/2</button>
+                    <button class="bm-mini-btn" type="button" data-bet="double">X2</button>
+                    <button class="bm-mini-btn" type="button" data-bet="max">MAX</button>
+                </div>
+
+                <div class="bm-presets" id="bmPresets"></div>
+
+                <button class="bm-play-btn" id="bmPlayBtn" type="button">
+                    <span class="bm-play-label">PLACE BET</span>
+                    <span class="bm-play-cost" id="bmPlayCost">10 ETB</span>
+                </button>
+
+                <button class="bm-cash-btn" id="bmCashBtn" type="button" hidden>
+                    <span class="bm-cash-label">CASH OUT</span>
+                    <span class="bm-cash-value" id="bmCashValue">0.00 ETB</span>
+                </button>
+
+                <div class="bm-note" id="bmNote">Pick your mine count, then PLACE BET.</div>
+            </section>
+
+            <section class="bm-panel bm-pay-panel">
+                <div class="bm-panel-head">
+                    <span class="bm-panel-title">&gt; PAYTABLE</span>
+                    <button class="bm-mini-btn" id="bmPayToggle" type="button">SHOW</button>
+                </div>
+                <div class="bm-pay-table" id="bmPayTable"></div>
+            </section>
+
+            <section class="bm-panel bm-fair-panel">
+                <div class="bm-panel-head">
+                    <span class="bm-panel-title">&gt; FAIR_SEED</span>
+                    <button class="bm-mini-btn" id="bmFairToggle" type="button">DETAILS</button>
+                </div>
+                <div class="bm-fair" id="bmFair">
+                    <div class="bm-fair-row">
+                        <span class="bm-fair-label">HASH</span>
+                        <span class="bm-fair-value" id="bmFairHash">-</span>
+                    </div>
+                    <div class="bm-fair-row">
+                        <span class="bm-fair-label">SEED</span>
+                        <span class="bm-fair-value" id="bmFairSeed">hidden until the round ends</span>
+                    </div>
+                </div>
+            </section>
+
+        </aside>
+    </div>
+
+    <!-- ===== HISTORY DRAWER ===== -->
+    <div class="bm-history" id="bmHistory" hidden>
+        <div class="bm-panel">
+            <div class="bm-panel-head">
+                <span class="bm-panel-title">&gt; ROUND_HISTORY</span>
+                <button class="bm-icon-btn" id="bmHistoryClose" type="button">&#10005;</button>
+            </div>
+            <div class="bm-history-list" id="bmHistoryList">
+                <div class="bm-history-empty">no rounds played yet</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== RESULT OVERLAY ===== -->
+    <div class="bm-overlay" id="bmOverlay" hidden>
+        <div class="bm-overlay-card">
+            <div class="bm-overlay-content">
+                <div class="bm-overlay-head" id="bmOverlayTitle">BOOM</div>
+                <div class="bm-overlay-sub" id="bmOverlaySub">you hit a mine</div>
+                <div class="bm-overlay-amount" id="bmOverlayAmount">-0.00 ETB</div>
+                <div class="bm-overlay-stats" id="bmOverlayStats"></div>
+                <button class="bm-mini-btn bm-overlay-close" id="bmOverlayClose" type="button">CONTINUE</button>
+            </div>
+        </div>
+    </div>
+
+<!-- ===== INSUFFICIENT BALANCE ===== -->
+    <!-- Shown instead of a note line, because the bet cannot proceed at all and
+         the player needs to know how much is missing before trying again. -->
+    <div class="bm-overlay" id="bmBalanceDialog" hidden>
+        <div class="bm-overlay-card bm-balance-card">
+            <div class="bm-overlay-content">
+                <div class="bm-overlay-head bm-balance-head">INSUFFICIENT BALANCE</div>
+                <div class="bm-overlay-sub">this bet cannot be placed</div>
+                <div class="bm-balance-rows" id="bmBalanceRows"></div>
+                <button class="bm-mini-btn bm-overlay-close" id="bmBalanceClose" type="button">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+</main>

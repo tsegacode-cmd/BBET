@@ -1,0 +1,616 @@
+/* Bingo Bonus Page Styles */
+
+#page-bingo-bonus {
+    font-family: 'Poppins', sans-serif;
+}
+
+.bingo-bonus-filter-btn {
+    transition: all 0.3s ease !important;
+}
+
+.bingo-bonus-filter-btn.active {
+    background: rgba(255, 215, 0, 0.3) !important;
+    border-color: #FFD700 !important;
+    color: #FFD700 !important;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+
+.bingo-bonus-card {
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(15, 15, 30, 0.95));
+    border: 2px solid rgba(255, 215, 0, 0.2);
+    border-radius: 14px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 200px;
+}
+
+.bingo-bonus-card:hover {
+    border-color: #FFD700;
+    box-shadow: 0 6px 25px rgba(255, 215, 0, 0.25);
+    transform: translateY(-3px);
+}
+
+.bingo-bonus-card.selected {
+    border-color: #FFD700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.45);
+}
+
+.bingo-bonus-card.claimed {
+    border-color: #00FF88;
+    opacity: 0.75;
+}
+
+.bingo-bonus-card.expired {
+    border-color: #FF4444;
+    opacity: 0.5;
+}
+
+.bingo-bonus-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #FFD700, #FF8C00, #FFD700);
+    background-size: 200% 100%;
+    animation: bonusShimmer 3s linear infinite;
+}
+
+@keyframes bonusShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.bingo-bonus-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.bingo-bonus-card-icon {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.bingo-bonus-card-badge {
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.bingo-bonus-card-badge.available {
+    background: rgba(0, 229, 255, 0.2);
+    color: #00E5FF;
+    border: 1px solid #00E5FF;
+}
+
+.bingo-bonus-card-badge.claimed {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00FF88;
+    border: 1px solid #00FF88;
+}
+
+.bingo-bonus-card-badge.expired {
+    background: rgba(255, 68, 68, 0.2);
+    color: #FF4444;
+    border: 1px solid #FF4444;
+}
+
+.bingo-bonus-card-title {
+    color: #FFD700;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin: 6px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bingo-bonus-card-desc {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.7rem;
+    line-height: 1.3;
+    flex: 1;
+    margin-bottom: 10px;
+}
+
+.bingo-bonus-card-reward {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bingo-bonus-reward-icon {
+    font-size: 1.3rem;
+}
+
+.bingo-bonus-reward-amount {
+    color: #FFD700;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.bingo-bonus-reward-type {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+}
+
+.bingo-bonus-card-game-type {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.6rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bingo-bonus-claim-btn {
+    margin-top: 10px;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, #FFD700, #FF8C00);
+    border: none;
+    border-radius: 20px;
+    color: #2a1500;
+    font-weight: 700;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.bingo-bonus-claim-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+.bingo-bonus-claim-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.bingo-bonus-claim-btn.claimed {
+    background: linear-gradient(135deg, #00FF88, #00CC6A);
+    color: #003311;
+}
+
+.bingo-bonus-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+#bingoBonusCardsContainer::-webkit-scrollbar {
+    width: 6px;
+}
+
+#bingoBonusCardsContainer::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+}
+
+#bingoBonusCardsContainer::-webkit-scrollbar-thumb {
+    background: rgba(255, 215, 0, 0.3);
+    border-radius: 3px;
+}
+
+#bingoBonusCardsContainer::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 215, 0, 0.5);
+}
+
+/* History list */
+.bingo-bonus-history-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+}
+
+.bingo-bonus-history-item:hover {
+    border-color: rgba(255, 215, 0, 0.3);
+    background: rgba(255, 215, 0, 0.05);
+}
+
+.bingo-bonus-history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.bingo-bonus-history-title {
+    color: #FFD700;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.bingo-bonus-history-date {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.65rem;
+}
+
+.bingo-bonus-history-reward {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #00FF88;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.bingo-bonus-history-game {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.6rem;
+    margin-top: 4px;
+    text-transform: uppercase;
+}
+
+/* Popup animation */
+@keyframes popupFadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+#bonusClaimPopup > div,
+#bonusClaimedPopup > div {
+    animation: popupFadeIn 0.3s ease-out;
+}
+
+#bonusClaimPopup .bonus-popup-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 24px;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+#bonusClaimPopup .bonus-popup-close:hover {
+    color: #FFD700;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+@media (max-width: 1024px) {
+    #bingoBonusCardsContainer {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+    #bingoBonusInfoSection {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    #bingoBonusCardsContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+    .bingo-bonus-card {
+        min-height: 150px !important;
+        padding: 10px !important;
+    }
+    .bingo-bonus-card-icon { font-size: 1.5rem !important; }
+    .bingo-bonus-card-title { font-size: 0.75rem !important; }
+    .bingo-bonus-card-desc { font-size: 0.6rem !important; }
+    .bingo-bonus-reward-amount { font-size: 0.9rem !important; }
+    .bingo-bonus-card-game-type { font-size: 0.55rem !important; padding: 2px 6px !important; }
+    .bingo-bonus-card-status { font-size: 0.55rem !important; padding: 3px 6px !important; }
+}
+
+@media (max-width: 480px) {
+    #bingoBonusCardsContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .bingo-bonus-filter-btn { padding: 6px 10px !important; font-size: 0.7rem !important; }
+}
+
+@media (max-width: 360px) {
+    #bingoBonusCardsContainer {
+        grid-template-columns: 1fr !important;
+    }
+    .bingo-bonus-card { min-height: 140px !important; }
+}
+
+/* Match the compact reward-card layout used on the Free Gift page. */
+#page-bingo-bonus,
+#page-bingo-bonus * {
+    box-sizing: border-box;
+}
+
+#page-bingo-bonus {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+}
+
+#bingoBonusFilterTabs {
+    gap: 7px !important;
+    padding: 10px 14px !important;
+}
+
+#bingoBonusFilterTabs button {
+    min-height: 36px;
+    padding: 7px 12px !important;
+    font-size: 0.76rem !important;
+}
+
+#bingoBonusMainContent {
+    height: auto !important;
+    min-height: 0 !important;
+    gap: 14px !important;
+    padding: 14px !important;
+}
+
+#bingoBonusCardsSection {
+    min-height: 0;
+}
+
+#bingoBonusCardsContainer {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--bb-card-min-width, 165px)), 1fr)) !important;
+    grid-auto-rows: minmax(var(--bb-card-min-height, 224px), auto);
+    align-items: stretch;
+    gap: 10px !important;
+    min-height: 0;
+    padding: 4px 5px 12px 4px !important;
+    overscroll-behavior: contain;
+}
+
+.bingo-bonus-card {
+    min-width: 0;
+    min-height: var(--bb-card-min-height, 224px);
+    padding: 10px !important;
+    gap: 5px;
+    border-width: 1px;
+    border-radius: 12px;
+    background: linear-gradient(150deg, #17251f, #101a17 70%);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+}
+
+.bingo-bonus-card::before {
+    height: 3px;
+}
+
+.bingo-bonus-card-header {
+    min-height: 28px;
+    margin: 0 0 3px;
+}
+
+.bingo-bonus-card-icon {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 9px;
+    background: rgba(255, 215, 0, 0.1);
+    font-size: 1.3rem;
+}
+
+.bingo-bonus-card-badge {
+    padding: 3px 7px;
+    font-size: 0.58rem;
+}
+
+.bingo-bonus-card-title {
+    margin: 2px 0;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.bingo-bonus-card-desc {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0 0 5px;
+    font-size: 0.7rem;
+    line-height: 1.35;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.bingo-bonus-card-reward {
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    margin-top: auto;
+    padding-top: 7px;
+}
+
+.bingo-bonus-reward-amount {
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+}
+
+.bingo-bonus-reward-type {
+    font-size: 0.62rem;
+}
+
+.bingo-bonus-card-game-type {
+    top: 10px;
+    right: 10px;
+    max-width: calc(100% - 55px);
+    padding: 3px 7px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bingo-bonus-card > button.bingo-bonus-claim-btn {
+    min-height: 32px;
+    margin-top: 4px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.68rem;
+}
+
+#bingoBonusInfoSection {
+    width: var(--bb-tv-width, 280px) !important;
+    height: auto !important;
+}
+
+#bingoBonusInfoCard {
+    position: relative !important;
+    top: auto !important;
+    flex: 0 0 auto !important;
+    height: var(--bb-tv-height, 245px);
+    min-height: 180px;
+    max-height: 720px !important;
+    border-width: 1px !important;
+    border-radius: 12px !important;
+}
+
+@media (max-width: 900px) {
+    #bingoBonusMainContent {
+        flex-direction: column !important;
+    }
+
+    #bingoBonusInfoSection {
+        display: flex !important;
+        width: 100% !important;
+    }
+
+    #bingoBonusInfoCard {
+        width: 100%;
+        height: auto;
+        min-height: 220px;
+        max-height: none !important;
+    }
+
+    #bingoBonusCardsContainer {
+        max-height: 62vh;
+    }
+}
+
+@media (max-width: 700px) {
+    #bingoBonusFilterTabs {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #bingoBonusFilterTabs > div:first-child,
+    #bingoBonusFilterTabs > div[style*="flex: 1"] {
+        grid-column: 1 / -1;
+    }
+
+    #bingoBonusFilterTabs button {
+        width: 100%;
+        white-space: normal !important;
+    }
+
+    #bingoBonusMainContent {
+        padding: 10px !important;
+    }
+
+    #bingoBonusCardsContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-rows: minmax(clamp(180px, var(--bb-card-min-height, 205px), 300px), auto);
+        gap: 8px !important;
+        max-height: none;
+    }
+
+    .bingo-bonus-card {
+        min-height: clamp(180px, var(--bb-card-min-height, 205px), 300px) !important;
+        padding: 8px !important;
+    }
+
+    .bingo-bonus-card-title {
+        font-size: 0.75rem !important;
+    }
+
+    .bingo-bonus-card-desc {
+        font-size: 0.66rem !important;
+    }
+
+    #bingoBonusInfoCard {
+        height: auto;
+        min-height: 190px;
+    }
+}
+
+@media (max-width: 360px) {
+    #bingoBonusCardsContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+#page-bingo-bonus {
+    --bb-accent: var(--theme-accent, #ffd700);
+    --bb-surface: var(--theme-surface, #1a1f3a);
+    --bb-surface-alt: var(--theme-surface-alt, #16213e);
+    --bb-text: var(--theme-text, #ffffff);
+    --bb-muted: var(--theme-muted, #b0b0b0);
+    --bb-border: var(--theme-border, rgba(255, 215, 0, 0.3));
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    background: var(--theme-page, #0b1020);
+    color: var(--bb-text);
+}
+
+body[data-page="bingo-bonus"] #app-content {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#bingoBonusMainContent {
+    width: 100%;
+}
+
+#page-bingo-bonus :is(h2, h3, .bingo-bonus-card-title, .bingo-bonus-history-title,
+    .bingo-bonus-reward-amount, .bingo-bonus-filter-btn.active) {
+    color: var(--bb-accent) !important;
+}
+
+#page-bingo-bonus .bingo-bonus-card,
+#page-bingo-bonus #bingoBonusInfoCard {
+    background: linear-gradient(150deg, var(--bb-surface-alt), var(--bb-surface)) !important;
+    border-color: var(--bb-border) !important;
+    color: var(--bb-text);
+}
+
+#page-bingo-bonus .bingo-bonus-card-desc,
+#page-bingo-bonus .bingo-bonus-history-date,
+#page-bingo-bonus .bingo-bonus-history-game {
+    color: var(--bb-muted) !important;
+}
+
+#page-bingo-bonus .bingo-bonus-claim-btn {
+    background: var(--bb-accent) !important;
+    color: var(--theme-on-accent, #111) !important;
+}
+
+#page-bingo-bonus #bingoBonusFilterTabs {
+    background: color-mix(in srgb, var(--bb-surface) 92%, var(--bb-accent)) !important;
+    border-color: var(--bb-border) !important;
+}
+
+#page-bingo-bonus #bingoBonusTVContent {
+    background: var(--bb-surface) !important;
+    color: var(--bb-text);
+}

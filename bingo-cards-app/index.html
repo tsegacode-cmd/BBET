@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10251f">
+  <meta name="description" content="Player app: choose up to four permanent Bingo cards and mark called numbers on your phone.">
+  <title>Selam Bingo Player Cards</title>
+  <link rel="manifest" href="/bingo-cards-app/manifest.json">
+  <link rel="icon" href="/bingo-cards-app/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/bingo-cards-app/app.css?v=20261110201500">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <a class="brand" href="/bingo-cards-app/" aria-label="Selam Bingo Cards home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span><strong>SELAM GAMES</strong><small>BINGO CARD MARKER</small></span>
+      </a>
+      <button id="install-app" class="install-button" type="button" hidden>Install app</button>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">PLAYER CARD MARKER</p>
+      <h1>Your cards, your marks.</h1>
+      <p>Choose up to 4 cards from the permanent set of 400, then tap numbers as they are called.</p>
+      <div id="app-status" class="app-status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="cards-section" aria-labelledby="selected-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR GAME</p><h2 id="selected-heading">Selected cards</h2></div>
+        <strong id="selected-count" class="count-badge">0 / 4</strong>
+      </div>
+      <div id="selected-cards" class="selected-cards">
+        <p class="empty-state">Choose a card below to get started.</p>
+      </div>
+      <button id="clear-marks" class="clear-marks" type="button" disabled>Clear marks on all selected cards</button>
+    </section>
+
+    <section class="catalog-section" aria-labelledby="catalog-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">CARD CATALOG</p><h2 id="catalog-heading">Choose from 400 cards</h2></div>
+      </div>
+      <label class="search-label" for="card-search">Find a card by number
+        <input id="card-search" type="search" inputmode="numeric" placeholder="Search 1–400" autocomplete="off">
+      </label>
+      <p id="catalog-hint" class="catalog-hint">Tap a card number to add it. Maximum 4 cards.</p>
+      <div id="card-catalog" class="card-catalog" role="listbox" aria-label="Permanent Bingo card catalog" aria-multiselectable="true"></div>
+    </section>
+
+    <footer class="app-footer">
+      <span>Marks are saved on this device.</span>
+      <span>Player app · No cashier login required</span>
+    </footer>
+  </main>
+  <script src="/bingo-cards-app/app.js?v=20261110201500" defer></script>
+  <script src="/public/js/site-settings.js?v=20261115143430"></script>
+</body>
+</html>
