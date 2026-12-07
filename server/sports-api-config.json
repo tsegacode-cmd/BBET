@@ -1,0 +1,30 @@
+{
+    "sportradar": {
+        "enabled": false,
+        "apiKey": "YOUR_SPORTRADAR_API_KEY",
+        "baseUrl": "https://api.sportradar.com/soccer/trial/v4/en",
+        "wsUrl": "wss://ws.sportradar.com",
+        "rateLimit": 1000
+    },
+    "apifootball": {
+        "enabled": false,
+        "apiKey": "YOUR_APIFOOTBALL_KEY",
+        "baseUrl": "https://api-football-v1.p.rapidapi.com/v3",
+        "wsUrl": null,
+        "rateLimit": 1000
+    },
+    "theoddsapi": {
+        "enabled": false,
+        "apiKey": "YOUR_ODDS_API_KEY",
+        "baseUrl": "https://api.the-odds-api.com/v4",
+        "wsUrl": null,
+        "rateLimit": 500
+    },
+    "custom": {
+        "enabled": true,
+        "apiKey": "",
+        "baseUrl": "http://localhost:3001/api/sports",
+        "wsUrl": "ws://localhost:3001/ws",
+        "rateLimit": 1000
+    }
+}
