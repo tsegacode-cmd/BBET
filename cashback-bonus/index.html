@@ -1,0 +1,24 @@
+<main id="cashbackBonusPage" class="cashback-page">
+    <header class="cashback-hero">
+        <div>
+            <p class="cashback-eyebrow">PLAYER REWARDS</p>
+            <h1>Cashback Bonus</h1>
+            <p>Get a share of your settled game losses back as wallet balance.</p>
+        </div>
+        <div class="cashback-policy">
+            <strong>How it works</strong>
+            <span>Campaign rules set qualifying game types, the minimum deposit, cashback rate, and cap. Eligible settled losses are paid automatically at 23:00 Africa/Addis_Ababa when the period closes. Any Sport Prediction cashback already credited is subtracted from eligible losses.</span>
+        </div>
+    </header>
+    <div id="cashbackCampaignList" class="cashback-campaign-list" aria-live="polite">
+        <p class="cashback-message">Loading Cashback Bonus campaigns…</p>
+    </div>
+    <dialog id="cashbackPayoutDialog" class="cashback-payout-dialog" aria-labelledby="cashbackPayoutTitle">
+        <div class="cashback-payout-content">
+            <h2 id="cashbackPayoutTitle">Cashback credited</h2>
+            <p>Your eligible Cashback Bonus has been added to your balance.</p>
+            <ul id="cashbackPayoutList"></ul>
+            <form method="dialog"><button class="cashback-payout-close" type="submit">Got it</button></form>
+        </div>
+    </dialog>
+</main>
