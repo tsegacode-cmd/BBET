@@ -1,10 +1,11 @@
 const { Pool } = require('pg');
+const { getPostgresConfig } = require('./database/postgres-config');
 
 if (!process.env.DATABASE_URL) {
     throw new Error('DATABASE_URL is required');
 }
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const pool = new Pool(getPostgresConfig());
 
 async function checkSchema() {
     try {
