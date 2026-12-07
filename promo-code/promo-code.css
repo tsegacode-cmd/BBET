@@ -1,0 +1,669 @@
+/* Promo Code Page Styles */
+
+#page-promo-code {
+    font-family: 'Poppins', sans-serif;
+}
+
+.promo-tab-btn {
+    transition: all 0.3s ease !important;
+}
+
+.promo-tab-btn.active {
+    background: rgba(255, 215, 0, 0.3) !important;
+    color: #FFD700 !important;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.promo-tab-panel {
+    flex: 1;
+    overflow: hidden;
+    display: none;
+}
+
+.promo-tab-panel.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Promo code input styling */
+#promoCodeInput {
+    transition: all 0.3s ease;
+}
+
+#promoCodeInput:focus {
+    border-color: #FFD700 !important;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+
+#promoCodeInput.valid {
+    border-color: #00FF88 !important;
+}
+
+#promoCodeInput.invalid {
+    border-color: #FF4444 !important;
+}
+
+/* Promo code item (available) */
+.promo-code-item {
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(15, 15, 30, 0.95));
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.promo-code-item:hover {
+    border-color: #FFD700;
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+.promo-code-item.selected {
+    border-color: #00E5FF;
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+}
+
+.promo-code-item.claimed {
+    border-color: #00FF88;
+    opacity: 0.75;
+}
+
+.promo-code-item.expired {
+    border-color: #FF4444;
+    opacity: 0.6;
+}
+
+.promo-code-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #FFD700, #00E5FF);
+    opacity: 0.7;
+}
+
+.promo-code-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.promo-code-item-title {
+    color: #FFD700;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.promo-code-item-code {
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #00E5FF;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+    margin: 4px 0 8px 0;
+    display: inline-block;
+}
+
+.promo-code-item-desc {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.7rem;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.promo-code-item-reward {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.promo-code-item-reward-details {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.promo-code-reward-icon {
+    font-size: 1.2rem;
+}
+
+.promo-code-reward-amount {
+    color: #00FF88;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.promo-code-reward-type {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+}
+
+.promo-code-item-expires {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.65rem;
+    margin-top: 8px;
+}
+
+.promo-code-status-badge {
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.promo-code-status-badge.active {
+    background: rgba(0, 229, 255, 0.2);
+    color: #00E5FF;
+    border: 1px solid #00E5FF;
+}
+
+.promo-code-status-badge.claimed {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00FF88;
+    border: 1px solid #00FF88;
+}
+
+.promo-code-status-badge.expired {
+    background: rgba(255, 68, 68, 0.2);
+    color: #FF4444;
+    border: 1px solid #FF4444;
+}
+
+/* History items */
+.promo-history-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+}
+
+.promo-history-item:hover {
+    border-color: rgba(255, 215, 0, 0.3);
+    background: rgba(255, 215, 0, 0.05);
+}
+
+.promo-history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.promo-history-code {
+    font-family: 'Courier New', monospace;
+    color: #00E5FF;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.promo-history-date {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.65rem;
+}
+
+.promo-history-details {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #00FF88;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.promo-history-type {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+}
+
+/* Result card */
+#promoResultCard {
+    transition: all 0.3s ease;
+}
+
+#promoResultCard.valid {
+    border-color: #00FF88 !important;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+#promoResultCard.invalid {
+    border-color: #FF4444 !important;
+    box-shadow: 0 0 20px rgba(255, 68, 68, 0.3);
+}
+
+#promoResultCard.claimed {
+    border-color: #FF9800 !important;
+    box-shadow: 0 0 20px rgba(255, 152, 0, 0.3);
+}
+
+/* Detail popup */
+@keyframes popupZoomIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+#promoDetailPopup > div,
+#promoApplyResultPopup > div {
+    animation: popupZoomIn 0.3s ease-out;
+}
+
+.promo-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.promo-detail-row:last-child {
+    border-bottom: none;
+}
+
+.promo-detail-label {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+}
+
+.promo-detail-value {
+    color: #FFD700;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.promo-detail-code-display {
+    font-family: 'Courier New', monospace;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #00E5FF;
+    letter-spacing: 2px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    border: 1px dashed rgba(0, 229, 255, 0.3);
+    margin: 8px 0;
+}
+
+.promo-detail-reward-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 12px;
+    margin: 12px 0;
+}
+
+.promo-detail-reward-amount {
+    color: #00FF88;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    #promoInfoSection {
+        display: none;
+    }
+    #promoMainContent {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    #promoCodeInput {
+        font-size: 0.85rem;
+        padding: 10px 12px;
+    }
+    .promo-tab-btn {
+        font-size: 0.7rem;
+        padding: 8px 10px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #promoMainContent {
+        flex-direction: column !important;
+    }
+    #promoCodeForm {
+        flex-direction: column !important;
+    }
+    #promoCodeInput {
+        font-size: 0.75rem;
+        padding: 8px 10px;
+    }
+    .promo-code-item {
+        min-height: 120px;
+        padding: 10px;
+    }
+    .promo-code-item-title {
+        font-size: 0.75rem;
+    }
+    .promo-code-item-code {
+        font-size: 0.8rem;
+    }
+    .promo-code-item-desc {
+        font-size: 0.6rem;
+    }
+    .promo-code-reward-amount {
+        font-size: 0.8rem;
+    }
+    .promo-code-item-footer {
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+@media (max-width: 360px) {
+    .promo-tab-btn {
+        font-size: 0.6rem;
+        padding: 6px 6px !important;
+    }
+}
+
+/* Compact responsive layout consistent with the other reward pages. */
+#page-promo-code,
+#page-promo-code * {
+    box-sizing: border-box;
+}
+
+#page-promo-code {
+    min-height: 0 !important;
+}
+
+#promoMainContent {
+    align-items: flex-start;
+    gap: 14px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 14px !important;
+}
+
+#promoLeftSection {
+    min-height: 540px;
+}
+
+#promoLeftSection > div:first-child {
+    padding: 14px !important;
+    margin-bottom: 12px !important;
+    border-radius: 12px !important;
+}
+
+#promoCodeForm {
+    gap: 8px !important;
+}
+
+#promoCodeInput {
+    min-width: 0;
+    min-height: 42px;
+    border-radius: 9px !important;
+}
+
+#promoApplyBtn {
+    min-height: 42px;
+    padding: 10px 18px !important;
+    border-radius: 9px !important;
+}
+
+#promoLeftSection > div:nth-child(2) {
+    gap: 5px !important;
+    margin-bottom: 10px !important;
+    padding: 4px !important;
+}
+
+.promo-tab-btn {
+    min-height: 36px;
+    padding: 8px 12px !important;
+}
+
+.promo-tab-panel {
+    min-height: 340px;
+}
+
+.promo-tab-panel > div:first-child {
+    margin-bottom: 8px !important;
+}
+
+#promoAvailableList,
+#promoMyCodesList,
+#promoHistoryList {
+    gap: 8px !important;
+    padding: 3px !important;
+}
+
+.promo-code-item {
+    padding: 11px !important;
+    border-radius: 11px;
+    background: linear-gradient(150deg, #17251f, #101a17 70%);
+}
+
+.promo-code-item:hover {
+    transform: translateY(-1px);
+}
+
+.promo-code-item-header {
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+.promo-code-item-title {
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+}
+
+.promo-code-item-code {
+    max-width: 100%;
+    padding: 4px 8px;
+    font-size: 0.82rem;
+    letter-spacing: 0.7px;
+    overflow-wrap: anywhere;
+}
+
+.promo-code-item-desc {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-bottom: 7px;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.promo-code-item-reward {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 7px;
+}
+
+.promo-code-item-reward-details {
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.promo-code-reward-amount {
+    font-size: 0.9rem;
+}
+
+.promo-code-item-expires {
+    font-size: 0.62rem;
+    overflow-wrap: anywhere;
+}
+
+.promo-history-item {
+    padding: 10px;
+}
+
+#promoInfoSection {
+    width: 280px !important;
+}
+
+#promoResultCard {
+    min-height: 190px !important;
+    padding: 16px !important;
+    border-width: 1px !important;
+    border-radius: 12px !important;
+}
+
+@media (max-width: 900px) {
+    #promoMainContent {
+        flex-direction: column !important;
+    }
+
+    #promoLeftSection {
+        width: 100%;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    #promoInfoSection {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 10px;
+        width: 100% !important;
+    }
+
+    #promoResultCard {
+        margin-bottom: 0 !important;
+    }
+
+    #promoInfoSection > div:last-child {
+        align-content: center;
+    }
+
+    .promo-tab-panel {
+        min-height: 320px;
+    }
+}
+
+@media (max-width: 600px) {
+    #promoMainContent {
+        gap: 10px !important;
+        padding: 10px !important;
+    }
+
+    #promoCodeForm {
+        flex-direction: row !important;
+    }
+
+    #promoCodeInput {
+        font-size: 0.82rem !important;
+        padding: 9px !important;
+    }
+
+    #promoApplyBtn {
+        flex: 0 0 auto;
+        padding: 9px 14px !important;
+    }
+
+    .promo-tab-btn {
+        padding: 8px 5px !important;
+        font-size: 0.68rem !important;
+    }
+
+    .promo-tab-panel {
+        min-height: 280px;
+    }
+
+    .promo-code-item {
+        padding: 9px !important;
+    }
+
+    .promo-code-item-title {
+        font-size: 0.75rem;
+    }
+
+    .promo-code-item-code {
+        font-size: 0.75rem;
+    }
+
+    #promoInfoSection {
+        grid-template-columns: 1fr;
+    }
+}
+
+#page-promo-code {
+    --pc-accent: var(--theme-accent, #ffd700);
+    --pc-surface: var(--theme-surface, #1a1f3a);
+    --pc-surface-alt: var(--theme-surface-alt, #16213e);
+    --pc-text: var(--theme-text, #ffffff);
+    --pc-muted: var(--theme-muted, #b0b0b0);
+    --pc-border: var(--theme-border, rgba(255, 215, 0, 0.3));
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    min-height: calc(100vh - var(--shell-total-h, 88px) - var(--shell-bottom-nav-h, 50px));
+    background: var(--theme-page, #0b1020);
+    color: var(--pc-text);
+}
+
+body[data-page="promo-code"] #app-content {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#promoMainContent {
+    width: 100%;
+}
+
+#page-promo-code :is(h2, h3, .promo-code-item-title, .promo-code-item-code,
+    .promo-code-reward-amount, .promo-history-code, .promo-detail-reward-amount) {
+    color: var(--pc-accent) !important;
+}
+
+#page-promo-code :is(#promoResultCard, #promoInfoSection > div,
+    .promo-code-item, .promo-history-item) {
+    background: linear-gradient(150deg, var(--pc-surface-alt), var(--pc-surface)) !important;
+    border-color: var(--pc-border) !important;
+    color: var(--pc-text);
+}
+
+#page-promo-code :is(#promoCodeInput, #promoTabPanelAvailable,
+    #promoTabPanelMyCodes, #promoTabPanelHistory) {
+    color: var(--pc-text) !important;
+}
+
+#page-promo-code #promoCodeInput {
+    background: var(--pc-surface) !important;
+    border-color: var(--pc-border) !important;
+}
+
+#page-promo-code #promoApplyBtn {
+    background: var(--pc-accent) !important;
+    color: var(--theme-on-accent, #111) !important;
+}
+
+#page-promo-code :is(.promo-code-item-desc, .promo-code-item-expires,
+    .promo-history-date, .promo-history-type) {
+    color: var(--pc-muted) !important;
+}
+
+@media (max-width: 768px) {
+    #page-promo-code {
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    #promoLeftSection {
+        min-height: 0 !important;
+    }
+}

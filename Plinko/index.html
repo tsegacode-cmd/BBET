@@ -1,0 +1,97 @@
+<script>
+    if (!document.getElementById('app-content')) {
+        window.location.replace('/index.html#/plinko');
+    }
+</script>
+
+<main class="plinko-page" id="page-plinko">
+    <header class="plinko-header">
+        <a class="plinko-back" href="#/home" aria-label="Back to games">&lsaquo;</a>
+        <div class="plinko-title">
+            <p>BETKI BET · ARCADE</p>
+            <h1>Plinko</h1>
+        </div>
+        <div class="plinko-wallet">
+            <span>Wallet balance</span>
+            <strong id="plinkoBalance">— ETB</strong>
+        </div>
+    </header>
+
+    <section class="plinko-layout" aria-label="Plinko game">
+        <div class="plinko-game-card">
+            <div class="plinko-board-wrap">
+                <div class="plinko-board" id="plinkoBoard" role="img" aria-label="Plinko board">
+                    <div class="plinko-drops" id="plinkoDrops"></div>
+                    <div class="plinko-pins" id="plinkoPins"></div>
+                    <div class="plinko-bins" id="plinkoBins"></div>
+                    <div class="plinko-ball" id="plinkoBall" hidden aria-hidden="true"></div>
+                </div>
+            </div>
+            <p class="plinko-status" id="plinkoStatus" role="status">Choose a stake and drop the ball.</p>
+        </div>
+
+        <aside class="plinko-controls">
+            <div class="plinko-control-head">
+                <div>
+                    <p>YOUR BET</p>
+                    <h2>Drop amount</h2>
+                </div>
+                <span id="plinkoLimit">1–5,000 ETB</span>
+            </div>
+
+            <label for="plinkoStake">Stake</label>
+            <div class="plinko-stake-row">
+                <button type="button" data-adjust="-1" aria-label="Decrease stake">&minus;</button>
+                <input id="plinkoStake" type="number" min="1" step="0.01" value="10" inputmode="decimal">
+                <button type="button" data-adjust="1" aria-label="Increase stake">+</button>
+            </div>
+            <div class="plinko-presets" aria-label="Stake presets">
+                <button type="button" data-stake="10">10</button>
+                <button type="button" data-stake="25">25</button>
+                <button type="button" data-stake="50">50</button>
+                <button type="button" data-stake="100">100</button>
+            </div>
+
+            <button class="plinko-drop" id="plinkoDrop" type="button">
+                <span aria-hidden="true">●</span>
+                <span id="plinkoDropLabel">DROP BALL</span>
+            </button>
+
+            <div class="plinko-auto-controls">
+                <label for="plinkoAutoRounds">Auto-drop rounds <span>(1–50)</span></label>
+                <input id="plinkoAutoRounds" type="number" min="1" max="50" step="1" value="10" inputmode="numeric">
+                <button class="plinko-auto-toggle" id="plinkoAutoToggle" type="button" aria-pressed="false">Start auto-drop</button>
+                <p id="plinkoAutoStatus" role="status">Auto-drop is off. Each drop uses your selected stake.</p>
+            </div>
+
+            <div class="plinko-result">
+                <span>Last payout</span>
+                <strong id="plinkoLastPayout">—</strong>
+            </div>
+            <p class="plinko-responsible">21+ · Play responsibly.</p>
+        </aside>
+    </section>
+
+    <section class="plinko-history-card">
+        <div class="plinko-history-head">
+            <div>
+                <p>RECENT DROPS</p>
+                <h2>Game history</h2>
+            </div>
+            <span id="plinkoHistoryCount">0 drops</span>
+        </div>
+        <div class="plinko-history" id="plinkoHistory">
+            <p class="plinko-empty">Your drops will appear here.</p>
+        </div>
+        <nav class="plinko-history-pagination" id="plinkoHistoryPagination" aria-label="Plinko history pages" hidden></nav>
+    </section>
+
+    <dialog class="plinko-dialog" id="plinkoDialog" aria-labelledby="plinkoDialogTitle">
+        <div>
+            <span id="plinkoDialogIcon" aria-hidden="true">!</span>
+            <h2 id="plinkoDialogTitle">Notice</h2>
+            <p id="plinkoDialogMessage"></p>
+            <button type="button" id="plinkoDialogClose">Continue</button>
+        </div>
+    </dialog>
+</main>

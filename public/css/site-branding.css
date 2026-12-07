@@ -1,0 +1,121 @@
+#siteResponsiblePlayFooter {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: auto;
+    padding: 14px 18px;
+    border-top: 1px solid var(--theme-border, var(--shell-accent-border, rgba(255, 255, 255, .12)));
+    background: var(--theme-surface, var(--shell-bg, #0b1220));
+    color: var(--theme-text, var(--shell-text, #f1f5f9));
+    text-align: center;
+}
+
+.site-responsible-age {
+    display: inline-flex;
+    flex: 0 0 54px;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border: 3px solid var(--theme-accent, var(--shell-accent, #facc15));
+    border-radius: 50%;
+    background: var(--theme-surface-alt, var(--shell-surface, #111827));
+    color: var(--theme-accent, var(--shell-accent, #facc15));
+    font-size: 1.15rem;
+    font-weight: 900;
+}
+
+.site-responsible-copy {
+    display: flex;
+    flex: 1 1 220px;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    color: inherit;
+    text-align: center;
+}
+
+.site-responsible-copy strong {
+    color: var(--theme-accent, var(--shell-accent, #facc15));
+    font-size: .75rem;
+    letter-spacing: .08em;
+}
+
+.site-responsible-copy span,
+.site-footer-legal,
+.site-copyright {
+    color: var(--theme-muted, var(--shell-muted, #aeb6c8));
+    font-size: .72rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.site-footer-legal,
+.site-copyright,
+.site-powered-by,
+.site-app-version {
+    flex: 1 0 100%;
+    text-align: center;
+}
+
+.site-app-version,
+.site-powered-by {
+    color: var(--theme-accent, var(--shell-accent, #ffd700));
+    font-family: "Poppins", "Trebuchet MS", sans-serif;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.site-footer-legal[hidden] {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    #siteResponsiblePlayFooter {
+        gap: 8px;
+        padding: 12px 10px;
+    }
+
+    .site-responsible-age {
+        flex-basis: 48px;
+        width: 48px;
+        height: 48px;
+    }
+}
+
+body[data-page="free-spin"] #siteResponsiblePlayFooter {
+    align-self: stretch;
+    gap: 6px;
+    margin: 0;
+    padding: 6px 8px;
+}
+
+body[data-page="free-spin"] .site-responsible-age {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    font-size: 1rem;
+}
+
+body[data-page="free-spin"] .site-responsible-copy {
+    flex-basis: 200px;
+    gap: 2px;
+}
+
+body[data-page="free-spin"] .site-responsible-copy strong {
+    font-size: .68rem;
+}
+
+body[data-page="free-spin"] .site-responsible-copy span,
+body[data-page="free-spin"] .site-footer-legal,
+body[data-page="free-spin"] .site-copyright {
+    font-size: .62rem;
+    line-height: 1.25;
+}

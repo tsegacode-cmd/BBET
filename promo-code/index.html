@@ -1,0 +1,143 @@
+<!-- Promo Code Page -->
+<main class="page-content" id="page-promo-code" style="padding: 0; min-height: calc(100vh - 140px);">
+
+    <!-- Main Content Area - Flex Layout -->
+    <div id="promoMainContent" style="display: flex; gap: 16px; padding: 16px; height: calc(100vh - 160px); min-height: 500px;">
+        
+        <!-- Left Section: Promo Code Entry & Active Codes -->
+        <div id="promoLeftSection" style="flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden;">
+            
+            <!-- Promo Code Input Panel -->
+            <div style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 165, 0, 0.05)); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 12px; padding: 20px; margin-bottom: 16px;">
+                <h2 style="color: #FFD700; font-size: 1.1rem; font-weight: 700; margin: 0 0 4px 0;">🔑 Redeem Promo Code</h2>
+                <p style="color: rgba(255, 255, 255, 0.65); font-size: 0.78rem; margin: 0 0 16px 0;">Enter your promo code to unlock rewards</p>
+                
+                <form id="promoCodeForm" onsubmit="event.preventDefault(); applyPromoCode()" style="display: flex; gap: 8px; margin-bottom: 12px;">
+                    <input type="text" id="promoCodeInput" inputmode="uppercase" maxlength="16" 
+                           style="flex: 1; padding: 12px 16px; background: rgba(0, 0, 0, 0.5); border: 2px solid rgba(255, 215, 0, 0.3); border-radius: 12px; color: white; font-size: 0.95rem; font-family: 'Courier New', monospace; text-align: center; text-transform: uppercase; letter-spacing: 2px; outline: none; transition: all 0.3s ease;"
+                           placeholder="XXXX-XXXX-XXXX" autocomplete="off"
+                           onkeyup="this.value = this.value.toUpperCase().replace(/[^A-Z0-9-]/g, '')">
+                    <button type="submit" id="promoApplyBtn"
+                           style="padding: 12px 24px; background: linear-gradient(135deg, #FFD700, #FF8C00); border: none; border-radius: 12px; color: #2a1500; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.5px;"
+                           onmouseover="this.style.transform='scale(1.02)'; this.style.boxShadow='0 6px 20px rgba(255, 215, 0, 0.5)'"
+                           onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'">Apply</button>
+                </form>
+                
+                <!-- Instructions -->
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <div style="flex: 1; display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: rgba(255, 255, 255, 0.5);">
+                        <span>🎁</span> Valid codes from promotions
+                    </div>
+                    <div style="flex: 1; display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: rgba(255, 255, 255, 0.5);">
+                        <span>📅</span> Codes expire after 7 days
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs for My Codes and Available Codes -->
+            <div style="display: flex; gap: 4px; margin-bottom: 12px; background: rgba(255, 255, 255, 0.05); border-radius: 10px; padding: 4px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                <button onclick="showPromoTab('available')" id="promoTabAvailable" class="promo-tab-btn active" style="flex: 1; padding: 10px 16px; background: rgba(255, 215, 0, 0.2); border: none; border-radius: 8px; color: #FFD700; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease;">🎁 Available</button>
+                <button onclick="showPromoTab('my-codes')" id="promoTabMyCodes" class="promo-tab-btn" style="flex: 1; padding: 10px 16px; background: transparent; border: none; border-radius: 8px; color: rgba(255, 255, 255, 0.5); font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease;">📜 My Codes</button>
+                <button onclick="showPromoTab('history')" id="promoTabHistory" class="promo-tab-btn" style="flex: 1; padding: 10px 16px; background: transparent; border: none; border-radius: 8px; color: rgba(255, 255, 255, 0.5); font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease;">📋 History</button>
+            </div>
+
+            <!-- Tab: Available Promo Codes -->
+            <div id="promoTabPanelAvailable" class="promo-tab-panel active">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 4px;">
+                    <h3 style="color: #FFD700; font-size: 1rem; font-weight: 700; margin: 0;">Available Promo Codes</h3>
+                    <span id="promoAvailableCount" style="color: rgba(255, 255, 255, 0.5); font-size: 0.75rem;">0 codes</span>
+                </div>
+                <div id="promoAvailableList" style="flex: 1; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 10px; padding: 4px;">
+                    <div style="text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.4);">
+                        <div style="font-size: 2.5rem; margin-bottom: 12px;">🔑</div>
+                        <p>Loading promo codes...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: My Promo Codes -->
+            <div id="promoTabPanelMyCodes" class="promo-tab-panel" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 4px;">
+                    <h3 style="color: #FFD700; font-size: 1rem; font-weight: 700; margin: 0;">My Promo Codes</h3>
+                    <span id="promoMyCodesCount" style="color: rgba(255, 255, 255, 0.5); font-size: 0.75rem;">0 codes</span>
+                </div>
+                <div id="promoMyCodesList" style="flex: 1; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 10px; padding: 4px;">
+                    <div style="text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.4);">
+                        <div style="font-size: 2.5rem; margin-bottom: 12px;">📜</div>
+                        <p>You have no saved promo codes</p>
+                        <p style="font-size: 0.8rem; margin-top: 8px; color: rgba(255, 255, 255, 0.4);">Claim promo codes from promotions and bonuses</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: History -->
+            <div id="promoTabPanelHistory" class="promo-tab-panel" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 4px;">
+                    <h3 style="color: #FFD700; font-size: 1rem; font-weight: 700; margin: 0;">Redemption History</h3>
+                    <span id="promoHistoryCount" style="color: rgba(255, 255, 255, 0.5); font-size: 0.75rem;">0 redemptions</span>
+                </div>
+                <div id="promoHistoryList" style="flex: 1; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 10px; padding: 4px;">
+                    <div style="text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.4);">
+                        <div style="font-size: 2.5rem; margin-bottom: 12px;">📋</div>
+                        <p>No redemption history yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Section: Reward Preview / Result -->
+        <div id="promoInfoSection" style="width: 320px; flex-shrink: 0; display: flex; flex-direction: column;">
+            
+            <!-- Result Card -->
+            <div id="promoResultCard" style="background: linear-gradient(135deg, #1a1a2e, #0f0f1e); border: 2px dashed rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 24px; text-align: center; margin-bottom: 16px; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div id="promoResultIcon" style="font-size: 3rem; margin-bottom: 12px; opacity: 0.5;">🔑</div>
+                <div id="promoResultTitle" style="color: rgba(255, 255, 255, 0.7); font-size: 0.85rem; font-weight: 600; margin-bottom: 8px;">Enter a code</div>
+                <div id="promoResultDesc" style="color: rgba(255, 255, 255, 0.45); font-size: 0.72rem; text-align: center; line-height: 1.4;">
+                    Enter or select a promo code to see reward details
+                </div>
+                <div id="promoResultReward" style="display: none; margin-top: 16px; padding: 12px 24px; background: rgba(0, 255, 136, 0.1); border: 1px solid #00FF88; border-radius: 10px;">
+                    <div id="promoResultRewardAmount" style="color: #00FF88; font-size: 1.5rem; font-weight: 700;">+0</div>
+                    <div id="promoResultRewardType" style="color: rgba(255, 255, 255, 0.6); font-size: 0.65rem; text-transform: uppercase;"></div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.1)); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 10px; padding: 12px; text-align: center;">
+                    <div style="color: #FFD700; font-size: 0.6rem; font-weight: 600; text-transform: uppercase; margin-bottom: 4px;">Total</div>
+                    <div id="promoTotalUsed" style="color: #FFD700; font-size: 1.4rem; font-weight: 700;">0</div>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 155, 204, 0.1)); border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 10px; padding: 12px; text-align: center;">
+                    <div style="color: #00E5FF; font-size: 0.6rem; font-weight: 600; text-transform: uppercase; margin-bottom: 4px;">Available</div>
+                    <div id="promoTotalAvailable" style="color: #00E5FF; font-size: 1.4rem; font-weight: 700;">0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Promo Code Detail Popup -->
+    <div id="promoDetailPopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.85); z-index: 10000; align-items: center; justify-content: center; padding: 16px;" onclick="if(event.target === this) closePromoDetailPopup()">
+        <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #00E5FF; border-radius: 20px; padding: 32px; max-width: 480px; width: 100%; position: relative;">
+            <button onclick="closePromoDetailPopup()" style="position: absolute; top: 12px; right: 16px; background: transparent; border: none; font-size: 24px; color: rgba(255, 255, 255, 0.4); cursor: pointer; transition: color 0.3s ease;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='rgba(255, 255, 255, 0.4)'">×</button>
+            <div id="promoDetailContent" style="text-align: center;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Apply Success/Error Popup -->
+    <div id="promoApplyResultPopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.85); z-index: 10002; align-items: center; justify-content: center; padding: 16px;">
+        <div id="promoApplyResultContent" style="background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 20px; padding: 40px; max-width: 400px; width: 100%; text-align: center;">
+            <div id="promoApplyResultIcon" style="font-size: 4rem; margin-bottom: 16px;">🎉</div>
+            <h2 id="promoApplyResultTitle" style="color: #FFD700; font-size: 1.4rem; font-weight: 700; margin: 0 0 8px 0;">Code Applied!</h2>
+            <p id="promoApplyResultDesc" style="color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; margin: 0 0 24px 0;"></p>
+            <div id="promoApplyResultReward" style="display: inline-flex; align-items: center; gap: 12px; padding: 16px 28px; background: rgba(0, 255, 136, 0.15); border: 2px solid #00FF88; border-radius: 16px; margin-bottom: 24px;">
+                <span style="font-size: 2.5rem;">🎁</span>
+                <div>
+                    <div id="promoApplyResultAmount" style="color: #00FF88; font-size: 1.8rem; font-weight: 700;">+100</div>
+                    <div style="color: rgba(255, 255, 255, 0.6); font-size: 0.75rem; text-transform: uppercase;" id="promoApplyResultType">BALANCE</div>
+                </div>
+            </div>
+            <button onclick="document.getElementById('promoApplyResultPopup').style.display='none'" style="padding: 14px 40px; background: linear-gradient(135deg, #FFD700, #FF8C00); border: none; border-radius: 50px; color: #2a1500; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">CONTINUE</button>
+        </div>
+    </div>
+</main>
