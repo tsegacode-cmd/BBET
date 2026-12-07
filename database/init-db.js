@@ -1,6 +1,7 @@
 // Database Initialization Script for PostgreSQL
 require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
 const { Pool } = require('pg');
+const { getPostgresConfig } = require('./postgres-config');
 const fs = require('fs');
 const path = require('path');
 
@@ -9,7 +10,7 @@ if (!process.env.DATABASE_URL) {
     process.exit(1);
 }
 
-const db = new Pool({ connectionString: process.env.DATABASE_URL });
+const db = new Pool(getPostgresConfig());
 
 // Read schema file
 const schemaSQL = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
