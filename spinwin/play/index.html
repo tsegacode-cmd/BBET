@@ -1,0 +1,3986 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play Spin Win - Kasa Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../public/css/main.css">
+    <link rel="stylesheet" href="../../../public/css/site-shell.css?v=20261115170000">
+    <script src="../../../public/js/theme-presets.js?v=20261112160000"></script>
+    <script src="/public/js/game-spa-bridge.js?v=20261112140500"></script>
+    <script src="/public/js/game-auth-guard.js?v=20261121135700"></script>
+    
+    <!-- Game Winner Wallet System -->
+    
+    <!-- Theme Switch Styles -->
+    <style>
+        .player-count-info { display: none !important; }
+        .spinwin-card-cell.marked:not(.free-cell),
+        .cartela-cell.marked:not(.free-space),
+        .spinwin-cell.marked:not(.free-space) {
+            background: linear-gradient(135deg, var(--theme-accent, #20c77a), var(--theme-accent-hover, #15945a)) !important;
+            color: var(--theme-on-accent, #111111) !important;
+            border-color: var(--theme-accent, #20c77a) !important;
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-accent, #20c77a) 28%, transparent), inset 0 2px 5px rgba(0, 0, 0, 0.25) !important;
+        }
+        .container-header {
+            background: var(--theme-surface, #1a1f3a) !important;
+            border-bottom: 2px solid var(--theme-border, #ffd700);
+            box-shadow: 0 4px 18px color-mix(in srgb, var(--theme-accent, #ffd700) 22%, transparent);
+        }
+        .container-header .info-label,
+        .container-header .info-value { color: var(--theme-text, #fff) !important; }
+        .theme-switch input:checked + .theme-slider .theme-slider-icon {
+            transform: translateX(18px) !important;
+        }
+        
+        .theme-slider {
+            transition: background-color 0.3s !important;
+        }
+        
+        .theme-slider-icon {
+            transition: transform 0.3s !important;
+        }
+    </style>
+</head>
+<body class="spinwin-play-page">
+<script>
+    if (window.siteThemePresets) {
+        window.siteThemePresets.apply(window.siteThemePresets.getSavedTheme());
+    }
+</script>
+    
+    <!-- Universal Header Component Container -->
+    <div id="universal-header-container"></div>
+    <script>
+        // Check if site-shell already exists (loaded via router from index.html)
+        const headerContainer = document.getElementById('universal-header-container');
+        if (new URLSearchParams(window.location.search).get('embedded') === '1') {
+            if (headerContainer) headerContainer.remove();
+        } else if (!document.getElementById('siteShell')) {
+            fetch('/components/site-shell.html?v=20261206-verified-badges-1')
+                .then(response => response.text())
+                .then(html => {
+                    headerContainer.innerHTML = html;
+                    
+                    // Execute scripts in the loaded HTML
+                    const scripts = headerContainer.querySelectorAll('script');
+                    scripts.forEach(script => {
+                        const newScript = document.createElement('script');
+                        if (script.src) {
+                            newScript.src = script.src;
+                        } else {
+                            newScript.textContent = script.textContent;
+                        }
+                        document.body.appendChild(newScript);
+                    });
+                })
+                .catch(error => console.error('Failed to load site shell:', error));
+        } else {
+            // Site shell already exists from parent (index.html), remove our container
+            if (headerContainer) headerContainer.remove();
+            // Hide page's own game header since site-shell provides navigation
+            const gameHeader = document.querySelector('.game-header');
+            if (gameHeader) gameHeader.style.display = 'none';
+        }
+    </script>
+    
+    <div class="game-header">
+        <div class="header-left-section">
+            <div class="website-logo">
+                <img src="../../media/logo22.png" alt="Gobez Games" style="height: 40px; width: auto; object-fit: contain;">
+            </div>
+            <div class="header-divider"></div>
+            <h2>🎰 Spin Win</h2>
+            <div class="wallet-display">
+                <span class="wallet-label">Balance:</span>
+                <span class="wallet-amount" id="walletAmount">25,000</span>
+                <span class="wallet-currency">ETB</span>
+                <button class="balance-toggle" id="balanceToggle" title="Toggle Balance Visibility">
+                    <span class="balance-eye">👁️</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="main-container">
+        <div class="container-header">
+            <div class="header-info-item" style="min-width: 200px;">
+                <span class="info-label">Prize Pool:</span>
+                <span class="info-value" id="prizePoolDisplay" style="display: flex; align-items: center; gap: 8px; font-size: 0.7rem; background: #0a0e27; padding: 6px 12px; border-radius: 8px; border: 1px solid #2d3561; color: #FFD700; font-weight: bold;">
+                    <span>🏆</span>
+                    <span id="headerPrizePool">0</span>
+                    <span>ETB</span>
+                </span>
+            </div>
+            <div class="header-info-item">
+                <span class="info-label">Stake:</span>
+                <span class="info-value" id="stakeValue">10 ETB</span>
+            </div>
+            <div class="header-info-item">
+                <span class="info-label">Status:</span>
+                <span class="info-value" id="gameStatusValue" style="color: #ff6666; font-weight: bold;">WAITING</span>
+            </div>
+            <div class="header-info-item">
+                <span class="info-label">Room:</span>
+                <span class="info-value" id="roomValue">Room #1</span>
+            </div>
+            <div class="header-info-item player-count-info">
+                <span class="info-label">Players:</span>
+                <span class="info-value" id="playersValue">0</span>
+            </div>
+            <div class="header-info-item">
+                <span class="info-label">Timer:</span>
+                <span class="info-value" id="timerValue">00:00</span>
+            </div>
+            <button class="mute-button" id="muteButton">
+                <span class="mute-icon">🔊</span>
+            </button>
+        </div>
+        <div class="content-area">
+            <div class="header-left">
+            </div>
+
+            <div class="header-right">
+                <!-- Spin Wheel Section -->
+                <div class="spin-wheel-container">
+                    <canvas id="spinWheel" width="600" height="600"></canvas>
+                    <div class="spin-pointer"></div>
+                    <button class="spin-button" id="spinButton">
+                        <span class="spin-icon">🎰</span>
+                        <span class="spin-text">SPIN</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-primary, linear-gradient(135deg, #0B1020 0%, #1a1a2e 50%, #16213e 100%));
+            color: var(--text-primary, #ffffff);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border-bottom: 3px solid #FFD700;
+        }
+
+        .header-left-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .website-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .website-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #FFD700;
+            letter-spacing: 2px;
+        }
+
+        .header-divider {
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(180deg, transparent, #FFD700, transparent);
+        }
+
+        .game-header h2 {
+            margin: 0;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF6B6B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(255, 215, 0, 0.3);
+            letter-spacing: 3px;
+        }
+
+        .header-right-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .wallet-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 2px solid #FFD700;
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.2);
+        }
+
+        .wallet-icon {
+            font-size: 1.3rem;
+        }
+
+        .wallet-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #b0b0b0;
+        }
+
+        .wallet-amount {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #FFD700;
+        }
+
+        .wallet-currency {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #b0b0b0;
+        }
+
+        .balance-toggle {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            margin-left: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .balance-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .balance-eye {
+            font-size: 1.2rem;
+        }
+
+        .theme-switcher {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .theme-switcher:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .theme-icon {
+            font-size: 1.5rem;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: stretch;
+            width: 100%;
+            flex: 1;
+            gap: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border: 3px solid;
+            border-bottom: none;
+            border-image: linear-gradient(135deg, #FFD700, #FFA500, #FF6B6B, #4ECDC4, #45B7D1, #96CEB4, #FFEAA7, #DFE6E9) 1;
+            overflow: hidden;
+        }
+
+        .container-header {
+            width: 100%;
+            height: auto;
+            min-height: 50px;
+            background: white;
+            border-radius: 0;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 20px;
+            box-sizing: border-box;
+            gap: 30px;
+        }
+
+        .header-info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: #E8E8E8;
+            border: 2px solid #C0C0C0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .info-value {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #333;
+        }
+
+        .mute-button {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 5px 10px;
+            transition: all 0.3s ease;
+        }
+
+        .mute-button:hover {
+            transform: scale(1.1);
+        }
+
+        .mute-icon {
+            display: inline-block;
+        }
+
+        .current-call-ball-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ball-display-header {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+        }
+
+        .mark-mode-button {
+            background: #28a745;
+            border: 2px solid #1e7e34;
+            border-radius: 8px;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .mark-mode-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .mark-mode-text {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .mark-mode-button.manual {
+            background: #ffc107;
+            border-color: #e0a800;
+        }
+
+        .mark-mode-button.manual .mark-mode-text {
+            color: #000;
+        }
+
+        .content-area {
+            display: flex;
+            flex: 1;
+            gap: 10px;
+            padding: 10px;
+            box-sizing: border-box;
+            align-items: stretch;
+            overflow: hidden;
+        }
+
+        .header-left {
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .header-left {
+            flex: 0 0 180px;
+            max-width: 180px;
+            min-width: 180px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            height: 100%;
+        }
+
+        /* Prize Pool Display Styles */
+        .prize-pool-display {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 3px;
+            height: 100%;
+            width: 100%;
+            justify-content: space-evenly;
+        }
+
+        .prize-pool-header {
+            text-align: center;
+            padding: 2px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 3px;
+            margin-bottom: 2px;
+        }
+
+        .prize-pool-header h3 {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #000;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .prize-info {
+            font-size: 0.55rem;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .prize-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 4px;
+            border-radius: 3px;
+            border: 1px solid;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            flex: 1;
+        }
+
+        .prize-item:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .prize-rank {
+            position: absolute;
+            top: 3px;
+            right: 4px;
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            padding: 1px 4px;
+            border-radius: 4px;
+            font-size: 0.55rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .prize-icon {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+            line-height: 1;
+        }
+
+        .prize-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+            line-height: 1;
+        }
+
+        .prize-amount {
+            font-size: 0.75rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        /* Gold Prize */
+        .prize-gold {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-color: #FF8C00;
+        }
+
+        .prize-gold .prize-label,
+        .prize-gold .prize-amount {
+            color: #000;
+        }
+
+        /* Green Prize */
+        .prize-green {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+            border-color: #155724;
+        }
+
+        .prize-green .prize-label,
+        .prize-green .prize-amount {
+            color: #fff;
+        }
+
+        /* Red Prize */
+        .prize-red {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            border-color: #bd2130;
+        }
+
+        .prize-red .prize-label,
+        .prize-red .prize-amount {
+            color: #fff;
+        }
+
+        /* Dark Prize (Lose) */
+        .prize-dark {
+            background: linear-gradient(135deg, #2c3e50, #1a252f);
+            border-color: #000;
+        }
+
+        .prize-dark .prize-label,
+        .prize-dark .prize-amount {
+            color: #fff;
+        }
+
+        .prize-dark .prize-amount {
+            color: #ff6b6b;
+            font-size: 0.75rem;
+        }
+
+        .header-center {
+            flex: 0.5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .header-right {
+            flex: 1;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            gap: 40px;
+        }
+
+        .spinwin-text-vertical {
+            display: flex;
+            flex-direction: row;
+            gap: 6px;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .spinwin-text-vertical span {
+            font-size: 1rem;
+            font-weight: 800;
+            text-align: center;
+            padding: 4px;
+            border-radius: 6px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .spinwin-text-vertical span:nth-child(1) {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+        }
+
+        .spinwin-text-vertical span:nth-child(2) {
+            background: linear-gradient(135deg, #dc3545, #a71d2a);
+        }
+
+        .spinwin-text-vertical span:nth-child(3) {
+            background: linear-gradient(135deg, #ffc107, #e0a800);
+            color: #000;
+        }
+
+        .spinwin-text-vertical span:nth-child(4) {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+        }
+
+        .spinwin-text-vertical span:nth-child(5) {
+            background: linear-gradient(135deg, #17a2b8, #117a8b);
+        }
+
+        .cartela-number {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .card-with-ball {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            align-items: center;
+            margin-top: 0;
+            flex: 1;
+            justify-content: center;
+        }
+        
+        .card-container-with-border {
+            padding: 15px;
+            border: 4px solid #FFD700;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .balls-display-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+        
+        .current-call-ball {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+        
+        .last-called-balls-inline {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .last-called-balls-inline .last-ball {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6c757d, #495057);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #999;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .ball-label {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #333;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .ball-display {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6c757d, #495057);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 800;
+            color: #999;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .spinwin-card-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            max-width: 200px;
+            width: 100%;
+            padding: 0;
+            border: none;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .spinwin-text-vertical {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            width: 100%;
+            max-width: 200px;
+        }
+
+        .spinwin-card-cell {
+            aspect-ratio: 1;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            user-select: none;
+            min-height: 32px;
+        }
+
+        .spinwin-card-cell:hover:not(.free-cell) {
+            background: #f0f0f0;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .spinwin-card-cell.marked {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+            border-color: #FF6B6B;
+            transform: scale(0.95);
+            box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .spinwin-card-cell.free-cell {
+            background: linear-gradient(135deg, #4ECDC4, #45B7D1);
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 800;
+            border-color: #4ECDC4;
+            cursor: default;
+        }
+
+        .spinwin-card-cell.col-b.marked {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+        }
+
+        .spinwin-card-cell.col-i.marked {
+            background: linear-gradient(135deg, #dc3545, #a71d2a);
+        }
+
+        .spinwin-card-cell.col-n.marked {
+            background: linear-gradient(135deg, #ffc107, #e0a800);
+            color: #000;
+        }
+
+        .spinwin-card-cell.col-g.marked {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+        }
+
+        .spinwin-card-cell.col-o.marked {
+            background: linear-gradient(135deg, #17a2b8, #117a8b);
+        }
+
+        .spinwin-button {
+            margin-top: 15px;
+            padding: 10px 30px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: white;
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .spinwin-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.6);
+            background: linear-gradient(135deg, #1e7e34, #28a745);
+        }
+
+        .spinwin-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(40, 167, 69, 0.4);
+        }
+
+        /* Discord-style notification - Centered popup */
+        .spinwin-notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            min-width: 320px;
+            max-width: 400px;
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 10000;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .spinwin-notification.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .spinwin-notification.win {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border-left: 4px solid #FFD700;
+        }
+
+        .spinwin-notification.lose {
+            background: linear-gradient(135deg, #dc3545, #fd7e14);
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .spinwin-notification.gold {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-left: 4px solid #FFD700;
+        }
+
+        .spinwin-notification.green {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+            border-left: 4px solid #28a745;
+        }
+
+        .spinwin-notification.red {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            border-left: 4px solid #dc3545;
+        }
+
+        .spinwin-notification.dark {
+            background: linear-gradient(135deg, #2c3e50, #1a252f);
+            border-left: 4px solid #2c3e50;
+        }
+
+        .notification-icon {
+            font-size: 4rem;
+            flex-shrink: 0;
+        }
+
+        .notification-content {
+            flex: 1;
+            color: white;
+            text-align: center;
+        }
+
+        .notification-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .notification-message {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .notification-details {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Celebration overlay for WIN */
+        .celebration-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.4) 0%, rgba(255, 165, 0, 0.3) 50%, rgba(255, 107, 107, 0.2) 100%);
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0;
+            animation: celebrationPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes celebrationPulse {
+            0%, 100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.9;
+                transform: scale(1.05);
+            }
+        }
+
+        /* Confetti animation */
+        @keyframes confettiFall {
+            0% {
+                top: -10px;
+                opacity: 1;
+                transform: rotate(0deg);
+            }
+            100% {
+                top: 100vh;
+                opacity: 0;
+                transform: rotate(720deg);
+            }
+        }
+
+        /* Fade in animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Screen flash effect */
+        .screen-flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 10001;
+            pointer-events: none;
+            animation: flashEffect 0.5s ease-out;
+        }
+
+        @keyframes flashEffect {
+            0% {
+                opacity: 0.9;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* Winner text overlay */
+        .winner-text {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8rem;
+            font-weight: 900;
+            color: #FFD700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8),
+                         0 0 40px rgba(255, 215, 0, 0.6),
+                         0 0 60px rgba(255, 215, 0, 0.4),
+                         4px 4px 8px rgba(0, 0, 0, 0.5);
+            z-index: 10002;
+            pointer-events: none;
+            animation: winnerTextAnimation 2s ease-in-out infinite;
+            letter-spacing: 0.2em;
+        }
+
+        @keyframes winnerTextAnimation {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            25% {
+                transform: translate(-50%, -50%) scale(1.1) rotate(-2deg);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2) rotate(2deg);
+                opacity: 0.9;
+            }
+            75% {
+                transform: translate(-50%, -50%) scale(1.1) rotate(-2deg);
+            }
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #FFD700;
+            z-index: 9998;
+            pointer-events: none;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkle/star effects */
+        .sparkle {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            z-index: 10000;
+            pointer-events: none;
+            animation: sparkleAnimation 1.5s ease-in-out infinite;
+        }
+
+        .sparkle::before,
+        .sparkle::after {
+            content: '✨';
+            position: absolute;
+            font-size: 20px;
+            top: 0;
+            left: 0;
+        }
+
+        @keyframes sparkleAnimation {
+            0%, 100% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.5) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .spinwin-notification {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                min-width: auto;
+                max-width: none;
+            }
+        }
+
+        .b-numbers-container {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            padding: 10px 5px;
+            gap: 5px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .spinwin-board-container {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 5px 5px;
+            gap: 4px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .spinwin-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            flex: 1;
+        }
+
+        .column-header {
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 3px 6px;
+            border-radius: 4px;
+            margin-bottom: 2px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .column-b .column-header,
+        .column-b .spinwin-number {
+            background: #007bff;
+            color: white;
+        }
+
+        .column-i .column-header,
+        .column-i .spinwin-number {
+            background: #dc3545;
+            color: white;
+        }
+
+        .column-n .column-header,
+        .column-n .spinwin-number {
+            background: #ffc107;
+            color: black;
+        }
+
+        .column-g .column-header,
+        .column-g .spinwin-number {
+            background: #28a745;
+            color: white;
+        }
+
+        .column-o .column-header,
+        .column-o .spinwin-number {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .spinwin-number {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.55rem;
+            font-weight: 700;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .spinwin-number:hover {
+            transform: scale(1.15);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+            filter: brightness(1.2);
+        }
+
+        .b-number {
+            width: 28px;
+            height: 28px;
+            background: #007bff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .b-number:hover {
+            transform: scale(1.1);
+            box-shadow: 0 3px 8px rgba(0, 123, 255, 0.5);
+            background: #0056b3;
+        }
+
+        .spinwin-cartela {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            border: 3px solid #FFD700;
+            max-width: 350px;
+            width: 100%;
+        }
+
+        .cartela-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            width: 100%;
+        }
+
+        .cartela-letter {
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-align: center;
+            padding: 8px;
+            border-radius: 6px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .letter-b {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+        }
+
+        .letter-i {
+            background: linear-gradient(135deg, #dc3545, #a71d2a);
+        }
+
+        .letter-n {
+            background: linear-gradient(135deg, #ffc107, #e0a800);
+            color: #000;
+        }
+
+        .letter-g {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+        }
+
+        .letter-o {
+            background: linear-gradient(135deg, #17a2b8, #117a8b);
+        }
+
+        .cartela-cell {
+            aspect-ratio: 1;
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            user-select: none;
+            min-height: 50px;
+            min-width: 50px;
+        }
+
+        .cartela-cell:hover:not(.free-space) {
+            background: #f0f0f0;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .cartela-cell.marked {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+            border-color: #FF6B6B;
+            transform: scale(0.95);
+            box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .cartela-cell.free-space {
+            background: linear-gradient(135deg, #4ECDC4, #45B7D1);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 800;
+            border-color: #4ECDC4;
+            cursor: default;
+        }
+
+        .cartela-cell.col-b.marked {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+        }
+
+        .cartela-cell.col-i.marked {
+            background: linear-gradient(135deg, #dc3545, #a71d2a);
+        }
+
+        .cartela-cell.col-n.marked {
+            background: linear-gradient(135deg, #ffc107, #e0a800);
+            color: #000;
+        }
+
+        .cartela-cell.col-g.marked {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+        }
+
+        .cartela-cell.col-o.marked {
+            background: linear-gradient(135deg, #17a2b8, #117a8b);
+        }
+
+        .spinwin-play-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .spinwin-play-header h1 {
+            font-size: 2.5rem;
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+
+        .spinwin-play-header p {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+        }
+
+        .spinwin-game-area {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .spinwin-card-section {
+            margin-bottom: 30px;
+        }
+
+        .spinwin-card-section h2 {
+            color: #FFD700;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .spinwin-card {
+            max-width: 500px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .spinwin-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .spinwin-cell {
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #FFD700;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .spinwin-cell:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.05);
+        }
+
+        .spinwin-cell.marked {
+            background: #FFD700;
+            color: #0B1020;
+        }
+
+        .spinwin-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #0B1020;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .spinwin-numbers-called {
+            text-align: center;
+        }
+
+        .spinwin-numbers-called h3 {
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+
+        .numbers-display {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 100px;
+            color: white;
+        }
+
+        .spinwin-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .info-card h3 {
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-card li {
+            color: #b0b0b0;
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .info-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #FFD700;
+            font-weight: 700;
+        }
+
+        .prize-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #FFD700;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .game-header {
+                flex-direction: column;
+                padding: 5px 8px;
+                gap: 5px;
+            }
+
+            .header-left-section {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .header-divider {
+                display: none;
+            }
+
+            .website-logo {
+                gap: 5px;
+            }
+
+            .logo-icon {
+                font-size: 1.2rem;
+            }
+
+            .logo-text {
+                font-size: 0.9rem;
+            }
+
+            .game-header h2 {
+                font-size: 1.2rem;
+            }
+
+            .header-right-section {
+                width: 100%;
+                justify-content: space-between;
+                gap: 8px;
+            }
+
+            .wallet-display {
+                padding: 3px 6px;
+                font-size: 0.65rem;
+                border-width: 1px;
+                border-radius: 8px;
+                gap: 4px;
+            }
+
+            .wallet-label {
+                font-size: 0.6rem;
+            }
+
+            .wallet-amount {
+                font-size: 0.75rem;
+            }
+
+            .wallet-currency {
+                font-size: 0.6rem;
+            }
+
+            .theme-switcher {
+                width: 28px;
+                height: 28px;
+                border-width: 1px;
+            }
+
+            .theme-icon {
+                font-size: 1rem;
+            }
+
+            .container-header {
+                flex-wrap: wrap;
+                gap: 4px;
+                padding: 4px 6px;
+                min-height: auto;
+            }
+
+            .header-info-item {
+                padding: 3px 6px;
+                font-size: 0.7rem;
+                border-width: 1px;
+            }
+
+            .info-label {
+                font-size: 0.65rem;
+            }
+
+            .info-value {
+                font-size: 0.75rem;
+            }
+
+            .mute-button {
+                font-size: 1rem;
+                padding: 2px 4px;
+            }
+
+            .mark-mode-button {
+                padding: 3px 8px;
+                border-width: 1px;
+            }
+
+            .mark-mode-text {
+                font-size: 0.7rem;
+            }
+
+            .content-area {
+                flex-direction: row;
+                gap: 5px;
+                padding: 5px;
+            }
+
+            .header-left {
+                flex: 0 0 45%;
+                max-width: 45%;
+                width: 45%;
+                max-height: none;
+                height: 100%;
+                order: 1;
+            }
+
+            .spinwin-board-container {
+                flex-direction: row;
+                overflow-y: hidden;
+                overflow-x: hidden;
+                padding: 5px;
+                max-height: none;
+                height: 100%;
+                gap: 2px;
+                flex-wrap: nowrap;
+            }
+
+            .spinwin-column {
+                gap: 2px;
+                flex: 1;
+                min-width: 0;
+            }
+
+            .column-header {
+                font-size: 0.85rem;
+                width: 100%;
+                height: 30px;
+                padding: 4px;
+            }
+
+            .spinwin-number {
+                width: 100%;
+                height: 30px;
+                font-size: 0.6rem;
+            }
+
+            .header-right {
+                flex: 0 0 55%;
+                max-width: 55%;
+                width: 55%;
+                flex-direction: column;
+                padding: 3px;
+                gap: 5px;
+                order: 2;
+                align-items: center;
+            }
+
+            .balls-display-section {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                width: 100%;
+                order: 1;
+            }
+
+            .current-call-ball {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+                order: 1;
+                gap: 10px;
+            }
+
+            .ball-label {
+                font-size: 1rem;
+                font-weight: 700;
+                color: #333;
+            }
+
+            .ball-display {
+                width: 100px;
+                height: 100px;
+                font-size: 2.2rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .last-called-balls-inline {
+                display: flex;
+                flex-direction: row;
+                gap: 8px;
+                justify-content: center;
+                align-items: center;
+                width: 100%;
+                order: 2;
+                margin-top: 5px;
+            }
+
+            .last-called-balls-inline .last-ball {
+                width: 60px;
+                height: 60px;
+                font-size: 1.2rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .card-with-ball {
+                width: 100%;
+                order: 3;
+            }
+
+            .card-container-with-border {
+                width: 100%;
+                max-width: 220px;
+                padding: 10px;
+            }
+
+            .cartela-number {
+                font-size: 1rem;
+                margin-bottom: 8px;
+            }
+
+            .spinwin-text-vertical {
+                gap: 3px;
+            }
+
+            .spinwin-text-vertical span {
+                font-size: 0.75rem;
+                padding: 3px;
+            }
+
+            .spinwin-card-grid {
+                max-width: 220px;
+                gap: 3px;
+            }
+
+            .spinwin-card-cell {
+                font-size: 0.8rem;
+                min-height: 32px;
+                border-width: 2px;
+            }
+
+            .spinwin-card-cell.free-cell {
+                font-size: 0.55rem;
+            }
+
+            .spinwin-button {
+                width: 100%;
+                max-width: 220px;
+                padding: 8px 20px;
+                font-size: 1rem;
+                order: 3;
+                margin-top: 10px;
+            }
+
+            .spinwin-play-header h1 {
+                font-size: 2rem;
+            }
+
+            .spinwin-game-area {
+                padding: 20px;
+            }
+
+            .spinwin-controls {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+
+            /* Mobile notification styles */
+            .spinwin-notification {
+                min-width: 280px;
+                max-width: 90%;
+                padding: 12px;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+
+            .spinwin-notification.show {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            .notification-icon {
+                font-size: 3rem;
+            }
+
+            .notification-title {
+                font-size: 1.5rem;
+                margin-bottom: 8px;
+            }
+
+            .notification-message {
+                font-size: 1.2rem;
+                margin-bottom: 6px;
+            }
+
+            .notification-details {
+                font-size: 1rem;
+            }
+
+            /* Mobile celebration effects */
+            .celebration-overlay {
+                width: 100%;
+                height: 100%;
+            }
+
+            .winner-text {
+                font-size: 4rem !important;
+                top: 30% !important;
+            }
+
+            .screen-flash {
+                width: 100%;
+                height: 100%;
+            }
+
+            .confetti {
+                width: 8px;
+                height: 8px;
+            }
+        }
+
+        /* Custom Alert/Notification Dialog */
+        .custom-alert-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .custom-alert-overlay.show {
+            opacity: 1;
+        }
+
+        .custom-alert-box {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 2px solid #FFD700;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 500px;
+            min-width: 300px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .custom-alert-overlay.show .custom-alert-box {
+            transform: scale(1);
+        }
+
+        .custom-alert-header {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #FFD700;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .custom-alert-message {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 25px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .custom-alert-button {
+            width: 100%;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .custom-alert-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Spin Wheel Styles */
+        .spin-wheel-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: min(100%, 600px);
+            height: auto;
+        }
+
+        #spinWheel {
+            display: block;
+            width: min(100%, 580px, calc(100vh - 220px));
+            height: auto;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .spin-pointer {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 30px solid #FF0000;
+            z-index: 10;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3));
+        }
+
+        .spin-button {
+            padding: 10px 35px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: white;
+            background: linear-gradient(135deg, #FF6B6B, #FF1493);
+            border: 3px solid #FFD700;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 20, 147, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .spin-button:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 10px 28px rgba(255, 20, 147, 0.6);
+            background: linear-gradient(135deg, #FF1493, #FF6B6B);
+        }
+
+        .spin-button:active:not(:disabled) {
+            transform: translateY(0) scale(1);
+        }
+
+        .spin-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .spin-icon {
+            font-size: 1.5rem;
+            animation: spinIconPulse 2s infinite;
+        }
+
+        @keyframes spinIconPulse {
+            0%, 100% {
+                transform: rotate(0deg) scale(1);
+            }
+            50% {
+                transform: rotate(180deg) scale(1.2);
+            }
+        }
+
+        .spin-text {
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .content-area {
+                justify-content: center;
+            }
+
+            .header-left {
+                display: none;
+            }
+
+            .header-right {
+                flex: 1 1 100%;
+                max-width: 100%;
+                width: 100%;
+                min-width: 0;
+                order: 1;
+            }
+
+            .spin-wheel-container {
+                width: 100%;
+                max-width: 600px;
+                min-height: 0;
+            }
+
+            #spinWheel {
+                width: min(94vw, 480px, calc(100vh - 260px)) !important;
+                height: auto !important;
+            }
+
+            .spin-button {
+                padding: 8px 30px;
+                font-size: 1rem;
+            }
+
+            .spin-icon {
+                font-size: 1.2rem;
+            }
+
+            .spin-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../../../public/css/game-play-themes.css?v=20261114012700-stakes">
+    <style>
+        @media (max-width: 768px) {
+            body.spinwin-play-page {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                min-width: 0;
+                min-height: 100vh;
+                min-height: 100dvh;
+                height: auto;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+
+            body.spinwin-play-page .game-header {
+                flex: 0 0 auto;
+                padding: 8px 12px;
+            }
+
+            body.spinwin-play-page .header-left-section {
+                width: 100%;
+                min-width: 0;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 8px;
+            }
+
+            body.spinwin-play-page .header-left-section > .website-logo img {
+                height: 32px !important;
+            }
+
+            body.spinwin-play-page .game-header h2 {
+                font-size: clamp(1rem, 4vw, 1.3rem);
+                letter-spacing: 1px;
+            }
+
+            body.spinwin-play-page .wallet-display {
+                gap: 4px;
+                padding: 4px 8px;
+                border-width: 1px;
+            }
+
+            body.spinwin-play-page .wallet-label,
+            body.spinwin-play-page .wallet-currency {
+                font-size: 0.68rem;
+            }
+
+            body.spinwin-play-page .wallet-amount {
+                font-size: 0.82rem;
+            }
+
+            body.spinwin-play-page .main-container {
+                flex: 1 0 auto;
+                min-height: 0;
+                overflow: visible;
+            }
+
+            body.spinwin-play-page .container-header {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                justify-content: stretch;
+                gap: 6px;
+                padding: 8px;
+            }
+
+            body.spinwin-play-page .header-info-item {
+                min-width: 0 !important;
+                justify-content: space-between;
+                gap: 5px;
+                padding: 6px 8px;
+                border-width: 1px;
+            }
+
+            body.spinwin-play-page .header-info-item:first-child {
+                grid-column: 1 / -1;
+            }
+
+            body.spinwin-play-page .header-info-item .info-label {
+                font-size: 0.68rem;
+            }
+
+            body.spinwin-play-page .header-info-item .info-value {
+                min-width: 0;
+                font-size: 0.78rem;
+                overflow-wrap: anywhere;
+            }
+
+            body.spinwin-play-page #timerValue {
+                color: #ffe66d !important;
+                font-size: 1rem !important;
+                font-variant-numeric: tabular-nums;
+                letter-spacing: 0.06em;
+            }
+
+            body.spinwin-play-page .mute-button {
+                min-height: 36px;
+                padding: 2px 6px;
+                font-size: 1.1rem;
+            }
+
+            body.spinwin-play-page .content-area {
+                min-height: 0;
+                overflow: visible;
+                padding: 8px;
+            }
+
+            body.spinwin-play-page .spin-wheel-container {
+                padding: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body.spinwin-play-page .game-header {
+                min-height: 40px;
+                padding: 4px 8px !important;
+            }
+
+            body.spinwin-play-page .header-left-section {
+                width: 100%;
+                min-width: 0;
+                flex-wrap: nowrap;
+                justify-content: flex-start;
+                gap: 6px;
+            }
+
+            body.spinwin-play-page .header-left-section > .website-logo img {
+                width: auto;
+                max-width: 58px;
+                height: 26px !important;
+            }
+
+            body.spinwin-play-page .header-divider {
+                display: none;
+            }
+
+            body.spinwin-play-page .game-header h2 {
+                flex: 1;
+                min-width: 0;
+                margin: 0;
+                overflow: hidden;
+                font-size: clamp(0.82rem, 3.8vw, 1rem);
+                letter-spacing: 0.3px;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            body.spinwin-play-page .wallet-display {
+                flex: 0 0 auto;
+                gap: 3px;
+                max-width: 124px;
+                padding: 3px 5px;
+                border-radius: 6px;
+                white-space: nowrap;
+            }
+
+            body.spinwin-play-page .wallet-label {
+                display: none;
+            }
+
+            body.spinwin-play-page .wallet-amount {
+                max-width: 58px;
+                overflow: hidden;
+                font-size: 0.7rem;
+                text-overflow: ellipsis;
+            }
+
+            body.spinwin-play-page .wallet-currency {
+                font-size: 0.58rem;
+            }
+
+            body.spinwin-play-page .balance-toggle {
+                padding: 1px 2px;
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            body.spinwin-play-page .header-left-section {
+                gap: 4px;
+            }
+
+            body.spinwin-play-page .header-left-section > .website-logo img {
+                max-width: 46px;
+                height: 23px !important;
+            }
+
+            body.spinwin-play-page .game-header h2 {
+                font-size: 0.76rem;
+            }
+
+            body.spinwin-play-page .wallet-display {
+                max-width: 106px;
+                padding: 2px 4px;
+            }
+
+            body.spinwin-play-page .wallet-amount {
+                max-width: 45px;
+            }
+        }
+    </style>
+
+    <script src="/socket.io/socket.io.js" onerror="console.warn('Socket.io not available')"></script>
+    <script src="/js/shared-room-game-play.js?v=20261101085200"></script>
+    <script>
+        let walletBalanceVisible = false;
+        let currentWalletBalance = 0;
+
+        function setWalletAmount(element, balance) {
+            const numericBalance = Number(balance);
+            if (Number.isFinite(numericBalance)) currentWalletBalance = numericBalance;
+            if (element) {
+                element.textContent = walletBalanceVisible ? currentWalletBalance.toLocaleString() : '****';
+            }
+        }
+        window.setWalletAmount = setWalletAmount;
+        window.formatWalletBalance = function(balance, visible) {
+            const shouldShow = typeof visible === 'boolean' ? visible : walletBalanceVisible;
+            return shouldShow ? `${Number(balance).toLocaleString()} ETB` : '**** ETB';
+        };
+
+        try {
+            const storedUser = JSON.parse(sessionStorage.getItem('currentUser') || localStorage.getItem('currentUser') || '{}');
+            currentWalletBalance = Number(storedUser.balance) || 0;
+        } catch (error) {
+            console.error('Could not read the saved player balance:', error);
+        }
+        setWalletAmount(document.getElementById('walletAmount'), currentWalletBalance);
+
+        // Load game data from localStorage
+        let gameData = null;
+        window.authoritativeRoomGameEnabled = true;
+        let countdownSeconds = 120; // 2 minutes countdown (default)
+        let countdownInterval = null;
+        let gameCallingInterval = null;
+        let calledNumbers = [];
+        let allNumbers = [];
+        let isAutoMark = true;
+        let socket = null; // Will be initialized in DOMContentLoaded
+        
+        // Initialize all numbers (1-75)
+        for (let i = 1; i <= 75; i++) {
+            allNumbers.push(i);
+        }
+        
+        // Shuffle array helper
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+        
+        // Get spinwin letter for number
+        function getspinwinLetter(number) {
+            if (number >= 1 && number <= 15) return 'B';
+            if (number >= 16 && number <= 30) return 'I';
+            if (number >= 31 && number <= 45) return 'N';
+            if (number >= 46 && number <= 60) return 'G';
+            if (number >= 61 && number <= 75) return 'O';
+            return '';
+        }
+        
+        // NEW PRIZE POOL LOGIC: Total prize pool = total stakes from all players
+        // If wheel stops on 0 → ALL LOSE
+        // If wheel stops on booked number → That player wins FULL prize pool
+        const PRIZE_DISTRIBUTION = {
+            total: 1.0,    // 100% of total stakes goes to prize pool
+            platform: 0.0  // Platform fee is separate (already deducted from stakes)
+        };
+        
+        // Calculate and update prize breakdown display
+        function updatePrizeBreakdown(totalStakes) {
+            console.log(`💰 Updating prize pool from total stakes: ${totalStakes} ETB`);
+            
+            // Total prize pool = total stakes (all goes to winner)
+            const totalPrizePool = totalStakes;
+            
+            console.log(`💰 Total Prize Pool: ${totalPrizePool} ETB (Winner takes ALL)`);
+            
+            // Update header prize pool display
+            const headerPrizePool = document.getElementById('headerPrizePool');
+            if (headerPrizePool) {
+                headerPrizePool.textContent = totalPrizePool.toLocaleString();
+                console.log(`✅ Header Prize Pool updated: ${totalPrizePool} ETB`);
+            } else {
+                console.error('❌ Header Prize Pool element not found');
+            }
+            
+            // Update left sidebar prizes - just show total prize pool
+            const goldAmount = document.getElementById('goldPrizeAmount');
+            const greenAmount = document.getElementById('greenPrizeAmount');
+            const redAmount = document.getElementById('redPrizeAmount');
+            
+            // Hide Gold/Green/Red labels and just show total prize pool in gold
+            if (goldAmount) {
+                goldAmount.textContent = `${totalPrizePool.toLocaleString()} ETB`;
+                goldAmount.style.color = '#FFD700';
+                console.log(`✅ Sidebar Prize Pool updated: ${totalPrizePool} ETB`);
+            } else {
+                console.error('❌ Sidebar Gold element not found');
+            }
+            
+            // Clear green and red displays
+            if (greenAmount) {
+                greenAmount.textContent = '0 ETB';
+                greenAmount.style.color = '#666';
+            }
+            if (redAmount) {
+                redAmount.textContent = '0 ETB';
+                redAmount.style.color = '#666';
+            }
+            
+            console.log(`✅ Prize pool update complete - Total: ${totalPrizePool} ETB (Winner takes ALL)`);
+        }
+        
+        // Load and display game data
+        function loadGameData() {
+            console.log('🔄 Loading game data from localStorage...');
+            const savedData = localStorage.getItem('spinwinGameData');
+            
+            if (!savedData) {
+                console.error('❌ No game data found in localStorage!');
+                window.navigateGameRoute('/spinwin/select');
+                return;
+            }
+            
+            try {
+                gameData = JSON.parse(savedData);
+                console.log('📥 Game data loaded:', gameData);
+                
+                // Load timer from shared state using timerEndTime for accurate sync
+                let timerLoaded = false;
+                if (gameData.timerEndTime !== null && gameData.timerEndTime !== undefined && Number.isFinite(Number(gameData.timerEndTime))) {
+                    countdownSeconds = Math.max(0, Math.floor((Number(gameData.timerEndTime) - Date.now()) / 1000));
+                    timerLoaded = true;
+                    console.log(`⏰ Timer restored from game data expiry: ${countdownSeconds} seconds remaining`);
+                }
+
+                if (!timerLoaded && gameData.roomId) {
+                    const sharedRoomsData = localStorage.getItem('sharedspinwinRooms');
+                    if (sharedRoomsData) {
+                        const sharedspinwinRooms = JSON.parse(sharedRoomsData);
+                        const roomKey = `room${gameData.roomId}`;
+                        const roomState = sharedspinwinRooms[roomKey];
+                        
+                        if (roomState && roomState.timerEndTime) {
+                            const now = Date.now();
+                            const remainingTime = roomState.timerEndTime - now;
+                            countdownSeconds = Math.max(0, Math.floor(remainingTime / 1000));
+                            timerLoaded = true;
+                            console.log(`⏰ Timer restored from shared state: ${countdownSeconds} seconds remaining`);
+                        }
+                    }
+                }
+                
+                if (!timerLoaded && Number.isFinite(Number(gameData.countdownSecondsRemaining))) {
+                    countdownSeconds = Math.max(0, Number(gameData.countdownSecondsRemaining));
+                    timerLoaded = true;
+                    console.log(`⏰ Timer restored from game data: ${countdownSeconds} seconds remaining`);
+                }
+
+                // If timer wasn't loaded from shared state or game data, use default 120 seconds
+                if (!timerLoaded) {
+                    countdownSeconds = 120;
+                    console.log('⏰ No timerEndTime found, using default 120 seconds');
+                }
+                
+                // Update header info - using more reliable selectors
+                const headerItems = document.querySelectorAll('.header-info-item .info-value');
+                console.log(`📊 Found ${headerItems.length} header info items`);
+                
+                // Calculate and update prize breakdown
+                if (gameData.prizePool !== undefined) {
+                    updatePrizeBreakdown(gameData.prizePool);
+                }
+                
+                // Update Stake
+                const stakeElement = document.getElementById('stakeValue');
+                if (stakeElement && gameData.stake !== undefined) {
+                    stakeElement.textContent = `${gameData.stake} ETB`;
+                    console.log(`✅ Stake updated: ${gameData.stake} ETB`);
+                } else {
+                    console.error('❌ Stake element not found or no stake in gameData');
+                }
+                
+                // Update Status
+                const statusElement = document.getElementById('gameStatusValue');
+                if (statusElement && gameData.status) {
+                    statusElement.textContent = gameData.status;
+                    statusElement.style.color = gameData.status === 'LIVE' ? '#00ff88' : '#ff6666';
+                    console.log(`✅ Status updated: ${gameData.status}`);
+                } else {
+                    console.error('❌ Status element not found or no status in gameData');
+                }
+                
+                // Update Room
+                const roomElement = document.getElementById('roomValue');
+                if (roomElement && gameData.roomName) {
+                    roomElement.textContent = gameData.roomName;
+                    console.log(`✅ Room updated: ${gameData.roomName}`);
+                } else {
+                    console.error('❌ Room element not found or no roomName in gameData');
+                }
+                
+                // Update Players
+                const playersElement = document.getElementById('playersValue');
+                if (playersElement && gameData.playersCount !== undefined) {
+                    playersElement.textContent = gameData.playersCount;
+                    console.log(`✅ Players updated: ${gameData.playersCount}`);
+                } else {
+                    console.error('❌ Players element not found or no playersCount in gameData');
+                }
+                
+                // Update wallet balance from logged-in user (fetch from database)
+                const walletElement = document.getElementById('walletAmount');
+                if (walletElement) {
+                    try {
+                        const currentUser = JSON.parse(sessionStorage.getItem('currentUser') || localStorage.getItem('currentUser') || '{}');
+                        
+                        if (currentUser.id) {
+                            // Fetch fresh balance from database
+                            fetch(`http://localhost:3000/api/users/${currentUser.id}`)
+                                .then(response => response.json())
+                                .then(data => {
+                                    if (data.success && data.user) {
+                                        const userBalance = data.user.balance;
+                                        setWalletAmount(walletElement, userBalance);
+                                        console.log(`✅ Wallet updated from database: ${userBalance} ETB`);
+                                        
+                                        // Update sessionStorage with fresh balance
+                                        currentUser.balance = userBalance;
+                                        sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                                        if (localStorage.getItem('currentUser')) {
+                                            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                                        }
+                                    } else {
+                                        console.error('❌ Failed to fetch user balance:', data.message);
+                                        setWalletAmount(walletElement, 0);
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('❌ Error fetching user balance:', error);
+                                    // Fallback to local balance
+                                    const userBalance = currentUser.balance !== undefined ? currentUser.balance : 0;
+                                    setWalletAmount(walletElement, userBalance);
+                                });
+                        } else {
+                            console.error('❌ No user logged in');
+                            setWalletAmount(walletElement, 0);
+                        }
+                    } catch (error) {
+                        console.error('❌ Error loading user balance:', error);
+                        setWalletAmount(walletElement, 0);
+                    }
+                } else {
+                    console.error('❌ Wallet element not found');
+                }
+                
+                // Update cartela number
+                const cartelaElement = document.querySelector('.cartela-number');
+                if (cartelaElement && gameData.selectedCards && gameData.selectedCards.length > 0) {
+                    cartelaElement.textContent = `CARTELA #${gameData.selectedCards[0]}`;
+                    console.log(`✅ Cartela updated: #${gameData.selectedCards[0]}`);
+                } else {
+                    console.error('❌ Cartela element not found or no selectedCards in gameData');
+                }
+                
+                console.log('✅ All game data loaded and displayed successfully');
+            } catch (error) {
+                console.error('❌ Error loading game data:', error);
+            }
+        }
+        
+        // Start countdown timer
+        function startCountdownTimer() {
+            if (window.authoritativeRoomGameEnabled) return;
+            const timerElement = document.getElementById('timerValue');
+            
+            // Display initial time immediately
+            const initialMinutes = Math.floor(countdownSeconds / 60);
+            const initialSeconds = countdownSeconds % 60;
+            const initialTimeString = `${initialMinutes.toString().padStart(2, '0')}:${initialSeconds.toString().padStart(2, '0')}`;
+            timerElement.textContent = initialTimeString;
+            
+            if (countdownSeconds <= 10) {
+                timerElement.style.color = '#ff4444';
+            } else if (countdownSeconds <= 30) {
+                timerElement.style.color = '#00bfff';
+            } else {
+                timerElement.style.color = '#4169e1';
+            }
+            
+            // If timer is already at 0, auto-spin immediately
+            if (countdownSeconds <= 0) {
+                console.log('⏰ Timer already at 0! Auto-spinning immediately...');
+                setTimeout(() => {
+                    if (window.autoSpinWheel) {
+                        console.log('🎰 Auto-spinning wheel...');
+                        window.autoSpinWheel();
+                    }
+                }, 1000);
+                return;
+            }
+            
+            countdownInterval = setInterval(() => {
+                countdownSeconds--;
+                
+                const minutes = Math.floor(countdownSeconds / 60);
+                const seconds = countdownSeconds % 60;
+                const timeString = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                timerElement.textContent = timeString;
+                
+                if (countdownSeconds <= 10) {
+                    timerElement.style.color = '#ff4444';
+                } else if (countdownSeconds <= 30) {
+                    timerElement.style.color = '#00bfff';
+                } else {
+                    timerElement.style.color = '#4169e1';
+                }
+                
+                if (countdownSeconds <= 0) {
+                    clearInterval(countdownInterval);
+                    console.log('⏰ Countdown finished! Auto-starting spin...');
+                    
+                    // Auto-trigger spin wheel after 1 second delay
+                    setTimeout(() => {
+                        if (window.autoSpinWheel) {
+                            console.log('🎰 Auto-spinning wheel...');
+                            window.autoSpinWheel();
+                        }
+                    }, 1000);
+                }
+            }, 1000);
+        }
+        
+        // Start spinwin game calling
+        function startspinwinGameCalling() {
+            if (window.authoritativeRoomGameEnabled) return;
+            console.log('🎱 Starting spinwin game calling...');
+            
+            // Shuffle numbers
+            const shuffledNumbers = shuffleArray(allNumbers);
+            let callIndex = 0;
+            
+            // Call numbers every 1 second
+            gameCallingInterval = setInterval(() => {
+                if (callIndex >= shuffledNumbers.length) {
+                    clearInterval(gameCallingInterval);
+                    console.log('🎱 All numbers called!');
+                    endGame();
+                    return;
+                }
+                
+                const number = shuffledNumbers[callIndex];
+                const letter = getspinwinLetter(number);
+                const call = `${letter}-${number}`;
+                
+                calledNumbers.push(call);
+                
+                // Update current call in header (show full format with letter)
+                const currentCallElement = document.getElementById('currentCallValue');
+                if (currentCallElement) {
+                    currentCallElement.textContent = call;
+                }
+                
+                // Update ball display (show full format with letter)
+                const ballDisplay = document.querySelector('.ball-display');
+                ballDisplay.textContent = call;
+                
+                // Update ball display color based on letter
+                if (letter === 'B') {
+                    ballDisplay.style.background = 'linear-gradient(135deg, #007bff, #0056b3)';
+                    ballDisplay.style.color = 'white';
+                } else if (letter === 'I') {
+                    ballDisplay.style.background = 'linear-gradient(135deg, #dc3545, #a71d2a)';
+                    ballDisplay.style.color = 'white';
+                } else if (letter === 'N') {
+                    ballDisplay.style.background = 'linear-gradient(135deg, #ffc107, #e0a800)';
+                    ballDisplay.style.color = '#000';
+                } else if (letter === 'G') {
+                    ballDisplay.style.background = 'linear-gradient(135deg, #28a745, #1e7e34)';
+                    ballDisplay.style.color = 'white';
+                } else if (letter === 'O') {
+                    ballDisplay.style.background = 'linear-gradient(135deg, #17a2b8, #117a8b)';
+                    ballDisplay.style.color = 'white';
+                }
+                
+                // Update last called balls
+                updateLastCalledBalls();
+                
+                // Mark number on 75-ball board
+                markNumberOnBoard(number);
+                
+                // Auto-mark on player's card if in AUTO mode
+                if (isAutoMark) {
+                    autoMarkPlayerCard(number);
+                }
+                
+                console.log(`📢 Called: ${call}`);
+                callIndex++;
+            }, 1000);
+        }
+        
+        // Update last called balls with color coding
+        function updateLastCalledBalls() {
+            const lastBalls = calledNumbers.slice(-3).reverse();
+            
+            // Update the inline balls (next to current call)
+            const inlineBallsContainer = document.querySelector('.last-called-balls-inline');
+            if (inlineBallsContainer) {
+                const inlineBalls = inlineBallsContainer.querySelectorAll('.last-ball');
+                lastBalls.forEach((call, index) => {
+                    if (inlineBalls[index]) {
+                        inlineBalls[index].textContent = call;
+                        
+                        // Color code based on spinwin letter
+                        const letter = call.charAt(0);
+                        if (letter === 'B') {
+                            inlineBalls[index].style.background = 'linear-gradient(135deg, #007bff, #0056b3)';
+                            inlineBalls[index].style.color = 'white';
+                        } else if (letter === 'I') {
+                            inlineBalls[index].style.background = 'linear-gradient(135deg, #dc3545, #a71d2a)';
+                            inlineBalls[index].style.color = 'white';
+                        } else if (letter === 'N') {
+                            inlineBalls[index].style.background = 'linear-gradient(135deg, #ffc107, #e0a800)';
+                            inlineBalls[index].style.color = '#000';
+                        } else if (letter === 'G') {
+                            inlineBalls[index].style.background = 'linear-gradient(135deg, #28a745, #1e7e34)';
+                            inlineBalls[index].style.color = 'white';
+                        } else if (letter === 'O') {
+                            inlineBalls[index].style.background = 'linear-gradient(135deg, #17a2b8, #117a8b)';
+                            inlineBalls[index].style.color = 'white';
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Mark number on 75-ball board
+        function markNumberOnBoard(number) {
+            const boardNumbers = document.querySelectorAll('.spinwin-number');
+            boardNumbers.forEach(cell => {
+                if (parseInt(cell.textContent) === number) {
+                    cell.style.opacity = '0.3';
+                    cell.style.textDecoration = 'line-through';
+                }
+            });
+        }
+        
+        // Auto-mark number on player's card
+        function autoMarkPlayerCard(number) {
+            const cardCells = document.querySelectorAll('.spinwin-card-cell');
+            cardCells.forEach(cell => {
+                if (parseInt(cell.dataset.number) === number && !cell.classList.contains('free-cell')) {
+                    cell.classList.add('marked');
+                }
+            });
+        }
+        
+        // End game and redirect
+        function endGame() {
+            console.log('🎉 Game calling finished!');
+            
+            // Save wallet balance before clearing game data
+            let walletBalance = 25000; // default
+            if (gameData && gameData.walletBalance) {
+                walletBalance = gameData.walletBalance;
+            }
+            
+            // Show custom dialog asking user to return to card selection
+            showCustomNotification('All numbers have been called! Game calling finished. Please return to card selection.', 'info');
+            
+            // Update game data with current wallet balance before clearing
+            if (gameData) {
+                gameData.walletBalance = walletBalance;
+                localStorage.setItem('spinwinGameData', JSON.stringify(gameData));
+            }
+            
+            // Redirect back to card selection page after user closes dialog (3 seconds)
+            setTimeout(() => {
+                window.navigateGameRoute('/spinwin');
+            }, 3000);
+        }
+
+        // Simple spinwin play functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🎮 spinwin Play page loaded');
+            
+            // Initialize socket.io connection (with error handling)
+            try {
+                if (typeof io !== 'undefined') {
+                    socket = io();
+                    console.log('🔌 Socket.io connected');
+                } else {
+                    console.warn('⚠️ Socket.io not available, running in offline mode');
+                    socket = { id: 'offline-' + Date.now(), emit: () => {} };
+                }
+            } catch (error) {
+                console.warn('⚠️ Socket.io connection failed, running in offline mode:', error);
+                socket = { id: 'offline-' + Date.now(), emit: () => {} };
+            }
+            
+            // Generate spinwin cartela (5x5 card) with grid layout
+            function generatespinwinCartela() {
+                const container = document.getElementById('cartelaGrid');
+                if (!container) {
+                    console.error('cartelaGrid element not found');
+                    return;
+                }
+                container.innerHTML = '';
+
+                // Define number ranges for each column (spinwin standard)
+                const ranges = [
+                    [1, 15],   // B column (col 0)
+                    [16, 30],  // I column (col 1)
+                    [31, 45],  // N column (col 2)
+                    [46, 60],  // G column (col 3)
+                    [61, 75]   // O column (col 4)
+                ];
+
+                const letters = ['B', 'I', 'N', 'G', 'O'];
+                const letterClasses = ['letter-b', 'letter-i', 'letter-n', 'letter-g', 'letter-o'];
+                const columnClasses = ['col-b', 'col-i', 'col-n', 'col-g', 'col-o'];
+
+                // Generate unique numbers for each column
+                const columnNumbers = [];
+                for (let col = 0; col < 5; col++) {
+                    const [min, max] = ranges[col];
+                    const usedNumbers = new Set();
+                    const numbers = [];
+                    
+                    // Generate 5 unique numbers for this column
+                    while (numbers.length < 5) {
+                        const number = Math.floor(Math.random() * (max - min + 1)) + min;
+                        if (!usedNumbers.has(number)) {
+                            usedNumbers.add(number);
+                            numbers.push(number);
+                        }
+                    }
+                    columnNumbers.push(numbers);
+                }
+
+                // Row 1: Header letters (B, I, N, G, O)
+                for (let col = 0; col < 5; col++) {
+                    const header = document.createElement('div');
+                    header.className = `cartela-letter ${letterClasses[col]}`;
+                    header.textContent = letters[col];
+                    container.appendChild(header);
+                }
+
+                // Rows 2-6: Number cells (5 rows × 5 columns)
+                for (let row = 0; row < 5; row++) {
+                    for (let col = 0; col < 5; col++) {
+                        const cell = document.createElement('div');
+                        cell.className = `cartela-cell ${columnClasses[col]}`;
+                        
+                        // FREE space in center (row 2, col 2 in the N column)
+                        if (row === 2 && col === 2) {
+                            cell.textContent = 'FREE';
+                            cell.classList.add('free-space', 'marked');
+                            // FREE space is not clickable
+                        } else {
+                            // Use pre-generated unique number for this column
+                            const number = columnNumbers[col][row];
+                            cell.textContent = number;
+                            cell.dataset.number = number;
+                            cell.dataset.column = letters[col];
+                            
+                            // Add click handler to mark/unmark cells (except FREE)
+                            cell.addEventListener('click', function() {
+                                if (!this.classList.contains('free-space')) {
+                                    this.classList.toggle('marked');
+                                }
+                            });
+                        }
+                        
+                        container.appendChild(cell);
+                    }
+                }
+                
+                console.log('spinwin cartela generated: 5×5 grid (1 header row + 5 number rows)');
+            }
+
+            // Initialize cartela
+            generatespinwinCartela();
+
+            // Generate spinwin card in header-right section
+            function generatespinwinCard() {
+                const container = document.getElementById('spinwinCardGrid');
+                if (!container) {
+                    console.error('spinwinCardGrid element not found');
+                    return;
+                }
+                container.innerHTML = '';
+
+                // Define number ranges for each column (spinwin standard)
+                const ranges = [
+                    [1, 15],   // B column (col 0)
+                    [16, 30],  // I column (col 1)
+                    [31, 45],  // N column (col 2)
+                    [46, 60],  // G column (col 3)
+                    [61, 75]   // O column (col 4)
+                ];
+
+                const letters = ['B', 'I', 'N', 'G', 'O'];
+                const columnClasses = ['col-b', 'col-i', 'col-n', 'col-g', 'col-o'];
+
+                // Generate unique numbers for each column
+                const columnNumbers = [];
+                for (let col = 0; col < 5; col++) {
+                    const [min, max] = ranges[col];
+                    const usedNumbers = new Set();
+                    const numbers = [];
+                    
+                    // Generate 5 unique numbers for this column
+                    while (numbers.length < 5) {
+                        const number = Math.floor(Math.random() * (max - min + 1)) + min;
+                        if (!usedNumbers.has(number)) {
+                            usedNumbers.add(number);
+                            numbers.push(number);
+                        }
+                    }
+                    columnNumbers.push(numbers);
+                }
+
+                // Generate 5 rows × 5 columns
+                for (let row = 0; row < 5; row++) {
+                    for (let col = 0; col < 5; col++) {
+                        const cell = document.createElement('div');
+                        cell.className = `spinwin-card-cell ${columnClasses[col]}`;
+                        
+                        // FREE space in center (row 2, col 2 in the N column)
+                        if (row === 2 && col === 2) {
+                            cell.textContent = 'FREE';
+                            cell.classList.add('free-cell', 'marked');
+                        } else {
+                            // Use pre-generated unique number for this column
+                            const number = columnNumbers[col][row];
+                            cell.textContent = number;
+                            cell.dataset.number = number;
+                            cell.dataset.column = letters[col];
+                            
+                            // Add click handler to mark/unmark cells (except FREE)
+                            cell.addEventListener('click', function() {
+                                if (!this.classList.contains('free-cell')) {
+                                    this.classList.toggle('marked');
+                                }
+                            });
+                        }
+                        
+                        container.appendChild(cell);
+                    }
+                }
+                
+                console.log('spinwin card generated: 5×5 grid with FREE center');
+            }
+
+            // Initialize spinwin card
+            generatespinwinCard();
+            
+            // Load game data AFTER functions are defined
+            loadGameData();
+            
+            // Start the timer immediately after loading data
+            console.log('⏰ Starting game with countdown:', countdownSeconds, 'seconds');
+            window.startAuthoritativeRoomGameClient(socket, gameData, {
+                gameType: 'spinwin',
+                resetCalls: function () {
+                    calledNumbers.length = 0;
+                },
+                renderNumber: function (number, call) {
+                    calledNumbers.push(call);
+                    const currentCallElement = document.getElementById('currentCallValue');
+                    if (currentCallElement) currentCallElement.textContent = call;
+                    const ballDisplay = document.querySelector('.ball-display');
+                    if (ballDisplay) ballDisplay.textContent = call;
+                    updateLastCalledBalls();
+                    markNumberOnBoard(number);
+                    if (isAutoMark) autoMarkPlayerCard(number);
+                }
+            });
+            startCountdownTimer();
+
+            // Mark mode toggle functionality
+            const markModeButton = document.getElementById('markModeButton');
+            
+            if (markModeButton) {
+                markModeButton.addEventListener('click', function() {
+                    isAutoMark = !isAutoMark;
+                    if (isAutoMark) {
+                        this.classList.remove('manual');
+                        this.querySelector('.mark-mode-text').textContent = 'AUTO';
+                    } else {
+                        this.classList.add('manual');
+                        this.querySelector('.mark-mode-text').textContent = 'HAND';
+                    }
+                    console.log('🎯 Mark mode:', isAutoMark ? 'AUTO' : 'HAND');
+                });
+            }
+
+            // 🎨 AGGRESSIVE THEME TOGGLE - WORKS IMMEDIATELY
+            (function() {
+                console.log('🎨 PLAY PAGE THEME SYSTEM LOADING...');
+                
+                setTimeout(function() {
+                    const checkbox = document.getElementById('themeSwitchCheckbox');
+                    
+                    if (!checkbox) return;
+                    
+                    // 🔥 SUPER AGGRESSIVE THEME APPLICATION FOR PLAY PAGE
+                    function APPLY_PLAY_PAGE_THEME(isLight, isShamo) {
+                        if (window.siteThemePresets) {
+                            const palette = window.siteThemePresets.getSavedTheme();
+                            const preset = window.siteThemePresets.apply(palette);
+                            checkbox.checked = preset.scheme === 'light';
+                            const icon = document.getElementById('themeSliderIcon');
+                            if (icon) icon.textContent = preset.scheme === 'light' ? '☀️' : '🌙';
+                            return;
+                        }
+
+                        console.log('🔥 APPLYING PLAY PAGE THEME:', isShamo ? 'SHAMO' : isLight ? 'THEME 2 (BLUE)' : 'THEME 1 (DARK NAVY)');
+                        
+                        const html = document.documentElement;
+                        const body = document.body;
+                        
+                        if (isLight) {
+                            const accent = isShamo ? '#b60c22' : '#1976d2';
+                            const canvas = isShamo ? '#f0f0f0' : '#ffffff';
+                            html.setAttribute('data-theme', 'light');
+                            html.setAttribute('data-site-theme', isShamo ? 'shamo' : '');
+                            body.style.cssText = `background: ${canvas} !important; color: #1f1f1f !important;`;
+                            
+                            // Game header - Blue
+                            document.querySelectorAll('.game-header').forEach(el => {
+                                el.style.cssText = `background: ${accent} !important; border-bottom: none !important;`;
+                            });
+                            
+                            // Header left section - Blue
+                            document.querySelectorAll('.header-left-section').forEach(el => {
+                                el.style.setProperty('background', accent, 'important');
+                            });
+                            
+                            // Logo section - Blue
+                            document.querySelectorAll('.website-logo').forEach(el => {
+                                el.style.setProperty('background', accent, 'important');
+                                el.style.setProperty('padding', '5px', 'important');
+                                el.style.setProperty('border-radius', '0', 'important');
+                            });
+                            
+                            // Wallet display - Blue
+                            document.querySelectorAll('.wallet-display').forEach(el => {
+                                el.style.cssText = `background: ${accent} !important; color: #ffffff !important; border: none !important;`;
+                            });
+                            
+                            // Main container - Light gray
+                            document.querySelectorAll('.main-container').forEach(el => {
+                                el.style.cssText = `background: ${canvas} !important;`;
+                            });
+                            
+                            // Container header - Blue
+                            document.querySelectorAll('.container-header').forEach(el => {
+                                el.style.cssText = `background: ${accent} !important; color: #ffffff !important;`;
+                            });
+                            
+                            // Content area - Light gray
+                            document.querySelectorAll('.content-area').forEach(el => {
+                                el.style.setProperty('background', canvas, 'important');
+                            });
+                            
+                            // Bingo board - White with blue borders
+                            document.querySelectorAll('.bingo-board-container').forEach(el => {
+                                el.style.cssText = `background: #ffffff !important; border: 2px solid ${accent} !important;`;
+                            });
+                            
+                            // Cards - White with blue borders
+                            document.querySelectorAll('.bingo-card-container, .card-container').forEach(el => {
+                                el.style.cssText = `background: #ffffff !important; border: 2px solid ${accent} !important;`;
+                            });
+                            
+                            const icon = document.getElementById('themeSliderIcon');
+                            if (icon) icon.textContent = '☀️';
+                            
+                            localStorage.setItem('gobezColorScheme:player-site', 'light');
+                            localStorage.setItem('gobezTheme:player-site', isShamo ? 'carnival' : 'pure-white');
+                            
+                        } else {
+                            // THEME 1 - DARK NAVY
+                            html.setAttribute('data-theme', 'dark');
+                            html.setAttribute('data-site-theme', '');
+                            body.style.cssText = 'background: #0B1020 !important; color: #ffffff !important;';
+                            
+                            // Game header - Dark navy
+                            document.querySelectorAll('.game-header').forEach(el => {
+                                el.style.cssText = 'background: #0B1020 !important; border-bottom: 3px solid #FFD700 !important;';
+                            });
+                            
+                            // Header left section - Dark
+                            document.querySelectorAll('.header-left-section').forEach(el => {
+                                el.style.setProperty('background', '#0B1020', 'important');
+                            });
+                            
+                            // Logo section - Dark
+                            document.querySelectorAll('.website-logo').forEach(el => {
+                                el.style.setProperty('background', '#1a1f3a', 'important');
+                                el.style.setProperty('padding', '5px', 'important');
+                                el.style.setProperty('border-radius', '8px', 'important');
+                            });
+                            
+                            // Wallet display - Dark
+                            document.querySelectorAll('.wallet-display').forEach(el => {
+                                el.style.cssText = 'background: #1a1f3a !important; color: #FFD700 !important; border: 1px solid rgba(255, 215, 0, 0.3) !important;';
+                            });
+                            
+                            // Main container - Dark navy
+                            document.querySelectorAll('.main-container').forEach(el => {
+                                el.style.cssText = 'background: #0B1020 !important;';
+                            });
+                            
+                            // Container header - Dark
+                            document.querySelectorAll('.container-header').forEach(el => {
+                                el.style.cssText = 'background: #1a1f3a !important; color: #FFD700 !important;';
+                            });
+                            
+                            // Content area - Dark navy
+                            document.querySelectorAll('.content-area').forEach(el => {
+                                el.style.setProperty('background', '#0B1020', 'important');
+                            });
+                            
+                            // Bingo board - Dark with yellow borders
+                            document.querySelectorAll('.bingo-board-container').forEach(el => {
+                                el.style.cssText = 'background: #1a1f3a !important; border: 2px solid #FFD700 !important;';
+                            });
+                            
+                            // Cards - Dark with yellow borders
+                            document.querySelectorAll('.bingo-card-container, .card-container').forEach(el => {
+                                el.style.cssText = 'background: #1a1f3a !important; border: 2px solid #FFD700 !important;';
+                            });
+                            
+                            const icon = document.getElementById('themeSliderIcon');
+                            if (icon) icon.textContent = '🌙';
+                            
+                            localStorage.setItem('gobezColorScheme:player-site', 'dark');
+                            localStorage.setItem('gobezTheme:player-site', 'dark-blue');
+                        }
+                        
+                        console.log('✅ PLAY PAGE THEME APPLIED!');
+                    }
+                    
+                    checkbox.addEventListener('change', function() {
+                        if (window.siteThemePresets) {
+                            const currentPreset = window.siteThemePresets.resolve(window.siteThemePresets.getSavedTheme());
+                            const preset = window.siteThemePresets.saveTheme(checkbox.checked
+                                ? (currentPreset.id === 'carnival' ? 'carnival' : 'pure-white')
+                                : 'dark-blue');
+                            APPLY_PLAY_PAGE_THEME(preset.scheme === 'light', preset.id === 'carnival');
+                            window.dispatchEvent(new CustomEvent('themeChanged', {
+                                detail: { theme: preset.siteTheme || preset.id, palette: preset.id }
+                            }));
+                            return;
+                        }
+                        APPLY_PLAY_PAGE_THEME(checkbox.checked);
+                        window.dispatchEvent(new CustomEvent('themeChanged', {
+                            detail: { theme: checkbox.checked ? 'light' : 'dark' }
+                        }));
+                    });
+                    
+                    window.addEventListener('themeChanged', function(event) {
+                        const theme = event.detail && event.detail.theme;
+                        const isShamo = theme === 'shamo';
+                        const isLight = theme !== 'dark';
+                        checkbox.checked = isLight;
+                        APPLY_PLAY_PAGE_THEME(isLight, isShamo);
+                    });
+
+                    // INITIALIZE ON LOAD
+                    const savedWebsiteTheme = window.siteThemePresets.getSavedTheme();
+                    const savedPreset = window.siteThemePresets.resolve(savedWebsiteTheme);
+                    const isShamo = savedPreset.id === 'carnival';
+                    const isLight = savedPreset.scheme === 'light';
+                    const savedTheme = isLight ? 'light' : 'dark';
+                    checkbox.checked = isLight;
+                    APPLY_PLAY_PAGE_THEME(isLight, isShamo);
+                    
+                    console.log('✅ PLAY PAGE THEME SYSTEM READY! Current theme:', savedTheme);
+                    
+                }, 100);
+            })();
+
+
+            // Balance visibility toggle functionality
+            const balanceToggle = document.getElementById('balanceToggle');
+            const balanceAmount = document.getElementById('walletAmount');
+            const balanceEye = balanceToggle.querySelector('.balance-eye');
+            
+            // Function to get current balance (updates dynamically)
+            function getCurrentBalance() {
+                return currentWalletBalance;
+            }
+            
+            balanceToggle.addEventListener('click', function() {
+                walletBalanceVisible = !walletBalanceVisible;
+                window.navBalanceVisible = walletBalanceVisible;
+                setWalletAmount(balanceAmount, currentWalletBalance);
+                balanceEye.textContent = walletBalanceVisible ? '👁️' : '👁️‍🗨️';
+                document.querySelectorAll('[data-wallet-display], .balance-amount, .user-balance')
+                    .forEach(element => element.textContent = window.formatWalletBalance(currentWalletBalance));
+            });
+
+            // spinwin button functionality
+            const spinwinButton = document.querySelector('.spinwin-button');
+            let isCardLocked = false;
+            
+            if (spinwinButton) {
+                spinwinButton.addEventListener('click', function() {
+                    if (isCardLocked) {
+                        console.log('⚠️ Card is already locked');
+                        return;
+                    }
+                    
+                    console.log('🎱 spinwin button clicked!');
+                    
+                    // Check if pattern is complete (all numbers marked)
+                    const isWin = checkspinwinPattern();
+                    
+                    if (isWin) {
+                        handleWin();
+                    } else {
+                        handleLose();
+                    }
+                });
+            }
+            
+            // Check if marked cells form a valid spinwin pattern
+            function checkspinwinPattern() {
+                const cardCells = document.querySelectorAll('#spinwinCardGrid .spinwin-card-cell');
+                
+                // Convert NodeList to array and check marked status
+                const cells = Array.from(cardCells);
+                const markedStatus = cells.map(cell => cell.classList.contains('marked'));
+                
+                console.log(`📊 Pattern check: ${markedStatus.filter(m => m).length}/25 cells marked`);
+                
+                // Check horizontal lines (rows)
+                for (let row = 0; row < 5; row++) {
+                    const startIdx = row * 5;
+                    const rowComplete = markedStatus.slice(startIdx, startIdx + 5).every(marked => marked);
+                    if (rowComplete) {
+                        console.log(`✅ Horizontal line found at row ${row + 1}`);
+                        return true;
+                    }
+                }
+                
+                // Check vertical lines (columns)
+                for (let col = 0; col < 5; col++) {
+                    const columnComplete = [0, 1, 2, 3, 4].every(row => markedStatus[row * 5 + col]);
+                    if (columnComplete) {
+                        console.log(`✅ Vertical line found at column ${col + 1}`);
+                        return true;
+                    }
+                }
+                
+                // Check diagonal (top-left to bottom-right): indices 0, 6, 12, 18, 24
+                const diagonal1Complete = [0, 6, 12, 18, 24].every(idx => markedStatus[idx]);
+                if (diagonal1Complete) {
+                    console.log('✅ Diagonal line found (top-left to bottom-right)');
+                    return true;
+                }
+                
+                // Check diagonal (top-right to bottom-left): indices 4, 8, 12, 16, 20
+                const diagonal2Complete = [4, 8, 12, 16, 20].every(idx => markedStatus[idx]);
+                if (diagonal2Complete) {
+                    console.log('✅ Diagonal line found (top-right to bottom-left)');
+                    return true;
+                }
+                
+                // No valid "any line" pattern found
+                console.log('❌ No valid spinwin pattern found');
+                return false;
+            }
+            
+            // Lock the card (disable further marking)
+            function lockCard() {
+                isCardLocked = true;
+                const cardCells = document.querySelectorAll('#spinwinCardGrid .spinwin-card-cell');
+                
+                cardCells.forEach(cell => {
+                    cell.style.pointerEvents = 'none';
+                    cell.style.opacity = '0.7';
+                });
+                
+                // Disable spinwin button
+                spinwinButton.disabled = true;
+                spinwinButton.style.opacity = '0.5';
+                spinwinButton.style.cursor = 'not-allowed';
+                
+                console.log('🔒 Card locked');
+            }
+            
+            // Handle WIN scenario
+            function handleWin() {
+                console.log('🎉 WIN! Pattern is complete!');
+                console.log('💰 [DEBUG] Checking wallet system...');
+                console.log('💰 [DEBUG] window.awardPrizeToWinner exists?', typeof window.awardPrizeToWinner);
+                console.log('💰 [DEBUG] window.walletSystemLoaded?', window.walletSystemLoaded);
+                
+                // Lock the card immediately
+                lockCard();
+                
+                // Get game data for display
+                const username = gameData?.username || 'Player';
+                const cardNumber = gameData?.selectedCards?.[0] || '1';
+                const prizePool = gameData?.prizePool || 500;
+                const roomId = gameData?.roomId || '1';
+                const playerId = socket.id || 'unknown';
+                
+                console.log('💰 [DEBUG] Game data:', { username, cardNumber, prizePool, roomId });
+                
+                // CRITICAL: Award prize to winner's wallet automatically
+                (async () => {
+                    try {
+                        console.log('💰 [DEBUG] Starting auto-charge process...');
+                        
+                        const currentUser = JSON.parse(sessionStorage.getItem('currentUser') || localStorage.getItem('currentUser') || '{}');
+                        console.log('💰 [DEBUG] Current user:', currentUser);
+                        
+                        if (!currentUser.id) {
+                            console.error('❌ [AUTO CHARGE] User not logged in');
+                            return;
+                        }
+                        
+                        if (typeof window.awardPrizeToWinner !== 'function') {
+                            console.error('❌ [AUTO CHARGE] Wallet system not loaded');
+                            return;
+                        }
+                        
+                        console.log(`💰 [AUTO CHARGE] Awarding ${prizePool} ETB to user ${currentUser.id}...`);
+                        
+                        const result = await window.awardPrizeToWinner(
+                            currentUser.id,
+                            prizePool,
+                            'spinwin',
+                            'Spin & Win',
+                            {
+                                roomId: roomId,
+                                stakeAmount: gameData?.stakeAmount ?? gameData?.stake ?? 0,
+                                potentialWin: prizePool,
+                                roundNumber: gameData?.roundNumber || 1,
+                                cardNumber: cardNumber
+                            }
+                        );
+                        
+                        console.log('💰 [AUTO CHARGE] Result:', result);
+                        
+                        if (result.success) {
+                            console.log(`✅ [AUTO CHARGE] Prize awarded! New balance: ${result.newBalance} ETB`);
+                            
+                            // Update wallet display with new balance
+                            const walletElement = document.getElementById('walletAmount');
+                            if (walletElement) {
+                                setWalletAmount(walletElement, result.newBalance);
+                                console.log(`✅ Wallet display refreshed: ${result.newBalance} ETB`);
+                            }
+                            
+                            // Update currentUser in sessionStorage with new balance
+                            currentUser.balance = result.newBalance;
+                            sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                            if (localStorage.getItem('currentUser')) {
+                                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                            }
+                        } else {
+                            console.error(`❌ [AUTO CHARGE] Failed to award prize: ${result.message}`);
+                        }
+                    } catch (error) {
+                        console.error('❌ [AUTO CHARGE] Error awarding prize:', error);
+                    }
+                })();
+                
+                // Emit win event to server to broadcast to all players
+                socket.emit('game_result', {
+                    roomId: roomId,
+                    playerId: playerId,
+                    playerName: username,
+                    cardNumber: cardNumber,
+                    result: 'winner',
+                    prizeWon: prizePool,
+                    timestamp: Date.now()
+                });
+                
+                // Create screen flash effect
+                const screenFlash = document.createElement('div');
+                screenFlash.className = 'screen-flash';
+                document.body.appendChild(screenFlash);
+                setTimeout(() => screenFlash.remove(), 500);
+                
+                // Create celebration overlay
+                const celebrationOverlay = document.createElement('div');
+                celebrationOverlay.className = 'celebration-overlay';
+                document.body.appendChild(celebrationOverlay);
+                
+                // Create "WINNER!" animated text overlay
+                const winnerText = document.createElement('div');
+                winnerText.className = 'winner-text';
+                winnerText.textContent = 'WINNER!';
+                document.body.appendChild(winnerText);
+                
+                // Create confetti elements (increased from 50 to 150)
+                for (let i = 0; i < 150; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+                    confetti.style.background = ['#FFD700', '#FFA500', '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7'][Math.floor(Math.random() * 7)];
+                    confetti.style.width = (8 + Math.random() * 8) + 'px';
+                    confetti.style.height = (8 + Math.random() * 8) + 'px';
+                    document.body.appendChild(confetti);
+                }
+                
+                // Create sparkle/star effects
+                for (let i = 0; i < 30; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.animationDelay = Math.random() * 1.5 + 's';
+                    sparkle.style.animationDuration = (1 + Math.random()) + 's';
+                    document.body.appendChild(sparkle);
+                }
+                
+                // Show WIN notification
+                showNotification({
+                    type: 'win',
+                    title: 'WIN!',
+                    message: `Prize: ${prizePool.toLocaleString()} ETB`,
+                    details: `Player: ${username} | Card #${cardNumber}`,
+                    duration: 3000
+                });
+                
+                // Stop game calling
+                if (gameCallingInterval) {
+                    clearInterval(gameCallingInterval);
+                }
+                
+                // Redirect after 6 seconds
+                setTimeout(() => {
+                    window.navigateGameRoute('/spinwin');
+                }, 3000);
+            }
+            
+            // Handle LOSE scenario
+            function handleLose() {
+                console.log('❌ LOSE! Pattern is not complete');
+                
+                // Lock the card immediately
+                lockCard();
+                
+                // Show LOSE notification
+                showNotification({
+                    type: 'lose',
+                    title: 'Not Yet!',
+                    message: 'Pattern incomplete',
+                    details: 'Better luck next time!',
+                    duration: 3000
+                });
+                
+                // Redirect after 5 seconds
+                setTimeout(() => {
+                    const roomId = gameData?.roomId || '1';
+                    window.navigateGameRoute('/spinwin');
+                }, 3000);
+            }
+            
+            // Show Discord-style notification
+            function showNotification({ type, title, message, details, duration }) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = `spinwin-notification ${type}`;
+                
+                notification.innerHTML = `
+                    <div class="notification-icon">${type === 'win' ? '🎉' : '❌'}</div>
+                    <div class="notification-content">
+                        <div class="notification-title">${title}</div>
+                        <div class="notification-message">${message}</div>
+                        <div class="notification-details">${details}</div>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Trigger animation
+                setTimeout(() => {
+                    notification.classList.add('show');
+                }, 10);
+                
+                // Remove after duration
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 300);
+                }, duration);
+            }
+            
+            // Custom notification dialog (replaces browser alert)
+            function showCustomNotification(message, type = 'info') {
+                // Create overlay
+                const overlay = document.createElement('div');
+                overlay.className = 'custom-alert-overlay';
+                
+                // Determine icon and header based on type
+                let icon = 'ℹ️';
+                let header = 'Information';
+                
+                if (type === 'success') {
+                    icon = '✅';
+                    header = 'Success';
+                } else if (type === 'error') {
+                    icon = '❌';
+                    header = 'Error';
+                } else if (type === 'warning') {
+                    icon = '⚠️';
+                    header = 'Warning';
+                }
+                
+                // Create dialog box
+                overlay.innerHTML = `
+                    <div class="custom-alert-box">
+                        <div class="custom-alert-header">${icon} ${header}</div>
+                        <div class="custom-alert-message">${message}</div>
+                        <button class="custom-alert-button">OK</button>
+                    </div>
+                `;
+                
+                document.body.appendChild(overlay);
+                
+                // Show with animation
+                setTimeout(() => {
+                    overlay.classList.add('show');
+                }, 10);
+                
+                // Close on button click
+                const button = overlay.querySelector('.custom-alert-button');
+                button.addEventListener('click', function() {
+                    overlay.classList.remove('show');
+                    setTimeout(() => {
+                        overlay.remove();
+                    }, 300);
+                });
+                
+                // Close on overlay click (outside dialog)
+                overlay.addEventListener('click', function(e) {
+                    if (e.target === overlay) {
+                        overlay.classList.remove('show');
+                        setTimeout(() => {
+                            overlay.remove();
+                        }, 300);
+                    }
+                });
+            }
+        });
+    </script>
+<script src="/js/game-navigation.js?v=20261031195800"></script>
+</body>
+</html>
+
+    <script>
+        // Spin Wheel Implementation
+        (function() {
+            const canvas = document.getElementById('spinWheel');
+            const spinButton = document.getElementById('spinButton');
+            
+            if (!canvas || !spinButton) {
+                console.warn('Spin wheel elements not found');
+                return;
+            }
+            
+            const ctx = canvas.getContext('2d');
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = 280;
+            
+            // Get game data
+            const gameData = JSON.parse(localStorage.getItem('spinwinGameData') || '{}');
+            const totalPrizePool = gameData.prizePool || 0;
+            
+            // Get ALL booked card numbers from shared state (all players) and current user's selected cards
+            const sharedState = JSON.parse(localStorage.getItem('sharedspinwinRooms') || '{}');
+            const roomState = sharedState[`room${gameData.roomId || 1}`] || {};
+            const allBookedCards = roomState.bookedCards || [];
+            const userSelectedCards = gameData.selectedCards || [];
+            
+            // Combine all unique booked cards
+            const allUniqueCards = [...new Set([...allBookedCards, ...userSelectedCards])].sort((a, b) => a - b);
+            
+            console.log('🎰 All booked cards for wheel:', allUniqueCards);
+            console.log('🎰 User selected cards:', userSelectedCards);
+            console.log('🎰 All booked cards from shared state:', allBookedCards);
+            console.log('🎰 Total Prize Pool:', totalPrizePool, 'ETB');
+            
+            const segments = [];
+            segments.push({
+                color: '#D64545',
+                text: 'LOSE',
+                value: 0,
+                type: 'base',
+                isUserCard: false
+            });
+            allUniqueCards.forEach((cardNum, index) => {
+                segments.push({
+                    color: ['#FFD700', '#4ECDC4', '#FF69B4', '#9B59B6', '#3498DB'][index % 5],
+                    text: String(cardNum),
+                    value: Number(cardNum),
+                    type: 'booked',
+                    isUserCard: userSelectedCards.includes(Number(cardNum))
+                });
+            });
+            
+            console.log('🎰 Wheel segments:', segments);
+            
+            let currentRotation = 0;
+            let isSpinning = false;
+
+            function getWheelSegmentColor(segment, index) {
+                const styles = getComputedStyle(document.documentElement);
+                const accent = styles.getPropertyValue('--theme-accent').trim();
+                const alternate = styles.getPropertyValue('--theme-accent-hover').trim();
+                if (segment.type === 'base') return alternate || segment.color;
+                if (segment.isUserCard) return accent || segment.color;
+
+                const match = accent.match(/^#([0-9a-f]{6})$/i);
+                if (!match) return segment.color;
+                const color = parseInt(match[1], 16);
+                const red = (color >> 16) & 255;
+                const green = (color >> 8) & 255;
+                const blue = color & 255;
+                const max = Math.max(red, green, blue) / 255;
+                const min = Math.min(red, green, blue) / 255;
+                const delta = max - min;
+                let hue = 0;
+                if (delta) {
+                    if (max === red / 255) hue = ((green - blue) / 255 / delta) % 6;
+                    else if (max === green / 255) hue = (blue - red) / 255 / delta + 2;
+                    else hue = (red - green) / 255 / delta + 4;
+                    hue = Math.round(hue * 60);
+                    if (hue < 0) hue += 360;
+                }
+                const lightness = document.documentElement.dataset.theme === 'light' ? 42 : 50;
+                return `hsl(${(hue + index * 53) % 360} 68% ${lightness}%)`;
+            }
+
+            function wheelTextColor(color) {
+                ctx.fillStyle = color;
+                const value = ctx.fillStyle;
+                let channels;
+                if (value.charAt(0) === '#') {
+                    const hex = value.slice(1);
+                    channels = hex.length === 3
+                        ? hex.split('').map(channel => parseInt(channel + channel, 16))
+                        : [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16)];
+                } else if (/^hsl/i.test(value)) {
+                    const components = value.match(/-?\d+(?:\.\d+)?/g);
+                    if (components && components.length >= 3) {
+                        const hue = ((Number(components[0]) % 360) + 360) % 360;
+                        const saturation = Number(components[1]) / 100;
+                        const lightness = Number(components[2]) / 100;
+                        const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation;
+                        const x = chroma * (1 - Math.abs((hue / 60) % 2 - 1));
+                        const offset = lightness - chroma / 2;
+                        let rgb;
+                        if (hue < 60) rgb = [chroma, x, 0];
+                        else if (hue < 120) rgb = [x, chroma, 0];
+                        else if (hue < 180) rgb = [0, chroma, x];
+                        else if (hue < 240) rgb = [0, x, chroma];
+                        else if (hue < 300) rgb = [x, 0, chroma];
+                        else rgb = [chroma, 0, x];
+                        channels = rgb.map(channel => Math.round((channel + offset) * 255));
+                    }
+                } else {
+                    channels = value.match(/\d+/g)?.slice(0, 3).map(Number);
+                }
+                if (!channels || channels.length < 3 || channels.some(channel => !Number.isFinite(channel))) return '#ffffff';
+                const luminance = channels.map(channel => {
+                    const normalized = channel / 255;
+                    return normalized <= 0.04045 ? normalized / 12.92 : Math.pow((normalized + 0.055) / 1.055, 2.4);
+                });
+                return luminance[0] * 0.2126 + luminance[1] * 0.7152 + luminance[2] * 0.0722 > 0.36
+                    ? '#111111'
+                    : '#ffffff';
+            }
+            
+            // Draw the wheel
+            function drawWheel() {
+                const anglePerSegment = (2 * Math.PI) / segments.length;
+                
+                segments.forEach((segment, index) => {
+                    const startAngle = currentRotation + index * anglePerSegment;
+                    const endAngle = startAngle + anglePerSegment;
+                    
+                    // Draw segment
+                    ctx.beginPath();
+                    ctx.moveTo(centerX, centerY);
+                    ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                    ctx.closePath();
+                    const segmentColor = getWheelSegmentColor(segment, index);
+                    ctx.fillStyle = segmentColor;
+                    ctx.fill();
+                    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--theme-surface').trim() || '#ffffff';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+                    
+                    // Draw text
+                    ctx.save();
+                    ctx.translate(centerX, centerY);
+                    ctx.rotate(startAngle + anglePerSegment / 2);
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = wheelTextColor(segmentColor);
+                    ctx.font = `bold ${Math.max(9, Math.min(18, 600 / segments.length))}px Poppins`;
+                    ctx.fillText(segment.text, radius * 0.7, 5);
+                    ctx.restore();
+                });
+                
+                // Draw center circle
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, 22, 0, 2 * Math.PI);
+                ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--theme-accent').trim() || '#FFD700';
+                ctx.fill();
+                ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--theme-surface').trim() || '#ffffff';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+            }
+
+            window.addEventListener('themeChanged', drawWheel);
+            
+            // Spin the wheel
+            function spinWheel() {
+                if (window.authoritativeRoomGameEnabled) return;
+                if (isSpinning) return;
+                
+                isSpinning = true;
+                spinButton.disabled = true;
+                
+                // Pick a random segment as target (equal probability for each segment)
+                const targetSegmentIndex = Math.floor(Math.random() * segments.length);
+                const targetSegment = segments[targetSegmentIndex];
+                
+                console.log(`🎯 Target segment: ${targetSegment.text} (value: ${targetSegment.value}, type: ${targetSegment.type})`);
+                console.log(`🎯 Is user's card: ${targetSegment.isUserCard}`);
+                
+                const spinDuration = 9000; // 9 seconds
+                const spinRotations = 15 + Math.floor(Math.random() * 6); // 15-20 full rotations (integer)
+                
+                // Calculate target rotation to land EXACTLY on the selected segment (center)
+                const anglePerSegment = (2 * Math.PI) / segments.length;
+                
+                // The wheel draws segments starting at angle 0 (right side / 3 o'clock)
+                // The pointer is at the TOP (12 o'clock = -π/2 radians)
+                // Target segment center angle from right side:
+                const targetCenterAngle = targetSegmentIndex * anglePerSegment + anglePerSegment / 2;
+                
+                // We need to rotate so that target center ends up at -π/2 (top/pointer position)
+                // targetCenterAngle + totalRotation = -π/2 + k*2π
+                // totalRotation = -π/2 - targetCenterAngle + k*2π
+                const targetRotation = -Math.PI / 2 - targetCenterAngle;
+                
+                // Add full rotations for visual effect
+                const totalRotation = spinRotations * 2 * Math.PI + targetRotation;
+                
+                const startTime = Date.now();
+                
+                function animate() {
+                    const elapsed = Date.now() - startTime;
+                    const progress = Math.min(elapsed / spinDuration, 1);
+                    
+                    // Easing function for smooth deceleration (starts fast, ends slow)
+                    const easeOut = 1 - Math.pow(1 - progress, 4);
+                    currentRotation = easeOut * totalRotation;
+                    
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    drawWheel();
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        // Since we land exactly on the target segment, use it directly
+                        // This avoids any floating-point calculation errors
+                        const winner = targetSegment;
+                        
+                        console.log('Spin stopped!');
+                        console.log('Target segment index:', targetSegmentIndex);
+                        console.log('Winner segment:', winner);
+                        
+                        // Show winner notification with new prize pool logic
+                        setTimeout(() => {
+                            showWinNotification(winner);
+                            isSpinning = false;
+                            spinButton.disabled = false;
+                        }, 500);
+                    }
+                }
+                
+                animate();
+            }
+
+            window.renderAuthoritativeSpin = function (winningNumber) {
+                const targetSegmentIndex = segments.findIndex(segment => Number(segment.value) === Number(winningNumber));
+                if (targetSegmentIndex < 0 || isSpinning) return;
+
+                isSpinning = true;
+                spinButton.disabled = true;
+                const anglePerSegment = (2 * Math.PI) / segments.length;
+                const targetCenterAngle = targetSegmentIndex * anglePerSegment + anglePerSegment / 2;
+                const targetRotation = -Math.PI / 2 - targetCenterAngle;
+                const rotations = Math.ceil((currentRotation - targetRotation) / (2 * Math.PI)) + 15;
+                const finalRotation = targetRotation + rotations * 2 * Math.PI;
+                const startingRotation = currentRotation;
+                const startTime = Date.now();
+                const spinDuration = 9000;
+
+                function animateServerSpin() {
+                    const progress = Math.min((Date.now() - startTime) / spinDuration, 1);
+                    const easeOut = 1 - Math.pow(1 - progress, 4);
+                    currentRotation = startingRotation + (finalRotation - startingRotation) * easeOut;
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    drawWheel();
+                    if (progress < 1) {
+                        requestAnimationFrame(animateServerSpin);
+                    } else {
+                        isSpinning = false;
+                    }
+                }
+
+                animateServerSpin();
+            };
+            
+            // Show win/lose notification with NEW PRIZE POOL LOGIC
+            function showWinNotification(winner) {
+                const winningValue = winner.value;
+                const winningType = winner.type;
+                const isUserCard = winner.isUserCard;
+                
+                // NEW LOGIC:
+                // If wheel stops on 0 → ALL LOSE
+                // If wheel stops on a booked number (any number) → Player who booked that number wins FULL prize pool
+                const isAllLose = (winningValue === 0);
+                const isFullWin = !isAllLose; // Any non-zero number wins the full prize pool
+                
+                // Get game data for player info
+                const gameData = JSON.parse(localStorage.getItem('spinwinGameData') || '{}');
+                const currentUsername = gameData.username || 'Player';
+                const totalPlayers = gameData.playersCount || 0;
+                const userSelectedCards = gameData.selectedCards || [];
+                
+                // Calculate prize info
+                let notificationClass = 'spinwin-notification';
+                let title = '';
+                let content = '';
+                
+                if (isAllLose) {
+                    // ALL LOSE - Wheel stopped on 0
+                    notificationClass += ' dark';
+                    title = '❌ ALL LOSE!';
+                    content = `
+                        <div style="margin: 15px 0; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 8px; text-align: center;">
+                            <div style="font-size: 1.5rem; margin-bottom: 10px; color: #FFD700;">🎡 Wheel stopped on 0</div>
+                            <div style="font-size: 1.3rem; margin: 10px 0; color: #ff6666; font-weight: bold;">NO WINNER THIS ROUND</div>
+                            <div style="font-size: 1rem; margin: 8px 0; color: #ccc;">Prize Pool: ${totalPrizePool.toLocaleString()} ETB</div>
+                            <div style="font-size: 1rem; margin: 8px 0; color: #ff6666;">All ${totalPlayers} players lost their stake</div>
+                        </div>
+                    `;
+                } else {
+                    // FULL WIN - Wheel stopped on a booked number
+                    notificationClass += ' gold';
+                    
+                    // Determine if current player won
+                    const currentPlayerWon = isUserCard;
+                    title = currentPlayerWon ? '🎉 YOU ARE THE WINNER! 🎉' : '🎉 ROUND WINNER 🎉';
+                    const winningNumber = winningValue;
+                    
+                    let yourPrize = '';
+                    let winnerName = '';
+                    
+                    if (currentPlayerWon) {
+                        // Current player won
+                        yourPrize = `
+                            <div style="font-size: 1.8rem; margin: 15px 0; color: #FFD700; font-weight: bold; text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);">
+                                YOU WON THE FULL PRIZE POOL! 🏆
+                            </div>
+                            <div style="font-size: 2rem; margin: 10px 0; color: #FFD700; font-weight: bold;">
+                                +${totalPrizePool.toLocaleString()} ETB
+                            </div>
+                            <div style="font-size: 1.2rem; margin: 5px 0; color: #00ff88;">
+                                Wheel stopped on YOUR number: ${winningNumber}
+                            </div>
+                        `;
+                        winnerName = currentUsername;
+                    } else {
+                        // Someone else won
+                        winnerName = 'Another participant';
+                        yourPrize = `
+                            <div style="font-size: 1.3rem; margin: 15px 0; color: #ff6666;">
+                                Another participant won the full prize pool
+                            </div>
+                            <div style="font-size: 1.2rem; margin: 5px 0; color: #ccc;">
+                                Wheel stopped on number: ${winningNumber}
+                            </div>
+                            <div style="font-size: 1rem; margin: 5px 0; color: #ff6666;">
+                                Your number(s): ${userSelectedCards.join(', ') || 'None'}
+                            </div>
+                        `;
+                    }
+                    
+                    content = `
+                        ${yourPrize}
+                        <div style="margin: 15px 0; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 8px; text-align: center;">
+                            <div style="font-size: 1.3rem; margin-bottom: 10px; color: #FFD700;">🏆 ROUND RESULT 🏆</div>
+                            <div style="font-size: 1.1rem; margin: 8px 0; color: #FFD700;">
+                                <strong>Winning Number:</strong> ${winningNumber}
+                            </div>
+                            <div style="font-size: 1.1rem; margin: 8px 0; color: #00ff88;">
+                                <strong>Winner:</strong> ${winnerName}
+                            </div>
+                            <div style="font-size: 1.1rem; margin: 8px 0; color: #FFD700;">
+                                <strong>Prize Pool Won:</strong> ${totalPrizePool.toLocaleString()} ETB
+                            </div>
+                            <div style="font-size: 1rem; margin: 8px 0; color: #ccc;">
+                                Total Players: ${totalPlayers}
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                const notification = document.createElement('div');
+                notification.className = notificationClass + ' show';
+                notification.style.maxWidth = '500px';
+                notification.style.minWidth = '400px';
+                
+                notification.innerHTML = `
+                    <div class="notification-content" style="width: 100%;">
+                        <div class="notification-title" style="font-size: 1.8rem; margin-bottom: 10px;">${title}</div>
+                        ${content}
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Add screen effects
+                if (isAllLose) {
+                    // Dim screen for ALL LOSE
+                    const dimOverlay = document.createElement('div');
+                    dimOverlay.style.cssText = `
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background: rgba(0, 0, 0, 0.7);
+                        z-index: 9998;
+                        animation: fadeIn 0.5s ease-in;
+                    `;
+                    document.body.appendChild(dimOverlay);
+                    setTimeout(() => dimOverlay.remove(), 4000);
+                } else {
+                    // Celebration effects for WINNER
+                    const celebrationOverlay = document.createElement('div');
+                    celebrationOverlay.style.cssText = `
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, rgba(255, 165, 0, 0.2) 50%, transparent 100%);
+                        z-index: 9998;
+                        pointer-events: none;
+                        animation: celebrationPulse 1s ease-in-out infinite;
+                    `;
+                    document.body.appendChild(celebrationOverlay);
+                    
+                    // Add confetti effect
+                    for (let i = 0; i < 50; i++) {
+                        const confetti = document.createElement('div');
+                        confetti.style.cssText = `
+                            position: fixed;
+                            width: 10px;
+                            height: 10px;
+                            background: ${['#FFD700', '#FFA500', '#FF6B6B', '#4ECDC4', '#45B7D1'][Math.floor(Math.random() * 5)]};
+                            top: -10px;
+                            left: ${Math.random() * 100}%;
+                            z-index: 9999;
+                            animation: confettiFall ${2 + Math.random() * 3}s linear;
+                            opacity: 0;
+                        `;
+                        document.body.appendChild(confetti);
+                        setTimeout(() => confetti.remove(), 5000);
+                    }
+                    setTimeout(() => celebrationOverlay.remove(), 4000);
+                }
+                
+                // Show notification for 5 seconds (longer to read all winners), then redirect
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        notification.remove();
+                        console.log('🔄 Redirecting to Spin Win room list...');
+                        window.navigateGameRoute('/spinwin');
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Initialize
+            drawWheel();
+            
+            // Disable manual clicking - button is for display only
+            spinButton.disabled = true;
+            spinButton.style.cursor = 'not-allowed';
+            spinButton.style.opacity = '0.6';
+            
+            // Make spinWheel function available globally for auto-trigger
+            window.autoSpinWheel = spinWheel;
+            
+            console.log('✅ Spin wheel initialized (auto-spin only)');
+        })();
+    </script>

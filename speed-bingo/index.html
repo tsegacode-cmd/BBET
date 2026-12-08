@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed Bingo Games - Kasa Games</title>
+    <link rel="stylesheet" href="/speed-bingo/speed-bingo.css?v=20261101083100">
+    <link rel="stylesheet" href="../../public/css/main.css?v=20261013210000">
+    <link rel="stylesheet" href="/public/css/site-shell.css?v=20261115170000">
+    <link rel="stylesheet" href="../../public/css/game-selection-themes.css?v=20261112170000">
+    <link rel="stylesheet" href="/root/portal/dialogs.css?v=20261120162000">
+    <script src="/public/js/theme-presets.js?v=20261112160000"></script>
+    <script src="/public/js/game-spa-bridge.js?v=20261112140500"></script>
+    <script src="/public/js/game-auth-guard.js?v=20261121135700"></script>
+    <style>
+        /* FORCE DARK NAVY NAVIGATION STYLE */
+        .universal-nav {
+            background: #1a1d2e !important;
+            border-bottom: 3px solid #FFD700 !important;
+            min-height: 35px !important;
+            padding: 0 15px !important;
+            align-items: center !important;
+        }
+        .nav-menu {
+            margin-top: 0 !important;
+            gap: 1px !important;
+        }
+        .nav-link {
+            padding: 4px 8px !important;
+            font-size: 0.6rem !important;
+            background: transparent !important;
+            border: none !important;
+            color: #FFD700 !important;
+            text-transform: uppercase !important;
+            border-radius: 3px !important;
+        }
+        .nav-link.active {
+            background: #FFD700 !important;
+            color: #000 !important;
+            font-weight: 700 !important;
+        }
+        #authButtonsContainer {
+            margin-top: 0 !important;
+            gap: 5px !important;
+        }
+        #authButtonsContainer button {
+            padding: 3px 6px !important;
+            border-radius: 10px !important;
+            font-size: 0.6rem !important;
+        }
+        #authButtonsContainer > div {
+            padding: 3px 6px !important;
+            font-size: 0.6rem !important;
+        }
+        #authButtonsContainer #universalWalletDisplay {
+            font-size: 0.6rem !important;
+        }
+        #authButtonsContainer span {
+            font-size: 0.6rem !important;
+        }
+        .universal-nav img {
+            height: 40px !important;
+            max-width: 150px !important;
+        }
+        .universal-nav > div:first-child {
+            margin-top: 5px !important;
+        }
+        body {
+            padding-top: 0px !important;
+        }
+        @media (max-width: 700px) {
+            body.game-room-list-page #speedBingoRoomsContent {
+                padding-bottom: calc(var(--shell-bottom-nav-h, 50px) + 18px) !important;
+                display: block !important;
+                height: 100% !important;
+                max-height: 100% !important;
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+            }
+            body.game-room-list-page #speedBingoRoomListContainer {
+                flex: 0 0 auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+            }
+        }
+        /* Hide any duplicate headers */
+        .website-logo-header {
+            display: none !important;
+        }
+        nav:not(.universal-nav):not(.mobile-bottom-nav):not(.site-primary-nav):not(.site-bottom-nav) {
+            display: none !important;
+        }
+        
+        /* ========================================
+           SPEED BINGO ROOMS MODAL STYLES
+           ======================================== */
+        .bingo-rooms-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .bingo-rooms-modal-backdrop {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            animation: backdropFadeIn 0.3s ease;
+        }
+        
+        @keyframes backdropFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .bingo-rooms-modal-container {
+            position: relative;
+            background: linear-gradient(135deg, #0B1020 0%, #1a1a2e 50%, #16213e 100%);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 20, 147, 0.2);
+            border: 2px solid rgba(255, 20, 147, 0.3);
+            animation: modalSlideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .bingo-rooms-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(255, 20, 147, 0.2);
+            background: rgba(0, 0, 0, 0.4);
+        }
+        
+        .bingo-rooms-modal-title {
+            margin: 0;
+            color: #FF1493;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+        }
+        
+        .bingo-rooms-modal-close {
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+            transition: color 0.2s;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .bingo-rooms-modal-close:hover {
+            color: #FF1493;
+            background: rgba(255, 20, 147, 0.1);
+        }
+        
+        .bingo-rooms-modal-body {
+            padding: 8px;
+            max-height: calc(90vh - 70px);
+            overflow-y: visible;
+        }
+        
+        .bingo-rooms-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 8px;
+        }
+        
+        .bingo-room-item {
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid #2d3561;
+            border-radius: 16px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .bingo-room-item:hover {
+            background: rgba(255, 20, 147, 0.05);
+            border-color: rgba(255, 20, 147, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.15);
+        }
+        
+        .bingo-room-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .bingo-room-name {
+            color: #FF1493;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .bingo-room-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        
+        .bingo-room-status.live {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+            border: 1px solid rgba(0, 255, 136, 0.4);
+        }
+        
+        .bingo-room-status.waiting {
+            background: rgba(255, 68, 68, 0.2);
+            color: #ff4444;
+            border: 1px solid rgba(255, 68, 68, 0.4);
+        }
+        /* ========================================
+           MOBILE RESPONSIVE - SPEED BINGO ROOMS
+           ======================================== */
+        
+        /* Tablets and Mobile (≤768px) */
+        @media (max-width: 768px) {
+            /* Prevent horizontal scroll */
+            * {
+                max-width: 100vw !important;
+                box-sizing: border-box !important;
+            }
+            
+            body, html {
+                overflow-x: hidden !important;
+            }
+            
+            /* Hide desktop elements */
+            #speedBingoDefaultView {
+                display: none !important;
+            }
+            
+            /* Main content full width */
+            .ptop-main,
+            #speedBingoMainContent {
+                margin: 0 !important;
+                padding: 5px !important;
+                width: 100% !important;
+            }
+            
+            /* Rooms container */
+            #speedBingoRoomsContent {
+                padding: 5px !important;
+                width: 100% !important;
+            }
+            
+            /* Title */
+            #speedBingoRoomsContent > div:nth-child(2) h3 {
+                font-size: 1.1rem !important;
+                text-align: center !important;
+            }
+            
+            /* Use compact room cards instead of a fixed-width desktop table. */
+            #speedBingoRoomListContainer > .bingo-room-header-row {
+                display: none !important;
+            }
+
+            #speedBingoRoomListContainer > .bingo-room-item-compact {
+                position: relative !important;
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr) auto !important;
+                grid-template-areas: "stake status" "prize join" !important;
+                align-items: center !important;
+                gap: 6px 8px !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                min-height: 66px !important;
+                padding: 9px !important;
+                box-sizing: border-box !important;
+                overflow: hidden !important;
+            }
+
+            #speedBingoRoomListContainer > .bingo-room-item-compact > .room-bonus-badge {
+                position: absolute !important;
+                display: block !important;
+                z-index: 4 !important;
+                top: 14px !important;
+                left: -15px !important;
+                width: 76px !important;
+                padding: 4px 0 !important;
+                transform: rotate(-45deg) !important;
+                font-size: 0.48rem !important;
+            }
+
+            #speedBingoRoomListContainer > .bingo-room-item-compact > .col-stake {
+                grid-area: stake !important;
+                display: flex !important;
+                min-width: 0 !important;
+                padding-left: 50px !important;
+                font-size: 0.8rem !important;
+            }
+
+            #speedBingoRoomListContainer > .bingo-room-item-compact > .col-status {
+                grid-area: status !important;
+                display: flex !important;
+                justify-self: end !important;
+                padding: 3px 8px !important;
+                font-size: 0.65rem !important;
+            }
+
+            #speedBingoRoomListContainer > .bingo-room-item-compact > .col-prize {
+                grid-area: prize !important;
+                display: flex !important;
+                min-width: 0 !important;
+                font-size: 0.68rem !important;
+                white-space: normal !important;
+            }
+
+            #speedBingoRoomListContainer > .bingo-room-item-compact > .col-timer {
+                display: none !important;
+            }
+
+            #speedBingoRoomListContainer > .bingo-room-item-compact > .col-join {
+                grid-area: join !important;
+                display: flex !important;
+                justify-self: end !important;
+                padding: 6px 10px !important;
+                font-size: 0.7rem !important;
+            }
+        }
+        
+        /* Navigation Menu Styles */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            flex-wrap: nowrap;
+        }
+        
+        .nav-menu li {
+            flex-shrink: 0;
+        }
+        
+        .nav-link {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 6px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            display: block;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: rgba(255, 215, 0, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+        }
+        
+        #authButtonsContainer button {
+            transition: all 0.3s ease;
+        }
+        
+        #authButtonsContainer button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+        }
+
+        @media (max-width: 700px) {
+            body.game-route-without-shell #gameQuickHeader {
+                min-height: 48px !important;
+                height: 48px !important;
+                padding: 3px 7px !important;
+                gap: 5px !important;
+            }
+
+            body.game-route-without-shell #gameQuickHeader .game-quick-brand img {
+                height: 22px !important;
+                max-width: 48px !important;
+            }
+
+            body.game-route-without-shell #gameQuickHeader .game-quick-header-actions {
+                flex: 1 1 auto !important;
+                justify-content: center !important;
+                gap: 3px !important;
+            }
+
+            body.game-route-without-shell #gameQuickHeader .game-quick-header-actions > a[href="/"] {
+                display: none !important;
+            }
+
+            body.game-route-without-shell #gameQuickHeader .game-quick-header-button {
+                min-height: 29px !important;
+                padding: 4px 7px !important;
+                font-size: 0.64rem !important;
+            }
+
+            body.game-route-without-shell #gameQuickHeader .game-quick-wallet {
+                flex: 0 1 auto !important;
+                min-width: 0 !important;
+                min-height: 29px !important;
+                gap: 3px !important;
+                padding: 3px 5px !important;
+                font-size: 0.62rem !important;
+            }
+
+            body.game-route-without-shell #gameQuickHeader .game-quick-wallet span {
+                display: none !important;
+            }
+
+            body.game-route-without-shell #gameQuickHeader .game-quick-wallet strong {
+                max-width: 82px !important;
+                overflow: hidden !important;
+                font-size: 0.62rem !important;
+                text-overflow: ellipsis !important;
+            }
+
+            body.game-route-without-shell #app-content {
+                inset: 48px 0 48px !important;
+                height: auto !important;
+            }
+
+            body.game-route-without-shell #app-content > main,
+            body.game-room-list-page > main {
+                display: block !important;
+                width: 100% !important;
+                height: 100% !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: hidden !important;
+                box-sizing: border-box !important;
+            }
+
+            body.game-route-without-shell #app-content .ptop-content,
+            body.game-room-list-page .ptop-content {
+                width: 100% !important;
+                height: 100% !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: hidden !important;
+                box-sizing: border-box !important;
+            }
+
+            body.game-route-without-shell #app-content #speedBingoMainContent,
+            body.game-room-list-page #speedBingoMainContent {
+                display: flex !important;
+                flex-direction: column !important;
+                width: 100% !important;
+                height: 100% !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 8px !important;
+                overflow: hidden !important;
+                box-sizing: border-box !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomsContent,
+            body.game-room-list-page #speedBingoRoomsContent {
+                flex: 1 1 auto !important;
+                width: 100% !important;
+                height: 100% !important;
+                min-height: 0 !important;
+                max-height: 100% !important;
+                margin: 0 !important;
+                padding: 6px 4px !important;
+                overflow: hidden !important;
+                box-sizing: border-box !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomsContent h2,
+            body.game-room-list-page #speedBingoRoomsContent h2 {
+                flex: 0 0 auto !important;
+                width: 100% !important;
+                margin: 2px 0 5px !important;
+                font-size: 0.8rem !important;
+                line-height: 1.1 !important;
+                text-align: center !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer,
+            body.game-room-list-page #speedBingoRoomListContainer {
+                display: flex !important;
+                flex: 1 1 auto !important;
+                flex-direction: column !important;
+                gap: 6px !important;
+                width: 100% !important;
+                min-height: 0 !important;
+                max-height: 100% !important;
+                padding: 2px !important;
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+                overscroll-behavior: contain;
+                -webkit-overflow-scrolling: touch;
+                box-sizing: border-box !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-header-row,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-header-row {
+                display: grid !important;
+                grid-template-columns: minmax(0, 1.2fr) auto minmax(34px, 0.65fr) 34px 42px !important;
+                grid-template-areas: "stake status prize timer join" !important;
+                align-items: center !important;
+                gap: 4px !important;
+                flex: 0 0 auto !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                min-height: 25px !important;
+                height: 25px !important;
+                margin: 0 !important;
+                padding: 2px 4px !important;
+                border: 1px solid rgba(255, 20, 147, 0.3) !important;
+                border-radius: 5px !important;
+                background: rgba(11, 16, 32, 0.9) !important;
+                box-sizing: border-box !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-header-row > *,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-header-row > * {
+                position: static !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                min-width: 0 !important;
+                width: auto !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: hidden !important;
+                font-size: 0.44rem !important;
+                font-weight: 700 !important;
+                line-height: 1 !important;
+                text-align: center !important;
+                text-overflow: clip !important;
+                white-space: nowrap !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-header-row > .col-stake,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-header-row > .col-stake {
+                grid-area: stake !important;
+                justify-content: flex-start !important;
+                padding-left: 22px !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-header-row > .col-status,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-header-row > .col-status {
+                grid-area: status !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-header-row > .col-prize,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-header-row > .col-prize {
+                grid-area: prize !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-header-row > .col-timer,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-header-row > .col-timer {
+                grid-area: timer !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-header-row > .col-join,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-header-row > .col-join {
+                grid-area: join !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-item-compact,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-item-compact {
+                position: relative !important;
+                display: grid !important;
+                grid-template-columns: minmax(0, 1.2fr) auto minmax(34px, 0.65fr) 34px 42px !important;
+                grid-template-areas: "stake status prize timer join" !important;
+                align-items: center !important;
+                gap: 4px !important;
+                flex: 0 0 auto !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: none !important;
+                min-height: 44px !important;
+                height: 44px !important;
+                margin: 0 !important;
+                padding: 4px 6px !important;
+                border-radius: 7px !important;
+                overflow: hidden !important;
+                box-sizing: border-box !important;
+                font-size: 0.66rem !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-item-compact > .room-bonus-badge,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-item-compact > .room-bonus-badge {
+                position: absolute !important;
+                top: 14px !important;
+                left: -15px !important;
+                z-index: 4 !important;
+                display: block !important;
+                width: 76px !important;
+                padding: 4px 0 !important;
+                transform: rotate(-45deg) !important;
+                font-size: 0.42rem !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-item-compact > .col-stake,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-item-compact > .col-stake {
+                grid-area: stake !important;
+                display: flex !important;
+                position: static !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                padding: 0 0 0 44px !important;
+                overflow: hidden !important;
+                font-size: 0.68rem !important;
+                text-overflow: ellipsis !important;
+                white-space: nowrap !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-item-compact > .col-status,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-item-compact > .col-status {
+                grid-area: status !important;
+                display: flex !important;
+                position: static !important;
+                justify-self: end !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                padding: 2px 5px !important;
+                font-size: 0.52rem !important;
+                white-space: nowrap !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-item-compact > .col-prize,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-item-compact > .col-prize {
+                grid-area: prize !important;
+                display: flex !important;
+                position: static !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                overflow: hidden !important;
+                font-size: 0.58rem !important;
+                text-align: left !important;
+                text-overflow: ellipsis !important;
+                white-space: nowrap !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-item-compact > .col-timer,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-item-compact > .col-timer {
+                grid-area: timer !important;
+                display: block !important;
+                position: static !important;
+                min-width: 0 !important;
+                padding: 0 !important;
+                overflow: hidden !important;
+                font-size: 0.52rem !important;
+                line-height: 1 !important;
+                text-align: center !important;
+                text-overflow: clip !important;
+                white-space: nowrap !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-item-compact > .col-join,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-item-compact > .col-join {
+                grid-area: join !important;
+                display: flex !important;
+                position: static !important;
+                justify-self: end !important;
+                align-self: center !important;
+                width: auto !important;
+                min-width: 44px !important;
+                min-height: 27px !important;
+                height: 27px !important;
+                margin: 0 !important;
+                padding: 3px 6px !important;
+                font-size: 0.58rem !important;
+                font-weight: 700 !important;
+                color: #fff !important;
+                background: #ff1493 !important;
+                border: 0 !important;
+                border-radius: 6px !important;
+                white-space: nowrap !important;
+            }
+        }
+
+        @media (max-width: 390px) {
+            body.game-route-without-shell #app-content {
+                inset: 48px 0 48px !important;
+            }
+
+            body.game-route-without-shell #speedBingoMainContent,
+            body.game-room-list-page #speedBingoMainContent {
+                padding-inline: 5px !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-item-compact,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-item-compact {
+                min-height: 42px !important;
+                height: 42px !important;
+                padding: 3px 4px !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-item-compact > .col-stake,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-item-compact > .col-stake {
+                padding-left: 27px !important;
+                font-size: 0.62rem !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-item-compact > .col-status,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-item-compact > .col-status {
+                font-size: 0.56rem !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-item-compact > .col-prize,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-item-compact > .col-prize {
+                font-size: 0.6rem !important;
+            }
+
+            body.game-route-without-shell #speedBingoRoomListContainer > .bingo-room-item-compact > .col-join,
+            body.game-room-list-page #speedBingoRoomListContainer > .bingo-room-item-compact > .col-join {
+                font-size: 0.6rem !important;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .bingo-rooms-modal {
+                box-sizing: border-box;
+                padding: 12px;
+                height: 100dvh;
+            }
+
+            .bingo-rooms-modal-container {
+                display: flex;
+                flex-direction: column;
+                width: min(100%, 420px);
+                max-height: 88dvh;
+                border-radius: 14px;
+            }
+
+            .bingo-rooms-modal-header {
+                flex: 0 0 auto;
+                padding: 8px 10px;
+            }
+
+            .bingo-rooms-modal-body {
+                flex: 1 1 auto;
+                min-height: 0;
+                max-height: none;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .bingo-rooms-list {
+                padding: 4px;
+                gap: 5px;
+            }
+
+            #speedBingoRoomsModalList > .bingo-room-item-compact {
+                min-height: 74px;
+                padding: 10px 9px;
+                gap: 6px 8px;
+            }
+        }
+
+        @media (max-width: 700px) and (max-height: 500px) {
+            .bingo-rooms-modal-container {
+                max-height: 94dvh;
+            }
+        }
+    </style>
+</head>
+<body class="game-room-list-page">
+
+<!-- Auth Button Initialization Script -->
+<script>
+    (function() {
+        function showCreateAccount() {
+            window.location.href = '../../index.html#signup';
+        }
+        
+        function showLogin() {
+            window.location.href = '../../index.html#login';
+        }
+        
+        function toggleTheme() {
+            if (window.themeChanger) {
+                themeChanger.toggleTheme();
+            }
+        }
+        
+        function showProfile() {
+            if (window.profileManager) {
+                profileManager.showProfilePopup();
+            }
+        }
+        
+        // Update auth buttons based on login status
+        function updateAuthButtons() {
+            const authContainer = document.getElementById('authButtonsContainer');
+            if (!authContainer) return;
+            
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            
+            if (isLoggedIn && currentUser.username) {
+                authContainer.innerHTML = `
+                    <button id="themeToggle" style="padding: 8px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.1); color: white;">
+                        <span id="themeIcon">🌙</span>
+                        <span id="themeText">Light</span>
+                    </button>
+                    <a href="/index.html#/fund" style="display: flex; align-items: center; gap: 8px; padding: 8px 15px; background: rgba(255, 215, 0, 0.1); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 4px; text-decoration: none;">
+                        <span id="universalWalletDisplay" style="color: #fff; font-weight: 600; font-size: 0.85rem;">${(currentUser.balance || 0).toLocaleString()} ETB</span>
+                    </a>
+                    <button id="profileBtn" style="padding: 8px 18px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; border: 1px solid #FFD700; background: linear-gradient(135deg, #FFD700, #FFA500); color: #0B1020; cursor: pointer;">
+                        👤 ${currentUser.username}
+                    </button>
+                `;
+                
+                const themeBtn = document.getElementById('themeToggle');
+                const profileBtn = document.getElementById('profileBtn');
+                if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+                if (profileBtn) profileBtn.addEventListener('click', showProfile);
+            } else {
+                authContainer.innerHTML = `
+                    <button id="themeToggle" style="padding: 8px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.1); color: white;">
+                        <span id="themeIcon">🌙</span>
+                        <span id="themeText">Light</span>
+                    </button>
+                    <button id="createAccountBtn" style="padding: 8px 18px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; border: 1px solid #FFD700; background: #FFD700; color: #0B1020; cursor: pointer;">Create Account</button>
+                    <button id="loginBtn" style="padding: 8px 18px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.1); color: white; cursor: pointer;">Login</button>
+                `;
+                
+                const createBtn = document.getElementById('createAccountBtn');
+                const loginBtn = document.getElementById('loginBtn');
+                const themeBtn = document.getElementById('themeToggle');
+                if (createBtn) createBtn.addEventListener('click', showCreateAccount);
+                if (loginBtn) loginBtn.addEventListener('click', showLogin);
+                if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+            }
+        }
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            updateAuthButtons();
+            window.addEventListener('walletUpdated', updateAuthButtons);
+            window.addEventListener('storage', updateAuthButtons);
+        });
+    })();
+</script>
+
+
+<style>
+/* Universal Header Styles */
+.website-logo-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 12px 20px;
+    border-bottom: 2px solid rgba(255, 20, 147, 0.5);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.logo-icon {
+    font-size: 2rem;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #FF1493;
+    text-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+/* Universal Navigation Menu - Horizontal Scrolling */
+.universal-nav {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex: 1;
+    padding: 4px 0;
+    scrollbar-width: thin;
+    scrollbar-color: #FF1493 rgba(0, 0, 0, 0.3);
+}
+
+.universal-nav::-webkit-scrollbar {
+    height: 6px;
+}
+
+.universal-nav::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+}
+
+.universal-nav::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #FF1493, #FF69B4);
+    border-radius: 3px;
+}
+
+.universal-nav::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+}
+
+.nav-item {
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 20, 147, 0.2);
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.nav-item:hover {
+    background: rgba(255, 20, 147, 0.2);
+    border-color: rgba(255, 20, 147, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 20, 147, 0.3);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, #FF1493, #FF69B4);
+    border-color: #FF1493;
+    color: #000;
+    font-weight: 700;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .website-logo-header {
+        padding: 10px 15px;
+        gap: 15px;
+    }
+    
+    .logo-icon {
+        font-size: 1.5rem;
+    }
+    
+    .logo-text {
+        font-size: 1.2rem;
+    }
+    
+    .nav-item {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .website-logo-header {
+        padding: 8px 10px;
+        gap: 10px;
+    }
+    
+    .logo-icon {
+        font-size: 1.3rem;
+    }
+    
+    .logo-text {
+        font-size: 1rem;
+    }
+    
+    .nav-item {
+        padding: 5px 10px;
+        font-size: 0.75rem;
+    }
+}
+
+        @media (max-width: 700px) {
+            body.game-room-list-page #speedBingoRoomsContent {
+                display: block !important;
+                height: calc(100dvh - 48px - var(--shell-bottom-nav-h, 50px)) !important;
+                max-height: calc(100dvh - 48px - var(--shell-bottom-nav-h, 50px)) !important;
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+                padding: 6px 8px max(8px, calc(var(--shell-bottom-nav-h, 50px) + 12px)) !important;
+            }
+            body.game-room-list-page #speedBingoRoomListContainer {
+                flex: 0 0 auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+            }
+        }
+
+</style>
+<main style="padding-top: 100px; margin-top: 0px;">
+    <div class="ptop-content" style="margin-top: 0px; padding-top: 0px;">
+        <!-- Main Speed Bingo Content Area -->
+        <div class="ptop-main" id="speedBingoMainContent" style="margin-right: 200px; flex: 1; padding: 0 20px 100px 20px; overflow-y: auto; height: auto;">
+            
+            <!-- Default View: Game Cards -->
+            <div id="speedBingoDefaultView" style="display: none;">
+                
+                <!-- All Games Cards - Casino Style -->
+                <div id="allSpeedBingoCards" class="casino-cards-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; justify-content: center; max-width: 900px; margin: 0 auto; padding: 12px;">
+                    
+                    <!-- Classic Bingo Card -->
+                    <div onclick="showBingoRoomsInMain()" class="casino-game-card classic-bingo" style="position: relative; border-radius: 10px; overflow: visible; cursor: pointer; transition: all 0.3s ease; aspect-ratio: 3/4; min-height: 170px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 12px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);">
+                        <!-- 5 Stars: 4 corners + 1 center -->
+                        <div class="star-top-left">★</div>
+                        <div class="star-top-right">★</div>
+                        <div class="star-bottom-left">★</div>
+                        <div class="star-bottom-right">★</div>
+                        <div class="star-center">★</div>
+                        <!-- Small stars -->
+                        <div class="small-star small-1">✦</div>
+                        <div class="small-star small-2">✦</div>
+                        <div class="small-star small-3">✦</div>
+                        <div class="small-star small-4">✦</div>
+                        <div class="small-star small-5">✦</div>
+                        <div class="small-star small-6">✦</div>
+                        <div class="small-star small-7">✦</div>
+                        <div class="small-star small-8">✦</div>
+                        <div class="small-star small-9">✦</div>
+                        <div class="small-star small-10">✦</div>
+                        
+                        <div class="casino-game-icon" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.8rem; opacity: 0.1; z-index: 1;">🎱</div>
+                        <h3 class="casino-game-title" style="font-size: 1.2rem; font-weight: 900; color: #ffffff; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9); margin: 0; z-index: 2; position: relative; text-align: center; line-height: 1.1;">CLASSIC BINGO</h3>
+                    </div>
+                    
+                    <!-- Speed Bingo Card -->
+                    <div onclick="showSpeedBingoRoomsInMain()" class="casino-game-card speed-bingo" style="position: relative; border-radius: 10px; overflow: visible; cursor: pointer; transition: all 0.3s ease; aspect-ratio: 3/4; min-height: 170px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 12px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); background: linear-gradient(135deg, #FF1493 0%, #DC143C 100%);">
+                        <!-- 5 Stars: 4 corners + 1 center -->
+                        <div class="star-top-left">★</div>
+                        <div class="star-top-right">★</div>
+                        <div class="star-bottom-left">★</div>
+                        <div class="star-bottom-right">★</div>
+                        <div class="star-center">★</div>
+                        <!-- Small stars -->
+                        <div class="small-star small-1">✦</div>
+                        <div class="small-star small-2">✦</div>
+                        <div class="small-star small-3">✦</div>
+                        <div class="small-star small-4">✦</div>
+                        <div class="small-star small-5">✦</div>
+                        <div class="small-star small-6">✦</div>
+                        <div class="small-star small-7">✦</div>
+                        <div class="small-star small-8">✦</div>
+                        <div class="small-star small-9">✦</div>
+                        <div class="small-star small-10">✦</div>
+                        
+                        <div class="casino-game-icon" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.8rem; opacity: 0.1; z-index: 1;">⚡</div>
+                        <h3 class="casino-game-title" style="font-size: 1.2rem; font-weight: 900; color: #ffffff; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9); margin: 0; z-index: 2; position: relative; text-align: center; line-height: 1.1;">SPEED BINGO</h3>
+                    </div>
+                    
+                </div>
+                
+            </div>
+            
+    <!-- Speed Bingo Rooms List Content -->
+                <div id="speedBingoRoomsContent" style="display: block; width: 100%; margin: 0 auto; padding: 16px; max-width: 1100px;">
+                    <!-- Mobile SPEED BINGO Header -->
+                    <div class="mobile-speed-bingo-header" style="display: none; text-align: center; margin-bottom: 15px;">
+                        <h1 style="color: #FF1493; font-size: 2.5rem; font-weight: 900; margin: 0; text-shadow: 0 0 20px rgba(255, 20, 147, 0.8), 0 0 40px rgba(255, 20, 147, 0.5); letter-spacing: 8px;">SPEED BINGO</h1>
+                    </div>
+                    
+                    <h2 style="color:#FF1493;text-align:center;margin:8px 0 18px;">Available Speed Bingo rooms</h2>
+                    <div id="speedBingoRoomListContainer" class="bingo-room-list-main"></div>
+                </div>
+            
+            <!-- Game Content Container (Hidden by default, shown when game is selected) -->
+            <div id="speedBingoGameContent" style="display: none; padding-top: 0;">
+                <!-- Game-specific content will be loaded here by JavaScript -->
+            </div>
+            
+            <!-- Speed Bingo Card Selection Content -->
+            <div id="speedBingoCardSelectionContent" style="display: none; width: 100%; height: calc(100vh - 60px);">
+                <div style="display: flex; gap: 15px; height: 100%; padding: 5px;">
+                    <!-- LEFT SIDEBAR - Room Info -->
+                    <div style="width: 150px; background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 20, 147, 0.3); border-radius: 8px; padding: 8px; height: fit-content;">
+                        <div style="text-align: center; margin-bottom: 8px;">
+                            <h3 id="roomHeader" style="color: #FF1493; margin: 0; font-size: 0.9rem;">🏨 ROOM 1 - LIVE</h3>
+                        </div>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 0.75rem;">
+                            <div class="room-info-item">
+                                <div style="color: #FF1493; font-weight: bold; margin-bottom: 1px;">⏰ Timer</div>
+                                <div id="cardCountdown" style="color: #ff6666; font-size: 1rem; font-weight: bold;">01:00</div>
+                            </div>
+                            
+                            <div class="room-info-item">
+                                <div style="color: #FF1493; font-weight: bold; margin-bottom: 1px;">💎 Stake</div>
+                                <div id="cardStakeAmount" style="color: #fff;">3 ETB</div>
+                            </div>
+                            
+                            <div class="room-info-item">
+                                <div style="color: #FF1493; font-weight: bold; margin-bottom: 1px;">👥 Players</div>
+                                <div id="cardCurrentPlayers" style="color: #fff;">0/75</div>
+                            </div>
+                            
+                            <div class="room-info-item">
+                                <div style="color: #FF1493; font-weight: bold; margin-bottom: 1px;">🏠 Room</div>
+                                <div id="cardRoomName" style="color: #fff;">Room 1</div>
+                            </div>
+                            
+                            <div class="room-info-item">
+                                <div style="color: #FF1493; font-weight: bold; margin-bottom: 1px;">🔄 Round</div>
+                                <div id="cardRoundNumber" style="color: #fff;">Round 1</div>
+                            </div>
+                            
+                            <div class="room-info-item">
+                                <div style="color: #FF1493; font-weight: bold; margin-bottom: 1px;">🎴 Cards Available</div>
+                                <div id="cardCardsAvailable" style="color: #fff;">200</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- CENTER - Card Selection -->
+                    <div style="flex: 4; display: flex; flex-direction: column; min-width: 0;">
+                        <div style="background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 20, 147, 0.3); border-radius: 8px; padding: 5px; overflow: hidden; display: flex; flex-direction: column; min-height: 400px;">
+                            <div style="height: 450px; overflow-y: auto; overflow-x: hidden; border: 1px solid rgba(255, 20, 147, 0.2); border-radius: 6px; padding: 5px; background: rgba(0, 0, 0, 0.3);">
+                                <div id="cardsGrid" style="display: grid !important; grid-template-columns: repeat(auto-fill, minmax(35px, 1fr)); gap: 3px; justify-items: center; padding: 3px; min-height: 100px;">
+                                    <!-- Speed Bingo Cards generated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- RIGHT SIDEBAR - Selection Info -->
+                    <div style="width: 180px; background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 20, 147, 0.3); border-radius: 8px; padding: 8px; height: fit-content;">
+                        <h3 style="color: #FF1493; margin: 0 0 8px 0; font-size: 0.9rem; text-align: center;">🎴 Your Selection</h3>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 0.75rem;">
+                            <div class="room-info-item">
+                                <div style="color: #FF1493; font-weight: bold; margin-bottom: 1px;">🎯 Selected Card</div>
+                                <div id="cardSelectedCard" style="color: #fff; font-weight: bold;">#000</div>
+                            </div>
+                            
+                            <div class="room-info-item">
+                                <div style="color: #FF1493; font-weight: bold; margin-bottom: 1px;">ETB Total Cost</div>
+                                <div id="cardTotalCost" style="color: #ff6666; font-weight: bold;">0 ETB</div>
+                            </div>
+                            
+                            <div class="room-info-item">
+                                <div style="color: #FF1493; font-weight: bold; margin-bottom: 1px;">🏆 Prize Pool</div>
+                                <div id="cardPrizePool" style="color: #00ff88;">0 ETB</div>
+                            </div>
+                            
+                            <div class="room-info-item">
+                                <div style="color: #FF1493; font-weight: bold; margin-bottom: 1px;">ETB Wallet</div>
+                                <div id="cardWalletBalance" style="color: #00ff88;">25,000</div>
+                            </div>
+                            
+                            <div style="margin-top: 6px;">
+                                <button id="cardConfirmBtn" disabled style="width: 100%; background: #666; color: #fff; padding: 8px; border: none; border-radius: 5px; cursor: not-allowed; font-weight: bold; font-size: 0.8rem;">SELECT CARD</button>
+                            </div>
+                            
+                            <div style="margin-top: 6px;">
+                                <button id="cardPlayBtn" disabled style="width: 100%; background: #666; color: #fff; padding: 8px; border: none; border-radius: 5px; cursor: not-allowed; font-weight: bold; font-size: 0.8rem;">🎮 PLAY</button>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 20, 147, 0.3);">
+                            <div style="color: #FF1493; font-weight: bold; margin-bottom: 3px; font-size: 0.75rem;">📊 Status</div>
+                            <div id="cardGameStatus" style="color: #FF1493; font-size: 0.7rem;">Round 1 - Select Your Cards!</div>
+                        </div>
+                        
+                        <div style="margin-top: 8px;">
+                            <button onclick="showSpeedBingoRoomsInMain()" style="width: 100%; background: #8B0000; color: #fff; padding: 6px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 0.8rem;">← Back to Rooms</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+    </div>
+    
+    <!-- Original Speed Bingo Content (Hidden by default) -->
+    <div id="originalSpeedBingoContent" style="display: none;">
+        <div class="speed-bingo-content">
+            <div class="speed-bingo-sidebar" style="width: 160px; border-left: 3px solid #FF1493;">
+                <h2 style="color: #FF1493; margin-bottom: 1rem; text-align: center; font-size: 1rem;">SPEED BINGO</h2>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <button onclick="showBingoRoomsInMain()" style="background: linear-gradient(135deg, #FFD700, #FFA500); color: #000; border: none; border-left: 4px solid #FFD700; padding: 8px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem;">Classic Bingo</button>
+                    <button onclick="showSpeedBingoRoomsInMain()" style="background: linear-gradient(135deg, #FF1493, #DC143C); color: #fff; border: none; border-left: 4px solid #FF1493; padding: 8px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem;">Speed Bingo</button>
+                    <button onclick="router.navigate('/ptop-game')" style="background: rgba(0, 255, 0, 0.2); color: #66ff66; border: none; border-left: 4px solid #66ff66; padding: 8px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem;">Back to PTOP</button>
+                </div>
+            </div>
+            
+            <div class="speed-bingo-main" id="speedBingoMainContent">
+            
+            <!-- 1. WELCOME CONTENT -->
+            <div id="speedBingoWelcomeContent">
+                <div class="speed-bingo-welcome-header">
+                    <h2 class="speed-bingo-welcome-title">⚡ Welcome to Speed Bingo</h2>
+                    <p class="speed-bingo-welcome-subtitle">Choose your bingo experience!</p>
+                </div>
+                
+                <!-- Game Cards Grid -->
+                <div class="speed-bingo-game-cards">
+                    <!-- Classic Bingo Card -->
+                    <div class="speed-bingo-game-card">
+                        <div class="speed-bingo-card-icon">🎱</div>
+                        <h3 class="speed-bingo-card-title">Classic Bingo</h3>
+                        <p class="speed-bingo-card-description">Traditional bingo with 75 numbers and exciting prizes</p>
+                        <button onclick="showBingoRoomsInMain()" class="speed-bingo-card-button">Play Classic</button>
+                    </div>
+                    
+                    <!-- Speed Bingo Card -->
+                    <div class="speed-bingo-game-card">
+                        <div class="speed-bingo-card-icon">⚡</div>
+                        <h3 class="speed-bingo-card-title">Speed Bingo</h3>
+                        <p class="speed-bingo-card-description">Fast-paced bingo with quick rounds</p>
+                        <button onclick="showSpeedBingoRoomsInMain()" class="speed-bingo-card-button">Play Speed</button>
+                    </div>
+                </div>
+                
+                <div class="speed-bingo-welcome-footer">
+                    <p>Select a game type to view available rooms and start playing!</p>
+                </div>
+            </div>
+            
+            <!-- 2. SPEED BINGO ROOMS LIST -->
+            <!-- Room list content moved to main speedBingoRoomsContent section above -->
+            
+        </div>
+    </div>
+    
+    <!-- Game Popups -->
+    <div id="speedBingoGamePopup" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 10000; justify-content: center; align-items: center;">
+        <div class="speed-bingo-popup-container">
+            <iframe id="speedBingoPopupContent" src="" style="width: 95vw; height: 90vh; border: none; border-radius: 15px;"></iframe>
+        </div>
+    </div>
+    
+    <!-- Speed Bingo Promotion Popup -->
+    <div id="speedBingoPromotionPopup" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.85); z-index: 10000; align-items: center; justify-content: center;">
+        <div style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 3px solid #FF1493; border-radius: 20px; padding: 30px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; position: relative; box-shadow: 0 10px 50px rgba(255, 20, 147, 0.5);">
+            <!-- Close Button -->
+            <button onclick="closeSpeedBingoPromotionPopup()" style="position: absolute; top: 15px; right: 15px; background: rgba(255, 0, 0, 0.3); color: #ff6b6b; border: 2px solid #ff6b6b; border-radius: 50%; width: 35px; height: 35px; font-size: 1.3rem; cursor: pointer; font-weight: 700; line-height: 1;">×</button>
+            
+            <!-- Header -->
+            <div style="text-align: center; margin-bottom: 25px;">
+                <div style="font-size: 4rem; margin-bottom: 10px;">⚡</div>
+                <h2 style="color: #FF1493; font-size: 1.8rem; font-weight: 700; margin: 0 0 10px 0; text-shadow: 0 2px 10px rgba(255, 20, 147, 0.5);">SPEED BINGO PROMO!</h2>
+                <p style="color: #FF69B4; font-size: 1rem; font-weight: 600; margin: 0;">Lightning Fast Wins!</p>
+            </div>
+            
+            <!-- Promotion Details -->
+            <div style="background: rgba(255, 20, 147, 0.1); border: 2px solid rgba(255, 20, 147, 0.3); border-radius: 15px; padding: 20px; margin-bottom: 20px;">
+                <h3 style="color: #FF1493; font-size: 1.2rem; margin: 0 0 15px 0; text-align: center;">🎉 Special Offers</h3>
+                
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <!-- Offer 1 -->
+                    <div style="background: rgba(0, 0, 0, 0.3); border-left: 4px solid #FF1493; padding: 12px; border-radius: 8px;">
+                        <div style="color: #FF1493; font-weight: 700; font-size: 0.9rem; margin-bottom: 5px;">ETB Double Prize Pool</div>
+                        <div style="color: #e0e0e0; font-size: 0.8rem;">Win 2x the normal prize amount on all rooms!</div>
+                    </div>
+                    
+                    <!-- Offer 2 -->
+                    <div style="background: rgba(0, 0, 0, 0.3); border-left: 4px solid #00ff88; padding: 12px; border-radius: 8px;">
+                        <div style="color: #00ff88; font-weight: 700; font-size: 0.9rem; margin-bottom: 5px;">🎁 Free Bonus Cards</div>
+                        <div style="color: #e0e0e0; font-size: 0.8rem;">Get 1 free card when you book 2 cards!</div>
+                    </div>
+                    
+                    <!-- Offer 3 -->
+                    <div style="background: rgba(0, 0, 0, 0.3); border-left: 4px solid #FF69B4; padding: 12px; border-radius: 8px;">
+                        <div style="color: #FF69B4; font-weight: 700; font-size: 0.9rem; margin-bottom: 5px;">⚡ Ultra Fast Rounds</div>
+                        <div style="color: #e0e0e0; font-size: 0.8rem;">60-second rounds with instant wins!</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- How to Play -->
+            <div style="background: rgba(255, 255, 255, 0.05); border-radius: 15px; padding: 20px; margin-bottom: 20px;">
+                <h3 style="color: #FF1493; font-size: 1.1rem; margin: 0 0 15px 0; text-align: center;">📋 How to Play</h3>
+                
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div style="display: flex; align-items: start; gap: 10px;">
+                        <div style="background: #FF1493; color: #000; width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0;">1</div>
+                        <div style="color: #e0e0e0; font-size: 0.85rem; line-height: 1.4;">Select one card for the round</div>
+                    </div>
+                    <div style="display: flex; align-items: start; gap: 10px;">
+                        <div style="background: #FF1493; color: #000; width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0;">2</div>
+                        <div style="color: #e0e0e0; font-size: 0.85rem; line-height: 1.4;">Confirm your booking and pay the stake</div>
+                    </div>
+                    <div style="display: flex; align-items: start; gap: 10px;">
+                        <div style="background: #FF1493; color: #000; width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0;">3</div>
+                        <div style="color: #e0e0e0; font-size: 0.85rem; line-height: 1.4;">Wait for the round to start (60 seconds)</div>
+                    </div>
+                    <div style="display: flex; align-items: start; gap: 10px;">
+                        <div style="background: #FF1493; color: #000; width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0;">4</div>
+                        <div style="color: #e0e0e0; font-size: 0.85rem; line-height: 1.4;">Match numbers and win big prizes!</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div style="display: flex; gap: 10px;">
+                <button onclick="closeSpeedBingoPromotionPopup()" style="flex: 1; background: rgba(255, 255, 255, 0.1); color: #fff; border: 2px solid rgba(255, 255, 255, 0.3); padding: 12px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.3s;">Close</button>
+                <button onclick="closeSpeedBingoPromotionPopup()" style="flex: 1; background: linear-gradient(135deg, #FF1493, #FF69B4); color: #000; border: none; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);">🎮 Start Playing</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Socket.IO Client Library -->
+    <script src="/socket.io/socket.io.js"></script>
+    
+    <!-- Speed Bingo Game Scripts -->
+    <script src="/public/js/game-timer-settings.js?v=20261101011800"></script>
+    <script src="/public/js/leaderboard-room-badges.js?v=20261101114400"></script>
+    <script src="speed-bingo.js?v=20261114120000-auto-start"></script>
+    <script src="speed-bingo-socket-client.js?v=20261114120000-auto-start"></script>
+    
+    <!-- Universal Theme Script -->
+    <script src="../../public/js/universal-theme.js?v=20261112180000"></script>
+    
+    <!-- Theme Application Script -->
+    <script>
+        // Get theme from localStorage and apply to Speed Bingo page
+        function applySpeedBingoTheme() {
+            const themeName = window.siteThemePresets
+                ? window.siteThemePresets.getSavedTheme()
+                : document.documentElement.dataset.themePalette || 'chatki-green';
+            if (window.siteThemePresets) {
+                window.siteThemePresets.apply(themeName);
+                return;
+            }
+            const sharedPreset = window.siteThemePresets &&
+                window.siteThemePresets.all.find(preset => preset.id === themeName);
+            const lightThemes = ['pure-white', 'full-yellow', 'full-gold'];
+            const isShamoTheme = ['shamo', 'shamo-carnival'].includes(themeName) ||
+                Boolean(sharedPreset && sharedPreset.id === 'carnival');
+            const isLightTheme = sharedPreset
+                ? sharedPreset.scheme === 'light'
+                : isShamoTheme || lightThemes.includes(themeName) || ['chatkri-green', 'light'].includes(themeName);
+            
+            // Complete theme definitions (all 26 themes)
+            const themes = {
+                'dark-blue': { bg: '#0B1020', secondary: '#1a1f3a', tertiary: '#16213e', accent: '#FFD700', text: '#ffffff' },
+                'dark-purple': { bg: '#1a0a2e', secondary: '#2a1a4a', tertiary: '#3a2a5a', accent: '#9c27b0', text: '#ffffff' },
+                'dark-green': { bg: '#0a2e0a', secondary: '#1a4a1a', tertiary: '#2a5a2a', accent: '#4caf50', text: '#ffffff' },
+                'dark-red': { bg: '#2e0a0a', secondary: '#4a1a1a', tertiary: '#5a2a2a', accent: '#f44336', text: '#ffffff' },
+                'dark-orange': { bg: '#2e1a0a', secondary: '#4a2a1a', tertiary: '#5a3a2a', accent: '#ff9800', text: '#ffffff' },
+                'cyan-blue': { bg: '#0a2e2e', secondary: '#1a4a4a', tertiary: '#2a5a5a', accent: '#00bcd4', text: '#ffffff' },
+                'pink-magenta': { bg: '#2e0a2e', secondary: '#4a1a4a', tertiary: '#5a2a5a', accent: '#e91e63', text: '#ffffff' },
+                'teal-turquoise': { bg: '#0a2e2e', secondary: '#1a4a4a', tertiary: '#2a5a5a', accent: '#009688', text: '#ffffff' },
+                'gold-amber': { bg: '#2e2a0a', secondary: '#4a4a1a', tertiary: '#5a5a2a', accent: '#ffc107', text: '#ffffff' },
+                'indigo-violet': { bg: '#1a0a2e', secondary: '#2a1a4a', tertiary: '#3a2a5a', accent: '#673ab7', text: '#ffffff' },
+                'bright-yellow': { bg: '#2e2a0a', secondary: '#4a4a1a', tertiary: '#5a5a2a', accent: '#ffeb3b', text: '#ffffff' },
+                'hot-pink': { bg: '#3a0a2a', secondary: '#5a1a4a', tertiary: '#6a2a5a', accent: '#ff69b4', text: '#ffffff' },
+                'electric-blue': { bg: '#0a0a2e', secondary: '#1a1a5a', tertiary: '#2a2a6a', accent: '#2196f3', text: '#ffffff' },
+                'crimson-red': { bg: '#2e0a0a', secondary: '#5a1a1a', tertiary: '#6a2a2a', accent: '#dc143c', text: '#ffffff' },
+                'midnight-black': { bg: '#000000', secondary: '#1a1a1a', tertiary: '#2a2a2a', accent: '#ffffff', text: '#ffffff' },
+                'pure-white': { bg: '#f5f5f5', secondary: '#ffffff', tertiary: '#fafafa', accent: '#2196f3', text: '#000000' },
+                'lime-green': { bg: '#1a2e0a', secondary: '#2a4a1a', tertiary: '#3a5a2a', accent: '#cddc39', text: '#ffffff' },
+                'sky-blue': { bg: '#0a1a2e', secondary: '#1a3a5a', tertiary: '#2a4a6a', accent: '#87ceeb', text: '#ffffff' },
+                'coral-pink': { bg: '#2e1a1a', secondary: '#4a2a2a', tertiary: '#5a3a3a', accent: '#ff7f50', text: '#ffffff' },
+                'neon-purple': { bg: '#1a0a2e', secondary: '#3a1a5a', tertiary: '#4a2a6a', accent: '#bf00ff', text: '#ffffff' },
+                'full-yellow': { bg: '#ffeb3b', secondary: '#fdd835', tertiary: '#fbc02d', accent: '#f57f17', text: '#000000' },
+                'full-blue': { bg: '#2196f3', secondary: '#1976d2', tertiary: '#1565c0', accent: '#0d47a1', text: '#ffffff' },
+                'full-gold': { bg: '#ffd700', secondary: '#ffb300', tertiary: '#ff8f00', accent: '#ff6f00', text: '#000000' },
+                'full-brown': { bg: '#795548', secondary: '#6d4c41', tertiary: '#5d4037', accent: '#3e2723', text: '#ffffff' },
+                'full-pink': { bg: '#e91e63', secondary: '#c2185b', tertiary: '#ad1457', accent: '#880e4f', text: '#ffffff' },
+                'full-dark-green': { bg: '#1b5e20', secondary: '#2e7d32', tertiary: '#388e3c', accent: '#4caf50', text: '#ffffff' }
+            };
+            
+            const legacyTheme = isShamoTheme
+                ? { bg: '#f0f0f0', secondary: '#ffffff', tertiary: '#ffffff', accent: '#b60c22', text: '#1f1f1f' }
+                : ['chatkri-green', 'light'].includes(themeName)
+                    ? { bg: '#f0f0f0', secondary: '#ffffff', tertiary: '#ffffff', accent: '#0d7a3f', text: '#1f1f1f' }
+                : themes[themeName] || themes['dark-blue'];
+            const theme = sharedPreset
+                ? {
+                    bg: sharedPreset.page,
+                    secondary: sharedPreset.surface,
+                    tertiary: sharedPreset.surfaceAlt,
+                    accent: sharedPreset.accent,
+                    text: sharedPreset.text,
+                    onAccent: sharedPreset.onAccent
+                }
+                : legacyTheme;
+            document.documentElement.dataset.siteTheme = isShamoTheme ? 'shamo' : '';
+            
+            // Apply to body
+            document.body.style.setProperty('background', theme.bg, 'important');
+            document.body.style.setProperty('color', theme.text, 'important');
+            
+            // Apply to all sections and divs
+            const sections = document.querySelectorAll('section, .section, div[style*="background"], main');
+            sections.forEach(section => {
+                section.style.setProperty('background', theme.secondary, 'important');
+                section.style.setProperty('color', theme.text, 'important');
+            });
+            
+            // Apply to all buttons
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.style.setProperty('background', theme.accent, 'important');
+                btn.style.setProperty('color', theme.onAccent || (isLightTheme ? '#ffffff' : '#000000'), 'important');
+            });
+            
+            // Apply to cards and tables
+            const cards = document.querySelectorAll('.card, .room-card, [class*="card"], table, thead, tbody');
+            cards.forEach(card => {
+                card.style.setProperty('background', theme.tertiary, 'important');
+                card.style.setProperty('color', theme.text, 'important');
+            });
+            
+            // Apply to table rows
+            const rows = document.querySelectorAll('tr, td, th');
+            rows.forEach(row => {
+                row.style.setProperty('background', theme.secondary, 'important');
+                row.style.setProperty('color', theme.text, 'important');
+                row.style.setProperty('border-color', theme.accent, 'important');
+            });
+
+            document.querySelectorAll('main, .ptop-content, .ptop-main, #speedBingoRoomsContent').forEach(container => {
+                container.style.setProperty('background', 'transparent', 'important');
+                container.style.setProperty('box-shadow', 'none', 'important');
+                container.style.setProperty('color', theme.text, 'important');
+            });
+            const roomList = document.getElementById('speedBingoRoomListContainer');
+            if (roomList) {
+                roomList.style.setProperty('background', 'transparent', 'important');
+                roomList.style.setProperty('color', theme.text, 'important');
+                roomList.querySelectorAll('.bingo-room-header-row, .bingo-room-item-compact').forEach(row => {
+                    row.style.setProperty('background', theme.tertiary, 'important');
+                    row.style.setProperty('color', theme.text, 'important');
+                    row.style.setProperty('border-color', theme.accent, 'important');
+                    row.style.setProperty('box-shadow', 'none', 'important');
+                });
+                roomList.querySelectorAll('.bingo-room-header-row').forEach(row => {
+                    row.style.setProperty('background', theme.secondary, 'important');
+                });
+                roomList.querySelectorAll('.bingo-room-stake, .bingo-room-prize, .bingo-room-booked, .bingo-room-timer').forEach(cell => {
+                    cell.style.setProperty('color', theme.text, 'important');
+                });
+                roomList.querySelectorAll('.bingo-room-join-btn').forEach(button => {
+                    button.style.setProperty('background', theme.accent, 'important');
+                    button.style.setProperty('color', theme.onAccent || '#000000', 'important');
+                });
+                roomList.querySelectorAll('.bonus-badge').forEach(badge => {
+                    badge.style.setProperty('color', theme.onAccent || '#000000', 'important');
+                });
+            }
+            
+            console.log('🎨 Speed Bingo theme applied:', themeName);
+        }
+        
+        // Apply theme on load
+        applySpeedBingoTheme();
+        window.addEventListener('themeChanged', applySpeedBingoTheme);
+        
+        // Reapply every 2 seconds for dynamic content
+        setInterval(applySpeedBingoTheme, 2000);
+        
+        // Listen for theme changes
+        window.addEventListener('storage', function(e) {
+            if (window.siteThemePresets
+                ? window.siteThemePresets.isThemeStorageEvent(e)
+                : e.key === 'websiteTheme') {
+                applySpeedBingoTheme();
+            }
+        });
+    </script>
+</main>
+
+    <!-- Speed Bingo Rooms Modal -->
+    <div id="speedBingoRoomsModal" class="bingo-rooms-modal" style="display: none;">
+        <div class="bingo-rooms-modal-backdrop"></div>
+        <div class="bingo-rooms-modal-container">
+            <div class="bingo-rooms-modal-header">
+                <h3 class="bingo-rooms-modal-title">⚡ Speed Bingo Rooms</h3>
+                <button class="bingo-rooms-modal-refresh" onclick="refreshSpeedBingoRoomsModal()" title="Refresh">⟳</button>
+                <button class="bingo-rooms-modal-close" onclick="closeSpeedBingoRoomsModal()">&times;</button>
+            </div>
+            <div class="bingo-rooms-modal-body">
+                <div class="bingo-rooms-list" id="speedBingoRoomsModalList">
+                    <!-- Speed room list will be dynamically generated -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/root/portal/dialogs.js?v=20261121180000"></script>
+    <script src="/public/js/site-settings.js?v=20261120174100"></script>
+</body>
+</html>

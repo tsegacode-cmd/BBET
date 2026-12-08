@@ -1,0 +1,2406 @@
+/* Bingo Games CSS */
+.bingo-content {
+    display: flex;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0B1020 0%, #1a1a2e 50%, #16213e 100%);
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+}
+
+/* PTOP-style layout */
+.ptop-content {
+    display: block;
+    min-height: calc(100vh - 90px);
+    background: linear-gradient(135deg, #0B1020 0%, #1a1a2e 50%, #16213e 100%);
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    visibility: visible;
+    overflow: visible;
+}
+
+.ptop-sidebar {
+    min-width: 160px;
+    background: #0a0e27;
+    border-right: 2px solid #2d3561;
+    padding: 15px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.ptop-main {
+    flex: 1;
+    padding: 20px;
+    overflow-y: visible;
+    height: auto;
+    min-height: calc(100vh - 90px);
+    visibility: visible;
+    display: block;
+}
+
+.bingo-sidebar {
+    width: 160px;
+    background: rgba(0, 0, 0, 0.8);
+    border-right: 2px solid #2d3561;
+    padding: 15px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.bingo-main {
+    flex: 1;
+    margin-left: 160px;
+    padding: 20px;
+    overflow-y: auto;
+    height: 100vh;
+}
+
+/* Casino Game Cards - Style matching the virtuals page */
+.casino-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+    gap: 4px;
+    padding: 4px;
+    max-width: 200px;
+    margin: 0 auto;
+}
+
+.casino-game-card {
+    position: relative;
+    border-radius: 4px;
+    overflow: visible !important;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    aspect-ratio: 3/4;
+    min-height: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 4px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.casino-game-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Game-specific gradient backgrounds for bingo */
+.casino-game-card.classic-bingo {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+}
+
+.casino-game-card.speed-bingo {
+    background: linear-gradient(135deg, #FF1493 0%, #DC143C 100%);
+}
+
+/* Game title styling */
+.casino-game-title {
+    font-size: 0.4rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+    margin: 0;
+    z-index: 2;
+    position: relative;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* Game icon/image area */
+.casino-game-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.8rem;
+    opacity: 0.1;
+    z-index: 1;
+}
+
+/* Bingo game tabs - specific hover behavior to maintain original colors */
+.bingo-game-tab {
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* All Games tab - maintain gold color */
+.bingo-game-tab:first-child:hover {
+    background: rgba(255, 215, 0, 0.2) !important;
+    border-color: #FFD700 !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Classic Bingo tab - maintain gold gradient */
+.bingo-game-tab:nth-child(2):hover {
+    background: linear-gradient(135deg, #FFD700, #FFA500) !important;
+    border-color: #FFD700 !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Speed Bingo tab - maintain pink gradient */
+.bingo-game-tab:nth-child(3):hover {
+    background: linear-gradient(135deg, #FF1493, #DC143C) !important;
+    border-color: #FF1493 !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Bingo 75 tab - maintain green gradient */
+.bingo-game-tab:nth-child(4):hover {
+    background: linear-gradient(135deg, #32cd32, #00ff00) !important;
+    border-color: #32cd32 !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Ensure text colors remain white on hover */
+.bingo-game-tab:hover div div {
+    color: white !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5) !important;
+}
+
+/* Special case for All Games tab text */
+.bingo-game-tab:first-child:hover div div:first-child {
+    color: #FFD700 !important;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.6) !important;
+}
+
+/* 5 Star Effects - Direct CSS Implementation */
+.casino-game-card {
+    position: relative;
+    overflow: visible !important;
+}
+
+/* Main Stars - 4 corners + 1 center */
+.star-top-left {
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    font-size: 6px;
+    color: rgba(255, 255, 255, 1);
+    text-shadow: 0 0 4px currentColor, 0 0 8px currentColor;
+    animation: starBlink 2s ease-in-out infinite;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.star-top-right {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    font-size: 6px;
+    color: rgba(255, 255, 255, 1);
+    text-shadow: 0 0 4px currentColor, 0 0 8px currentColor;
+    animation: starBlink 2s ease-in-out infinite 0.5s;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.star-bottom-left {
+    position: absolute;
+    bottom: 1px;
+    left: 1px;
+    font-size: 6px;
+    color: rgba(255, 255, 255, 1);
+    text-shadow: 0 0 4px currentColor, 0 0 8px currentColor;
+    animation: starBlink 2s ease-in-out infinite 1s;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.star-bottom-right {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    font-size: 6px;
+    color: rgba(255, 255, 255, 1);
+    text-shadow: 0 0 4px currentColor, 0 0 8px currentColor;
+    animation: starBlink 2s ease-in-out infinite 1.5s;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.star-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 8px;
+    color: rgba(255, 255, 255, 1);
+    text-shadow: 0 0 6px currentColor, 0 0 10px currentColor;
+    animation: starBlink 2s ease-in-out infinite 0.25s;
+    z-index: 15;
+    pointer-events: none;
+}
+
+/* Small Stars - 2 from each main star */
+.small-star {
+    position: absolute;
+    font-size: 4px;
+    color: rgba(255, 255, 255, 1);
+    text-shadow: 0 0 3px currentColor, 0 0 6px currentColor;
+    animation: smallStarMove 3s ease-in-out infinite;
+    z-index: 14;
+    pointer-events: none;
+}
+
+/* Small star positions and movements - adjusted for very tiny cards */
+.small-1 { top: 1px; left: 1px; animation-delay: 0s; --move-x: 4px; --move-y: -3px; }
+.small-2 { top: 1px; left: 1px; animation-delay: 1.5s; --move-x: -3px; --move-y: 4px; }
+.small-3 { top: 1px; right: 1px; animation-delay: 0.5s; --move-x: -4px; --move-y: -3px; }
+.small-4 { top: 1px; right: 1px; animation-delay: 2s; --move-x: 3px; --move-y: 4px; }
+.small-5 { bottom: 1px; left: 1px; animation-delay: 1s; --move-x: 4px; --move-y: 3px; }
+.small-6 { bottom: 1px; left: 1px; animation-delay: 2.5s; --move-x: -3px; --move-y: -4px; }
+.small-7 { bottom: 1px; right: 1px; animation-delay: 1.5s; --move-x: -4px; --move-y: 3px; }
+.small-8 { bottom: 1px; right: 1px; animation-delay: 0.25s; --move-x: 3px; --move-y: -4px; }
+.small-9 { top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: 0.75s; --move-x: 5px; --move-y: 0px; }
+.small-10 { top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: 2.25s; --move-x: -5px; --move-y: 0px; }
+
+/* Star Animations */
+@keyframes starBlink {
+    0%, 100% {
+        opacity: 0.8;
+        text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        text-shadow: 0 0 25px currentColor, 0 0 40px currentColor, 0 0 55px currentColor, 0 0 70px currentColor;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes smallStarMove {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0);
+    }
+    30% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--move-x), var(--move-y)) scale(0.5);
+    }
+}
+
+/* Game-specific star colors - Brighter and more visible */
+.casino-game-card.classic-bingo .star-top-left,
+.casino-game-card.classic-bingo .star-top-right,
+.casino-game-card.classic-bingo .star-bottom-left,
+.casino-game-card.classic-bingo .star-bottom-right,
+.casino-game-card.classic-bingo .star-center,
+.casino-game-card.classic-bingo .small-star {
+    color: #FFD700;
+}
+
+.casino-game-card.speed-bingo .star-top-left,
+.casino-game-card.speed-bingo .star-top-right,
+.casino-game-card.speed-bingo .star-bottom-left,
+.casino-game-card.speed-bingo .star-bottom-right,
+.casino-game-card.speed-bingo .star-center,
+.casino-game-card.speed-bingo .small-star {
+    color: #ff69b4;
+}
+
+/* Base shine effect */
+.casino-game-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+.casino-game-card:hover::before {
+    opacity: 1;
+}
+
+/* Enhanced Card Glow Effect */
+.casino-game-card {
+    box-shadow: 
+        0 2px 10px rgba(0, 0, 0, 0.2),
+        0 0 20px rgba(255, 215, 0, 0.1);
+    animation: cardGlow 4s ease-in-out infinite;
+}
+
+@keyframes cardGlow {
+    0%, 100% { 
+        box-shadow: 
+            0 2px 10px rgba(0, 0, 0, 0.2),
+            0 0 20px rgba(255, 215, 0, 0.1);
+    }
+    50% { 
+        box-shadow: 
+            0 4px 20px rgba(0, 0, 0, 0.3),
+            0 0 30px rgba(255, 215, 0, 0.2),
+            0 0 40px rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* TV Slideshow Styles */
+.tv-slide {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.tv-slide.active {
+    opacity: 1;
+}
+
+#bingoTV {
+    animation: tvGlow 3s ease-in-out infinite;
+}
+
+@keyframes tvGlow {
+    0%, 100% { box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3); }
+    50% { box-shadow: 0 4px 25px rgba(255, 215, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.4); }
+}
+
+/* Welcome Content */
+.bingo-welcome-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.bingo-welcome-title {
+    font-size: 2.5rem;
+    color: #FFD700;
+    margin: 0 0 10px 0;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+.bingo-welcome-subtitle {
+    font-size: 1.2rem;
+    color: #00ff88;
+    margin: 0;
+}
+
+.bingo-game-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+}
+
+.bingo-game-card {
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #FFD700;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.bingo-game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+    border-color: #FFA500;
+}
+
+.bingo-card-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.bingo-card-title {
+    font-size: 1.5rem;
+    color: #FFD700;
+    margin: 0 0 15px 0;
+    font-weight: bold;
+}
+
+.bingo-card-description {
+    color: #ccc;
+    margin: 0 0 25px 0;
+    line-height: 1.5;
+}
+
+.bingo-card-button {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #000;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.bingo-card-button:hover {
+    background: linear-gradient(135deg, #FFA500, #FF8C00);
+    transform: scale(1.05);
+}
+
+.bingo-welcome-footer {
+    text-align: center;
+    color: #ccc;
+    font-size: 1rem;
+}
+
+/* Card Selection Styles */
+.bingo-card-item-ptop {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    color: #1a1a1a;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid #FFD700;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+/* PLAY Button - Ensure it's clickable */
+#cardPlayBtn:not(:disabled) {
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    z-index: 100 !important;
+    position: relative !important;
+}
+
+#cardPlayBtn:not(:disabled):hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 255, 136, 0.5);
+}
+
+/* Ensure the right sidebar containing PLAY button is above other elements */
+#bingoCardSelectionContent > div > div:last-child {
+    z-index: 50;
+    position: relative;
+}
+
+.bingo-card-item-ptop:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.6);
+}
+
+.bingo-card-item-ptop.selected {
+    background: linear-gradient(135deg, #FF69B4, #FF1493);
+    border-color: #FF69B4;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+}
+
+.bingo-card-item-ptop.selected-by-other {
+    background: linear-gradient(135deg, #2c2c2c, #1a1a1a);
+    border-color: #444;
+    color: #888;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.bingo-card-item-ptop.booked {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border-color: #007bff;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(0, 123, 255, 0.8);
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+.bingo-card-item-ptop.taken {
+    background: linear-gradient(135deg, #ff4444, #cc0000);
+    border-color: #ff4444;
+    color: #fff;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Speed Bingo Card Styles */
+.speed-bingo-card-item-ptop {
+    background: linear-gradient(135deg, #FF1493 0%, #DC143C 100%);
+    color: #fff;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid #FF1493;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.speed-bingo-card-item-ptop:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(255, 20, 147, 0.6);
+}
+
+.speed-bingo-card-item-ptop.selected {
+    background: linear-gradient(135deg, #00ff88 0%, #00cc66 100%);
+    border-color: #00ff88;
+    color: #000;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+}
+
+.speed-bingo-card-item-ptop.taken {
+    background: linear-gradient(135deg, #999, #666);
+    color: #fff;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Popup Styles */
+.bingo-popup-container {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    /* Universal Navigation - More Compact */
+    header {
+        padding: 6px 8px !important;
+    }
+    
+    header nav ul {
+        gap: 4px !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    
+    header nav ul::-webkit-scrollbar {
+        display: none;
+    }
+    
+    header nav ul li a {
+        padding: 4px 8px !important;
+        font-size: 0.65rem !important;
+        white-space: nowrap;
+        min-width: auto;
+    }
+    
+    header nav ul li a span {
+        font-size: 0.75rem !important;
+    }
+    
+    /* Main Content Area */
+    main {
+        padding-top: 60px !important;
+    }
+    
+    .ptop-main {
+        margin-right: 0 !important;
+        padding: 10px !important;
+    }
+    
+    /* Hide TV Display on Tablet */
+    #bingoTV {
+        display: none !important;
+    }
+    
+    /* Bingo Sidebar */
+    .bingo-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    
+    .bingo-main {
+        margin-left: 0;
+    }
+    
+    .bingo-content {
+        flex-direction: column;
+    }
+    
+    /* Casino Game Cards Grid */
+    .casino-cards-container {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px;
+        max-width: 100%;
+        padding: 10px;
+    }
+    
+    .casino-game-card {
+        min-height: 120px;
+    }
+    
+    .casino-game-title {
+        font-size: 0.8rem !important;
+    }
+    
+    .casino-game-icon {
+        font-size: 2rem !important;
+    }
+    
+    /* Room List Table - Make Scrollable */
+    #bingoRoomsContent > div:last-child {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Room List Rows - Adjust for smaller screens */
+    #bingoRoomsContent > div:last-child > div {
+        min-width: 600px;
+    }
+    
+    /* Card Selection Layout - Stack Vertically */
+    #bingoCardSelectionContent > div {
+        flex-direction: column !important;
+        gap: 10px !important;
+        padding: 10px !important;
+    }
+    
+    /* Left Sidebar - Full Width on Tablet */
+    #bingoCardSelectionContent > div > div:first-child {
+        width: 100% !important;
+        max-width: 100%;
+    }
+    
+    /* Center Card Grid - Full Width */
+    #bingoCardSelectionContent > div > div:nth-child(2) {
+        width: 100% !important;
+    }
+    
+    /* Right Sidebar - Full Width */
+    #bingoCardSelectionContent > div > div:last-child {
+        width: 100% !important;
+        max-width: 100%;
+    }
+    
+    /* Cards Grid */
+    #cardsGrid {
+        grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)) !important;
+    }
+    
+    /* Buttons - Touch Friendly */
+    button {
+        min-height: 44px;
+        padding: 10px 15px !important;
+        font-size: 0.9rem !important;
+    }
+    
+    /* Welcome Content */
+    .bingo-game-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .bingo-welcome-title {
+        font-size: 2rem;
+    }
+    
+    /* Popup Modal */
+    .bingo-popup-container iframe {
+        width: 100vw !important;
+        height: 100vh !important;
+        border-radius: 0 !important;
+    }
+    
+    /* SELECT PAGE MOBILE RESPONSIVE - TABLET */
+    .select-card-container {
+        height: 100vh;
+        overflow: hidden;
+    }
+    
+    /* Header Section - More Compact */
+    .website-logo-header {
+        padding: 6px 10px !important;
+        flex-wrap: nowrap;
+        gap: 8px !important;
+    }
+    
+    .website-logo-header .logo-icon {
+        font-size: 1.3rem !important;
+    }
+    
+    .website-logo-header .logo-text {
+        font-size: 0.95rem !important;
+        letter-spacing: 0.5px;
+    }
+    
+    /* Wallet Balance - Compact */
+    .website-logo-header .wallet-balance,
+    .select-card-header .wallet-balance {
+        padding: 3px 8px !important;
+        font-size: 0.7rem !important;
+    }
+    
+    .website-logo-header .wallet-balance span,
+    .select-card-header .wallet-balance span {
+        font-size: 0.8rem !important;
+        font-weight: 600;
+    }
+    
+    /* Universal Navigation - Compact */
+    .universal-nav {
+        width: 100%;
+        margin-top: 4px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    
+    .universal-nav::-webkit-scrollbar {
+        display: none;
+    }
+    
+    .universal-nav .nav-item {
+        padding: 4px 8px !important;
+        font-size: 0.65rem !important;
+        white-space: nowrap;
+    }
+    
+    /* Room Info Header - Compact */
+    .select-card-header {
+        padding: 8px 10px !important;
+        gap: 6px !important;
+    }
+    
+    .select-card-header h2 {
+        font-size: 0.9rem !important;
+        margin: 0 !important;
+    }
+    
+    .select-card-header .select-bingo-text {
+        font-size: 0.85rem !important;
+    }
+    
+    .select-card-header .wallet-select-row {
+        gap: 12px !important;
+    }
+    
+    .action-buttons-section {
+        padding: 10px 0 !important;
+        gap: 8px !important;
+    }
+    
+    .action-buttons-section button {
+        padding: 8px 15px !important;
+        font-size: 0.8rem !important;
+        min-height: 40px !important;
+        flex: 1;
+        min-width: 100px;
+    }
+    
+    .action-buttons-below {
+        padding: 10px 0 !important;
+        gap: 8px !important;
+    }
+    
+    .action-buttons-below button {
+        padding: 8px 15px !important;
+        font-size: 0.8rem !important;
+        min-height: 40px !important;
+        flex: 1;
+        min-width: 100px;
+    }
+    
+    .selection-info-below {
+        padding: 8px 10px !important;
+        gap: 12px !important;
+    }
+    
+    .selection-info-below label {
+        font-size: 0.7rem !important;
+    }
+    
+    .selection-info-below span {
+        font-size: 0.8rem !important;
+    }
+    
+    .game-info-section {
+        padding: 8px !important;
+        gap: 8px !important;
+    }
+    
+    .game-info-section .game-status {
+        font-size: 0.8rem !important;
+    }
+    
+    .game-info-section .round-info {
+        padding: 4px 10px !important;
+        font-size: 0.8rem !important;
+    }
+    
+    .game-info-section .room-info {
+        font-size: 0.7rem !important;
+        gap: 8px !important;
+    }
+    
+    .game-info-section .room-info > div {
+        padding: 3px 8px !important;
+    }
+    
+    .select-card-header .room-info {
+        font-size: 0.7rem !important;
+        gap: 6px !important;
+        flex-wrap: wrap;
+    }
+    
+    .select-card-header .room-info > div,
+    .room-info-item {
+        padding: 2px 6px !important;
+        font-size: 0.7rem !important;
+        border-radius: 4px !important;
+    }
+    
+    /* Card Grid - Compact */
+    .select-card-grid-container {
+        padding: 6px !important;
+    }
+    
+    #cardsGrid {
+        grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)) !important;
+        gap: 3px !important;
+        padding: 3px !important;
+    }
+    
+    .bingo-card-item-ptop,
+    .speed-bingo-card-item-ptop {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 9px !important;
+        border-radius: 4px !important;
+        border-width: 1.5px !important;
+    }
+    
+    /* Footer Section - Compact */
+    .select-card-footer {
+        padding: 6px 10px !important;
+        flex-direction: column;
+        gap: 6px;
+    }
+    
+    .select-card-footer .selection-info {
+        width: 100%;
+        justify-content: space-between;
+        font-size: 0.75rem !important;
+        gap: 8px !important;
+    }
+    
+    .select-card-footer .selection-info label {
+        font-size: 0.7rem !important;
+    }
+    
+    .select-card-footer .selection-info span {
+        font-size: 0.8rem !important;
+        font-weight: 600;
+    }
+    
+    /* Buttons - Compact but Touch-Friendly */
+    .select-card-footer .action-buttons {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    
+    .select-card-footer button {
+        flex: 1;
+        min-width: 90px;
+        padding: 8px 12px !important;
+        font-size: 0.8rem !important;
+        min-height: 40px !important;
+        border-radius: 6px !important;
+    }
+    
+    /* Simulated Players Section - Compact */
+    .simulated-players-section {
+        margin: 6px 10px !important;
+        padding: 8px !important;
+    }
+    
+    .simulated-players-header {
+        margin-bottom: 6px !important;
+    }
+    
+    .simulated-players-header h3 {
+        font-size: 0.85rem !important;
+        margin: 0 !important;
+    }
+    
+    .add-simulated-btn {
+        padding: 5px 10px !important;
+        font-size: 0.75rem !important;
+        min-height: 32px !important;
+    }
+    
+    .simulated-player-item {
+        padding: 5px 8px !important;
+        font-size: 0.75rem !important;
+        margin-bottom: 4px !important;
+    }
+    
+    .simulated-player-item .bot-icon {
+        font-size: 1rem !important;
+    }
+    
+    .simulated-player-item button {
+        padding: 3px 8px !important;
+        font-size: 0.7rem !important;
+        min-height: 28px !important;
+    }
+    
+    .custom-notification {
+        max-width: 90% !important;
+        min-width: 280px !important;
+        padding: 15px 20px !important;
+    }
+    
+    .notification-icon {
+        font-size: 1.5rem !important;
+    }
+    
+    .notification-message {
+        font-size: 0.85rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Universal Navigation - Very Compact */
+    header {
+        padding: 4px 6px !important;
+    }
+    
+    header nav ul {
+        gap: 3px !important;
+    }
+    
+    header nav ul li a {
+        padding: 3px 6px !important;
+        font-size: 0.6rem !important;
+        gap: 2px !important;
+    }
+    
+    header nav ul li a span {
+        font-size: 0.7rem;
+    }
+    
+    /* Main Content */
+    main {
+        padding-top: 50px !important;
+    }
+    
+    .ptop-main {
+        padding: 8px !important;
+    }
+    
+    /* Casino Game Cards - Single Column */
+    .casino-cards-container {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+        padding: 12px;
+    }
+    
+    .casino-game-card {
+        min-height: 150px;
+        max-width: 280px;
+        margin: 0 auto;
+    }
+    
+    .casino-game-title {
+        font-size: 1rem !important;
+        letter-spacing: 1.5px;
+    }
+    
+    .casino-game-icon {
+        font-size: 2.5rem !important;
+    }
+    
+    /* Room List - Compact Mobile View - NARROWER WIDTH */
+    #bingoRoomsContent {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+    
+    #bingoRoomsContent > div:first-child {
+        margin-bottom: 5px !important;
+    }
+    
+    #bingoRoomsContent h3 {
+        font-size: 0.85rem !important;
+    }
+    
+    #bingoRoomsContent > div:last-child {
+        padding: 6px !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+    }
+    
+    #bingoRoomsContent > div:last-child > div {
+        min-width: 480px !important;
+        max-width: 480px !important;
+        font-size: 0.6rem !important;
+    }
+    
+    /* Room List Header */
+    #bingoRoomsContent > div:last-child > div:first-child {
+        padding: 3px 8px !important;
+        font-size: 0.6rem !important;
+    }
+    
+    #bingoRoomsContent > div:last-child > div:first-child > div {
+        font-size: 0.6rem !important;
+    }
+    
+    /* Room List Rows */
+    #bingoRoomsContent > div:last-child > div:not(:first-child) {
+        padding: 3px 8px !important;
+        min-height: 24px !important;
+    }
+    
+    #bingoRoomsContent > div:last-child > div:not(:first-child) > div {
+        font-size: 0.6rem !important;
+    }
+    
+    #bingoRoomsContent > div:last-child > div:not(:first-child) button {
+        padding: 2px 8px !important;
+        font-size: 0.6rem !important;
+        min-height: 28px !important;
+    }
+    
+    /* Card Selection - Mobile Optimized */
+    #bingoCardSelectionContent {
+        height: auto !important;
+        min-height: 100vh;
+    }
+    
+    #bingoCardSelectionContent > div {
+        padding: 8px !important;
+        gap: 8px !important;
+    }
+    
+    /* Sidebars - Compact Mobile */
+    #bingoCardSelectionContent > div > div:first-child,
+    #bingoCardSelectionContent > div > div:last-child {
+        padding: 10px !important;
+        font-size: 0.7rem !important;
+    }
+    
+    #bingoCardSelectionContent > div > div:first-child h3,
+    #bingoCardSelectionContent > div > div:last-child h3 {
+        font-size: 0.85rem !important;
+    }
+    
+    #bingoCardSelectionContent > div > div:first-child > div:nth-child(2) > div,
+    #bingoCardSelectionContent > div > div:last-child > div:first-child > div {
+        font-size: 0.7rem !important;
+    }
+    
+    #bingoCardSelectionContent > div > div:first-child button,
+    #bingoCardSelectionContent > div > div:last-child button {
+        font-size: 0.75rem !important;
+        padding: 8px !important;
+        min-height: 40px !important;
+    }
+    
+    /* Card Grid - Smaller Cards */
+    #cardsGrid {
+        grid-template-columns: repeat(auto-fill, minmax(35px, 1fr)) !important;
+        gap: 2px !important;
+        padding: 4px !important;
+    }
+    
+    .bingo-card-item-ptop,
+    .speed-bingo-card-item-ptop {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 11px !important;
+    }
+    
+    /* Card Selection Center Area */
+    #bingoCardSelectionContent > div > div:nth-child(2) > div {
+        padding: 4px !important;
+    }
+    
+    #bingoCardSelectionContent > div > div:nth-child(2) > div > div {
+        height: 350px !important;
+        padding: 4px !important;
+    }
+    
+    /* Welcome Content - Mobile */
+    .bingo-welcome-title {
+        font-size: 1.5rem !important;
+    }
+    
+    .bingo-welcome-subtitle {
+        font-size: 1rem !important;
+    }
+    
+    .bingo-game-cards {
+        padding: 0 10px;
+    }
+    
+    .bingo-game-card {
+        padding: 20px !important;
+    }
+    
+    .bingo-card-icon {
+        font-size: 3rem !important;
+        margin-bottom: 15px !important;
+    }
+    
+    .bingo-card-title {
+        font-size: 1.2rem !important;
+    }
+    
+    .bingo-card-description {
+        font-size: 0.9rem !important;
+    }
+    
+    .bingo-card-button {
+        padding: 10px 20px !important;
+        font-size: 0.9rem !important;
+    }
+    
+    /* Touch-Friendly Buttons */
+    button {
+        min-height: 44px !important;
+        padding: 12px 16px !important;
+        font-size: 0.85rem !important;
+        border-radius: 8px !important;
+    }
+    
+    /* Popup Modal - Full Screen */
+    #bingoGamePopup {
+        padding: 0 !important;
+    }
+    
+    .bingo-popup-container {
+        width: 100vw !important;
+        height: 100vh !important;
+        border-radius: 0 !important;
+    }
+    
+    .bingo-popup-container iframe {
+        width: 100vw !important;
+        height: 100vh !important;
+        border-radius: 0 !important;
+    }
+    
+    /* Star Effects - Adjust for Mobile */
+    .star-top-left,
+    .star-top-right,
+    .star-bottom-left,
+    .star-bottom-right {
+        font-size: 8px !important;
+    }
+    
+    .star-center {
+        font-size: 10px !important;
+    }
+    
+    .small-star {
+        font-size: 5px !important;
+    }
+    
+    /* SELECT PAGE MOBILE RESPONSIVE - SMALL MOBILE */
+    .website-logo-header {
+        padding: 4px 8px !important;
+        gap: 6px !important;
+    }
+    
+    .website-logo-header .logo-icon {
+        font-size: 1.1rem !important;
+    }
+    
+    .website-logo-header .logo-text {
+        font-size: 0.85rem !important;
+        letter-spacing: 0.5px;
+    }
+    
+    .website-logo-header .wallet-balance,
+    .select-card-header .wallet-balance {
+        padding: 2px 6px !important;
+        font-size: 0.65rem !important;
+    }
+    
+    .website-logo-header .wallet-balance span,
+    .select-card-header .wallet-balance span {
+        font-size: 0.75rem !important;
+    }
+    
+    .universal-nav .nav-item {
+        padding: 3px 6px !important;
+        font-size: 0.6rem !important;
+    }
+    
+    .select-card-header {
+        padding: 6px 8px !important;
+        gap: 4px !important;
+    }
+    
+    .select-card-header h2 {
+        font-size: 0.8rem !important;
+    }
+    
+    .select-card-header .select-bingo-text {
+        font-size: 0.75rem !important;
+    }
+    
+    .select-card-header .wallet-select-row {
+        gap: 10px !important;
+    }
+    
+    .action-buttons-section {
+        padding: 8px 0 !important;
+        gap: 6px !important;
+    }
+    
+    .action-buttons-section button {
+        padding: 7px 12px !important;
+        font-size: 0.75rem !important;
+        min-height: 38px !important;
+        min-width: 90px;
+    }
+    
+    .action-buttons-below {
+        padding: 8px 0 !important;
+        gap: 6px !important;
+    }
+    
+    .action-buttons-below button {
+        padding: 7px 12px !important;
+        font-size: 0.75rem !important;
+        min-height: 38px !important;
+        min-width: 90px;
+    }
+    
+    .selection-info-below {
+        padding: 6px 8px !important;
+        gap: 10px !important;
+    }
+    
+    .selection-info-below label {
+        font-size: 0.65rem !important;
+    }
+    
+    .selection-info-below span {
+        font-size: 0.75rem !important;
+    }
+    
+    .select-card-header .game-status {
+        font-size: 0.75rem !important;
+        padding: 2px 6px !important;
+    }
+    
+    .select-card-header .round-info {
+        padding: 3px 8px !important;
+        font-size: 0.75rem !important;
+    }
+    
+    .select-card-header .room-info {
+        font-size: 0.65rem !important;
+        gap: 4px !important;
+    }
+    
+    .select-card-header .room-info > div,
+    .room-info-item {
+        padding: 2px 5px !important;
+        font-size: 0.65rem !important;
+    }
+    
+    .select-card-grid-container {
+        padding: 4px !important;
+    }
+    
+    #cardsGrid {
+        grid-template-columns: repeat(auto-fill, minmax(28px, 1fr)) !important;
+        gap: 2px !important;
+        padding: 2px !important;
+    }
+    
+    .bingo-card-item-ptop,
+    .speed-bingo-card-item-ptop {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 8px !important;
+        border-radius: 3px !important;
+    }
+    
+    .select-card-footer {
+        padding: 5px 8px !important;
+        gap: 5px;
+    }
+    
+    .select-card-footer .selection-info {
+        font-size: 0.7rem !important;
+        gap: 6px !important;
+    }
+    
+    .select-card-footer .selection-info label {
+        font-size: 0.65rem !important;
+    }
+    
+    .select-card-footer .selection-info span {
+        font-size: 0.75rem !important;
+    }
+    
+    .select-card-footer button {
+        padding: 7px 10px !important;
+        font-size: 0.75rem !important;
+        min-height: 38px !important;
+        min-width: 80px;
+    }
+    
+    .simulated-players-section {
+        margin: 5px 8px !important;
+        padding: 6px !important;
+    }
+    
+    .simulated-players-header h3 {
+        font-size: 0.8rem !important;
+    }
+    
+    .add-simulated-btn {
+        padding: 4px 8px !important;
+        font-size: 0.7rem !important;
+        min-height: 30px !important;
+    }
+    
+    .simulated-player-item {
+        padding: 4px 6px !important;
+        font-size: 0.7rem !important;
+    }
+    
+    .simulated-player-item .bot-icon {
+        font-size: 0.9rem !important;
+    }
+    
+    .simulated-player-item button {
+        padding: 2px 6px !important;
+        font-size: 0.65rem !important;
+        min-height: 26px !important;
+    }
+}
+
+/* Extra Small Devices - Ultra Compact */
+@media (max-width: 360px) {
+    /* Universal Navigation - Ultra Compact */
+    header {
+        padding: 3px 5px !important;
+    }
+    
+    header nav ul li a {
+        padding: 2px 5px !important;
+        font-size: 0.55rem !important;
+    }
+    
+    header nav ul li a span {
+        font-size: 0.65rem !important;
+    }
+    
+    /* Casino Game Cards */
+    .casino-game-title {
+        font-size: 0.75rem !important;
+        letter-spacing: 0.5px;
+    }
+    
+    /* Room List - Ultra Compact */
+    #bingoRoomsContent > div:last-child > div {
+        min-width: 450px;
+    }
+    
+    /* SELECT PAGE - ULTRA COMPACT */
+    .website-logo-header {
+        padding: 3px 6px !important;
+        gap: 4px !important;
+    }
+    
+    .website-logo-header .logo-icon {
+        font-size: 1rem !important;
+    }
+    
+    .website-logo-header .logo-text {
+        font-size: 0.75rem !important;
+        letter-spacing: 0.3px;
+    }
+    
+    .website-logo-header .wallet-balance,
+    .select-card-header .wallet-balance {
+        padding: 2px 5px !important;
+        font-size: 0.6rem !important;
+    }
+    
+    .website-logo-header .wallet-balance span,
+    .select-card-header .wallet-balance span {
+        font-size: 0.7rem !important;
+    }
+    
+    .universal-nav .nav-item {
+        padding: 2px 5px !important;
+        font-size: 0.55rem !important;
+    }
+    
+    .select-card-header {
+        padding: 4px 6px !important;
+        gap: 3px !important;
+    }
+    
+    .select-card-header h2 {
+        font-size: 0.75rem !important;
+    }
+    
+    .select-card-header .select-bingo-text {
+        font-size: 0.7rem !important;
+    }
+    
+    .select-card-header .wallet-select-row {
+        gap: 8px !important;
+    }
+    
+    .action-buttons-section {
+        padding: 6px 0 !important;
+        gap: 5px !important;
+    }
+    
+    .action-buttons-section button {
+        padding: 6px 10px !important;
+        font-size: 0.7rem !important;
+        min-height: 36px !important;
+        min-width: 80px;
+    }
+    
+    .action-buttons-below {
+        padding: 6px 0 !important;
+        gap: 5px !important;
+    }
+    
+    .action-buttons-below button {
+        padding: 6px 10px !important;
+        font-size: 0.7rem !important;
+        min-height: 36px !important;
+        min-width: 80px;
+    }
+    
+    .selection-info-below {
+        padding: 5px 6px !important;
+        gap: 8px !important;
+    }
+    
+    .selection-info-below label {
+        font-size: 0.6rem !important;
+    }
+    
+    .selection-info-below span {
+        font-size: 0.7rem !important;
+    }
+    
+    .select-card-header .room-info {
+        font-size: 0.6rem !important;
+        gap: 3px !important;
+    }
+    
+    .select-card-header .room-info > div,
+    .room-info-item {
+        padding: 1px 4px !important;
+        font-size: 0.6rem !important;
+    }
+    
+    .select-card-grid-container {
+        padding: 3px !important;
+    }
+    
+    #cardsGrid {
+        grid-template-columns: repeat(auto-fill, minmax(26px, 1fr)) !important;
+        gap: 2px !important;
+        padding: 2px !important;
+    }
+    
+    .bingo-card-item-ptop,
+    .speed-bingo-card-item-ptop {
+        width: 26px !important;
+        height: 26px !important;
+        font-size: 7px !important;
+        border-radius: 3px !important;
+    }
+    
+    .select-card-footer {
+        padding: 4px 6px !important;
+        gap: 4px;
+    }
+    
+    .select-card-footer .selection-info {
+        font-size: 0.65rem !important;
+        gap: 5px !important;
+    }
+    
+    .select-card-footer .selection-info label {
+        font-size: 0.6rem !important;
+    }
+    
+    .select-card-footer .selection-info span {
+        font-size: 0.7rem !important;
+    }
+    
+    .select-card-footer button {
+        padding: 6px 8px !important;
+        font-size: 0.7rem !important;
+        min-height: 36px !important;
+        min-width: 70px;
+    }
+    
+    .simulated-players-section {
+        margin: 4px 6px !important;
+        padding: 5px !important;
+    }
+    
+    .simulated-players-header h3 {
+        font-size: 0.75rem !important;
+    }
+    
+    .add-simulated-btn {
+        padding: 3px 6px !important;
+        font-size: 0.65rem !important;
+        min-height: 28px !important;
+    }
+    
+    .simulated-player-item {
+        padding: 3px 5px !important;
+        font-size: 0.65rem !important;
+    }
+    
+    .simulated-player-item .bot-icon {
+        font-size: 0.85rem !important;
+    }
+    
+    .simulated-player-item button {
+        padding: 2px 5px !important;
+        font-size: 0.6rem !important;
+        min-height: 24px !important;
+    }
+    
+    /* Notifications - Compact */
+    .custom-notification {
+        max-width: 85% !important;
+        min-width: 260px !important;
+        padding: 12px 16px !important;
+    }
+    
+    .notification-icon {
+        font-size: 1.3rem !important;
+    }
+    
+    .notification-message {
+        font-size: 0.8rem !important;
+    }
+}
+
+/* Room Info Item Styling */
+.room-info-item {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    padding: 4px 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.room-info-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 215, 0, 0.5);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Mobile Touch Improvements */
+@media (max-width: 768px) {
+    /* Ensure all interactive elements are touch-friendly */
+    button,
+    .bingo-card-item-ptop,
+    .speed-bingo-card-item-ptop,
+    .nav-item,
+    a {
+        -webkit-tap-highlight-color: rgba(255, 215, 0, 0.2);
+        touch-action: manipulation;
+    }
+    
+    /* Prevent text selection on buttons and cards */
+    button,
+    .bingo-card-item-ptop,
+    .speed-bingo-card-item-ptop {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+    }
+    
+    /* Smooth scrolling for horizontal navigation */
+    .universal-nav,
+    header nav ul {
+        scroll-behavior: smooth;
+    }
+    
+    /* Better spacing for touch targets */
+    .select-card-footer button:active,
+    .add-simulated-btn:active,
+    .simulated-player-item button:active {
+        transform: scale(0.95);
+    }
+}
+
+/* Landscape Mobile Optimization - Enhanced */
+@media (max-width: 768px) and (orientation: landscape) {
+    .select-card-header {
+        padding: 4px 8px !important;
+    }
+    
+    .select-card-header .room-info {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    #cardsGrid {
+        grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)) !important;
+    }
+    
+    .select-card-footer {
+        flex-direction: row !important;
+        justify-content: space-between;
+    }
+    
+    .select-card-footer .selection-info {
+        width: auto;
+        flex: 1;
+    }
+    
+    .select-card-footer .action-buttons {
+        width: auto;
+        flex: 1;
+    }
+}
+
+/* Room List Redesign - Pill/Tube Shape Rows */
+#roomListContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #0a0e27;
+    padding: 8px;
+    border-radius: 20px;
+    border: 2px solid #2d3561;
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+#roomListContainer > div {
+    border-radius: 20px;
+}
+
+.room-row {
+    background:#0a0e27;
+    border:1px solid #2d3561;
+    border-radius:20px;
+    padding:6px 12px;
+    cursor:pointer;
+    display:grid;
+    grid-template-columns:60px 72px 68px 68px 76px 54px;
+    gap:6px;
+    align-items:center;
+    font-size:0.88rem;
+    transition:background 0.2s;
+    position:relative;
+}
+
+.room-row:hover {
+    background:rgba(255,255,255,0.05);
+}
+
+.room-header {
+    background:#2d3561;
+    border-radius:20px;
+    padding:6px 12px;
+    display:grid;
+    grid-template-columns:60px 72px 68px 68px 76px 54px;
+    gap:6px;
+    align-items:center;
+    font-size:0.82rem;
+    font-weight:700;
+    color:#FFD700;
+}
+
+.bonus-badge {
+    display: inline-block;
+    margin-right: 6px;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #fff;
+    font-size: 0.6rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    vertical-align: middle;
+}
+
+.stake-cell {
+    position:relative;
+}
+
+.room-title {
+    text-align: center;
+    margin-bottom: 15px;
+    margin-top: 0;
+}
+
+.room-title h3 {
+    color: #FFD700;
+    font-size: 1.1rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+/* Responsive adjustments for room list */
+@media (max-width: 768px) {
+    #roomListContainer {
+        padding: 6px;
+        max-width: 100%;
+    }
+    
+    .room-row,
+    .room-header {
+        grid-template-columns: 55px 65px 60px 60px 65px 45px;
+        font-size: 0.75rem;
+        padding: 4px 8px;
+        gap: 4px;
+    }
+}
+
+@media (max-width: 480px) {
+    .room-row,
+    .room-header {
+        grid-template-columns: 55px 65px 60px 60px 65px 45px;
+        font-size: 0.6rem;
+        padding: 3px 6px;
+        gap: 3px;
+        min-width: 480px;
+    }
+    
+    .bonus-badge {
+        font-size: 0.5rem;
+        padding: 1px 6px;
+    }
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #FFA500, #FF8C00);
+}
+
+/* Compact Room Item for Modal - Grid Layout */
+.bingo-room-item-compact {
+    display: grid;
+    grid-template-columns: 2fr auto 1fr 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.bingo-room-item-compact:hover {
+    background: rgba(255, 215, 0, 0.05);
+    border-color: rgba(255, 215, 0, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.15);
+}
+
+.bingo-room-item-compact .bingo-room-stake {
+    font-weight: 700;
+    color: #FFD700;
+    text-shadow: 0 0 6px rgba(255, 215, 0, 0.5);
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.bingo-room-header-row,
+.bingo-room-header-row > *,
+.bingo-room-item-compact,
+.bingo-room-item-compact > * {
+    font-weight: 900 !important;
+}
+
+.bingo-room-header-row > * {
+    font-size: 0.78rem;
+}
+
+.bingo-room-item-compact > * {
+    font-size: 0.95rem;
+}
+
+.bingo-room-status {
+    padding: 3px 10px;
+    border-radius: 14px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.bingo-room-status.live {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+    border: 1px solid rgba(0, 255, 136, 0.4);
+}
+
+.bingo-room-prize {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #FFD700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.bingo-room-timer {
+    font-family: monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #ff6666;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.bingo-room-join-btn {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #000;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    justify-self: end;
+}
+
+.bingo-room-join-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+}
+
+.bingo-room-join-btn:active {
+    transform: scale(0.98);
+}
+
+/* Header Row for Modal List - Grid Layout */
+.bingo-room-header-row {
+    display: grid;
+    grid-template-columns: 2fr auto 1fr 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 12px;
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #FFD700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.bingo-room-header-cell { text-align: center; }
+.bingo-room-header-cell.col-stake { text-align: left; }
+.bingo-room-header-cell.col-status { text-align: center; }
+.bingo-room-header-cell.col-prize { text-align: center; }
+.bingo-room-header-cell.col-timer { text-align: center; }
+.bingo-room-header-cell.col-join { text-align: right; }
+
+/* Bonus Badge */
+.bonus-badge {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #000;
+    font-size: 0.6rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Arrow Right */
+.arrow-right {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 0.7rem;
+    color: #FFD700;
+    transition: transform 0.3s ease;
+}
+
+/* Arrow Up - for prize pool */
+.arrow-up {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 0.7rem;
+    color: #FFD700;
+    transition: transform 0.3s ease;
+}
+
+.bingo-room-prize:hover .arrow-up {
+    transform: translateY(-4px);
+}
+
+.bingo-room-join-btn:hover .arrow-right {
+    transform: translateX(4px);
+}
+
+/* Rooms 1, 3, 4 - Green highlight */
+.bingo-room-item-compact.has-leaderboard-bonus {
+    background: linear-gradient(135deg, #1a5c1a, #2d8f2d);
+    border-color: #4caf50;
+    border-width: 2px;
+}
+
+.bingo-room-item-compact.has-leaderboard-bonus:hover {
+    background: linear-gradient(135deg, #2d8f2d, #4caf50);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.bingo-room-item-compact.has-leaderboard-bonus .bingo-room-stake {
+    color: #ffffff;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+
+.bingo-room-item-compact.has-leaderboard-bonus .bingo-room-prize {
+    color: #ffffff;
+}
+
+.bingo-room-item-compact.has-leaderboard-bonus .room-bonus-badge {
+    background: linear-gradient(135deg, #ffffff, #e0e0e0);
+    color: #2d8f2d !important;
+}
+
+.bingo-room-item-compact.has-leaderboard-bonus .arrow-right,
+.bingo-room-item-compact.has-leaderboard-bonus .arrow-up {
+    color: #ffffff;
+}
+
+/* Keep qualifying room details legible against their highlighted background. */
+.bingo-room-item-compact.has-leaderboard-bonus * {
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+.bingo-room-item-compact.has-leaderboard-bonus .bingo-room-status {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.bingo-room-item-compact.has-leaderboard-bonus .bingo-room-timer {
+    color: #ffffff;
+}
+
+.bingo-room-item-compact.has-leaderboard-bonus .bingo-room-join-btn {
+    background: linear-gradient(135deg, #ffffff, #e0e0e0);
+    color: #2d8f2d;
+}
+
+.bingo-room-item-compact.has-leaderboard-bonus .bingo-room-join-btn:hover {
+    background: linear-gradient(135deg, #f0f0f0, #ffffff);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.4);
+}
+
+#bingoRoomListContainer {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    background: transparent;
+    box-shadow: none;
+}
+
+#bingoMainContent,
+#bingoRoomsContent {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 700px) {
+    #bingoRoomsContent #bingoRoomListContainer {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        overflow: visible;
+    }
+
+    #bingoRoomsContent #bingoRoomListContainer > .bingo-room-header-row {
+        display: none;
+    }
+
+    #bingoRoomsContent #bingoRoomListContainer > .bingo-room-item-compact {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center;
+        gap: 8px 10px;
+        padding: 12px;
+        box-sizing: border-box;
+        overflow: visible;
+        transform: none;
+    }
+
+    #bingoRoomListContainer > .bingo-room-item-compact > * {
+        display: flex !important;
+        position: static !important;
+        grid-area: auto !important;
+        grid-column: auto !important;
+        grid-row: auto !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        box-sizing: border-box;
+    }
+
+    #bingoRoomListContainer .col-stake { order: 1; flex: 1 1 35%; }
+    #bingoRoomListContainer .col-status { order: 2; flex: 0 1 auto; }
+    #bingoRoomListContainer .col-prize {
+        order: 3;
+        flex: 1 1 100%;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    #bingoRoomListContainer .col-timer { order: 4; flex: 1 1 auto; text-align: left; }
+    #bingoRoomListContainer .col-join { order: 5; flex: 0 0 auto; margin-left: auto; }
+}
+
+    #bingoRoomsContent #bingoRoomListContainer .bingo-room-item-compact {
+        box-shadow: none !important;
+        filter: none !important;
+        transform: none !important;
+        animation: none !important;
+        transition: background-color 0.15s ease, border-color 0.15s ease !important;
+    }
+
+    #bingoRoomsContent #bingoRoomListContainer .bingo-room-item-compact:hover {
+        box-shadow: none !important;
+        filter: none !important;
+        transform: none !important;
+    }
+
+    #bingoRoomsContent,
+    #bingoRoomsContent #bingoRoomListContainer {
+        box-shadow: none !important;
+        filter: none !important;
+    }
+/* Keep live room listings compact and readable across desktop and mobile. */
+#bingoRoomListContainer,
+#speedBingoRoomListContainer,
+#speedBingoRoomsModalList {
+    width: min(100%, 880px);
+    margin-inline: auto;
+}
+
+#bingoRoomListTitle,
+#speedBingoRoomsContent > h2 {
+    width: min(100%, 880px);
+    margin-inline: auto;
+    box-sizing: border-box;
+}
+
+#connectionStatus {
+    display: none !important;
+}
+
+@media (min-width: 701px) {
+    #bingoRoomListContainer .bingo-room-item-compact,
+    #speedBingoRoomListContainer .bingo-room-item-compact,
+    #speedBingoRoomsModalList .bingo-room-item-compact,
+    #bingoRoomListContainer .bingo-room-header-row,
+    #speedBingoRoomListContainer .bingo-room-header-row,
+    #speedBingoRoomsModalList .bingo-room-header-row {
+        position: relative;
+        grid-template-columns: 144px 92px minmax(0, 1fr) 66px 78px;
+        gap: 6px;
+        width: min(100%, 880px);
+        margin-inline: auto;
+        box-sizing: border-box;
+    }
+
+    #speedBingoRoomListContainer .bingo-room-item-compact,
+    #speedBingoRoomsModalList .bingo-room-item-compact {
+        grid-template-columns: 144px 92px minmax(0, 1fr) 66px 78px;
+    }
+
+    #bingoRoomListContainer .bingo-room-item-compact,
+    #speedBingoRoomListContainer .bingo-room-item-compact,
+    #speedBingoRoomsModalList .bingo-room-item-compact {
+        min-height: 42px;
+        padding: 6px 10px;
+    }
+
+    #bingoRoomListContainer .col-stake,
+    #speedBingoRoomListContainer .col-stake,
+    #speedBingoRoomsModalList .col-stake {
+        padding-left: 70px;
+        text-align: left;
+    }
+
+    #bingoRoomListContainer .bingo-room-header-row .col-stake,
+    #speedBingoRoomListContainer .bingo-room-header-row .col-stake,
+    #speedBingoRoomsModalList .bingo-room-header-row .col-stake {
+        padding-left: 70px;
+    }
+
+    #bingoRoomListContainer .bingo-room-item-compact .col-prize,
+    #speedBingoRoomListContainer .bingo-room-item-compact .col-prize,
+    #speedBingoRoomsModalList .bingo-room-item-compact .col-prize {
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+.room-bonus-badge {
+    position: absolute;
+    z-index: 3;
+    top: 14px;
+    left: -15px;
+    width: 76px;
+    padding: 4px 0;
+    transform: rotate(-45deg);
+    transform-origin: center;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: linear-gradient(135deg, #fff200, #ff8c00);
+    color: #261500;
+    font-size: 0.58rem;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    text-align: center;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+@media (max-width: 700px) {
+    #bingoRoomListContainer,
+    #speedBingoRoomListContainer,
+    #speedBingoRoomsModalList {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #bingoRoomListContainer > .bingo-room-header-row,
+    #speedBingoRoomListContainer > .bingo-room-header-row,
+    #speedBingoRoomsModalList > .bingo-room-header-row {
+        display: none !important;
+    }
+
+    .room-bonus-badge {
+        top: 14px;
+        left: -15px;
+        font-size: 0.52rem;
+    }
+
+    #bingoRoomListContainer > .bingo-room-item-compact > :not(.room-bonus-badge),
+    #speedBingoRoomListContainer > .bingo-room-item-compact > :not(.room-bonus-badge),
+    #speedBingoRoomsModalList > .bingo-room-item-compact > :not(.room-bonus-badge) {
+        position: static !important;
+    }
+
+    #bingoRoomListContainer .col-stake,
+    #speedBingoRoomListContainer .col-stake,
+    #speedBingoRoomsModalList .col-stake {
+        padding-left: 70px;
+    }
+
+    #bingoRoomListContainer > .bingo-room-item-compact,
+    #speedBingoRoomListContainer > .bingo-room-item-compact,
+    #speedBingoRoomsModalList > .bingo-room-item-compact {
+        position: relative;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-areas:
+            "stake status status"
+            "prize prize prize"
+            "timer timer join";
+        align-items: center;
+        gap: 7px 8px;
+        min-height: 82px;
+        padding: 12px 10px;
+        overflow: hidden;
+    }
+
+    #bingoRoomListContainer > .bingo-room-item-compact.has-leaderboard-bonus,
+    #speedBingoRoomListContainer > .bingo-room-item-compact.has-leaderboard-bonus,
+    #speedBingoRoomsModalList > .bingo-room-item-compact.has-leaderboard-bonus {
+        min-height: 86px;
+    }
+
+    #bingoRoomListContainer > .bingo-room-item-compact > .col-stake,
+    #speedBingoRoomListContainer > .bingo-room-item-compact > .col-stake,
+    #speedBingoRoomsModalList > .bingo-room-item-compact > .col-stake {
+        grid-area: stake;
+        padding-left: 50px;
+        min-width: 0;
+    }
+
+    #bingoRoomListContainer > .bingo-room-item-compact > .col-status,
+    #speedBingoRoomListContainer > .bingo-room-item-compact > .col-status,
+    #speedBingoRoomsModalList > .bingo-room-item-compact > .col-status {
+        grid-area: status;
+        justify-self: end;
+    }
+
+    #bingoRoomListContainer > .bingo-room-item-compact > .col-prize,
+    #speedBingoRoomListContainer > .bingo-room-item-compact > .col-prize,
+    #speedBingoRoomsModalList > .bingo-room-item-compact > .col-prize {
+        grid-area: prize;
+        min-width: 0;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #bingoRoomListContainer > .bingo-room-item-compact > .col-timer,
+    #speedBingoRoomListContainer > .bingo-room-item-compact > .col-timer,
+    #speedBingoRoomsModalList > .bingo-room-item-compact > .col-timer {
+        grid-area: timer;
+        justify-self: start;
+    }
+
+    #bingoRoomListContainer > .bingo-room-item-compact > .col-join,
+    #speedBingoRoomListContainer > .bingo-room-item-compact > .col-join,
+    #speedBingoRoomsModalList > .bingo-room-item-compact > .col-join {
+        grid-area: join;
+        justify-self: end;
+        padding: 7px 10px;
+    }
+
+    #bingoRoomListContainer > .bingo-room-item-compact > .room-bonus-badge,
+    #speedBingoRoomListContainer > .bingo-room-item-compact > .room-bonus-badge,
+    #speedBingoRoomsModalList > .bingo-room-item-compact > .room-bonus-badge {
+        position: absolute !important;
+        z-index: 4 !important;
+        top: 14px !important;
+        left: -15px !important;
+        width: 76px !important;
+        padding: 4px 0 !important;
+        transform: rotate(-45deg) !important;
+        border-radius: 0 !important;
+        font-size: 0.48rem;
+        line-height: 1.1;
+    }
+}
+
+@media (max-width: 768px) {
+    body.game-room-list-page:not(.home-page) nav.universal-nav {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: fixed !important;
+        inset: 0 0 auto !important;
+        z-index: 1000 !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        height: 44px !important;
+        min-height: 44px !important;
+        padding: 3px 6px !important;
+        gap: 5px !important;
+        overflow: hidden !important;
+        align-items: center !important;
+    }
+
+    body.game-room-list-page:not(.home-page) nav.universal-nav > div:first-child {
+        display: none !important;
+    }
+
+    body.game-room-list-page:not(.home-page) nav.universal-nav .nav-menu,
+    body.game-room-list-page:not(.home-page) nav.universal-nav .nav-menu li,
+    body.game-room-list-page:not(.home-page) nav.universal-nav .nav-menu .nav-link {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    body.game-room-list-page:not(.home-page) nav.universal-nav .nav-menu {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        gap: 2px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        scrollbar-width: none;
+    }
+
+    body.game-room-list-page:not(.home-page) nav.universal-nav .nav-link {
+        min-height: 30px !important;
+        padding: 4px 5px !important;
+        font-size: 0.58rem !important;
+        white-space: nowrap !important;
+    }
+
+    body.game-room-list-page:not(.home-page) nav.universal-nav #authButtonsContainer {
+        flex: 0 0 auto !important;
+        gap: 3px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    body.game-room-list-page:not(.home-page) nav.universal-nav #authButtonsContainer > a {
+        min-height: 30px !important;
+        padding: 3px 6px !important;
+        font-size: 0.62rem !important;
+        white-space: nowrap !important;
+    }
+
+    body.game-room-list-page:not(.home-page) nav.universal-nav #authButtonsContainer #profileBtn {
+        display: none !important;
+    }
+
+    body.game-room-list-page:not(.home-page) nav.universal-nav #authButtonsContainer #themeToggle {
+        min-height: 30px !important;
+        padding: 3px 5px !important;
+    }
+
+    body.game-room-list-page:not(.home-page) nav.universal-nav #authButtonsContainer #themeText {
+        display: none !important;
+    }
+}
