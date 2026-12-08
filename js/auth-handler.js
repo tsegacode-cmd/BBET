@@ -367,51 +367,89 @@ function installTelegramLoginWidget() {
     container.dataset.widgetReady = 'true';
 }
 
-function clearStoredTelegramAuthState() {
-    const authKeys = ['isLoggedIn', 'currentUser', 'kasaGamesUser', 'appSessionToken', 'fundCachedCredentials'];
+function clearStoredTelegramWidgetState() {
     ['localStorage', 'sessionStorage'].forEach(storageName => {
         try {
             const storage = window[storageName];
-            authKeys.forEach(key => storage.removeItem(key));
             for (let index = storage.length - 1; index >= 0; index -= 1) {
                 const key = storage.key(index);
-                if (key && /telegram.*(auth|session|user|login|qr|contact)|(?:auth|session|user|login|qr|contact).*telegram|^tg(?:[_-])?(?:auth|session|user|login|qr)/i.test(key)) {
+                if (key && /telegram|^tg(?:[_-]|$)/i.test(key)) {
                     storage.removeItem(key);
                 }
             }
         } catch (error) {
-            console.error(`Could not clear ${storageName} during Telegram account reset:`, error);
+            console.error(`Could not clear ${storageName} Telegram widget state:`, error);
         }
     });
 }
 
+function getTelegramWidgetBotId(container) {
+    const configuredBotId = String(authOptions.telegramBotId || '');
+    if (/^\d+$/.test(configuredBotId)) return configuredBotId;
+    const cachedBotId = container.dataset.botId || '';
+    if (/^\d+$/.test(cachedBotId)) return cachedBotId;
+
+    for (const frame of container.querySelectorAll('iframe')) {
+        try {
+            const frameUrl = new URL(frame.src, window.location.href);
+            const queryBotId = frameUrl.searchParams.get('bot_id');
+            if (queryBotId && /^\d+$/.test(queryBotId)) {
+                container.dataset.botId = queryBotId;
+                return queryBotId;
+            }
+            const pathBotId = frameUrl.pathname.match(/(?:^|\/)(\d+)(?:\/|$)/);
+            if (pathBotId) {
+                container.dataset.botId = pathBotId[1];
+                return pathBotId[1];
+            }
+        } catch (error) {
+            console.warn('Could not read the Telegram widget URL:', error);
+        }
+    }
+    return '';
+}
+
 function resetTelegramAccountSelection() {
-    cancelTelegramQrLogin();
-    telegramMiniAppContactRequestId = '';
-    telegramMiniAppContactShared = false;
-    pendingFirstLogin = null;
-    clearStoredTelegramAuthState();
-
-    const modal = document.getElementById('firstLoginPasswordModal');
-    if (modal) modal.hidden = true;
-    ['telegramMiniAppContactPanel', 'telegramQrApprovalPanel', 'telegramQrPanel'].forEach(id => {
-        const panel = document.getElementById(id);
-        if (panel) panel.hidden = true;
-    });
-    const contactButton = document.getElementById('telegramMiniAppContactButton');
-    if (contactButton) {
-        contactButton.disabled = !authOptions.telegramContactWebhookConfigured;
-        contactButton.textContent = 'Share phone number';
-    }
-
     const container = document.getElementById('telegramLoginWidget');
+    const reloadButton = document.getElementById('telegramAccountReloadButton');
+    const botId = container ? getTelegramWidgetBotId(container) : '';
+    clearStoredTelegramWidgetState();
+
     if (container) {
-        container.dataset.widgetReady = 'false';
         container.replaceChildren();
-        installTelegramLoginWidget();
+        container.dataset.widgetReady = 'false';
+        container.hidden = true;
     }
-    hideMessages();
-    showSuccess('Telegram sign-in reset. Choose another account to continue.');
+    if (reloadButton) reloadButton.hidden = isTelegramMiniApp();
+
+    if (!botId) {
+        showError('Could not open Telegram account selection. Reload the default Telegram button to continue.');
+        return;
+    }
+
+    const oauthUrl = new URL('https://oauth.telegram.org/auth');
+    oauthUrl.searchParams.set('bot_id', botId);
+    oauthUrl.searchParams.set('origin', window.location.origin);
+    oauthUrl.searchParams.set('request_access', 'write');
+
+    const popup = window.open(oauthUrl.toString(), '_blank');
+    if (popup) {
+        hideMessages();
+        showSuccess('Telegram account selection opened. Use Log out there to choose a different account.');
+    } else {
+        showError('Telegram account selection was blocked. Allow pop-ups and click Use another Telegram account again.');
+    }
+}
+
+function reloadDefaultTelegramButton() {
+    const container = document.getElementById('telegramLoginWidget');
+    const reloadButton = document.getElementById('telegramAccountReloadButton');
+    if (!container) return;
+
+    container.hidden = isTelegramMiniApp();
+    container.dataset.widgetReady = 'false';
+    installTelegramLoginWidget();
+    if (reloadButton) reloadButton.hidden = true;
 }
 
 function showTelegramOtpReceiver() {
@@ -1392,6 +1430,8 @@ const telegramQrCancelButton = document.getElementById('telegramQrCancelButton')
 if (telegramQrCancelButton) telegramQrCancelButton.addEventListener('click', () => cancelTelegramQrLogin('QR sign-in cancelled.'));
 const telegramAccountResetButton = document.getElementById('telegramAccountResetButton');
 if (telegramAccountResetButton) telegramAccountResetButton.addEventListener('click', resetTelegramAccountSelection);
+const telegramAccountReloadButton = document.getElementById('telegramAccountReloadButton');
+if (telegramAccountReloadButton) telegramAccountReloadButton.addEventListener('click', reloadDefaultTelegramButton);
 
 const signupMethodSelect = document.getElementById('signupMethod');
 if (signupMethodSelect) signupMethodSelect.addEventListener('change', updateSignupMethod);
