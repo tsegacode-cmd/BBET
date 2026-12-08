@@ -33,11 +33,15 @@ delivery can be encrypted.
 After saving the Telegram settings, use **Configure Mini App Contact Webhook**
 in the Telegram Hook panel. This action preserves an unrelated existing bot
 webhook and adds the `message` update type without discarding other allowed
-updates. The Mini App asks the user to share their own Telegram contact before
-creating an account; new credentials are sent privately through the bot. A
-verified phone already registered on the site is linked to its existing
-account without changing its password. Browser QR sign-in expires after five
-minutes and requires approval in the Mini App.
+updates. Opening the Mini App verifies Telegram `initData` on the server and
+automatically signs in an existing linked account. New users are prompted to
+share their own contact; the bot's `/start` command also offers a
+`request_contact` button. New accounts get a random readable password (stored
+as a bcrypt hash) and receive their username, phone, and password in a private
+bot message. Existing accounts matched by phone are linked without changing
+their password. Browser username/phone-and-password login remains available.
+Browser QR sign-in expires after five minutes and requires approval in the
+Mini App.
 
 ## Vercel API deployment
 
