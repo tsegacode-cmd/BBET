@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const {
     verifyTelegramLoginPayload,
+    verifyTelegramWidgetPayload,
     verifyTelegramMiniAppData,
     generateTelegramAccountPassword,
     getTelegramMiniAppChallengeId,
@@ -41,6 +42,34 @@ test('Telegram Login Widget signatures are verified and stale payloads are rejec
 
     const stale = signLoginWidget({ id: '123456789', first_name: 'Test', auth_date: '1' });
     assert.equal(verifyTelegramLoginPayload(stale, botToken), false);
+});
+
+test('Telegram widget verification trims the token and excludes null or undefined fields', () => {
+    const payload = {
+        id: '123456789',
+        first_name: 'Test',
+        auth_date: String(Math.floor(Date.now() / 1000)),
+        nullable_field: null,
+        undefined_field: undefined
+    };
+    const checkString = Object.keys(payload)
+        .filter(key => payload[key] !== null && payload[key] !== undefined)
+        .sort()
+        .map(key => `${key}=${payload[key]}`)
+        .join('\n');
+    const secret = crypto.createHash('sha256').update(botToken).digest();
+    payload.hash = crypto.createHmac('sha256', secret).update(checkString).digest('hex');
+
+    assert.deepEqual(verifyTelegramWidgetPayload(payload, ` ${botToken}\n`), { valid: true });
+    assert.deepEqual(
+        verifyTelegramWidgetPayload({ ...payload, hash: '0'.repeat(64) }, botToken),
+        { valid: false, reason: 'invalid_hash' }
+    );
+    const expired = signLoginWidget({ id: '123456789', auth_date: '1' });
+    assert.deepEqual(verifyTelegramWidgetPayload(expired, botToken), {
+        valid: false,
+        reason: 'expired_auth_date'
+    });
 });
 
 test('Telegram Mini App initData requires a valid fresh signature', () => {
