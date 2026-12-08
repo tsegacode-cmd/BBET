@@ -484,6 +484,36 @@ function verifyTelegramLoginPayload(payload, botToken) {
     return received.length === expected.length && crypto.timingSafeEqual(received, expected);
 }
 
+function verifyTelegramWidgetPayload(payload, botToken) {
+    if (!isObject(payload)) return { valid: false, reason: 'invalid_hash' };
+
+    const fields = Object.fromEntries(
+        Object.entries(payload).filter(([, value]) => value !== undefined && value !== null)
+    );
+    const authDate = Number(fields.auth_date);
+    const now = Math.floor(Date.now() / 1000);
+    if (Number.isFinite(authDate) && authDate > 0 && now - authDate > 300) {
+        return { valid: false, reason: 'expired_auth_date' };
+    }
+    if (!/^[a-f0-9]{64}$/i.test(String(fields.hash || '')) ||
+        !/^\d+$/.test(String(fields.id || '')) ||
+        !Number.isSafeInteger(authDate) || authDate <= 0 || authDate > now + 30) {
+        return { valid: false, reason: 'invalid_hash' };
+    }
+
+    const token = String(botToken || '').trim();
+    if (!token) return { valid: false, reason: 'invalid_hash' };
+    const checkString = Object.keys(fields).filter(key => key !== 'hash')
+        .sort().map(key => `${key}=${fields[key]}`).join('\n');
+    const secret = crypto.createHash('sha256').update(token).digest();
+    const expected = crypto.createHmac('sha256', secret).update(checkString).digest();
+    const received = Buffer.from(fields.hash, 'hex');
+    if (received.length !== expected.length || !crypto.timingSafeEqual(received, expected)) {
+        return { valid: false, reason: 'invalid_hash' };
+    }
+    return { valid: true };
+}
+
 function verifyTelegramMiniAppData(initData, botToken) {
     if (typeof initData !== 'string' || initData.length > 10000) return null;
     const params = new URLSearchParams(initData);
@@ -538,6 +568,7 @@ module.exports = {
     saveAccountAuthSettings,
     dispatchOtp,
     verifyTelegramLoginPayload,
+    verifyTelegramWidgetPayload,
     verifyTelegramMiniAppData,
     generateTelegramAccountPassword,
     getTelegramMiniAppChallengeId,
