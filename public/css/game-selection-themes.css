@@ -1,0 +1,436 @@
+body.bingo-select-theme,
+body.speed-bingo-select-theme,
+body.spinwin-select-theme {
+    background: var(--theme-page, #0b1020) !important;
+    background-color: var(--theme-page, #0b1020) !important;
+    color: var(--theme-text, #ffffff) !important;
+}
+
+body.game-room-list-page,
+body[data-page="bingo"],
+body[data-page="speed-bingo"],
+body[data-page="spinwin"] {
+    background: var(--theme-page, #0b1020) !important;
+    color: var(--theme-text, #ffffff) !important;
+}
+
+body.game-room-list-page :is(.ptop-content, .ptop-main, .bingo-content, .spinwin-content, .bingo-main, .spinwin-main),
+body[data-page="bingo"] :is(.ptop-content, .ptop-main, .bingo-content, .bingo-main),
+body[data-page="speed-bingo"] :is(.ptop-content, .ptop-main, .bingo-content, .bingo-main),
+body[data-page="spinwin"] :is(.ptop-content, .ptop-main, .spinwin-content, .spinwin-main) {
+    background: var(--theme-page, #0b1020) !important;
+    color: var(--theme-text, #ffffff) !important;
+}
+
+body.game-room-list-page :is(.ptop-sidebar, .bingo-sidebar, .spinwin-sidebar),
+body[data-page="bingo"] :is(.ptop-sidebar, .bingo-sidebar),
+body[data-page="speed-bingo"] :is(.ptop-sidebar, .bingo-sidebar),
+body[data-page="spinwin"] :is(.ptop-sidebar, .spinwin-sidebar) {
+    background: var(--theme-surface, #1a1f3a) !important;
+    border-color: var(--theme-border, #2d3561) !important;
+    color: var(--theme-text, #ffffff) !important;
+}
+
+body.game-room-list-page :is(.bingo-rooms-modal-container, .bingo-room-item, .bingo-room-item-compact, .bingo-room-header-row),
+body[data-page="bingo"] :is(.bingo-rooms-modal-container, .bingo-room-item, .bingo-room-item-compact, .bingo-room-header-row),
+body[data-page="speed-bingo"] :is(.bingo-rooms-modal-container, .bingo-room-item, .bingo-room-item-compact, .bingo-room-header-row),
+body[data-page="spinwin"] :is(.bingo-rooms-modal-container, .bingo-room-item, .bingo-room-item-compact, .bingo-room-header-row) {
+    border-color: var(--theme-border, #2d3561) !important;
+    background: var(--theme-surface, #1a1f3a) !important;
+    color: var(--theme-text, #ffffff) !important;
+    box-shadow: none !important;
+}
+
+body.game-room-list-page :is(.bingo-rooms-modal-header, .bingo-rooms-modal-title),
+body[data-page="bingo"] :is(.bingo-rooms-modal-header, .bingo-rooms-modal-title),
+body[data-page="speed-bingo"] :is(.bingo-rooms-modal-header, .bingo-rooms-modal-title),
+body[data-page="spinwin"] :is(.bingo-rooms-modal-header, .bingo-rooms-modal-title) {
+    border-color: var(--theme-border, #2d3561) !important;
+    color: var(--theme-text, #ffffff) !important;
+}
+
+body.game-room-list-page :is(.bingo-room-name, .bingo-room-detail-value, .bingo-room-stake, .bingo-room-prize, .bingo-room-booked, .bingo-room-timer),
+body[data-page="bingo"] :is(.bingo-room-name, .bingo-room-detail-value, .bingo-room-stake, .bingo-room-prize, .bingo-room-booked, .bingo-room-timer),
+body[data-page="speed-bingo"] :is(.bingo-room-name, .bingo-room-detail-value, .bingo-room-stake, .bingo-room-prize, .bingo-room-booked, .bingo-room-timer),
+body[data-page="spinwin"] :is(.bingo-room-name, .bingo-room-detail-value, .bingo-room-stake, .bingo-room-prize, .bingo-room-booked, .bingo-room-timer) {
+    color: var(--theme-text, #ffffff) !important;
+}
+
+body.game-room-list-page :is(.bingo-room-detail-label, .bingo-rooms-modal-subtitle),
+body[data-page="bingo"] :is(.bingo-room-detail-label, .bingo-rooms-modal-subtitle),
+body[data-page="speed-bingo"] :is(.bingo-room-detail-label, .bingo-rooms-modal-subtitle),
+body[data-page="spinwin"] :is(.bingo-room-detail-label, .bingo-rooms-modal-subtitle) {
+    color: var(--theme-muted, #a9b5c5) !important;
+}
+
+body.game-room-list-page :is(.bingo-room-join-btn, .bingo-rooms-modal-close, .bingo-rooms-modal-refresh),
+body[data-page="bingo"] :is(.bingo-room-join-btn, .bingo-rooms-modal-close, .bingo-rooms-modal-refresh),
+body[data-page="speed-bingo"] :is(.bingo-room-join-btn, .bingo-rooms-modal-close, .bingo-rooms-modal-refresh),
+body[data-page="spinwin"] :is(.bingo-room-join-btn, .bingo-rooms-modal-close, .bingo-rooms-modal-refresh) {
+    border-color: var(--theme-accent, #ffd700) !important;
+    background: var(--theme-accent, #ffd700) !important;
+    color: var(--theme-on-accent, #111111) !important;
+}
+
+body.game-room-list-page :is(.bingo-room-item, .bingo-room-item-compact):hover,
+body[data-page="bingo"] :is(.bingo-room-item, .bingo-room-item-compact):hover,
+body[data-page="speed-bingo"] :is(.bingo-room-item, .bingo-room-item-compact):hover,
+body[data-page="spinwin"] :is(.bingo-room-item, .bingo-room-item-compact):hover {
+    border-color: var(--theme-accent, #ffd700) !important;
+    background: var(--theme-surface-alt, #16213e) !important;
+}
+
+body.game-room-list-page .game-quick-header,
+body[data-page="bingo"] .game-quick-header,
+body[data-page="speed-bingo"] .game-quick-header,
+body[data-page="spinwin"] .game-quick-header {
+    background: var(--theme-surface, #1a1f3a) !important;
+    border-color: var(--theme-border, #2d3561) !important;
+    color: var(--theme-text, #ffffff) !important;
+}
+
+body.bingo-select-theme .universal-nav,
+body.speed-bingo-select-theme .universal-nav,
+body.spinwin-select-theme .universal-nav {
+    background: var(--shell-bg, #1a1f3a) !important;
+    border-color: var(--shell-border, rgba(255, 215, 0, .3)) !important;
+}
+
+body.bingo-select-theme :is(.site-shell, .site-topbar, .site-primary-nav, .site-secondary-bar, .site-bottom-nav),
+body.speed-bingo-select-theme :is(.site-shell, .site-topbar, .site-primary-nav, .site-secondary-bar, .site-bottom-nav),
+body.spinwin-select-theme :is(.site-shell, .site-topbar, .site-primary-nav, .site-secondary-bar, .site-bottom-nav) {
+    background-color: var(--shell-bg, #1a1f3a) !important;
+}
+
+body.bingo-select-theme .nav-link,
+body.speed-bingo-select-theme .nav-link,
+body.spinwin-select-theme .nav-link {
+    color: var(--shell-text, #ffffff) !important;
+    border-color: var(--shell-border, rgba(255, 215, 0, .3)) !important;
+}
+
+body.bingo-select-theme .universal-nav .nav-item.active,
+body.speed-bingo-select-theme .universal-nav .nav-item.active,
+body.spinwin-select-theme .universal-nav .nav-item.active {
+    background: linear-gradient(135deg, var(--theme-accent, #ffd700), var(--theme-accent-hover, #ffa500)) !important;
+    border-color: var(--theme-accent, #ffd700) !important;
+    color: var(--theme-on-accent, #111111) !important;
+}
+
+body.bingo-select-theme .select-card-container,
+body.speed-bingo-select-theme .select-card-container,
+body.spinwin-select-theme .select-card-container,
+body.bingo-select-theme .select-card-grid-container,
+body.speed-bingo-select-theme .select-card-grid-container,
+body.spinwin-select-theme .select-card-grid-container,
+body.bingo-select-theme .select-card-footer,
+body.speed-bingo-select-theme .select-card-footer,
+body.spinwin-select-theme .select-card-footer {
+    background: var(--theme-page, #0b1020) !important;
+    color: var(--theme-text, #ffffff) !important;
+    border-color: var(--theme-border, rgba(255, 215, 0, .3)) !important;
+}
+
+body.bingo-select-theme .select-card-header,
+body.speed-bingo-select-theme .select-card-header,
+body.spinwin-select-theme .select-card-header {
+    background: var(--theme-surface, #1a1f3a) !important;
+    color: var(--theme-text, #ffffff) !important;
+    border-color: var(--theme-border, rgba(255, 215, 0, .3)) !important;
+}
+
+body.bingo-select-theme .select-card-header h2,
+body.speed-bingo-select-theme .select-card-header h2,
+body.spinwin-select-theme .select-card-header h2,
+body.bingo-select-theme .select-card-header .game-status,
+body.speed-bingo-select-theme .select-card-header .game-status,
+body.spinwin-select-theme .select-card-header .game-status,
+body.bingo-select-theme .select-card-header .round-info,
+body.speed-bingo-select-theme .select-card-header .round-info,
+body.spinwin-select-theme .select-card-header .round-info {
+    color: var(--theme-text, #ffffff) !important;
+}
+
+body.bingo-select-theme .selection-info-below,
+body.speed-bingo-select-theme .selection-info-below,
+body.spinwin-select-theme .selection-info-below,
+body.bingo-select-theme .select-card-header .wallet-balance,
+body.speed-bingo-select-theme .select-card-header .wallet-balance,
+body.spinwin-select-theme .select-card-header .wallet-balance {
+    background: var(--theme-surface-alt, #16213e) !important;
+    color: var(--theme-text, #ffffff) !important;
+    border-color: var(--theme-border, rgba(255, 215, 0, .3)) !important;
+}
+
+body.bingo-select-theme .selection-info-below label,
+body.speed-bingo-select-theme .selection-info-below label,
+body.spinwin-select-theme .selection-info-below label,
+body.bingo-select-theme .select-card-header .wallet-balance label,
+body.speed-bingo-select-theme .select-card-header .wallet-balance label,
+body.spinwin-select-theme .select-card-header .wallet-balance label {
+    color: var(--theme-text, #ffffff) !important;
+}
+
+body.bingo-select-theme .select-card-header .wallet-balance span,
+body.speed-bingo-select-theme .select-card-header .wallet-balance span,
+body.spinwin-select-theme .select-card-header .wallet-balance span,
+body.bingo-select-theme .select-card-header .room-info span,
+body.speed-bingo-select-theme .select-card-header .room-info span,
+body.spinwin-select-theme .select-card-header .room-info span {
+    color: var(--theme-text, #ffffff) !important;
+}
+
+body.bingo-select-theme .select-card-header .room-info > div,
+body.speed-bingo-select-theme .select-card-header .room-info > div,
+body.spinwin-select-theme .select-card-header .room-info > div {
+    background: var(--theme-surface-alt, #16213e) !important;
+    border-color: var(--theme-border, rgba(255, 215, 0, .3)) !important;
+}
+
+body.bingo-select-theme .card-preview-container,
+body.speed-bingo-select-theme .card-preview-container,
+body.spinwin-select-theme .card-preview-container {
+    background: var(--theme-surface, #1a1f3a) !important;
+    color: var(--theme-text, #ffffff) !important;
+    border-color: var(--theme-accent, #ffd700) !important;
+}
+
+body.bingo-select-theme .card-preview-header,
+body.speed-bingo-select-theme .card-preview-header,
+body.spinwin-select-theme .card-preview-header {
+    border-color: var(--theme-border, rgba(255, 215, 0, .3)) !important;
+}
+
+body.bingo-select-theme .card-preview-header h3,
+body.speed-bingo-select-theme .card-preview-header h3,
+body.spinwin-select-theme .card-preview-header h3 {
+    color: var(--theme-text, #ffffff) !important;
+}
+
+body.bingo-select-theme .card-preview-close,
+body.speed-bingo-select-theme .card-preview-close,
+body.spinwin-select-theme .card-preview-close {
+    background: var(--theme-accent, #ffd700) !important;
+    border-color: var(--theme-accent, #ffd700) !important;
+    color: var(--theme-on-accent, #111111) !important;
+}
+
+body.bingo-select-theme .preview-card-cell,
+body.speed-bingo-select-theme .preview-card-cell,
+body.spinwin-select-theme .preview-card-cell {
+    background: var(--theme-surface-alt, #16213e) !important;
+    color: var(--theme-text, #ffffff) !important;
+    border-color: var(--theme-border, rgba(255, 215, 0, .3)) !important;
+}
+
+body.bingo-select-theme .preview-card-letter,
+body.speed-bingo-select-theme .preview-card-letter,
+body.spinwin-select-theme .preview-card-letter {
+    background: var(--theme-accent, #ffd700) !important;
+    color: var(--theme-on-accent, #111111) !important;
+}
+
+body.bingo-select-theme .preview-card-cell.marked,
+body.speed-bingo-select-theme .preview-card-cell.marked,
+body.spinwin-select-theme .preview-card-cell.marked,
+body.bingo-select-theme .preview-card-cell.free-space,
+body.speed-bingo-select-theme .preview-card-cell.free-space,
+body.spinwin-select-theme .preview-card-cell.free-space {
+    background: #166534 !important;
+    border-color: #14532d !important;
+    color: #ffffff !important;
+}
+
+body.bingo-select-theme .preview-status,
+body.speed-bingo-select-theme .preview-status,
+body.spinwin-select-theme .preview-status {
+    background: var(--theme-surface-alt, #16213e) !important;
+    color: var(--theme-text, #ffffff) !important;
+    border-color: var(--theme-border, rgba(255, 215, 0, .3)) !important;
+}
+
+body.bingo-select-theme .preview-confirm-btn,
+body.speed-bingo-select-theme .preview-confirm-btn,
+body.spinwin-select-theme .preview-confirm-btn {
+    background: linear-gradient(135deg, var(--theme-accent, #ffd700), var(--theme-accent-hover, #ffa500)) !important;
+    color: var(--theme-on-accent, #111111) !important;
+}
+
+html[data-theme-palette] body.bingo-select-theme .preview-status .status-booked,
+html[data-theme-palette] body.speed-bingo-select-theme .preview-status .status-booked,
+html[data-theme-palette] body.spinwin-select-theme .preview-status .status-booked {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: #166534 !important;
+    color: #ffffff !important;
+}
+
+body.bingo-select-theme .preview-status .status-timer,
+body.speed-bingo-select-theme .preview-status .status-timer,
+body.spinwin-select-theme .preview-status .status-timer {
+    color: var(--theme-text, #ffffff) !important;
+    text-shadow: none !important;
+}
+
+body.bingo-select-theme .card-preview-live-badge,
+body.speed-bingo-select-theme .card-preview-live-badge,
+body.spinwin-select-theme .card-preview-live-badge {
+    background: #1e40af !important;
+    border-color: #1e3a8a !important;
+    color: #ffffff !important;
+}
+
+body.bingo-select-theme #cardsGrid .bingo-card-item-ptop:not(.taken):not(.booked):not(.selected):not(.selected-by-other),
+body.speed-bingo-select-theme #cardsGrid .bingo-card-item-ptop:not(.taken):not(.booked):not(.selected):not(.selected-by-other),
+body.spinwin-select-theme #cardsGrid .spinwin-card-item-ptop:not(.taken):not(.booked):not(.selected):not(.selected-by-other) {
+    background: var(--theme-surface-alt, #16213e) !important;
+    color: var(--theme-text, #ffffff) !important;
+    border-color: var(--theme-border, rgba(255, 215, 0, .3)) !important;
+}
+
+body.bingo-select-theme #cardsGrid .bingo-card-item-ptop.selected,
+body.speed-bingo-select-theme #cardsGrid .bingo-card-item-ptop.selected,
+body.spinwin-select-theme #cardsGrid .spinwin-card-item-ptop.selected {
+    background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+    border-color: #fbbf24 !important;
+    color: #111111 !important;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, .32) !important;
+}
+
+body.bingo-select-theme #cardsGrid .bingo-card-item-ptop.booked,
+body.speed-bingo-select-theme #cardsGrid .bingo-card-item-ptop.booked,
+body.spinwin-select-theme #cardsGrid .spinwin-card-item-ptop.booked {
+    background: linear-gradient(135deg, #22c55e, #15803d) !important;
+    border-color: #86efac !important;
+    color: #ffffff !important;
+}
+
+body.bingo-select-theme #cardsGrid .bingo-card-item-ptop.selected-by-other,
+body.speed-bingo-select-theme #cardsGrid .bingo-card-item-ptop.selected-by-other,
+body.spinwin-select-theme #cardsGrid .spinwin-card-item-ptop.selected-by-other {
+    background: linear-gradient(135deg, #1687ff, #0056b3) !important;
+    border-color: #7fc4ff !important;
+    color: #ffffff !important;
+}
+
+body.bingo-select-theme #cardsGrid .bingo-card-item-ptop.taken,
+body.speed-bingo-select-theme #cardsGrid .bingo-card-item-ptop.taken,
+body.spinwin-select-theme #cardsGrid .spinwin-card-item-ptop.taken {
+    background: linear-gradient(135deg, #ef4444, #991b1b) !important;
+    border-color: #fca5a5 !important;
+    color: #ffffff !important;
+}
+
+body.bingo-select-theme .action-buttons-below .confirm-btn,
+body.speed-bingo-select-theme .action-buttons-below .confirm-btn,
+body.spinwin-select-theme .action-buttons-below .confirm-btn {
+    background: linear-gradient(135deg, var(--theme-accent, #ffd700), var(--theme-accent-hover, #ffa500)) !important;
+    color: var(--theme-on-accent, #111111) !important;
+}
+
+body.bingo-select-theme .action-buttons-below .confirm-btn.booked,
+body.speed-bingo-select-theme .action-buttons-below .confirm-btn.booked,
+body.spinwin-select-theme .action-buttons-below .confirm-btn.booked {
+    background: #15803d !important;
+    color: #ffffff !important;
+}
+
+body.bingo-select-theme .action-buttons-below .play-btn,
+body.speed-bingo-select-theme .action-buttons-below .play-btn,
+body.spinwin-select-theme .action-buttons-below .play-btn {
+    background: linear-gradient(135deg, #22c55e, #15803d) !important;
+    color: #ffffff !important;
+}
+
+body.bingo-select-theme .action-buttons-below .back-btn,
+body.speed-bingo-select-theme .action-buttons-below .back-btn,
+body.spinwin-select-theme .action-buttons-below .back-btn {
+    background: linear-gradient(135deg, #ef4444, #991b1b) !important;
+    color: #ffffff !important;
+}
+
+body.bingo-select-theme #cardsGrid .bingo-card-item-ptop.selected,
+body.speed-bingo-select-theme #cardsGrid .bingo-card-item-ptop.selected,
+body.spinwin-select-theme #cardsGrid .spinwin-card-item-ptop.selected {
+    background: var(--theme-accent, #ffd700) !important;
+    background-image: none !important;
+    border-color: var(--theme-accent, #ffd700) !important;
+    color: var(--theme-on-accent, #111111) !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-accent, #ffd700) 32%, transparent) !important;
+}
+
+body.bingo-select-theme #cardsGrid .bingo-card-item-ptop.booked,
+body.speed-bingo-select-theme #cardsGrid .bingo-card-item-ptop.booked,
+body.spinwin-select-theme #cardsGrid .spinwin-card-item-ptop.booked {
+    background: #166534 !important;
+    background-image: none !important;
+    border-color: #14532d !important;
+    color: #ffffff !important;
+}
+
+body.bingo-select-theme #cardsGrid .bingo-card-item-ptop.taken,
+body.speed-bingo-select-theme #cardsGrid .bingo-card-item-ptop.taken,
+body.spinwin-select-theme #cardsGrid .spinwin-card-item-ptop.taken {
+    background: #991b1b !important;
+    background-image: none !important;
+    border-color: #7f1d1d !important;
+    color: #ffffff !important;
+}
+
+body.bingo-select-theme #cardsGrid .bingo-card-item-ptop.selected-by-other,
+body.speed-bingo-select-theme #cardsGrid .bingo-card-item-ptop.selected-by-other,
+body.spinwin-select-theme #cardsGrid .spinwin-card-item-ptop.selected-by-other {
+    background: #1e40af !important;
+    background-image: none !important;
+    border-color: #1e3a8a !important;
+    color: #ffffff !important;
+}
+
+body.bingo-select-theme .action-buttons-below .confirm-btn:not(.booked),
+body.speed-bingo-select-theme .action-buttons-below .confirm-btn:not(.booked),
+body.spinwin-select-theme .action-buttons-below .confirm-btn:not(.booked),
+body.bingo-select-theme .select-card-footer button.confirm-btn:not(.booked),
+body.speed-bingo-select-theme .select-card-footer button.confirm-btn:not(.booked),
+body.spinwin-select-theme .select-card-footer button.confirm-btn:not(.booked),
+body.bingo-select-theme .please-select-section .confirm-btn:not(.booked),
+body.speed-bingo-select-theme .please-select-section .confirm-btn:not(.booked),
+body.spinwin-select-theme .please-select-section .confirm-btn:not(.booked),
+body.bingo-select-theme .preview-confirm-btn,
+body.speed-bingo-select-theme .preview-confirm-btn,
+body.spinwin-select-theme .preview-confirm-btn {
+    background: var(--theme-accent, #ffd700) !important;
+    background-image: none !important;
+    border-color: var(--theme-accent, #ffd700) !important;
+    color: var(--theme-on-accent, #111111) !important;
+}
+
+body.bingo-select-theme .action-buttons-below .confirm-btn.booked,
+body.speed-bingo-select-theme .action-buttons-below .confirm-btn.booked,
+body.spinwin-select-theme .action-buttons-below .confirm-btn.booked,
+body.bingo-select-theme .select-card-footer button.confirm-btn.booked,
+body.speed-bingo-select-theme .select-card-footer button.confirm-btn.booked,
+body.spinwin-select-theme .select-card-footer button.confirm-btn.booked {
+    background: #166534 !important;
+    background-image: none !important;
+    border-color: #14532d !important;
+    color: #ffffff !important;
+}
+
+body.bingo-select-theme .action-buttons-below .play-btn,
+body.speed-bingo-select-theme .action-buttons-below .play-btn,
+body.spinwin-select-theme .action-buttons-below .play-btn {
+    background: #166534 !important;
+    background-image: none !important;
+    border-color: #14532d !important;
+    color: #ffffff !important;
+}
+
+body.bingo-select-theme .action-buttons-below .back-btn,
+body.speed-bingo-select-theme .action-buttons-below .back-btn,
+body.spinwin-select-theme .action-buttons-below .back-btn {
+    background: #991b1b !important;
+    background-image: none !important;
+    border-color: #7f1d1d !important;
+    color: #ffffff !important;
+}
