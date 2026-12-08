@@ -170,6 +170,8 @@ function applyAuthOptions(options) {
     if (contactButton) contactButton.disabled = !authOptions.telegramContactWebhookConfigured;
     const telegramWidget = document.getElementById('telegramLoginWidget');
     if (telegramWidget) telegramWidget.hidden = isTelegramMiniApp();
+    const accountResetButton = document.getElementById('telegramAccountResetButton');
+    if (accountResetButton) accountResetButton.hidden = !showTelegramButton || isTelegramMiniApp();
     if (authOptions.telegramEnabled) {
         installTelegramLoginWidget();
     }
@@ -331,6 +333,53 @@ function installTelegramLoginWidget() {
     script.setAttribute('data-onauth', 'onTelegramAuth(user)');
     container.appendChild(script);
     container.dataset.widgetReady = 'true';
+}
+
+function clearStoredTelegramAuthState() {
+    const authKeys = ['isLoggedIn', 'currentUser', 'kasaGamesUser', 'appSessionToken', 'fundCachedCredentials'];
+    ['localStorage', 'sessionStorage'].forEach(storageName => {
+        try {
+            const storage = window[storageName];
+            authKeys.forEach(key => storage.removeItem(key));
+            for (let index = storage.length - 1; index >= 0; index -= 1) {
+                const key = storage.key(index);
+                if (key && /telegram.*(auth|session|user|login|qr|contact)|(?:auth|session|user|login|qr|contact).*telegram|^tg(?:[_-])?(?:auth|session|user|login|qr)/i.test(key)) {
+                    storage.removeItem(key);
+                }
+            }
+        } catch (error) {
+            console.error(`Could not clear ${storageName} during Telegram account reset:`, error);
+        }
+    });
+}
+
+function resetTelegramAccountSelection() {
+    cancelTelegramQrLogin();
+    telegramMiniAppContactRequestId = '';
+    telegramMiniAppContactShared = false;
+    pendingFirstLogin = null;
+    clearStoredTelegramAuthState();
+
+    const modal = document.getElementById('firstLoginPasswordModal');
+    if (modal) modal.hidden = true;
+    ['telegramMiniAppContactPanel', 'telegramQrApprovalPanel', 'telegramQrPanel'].forEach(id => {
+        const panel = document.getElementById(id);
+        if (panel) panel.hidden = true;
+    });
+    const contactButton = document.getElementById('telegramMiniAppContactButton');
+    if (contactButton) {
+        contactButton.disabled = !authOptions.telegramContactWebhookConfigured;
+        contactButton.textContent = 'Share phone number';
+    }
+
+    const container = document.getElementById('telegramLoginWidget');
+    if (container) {
+        container.dataset.widgetReady = 'false';
+        container.replaceChildren();
+        installTelegramLoginWidget();
+    }
+    hideMessages();
+    showSuccess('Telegram sign-in reset. Choose another account to continue.');
 }
 
 function showTelegramOtpReceiver() {
@@ -1312,6 +1361,8 @@ const telegramQrButton = document.getElementById('telegramQrButton');
 if (telegramQrButton) telegramQrButton.addEventListener('click', startTelegramQrLogin);
 const telegramQrCancelButton = document.getElementById('telegramQrCancelButton');
 if (telegramQrCancelButton) telegramQrCancelButton.addEventListener('click', () => cancelTelegramQrLogin('QR sign-in cancelled.'));
+const telegramAccountResetButton = document.getElementById('telegramAccountResetButton');
+if (telegramAccountResetButton) telegramAccountResetButton.addEventListener('click', resetTelegramAccountSelection);
 
 const signupMethodSelect = document.getElementById('signupMethod');
 if (signupMethodSelect) signupMethodSelect.addEventListener('change', updateSignupMethod);
