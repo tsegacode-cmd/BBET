@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS users (
     id SERIAL PRIMARY KEY,
     fullname VARCHAR(255) NOT NULL,
     username VARCHAR(100) NOT NULL UNIQUE,
-    phone VARCHAR(20) NOT NULL,
+    phone VARCHAR(20),
     email VARCHAR(255) DEFAULT '',
     password VARCHAR(255) NOT NULL,
     balance NUMERIC(10, 2) DEFAULT 0.00,
