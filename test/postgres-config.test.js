@@ -17,9 +17,10 @@ function withPoolMax(value, run) {
 test('PostgreSQL pool defaults are bounded and use explicit timeouts', () => {
     withPoolMax(undefined, () => {
         const config = getPostgresConfig('postgres://user:pass@localhost/app');
-        assert.equal(config.max, 5);
-        assert.equal(config.idleTimeoutMillis, 15000);
-        assert.equal(config.connectionTimeoutMillis, 10000);
+        assert.equal(config.max, 8);
+        assert.equal(config.idleTimeoutMillis, 30000);
+        assert.equal(config.connectionTimeoutMillis, 20000);
+        assert.equal(config.keepAlive, true);
     });
 });
 
