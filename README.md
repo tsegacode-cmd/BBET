@@ -22,7 +22,9 @@ This project does not use a SQLite database at runtime.
 
 ## Telegram sign-in and Mini App
 
-The existing Telegram Login Widget remains available for browser sign-in. To
+The browser Telegram Login Widget signs in an existing linked user or creates
+a Telegram-linked account, sends its generated password privately, and offers
+the user an optional phone-contact button. To
 enable Mini App contact-based sign-up and browser QR sign-in, configure the
 bot username and token in Root > Account Configuration > Telegram Hook, set
 the bot's Main Mini App URL or menu button to this site's root URL, and configure a public HTTPS
