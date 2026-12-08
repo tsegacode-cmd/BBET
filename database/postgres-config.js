@@ -3,7 +3,7 @@ function getPostgresConfig(connectionString = process.env.DATABASE_URL) {
         throw new Error('DATABASE_URL is required');
     }
 
-    const max = Number(process.env.PG_POOL_MAX || 5);
+    const max = Number(process.env.PG_POOL_MAX || 8);
     if (!Number.isSafeInteger(max) || max < 1) {
         throw new Error('PG_POOL_MAX must be a positive integer');
     }
@@ -39,8 +39,9 @@ function getPostgresConfig(connectionString = process.env.DATABASE_URL) {
         connectionString: databaseUrl.toString(),
         ssl,
         max,
-        idleTimeoutMillis: 15000,
-        connectionTimeoutMillis: 10000
+        idleTimeoutMillis: 30000,
+        connectionTimeoutMillis: 20000,
+        keepAlive: true
     };
 }
 
