@@ -3173,9 +3173,20 @@
       localStorage.removeItem('currentUser');
       localStorage.removeItem('kasaGamesUser');
       localStorage.removeItem('appSessionToken');
+      localStorage.removeItem('fundCachedCredentials');
       sessionStorage.removeItem('isLoggedIn');
       sessionStorage.removeItem('currentUser');
       sessionStorage.removeItem('appSessionToken');
+      sessionStorage.removeItem('fundCachedCredentials');
+
+      [localStorage, sessionStorage].forEach(function(storage) {
+          for (let index = storage.length - 1; index >= 0; index -= 1) {
+              const key = storage.key(index);
+              if (key && /telegram.*(auth|session|user|login|qr|contact)|(?:auth|session|user|login|qr|contact).*telegram|^tg(?:[_-])?(?:auth|session|user|login|qr)/i.test(key)) {
+                  storage.removeItem(key);
+              }
+          }
+      });
       
       // Clear any game-related session data
       localStorage.removeItem('bingoGameData');
