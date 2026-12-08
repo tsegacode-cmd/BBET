@@ -27,6 +27,35 @@ function isTelegramMiniApp() {
     return Boolean(webApp && webApp.initData);
 }
 
+function waitForTelegramMiniAppInitData(timeoutMs = 1800) {
+    return new Promise(resolve => {
+        const startedAt = Date.now();
+        let readyCalled = false;
+        const check = () => {
+            const webApp = window.Telegram && window.Telegram.WebApp;
+            if (webApp && !readyCalled) {
+                readyCalled = true;
+                try {
+                    if (typeof webApp.ready === 'function') webApp.ready();
+                    if (typeof webApp.expand === 'function') webApp.expand();
+                } catch (error) {
+                    console.warn('Could not initialize the Telegram WebApp bridge:', error);
+                }
+            }
+            if (webApp && typeof webApp.initData === 'string' && webApp.initData) {
+                resolve({ webApp, initData: webApp.initData });
+                return;
+            }
+            if (Date.now() - startedAt >= timeoutMs) {
+                resolve(null);
+                return;
+            }
+            window.setTimeout(check, 100);
+        };
+        check();
+    });
+}
+
 function getTelegramQrStartParam() {
     const webApp = window.Telegram && window.Telegram.WebApp;
     if (!webApp) return '';
@@ -300,17 +329,20 @@ function updateTelegramActions() {
 }
 
 async function loadAuthOptions() {
-    const webApp = window.Telegram && window.Telegram.WebApp;
-    const initData = webApp && webApp.initData;
-    const isQrSignIn = Boolean(initData && getTelegramQrStartParam().startsWith('qr_'));
-    if (initData && !isQrSignIn) signInWithTelegramMiniApp();
+    const telegramLaunchPromise = waitForTelegramMiniAppInitData();
+    telegramLaunchPromise.then(launch => {
+        if (launch && !getTelegramQrStartParam().startsWith('qr_')) {
+            signInWithTelegramMiniApp();
+        }
+    });
 
     try {
         const response = await fetch('/api/auth/options', { cache: 'no-store' });
         const data = await response.json();
         if (!response.ok || !data.success) throw new Error(data.message || `Request failed (${response.status})`);
         applyAuthOptions(data.options);
-        if (initData && authOptions.telegramMiniAppEnabled && isQrSignIn) {
+        const launch = await telegramLaunchPromise;
+        if (launch && authOptions.telegramMiniAppEnabled && getTelegramQrStartParam().startsWith('qr_')) {
             showTelegramQrApproval('Confirm the sign-in request to finish signing in to this browser.', true);
         }
     } catch (error) {
