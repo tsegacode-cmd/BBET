@@ -306,7 +306,7 @@ async function loadAuthOptions() {
         if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData && authOptions.telegramMiniAppEnabled) {
             const startParam = getTelegramQrStartParam();
             if (startParam.startsWith('qr_')) {
-                showTelegramQrApproval('Confirm the sign-in request to finish signing in to this browser.');
+                showTelegramQrApproval('Confirm the sign-in request to finish signing in to this browser.', true);
             } else {
                 signInWithTelegramMiniApp();
             }
@@ -384,12 +384,18 @@ async function onTelegramAuth(user) {
     }
 }
 
-function showTelegramQrApproval(message) {
+function showTelegramQrApproval(message, showOptionalPhone = false) {
     const panel = document.getElementById('telegramQrApprovalPanel');
     const status = document.getElementById('telegramQrApprovalStatus');
     const button = document.getElementById('telegramQrApprovalButton');
+    const contactPanel = document.getElementById('telegramMiniAppContactPanel');
+    const contactStatus = document.getElementById('telegramMiniAppContactStatus');
     if (panel) panel.hidden = false;
     if (status && message) status.textContent = message;
+    if (contactPanel) contactPanel.hidden = !showOptionalPhone || !authOptions.telegramContactWebhookConfigured;
+    if (contactStatus && showOptionalPhone) {
+        contactStatus.textContent = 'Phone sharing is optional. Share it to link it to your account.';
+    }
     if (button) {
         button.hidden = false;
         button.disabled = false;
