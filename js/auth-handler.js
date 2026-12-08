@@ -354,8 +354,27 @@ function saveAuthSession(data) {
         email: user.email || '',
         balance: Number(user.balance) || 0,
         bonus_balance: Number(user.bonus_balance) || 0,
+        mustChangePassword: user.mustChangePassword === true,
         isGuest: false
     };
+    if (userData.mustChangePassword) {
+        pendingFirstLogin = { session: data.session, temporaryPassword: '', user: userData };
+        const modal = document.getElementById('firstLoginPasswordModal');
+        const title = document.getElementById('firstLoginPasswordTitle');
+        const description = document.getElementById('firstLoginPasswordDescription');
+        const profile = document.getElementById('telegramPasswordSetupProfile');
+        const submit = document.getElementById('firstLoginPasswordSubmit');
+        if (title) title.textContent = 'Create your password';
+        if (description) description.textContent = 'Secure your Telegram-linked account by creating a password. You can use your username or phone number to sign in next time.';
+        if (submit) submit.textContent = 'Create password and continue';
+        if (profile) {
+            profile.textContent = `Username: ${userData.username} | Phone: ${userData.phone || 'Not shared'}`;
+            profile.hidden = false;
+        }
+        if (modal) modal.hidden = false;
+        document.getElementById('firstLoginNewPassword').focus();
+        return;
+    }
     sessionStorage.setItem('isLoggedIn', 'true');
     sessionStorage.setItem('currentUser', JSON.stringify(userData));
     localStorage.setItem('isLoggedIn', 'true');
@@ -762,7 +781,7 @@ async function handleFirstLoginPasswordChange(event) {
         status.textContent = 'The new password and confirmation do not match.';
         return;
     }
-    if (newPassword === pendingFirstLogin.temporaryPassword) {
+    if (pendingFirstLogin.temporaryPassword && newPassword === pendingFirstLogin.temporaryPassword) {
         status.textContent = 'Choose a new password different from your temporary password.';
         return;
     }
@@ -777,7 +796,7 @@ async function handleFirstLoginPasswordChange(event) {
                 Authorization: `Bearer ${pendingFirstLogin.session}`
             },
             body: JSON.stringify({
-                currentPassword: pendingFirstLogin.temporaryPassword,
+                currentPassword: pendingFirstLogin.temporaryPassword || '',
                 newPassword,
                 confirmPassword
             })
@@ -796,6 +815,16 @@ async function handleFirstLoginPasswordChange(event) {
         cacheFundCredentials(userData.username, newPassword);
         pendingFirstLogin = null;
         document.getElementById('firstLoginPasswordModal').hidden = true;
+        const telegramProfile = document.getElementById('telegramPasswordSetupProfile');
+        if (telegramProfile) telegramProfile.hidden = true;
+        const telegramTitle = document.getElementById('firstLoginPasswordTitle');
+        const telegramDescription = document.getElementById('firstLoginPasswordDescription');
+        const telegramSubmit = document.getElementById('firstLoginPasswordSubmit');
+        if (telegramTitle) telegramTitle.textContent = 'Set a new password';
+        if (telegramSubmit) telegramSubmit.textContent = 'Change password and continue';
+        if (telegramDescription) {
+            telegramDescription.textContent = 'Your temporary password was used to sign in. Choose a new password to continue to the website.';
+        }
         document.getElementById('loginPassword').value = '';
         showSuccess('Password changed successfully. Opening the website…');
         window.setTimeout(() => window.location.replace('/'), 700);
