@@ -515,7 +515,14 @@ async function onTelegramAuth(user) {
             body: JSON.stringify({ user })
         });
         const data = await response.json();
-        if (!response.ok || !data.success) throw new Error(data.message || 'Telegram sign-in failed.');
+        if (!response.ok || !data.success) {
+            const backendError = typeof data.message === 'string' && data.message
+                ? data.message
+                : typeof data.error === 'string' && data.error
+                    ? data.error
+                    : 'Telegram sign-in failed.';
+            throw new Error(backendError);
+        }
         saveAuthSession(data);
     } catch (error) {
         showError(error.message || 'Telegram sign-in failed. Please try again.');
