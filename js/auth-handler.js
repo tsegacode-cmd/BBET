@@ -300,18 +300,18 @@ function updateTelegramActions() {
 }
 
 async function loadAuthOptions() {
+    const webApp = window.Telegram && window.Telegram.WebApp;
+    const initData = webApp && webApp.initData;
+    const isQrSignIn = Boolean(initData && getTelegramQrStartParam().startsWith('qr_'));
+    if (initData && !isQrSignIn) signInWithTelegramMiniApp();
+
     try {
         const response = await fetch('/api/auth/options', { cache: 'no-store' });
         const data = await response.json();
         if (!response.ok || !data.success) throw new Error(data.message || `Request failed (${response.status})`);
         applyAuthOptions(data.options);
-        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData && authOptions.telegramMiniAppEnabled) {
-            const startParam = getTelegramQrStartParam();
-            if (startParam.startsWith('qr_')) {
-                showTelegramQrApproval('Confirm the sign-in request to finish signing in to this browser.', true);
-            } else {
-                signInWithTelegramMiniApp();
-            }
+        if (initData && authOptions.telegramMiniAppEnabled && isQrSignIn) {
+            showTelegramQrApproval('Confirm the sign-in request to finish signing in to this browser.', true);
         }
     } catch (error) {
         console.error('Could not load auth options:', error);
@@ -483,6 +483,7 @@ async function signInWithTelegramMiniApp(confirmQr) {
             body: JSON.stringify({ initData, confirmQr: Boolean(confirmQr) })
         });
         const data = await response.json();
+        if (response.status === 503) return;
         if (!response.ok || !data.success) {
             if (response.status === 428 && data.code === 'CONTACT_REQUIRED') {
                 const panel = document.getElementById('telegramMiniAppContactPanel');
@@ -492,11 +493,7 @@ async function signInWithTelegramMiniApp(confirmQr) {
                 const qrButton = document.getElementById('telegramQrApprovalButton');
                 if (panel) panel.hidden = false;
                 if (qrPanel) qrPanel.hidden = true;
-                if (status) {
-                    status.textContent = authOptions.telegramContactWebhookConfigured
-                        ? data.message || 'Share your own Telegram phone number to continue.'
-                        : 'Contact sign-up is not configured yet. Ask the administrator to configure the Telegram contact webhook.';
-                }
+                if (status) status.textContent = data.message || 'Share your own Telegram phone number to continue.';
                 if (qrStatus) qrStatus.textContent = 'Share your own Telegram phone number before approving this browser sign-in.';
                 if (qrButton) qrButton.disabled = true;
                 return;
