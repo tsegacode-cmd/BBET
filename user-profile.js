@@ -2913,6 +2913,28 @@ document.head.appendChild(style);
                         <button class="btn primary profile-password-button" type="submit">Change Password</button>
                     </div>
                 </form>
+                <section id="miniAppPasswordResetSection" class="form-section" hidden>
+                    <h3>Forgot your current password?</h3>
+                    <button id="miniAppPasswordResetToggle" class="btn primary" type="button" aria-expanded="false">
+                        Reset Password via Telegram
+                    </button>
+                    <form id="miniAppPasswordResetForm" class="profile-form" autocomplete="off" hidden>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="miniAppResetNewPassword">New password</label>
+                                <input id="miniAppResetNewPassword" name="newPassword" type="password" class="form-input" autocomplete="new-password" minlength="6" maxlength="256" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="miniAppResetConfirmPassword">Confirm new password</label>
+                                <input id="miniAppResetConfirmPassword" name="confirmPassword" type="password" class="form-input" autocomplete="new-password" minlength="6" maxlength="256" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <p id="miniAppPasswordResetStatus" role="status" aria-live="polite"></p>
+                            <button class="btn primary miniapp-password-reset-submit" type="submit">Save new password</button>
+                        </div>
+                    </form>
+                </section>
                 <section class="form-section saved-payout-accounts" aria-labelledby="savedPayoutAccountsHeading">
                     <h3 id="savedPayoutAccountsHeading">Saved bank and wallet accounts</h3>
                     <p>Add one or more accounts. You can select a saved account when requesting a withdrawal.</p>
@@ -2974,6 +2996,21 @@ document.head.appendChild(style);
 
         const form = contentArea.querySelector('.profile-information-form');
         const passwordForm = contentArea.querySelector('.profile-password-form');
+        const miniAppPasswordResetSection = contentArea.querySelector('#miniAppPasswordResetSection');
+        const miniAppPasswordResetToggle = contentArea.querySelector('#miniAppPasswordResetToggle');
+        const miniAppPasswordResetForm = contentArea.querySelector('#miniAppPasswordResetForm');
+        const getTelegramMiniAppInitData = () => {
+            const webApp = window.Telegram && window.Telegram.WebApp;
+            if (webApp && webApp.initData) return webApp.initData;
+            if (window.parent !== window) {
+                const parentWebApp = window.parent.Telegram && window.parent.Telegram.WebApp;
+                if (parentWebApp && parentWebApp.initData) return parentWebApp.initData;
+            }
+            return '';
+        };
+        if (miniAppPasswordResetSection) {
+            miniAppPasswordResetSection.hidden = !getTelegramMiniAppInitData();
+        }
         const loadVersion = contentArea.dataset.loadVersion;
         const payoutForm = contentArea.querySelector('.saved-payout-account-form');
         const payoutStatus = payoutForm.querySelector('.saved-payout-status');
@@ -3199,6 +3236,61 @@ document.head.appendChild(style);
             } catch (error) {
                 console.error('Could not change player password:', error);
                 status.textContent = error.message || 'Could not change your password. Please try again.';
+            } finally {
+                submit.disabled = false;
+            }
+        });
+
+        miniAppPasswordResetToggle.addEventListener('click', () => {
+            miniAppPasswordResetForm.hidden = !miniAppPasswordResetForm.hidden;
+            miniAppPasswordResetToggle.setAttribute('aria-expanded', String(!miniAppPasswordResetForm.hidden));
+            if (!miniAppPasswordResetForm.hidden) {
+                contentArea.querySelector('#miniAppPasswordResetStatus').textContent = '';
+                contentArea.querySelector('#miniAppResetNewPassword').focus();
+            }
+        });
+
+        miniAppPasswordResetForm.addEventListener('submit', async event => {
+            event.preventDefault();
+            const status = contentArea.querySelector('#miniAppPasswordResetStatus');
+            const submit = miniAppPasswordResetForm.querySelector('.miniapp-password-reset-submit');
+            const newPassword = miniAppPasswordResetForm.elements.newPassword.value;
+            const confirmPassword = miniAppPasswordResetForm.elements.confirmPassword.value;
+            const initData = getTelegramMiniAppInitData();
+            if (newPassword.length < 6 || newPassword.length > 256) {
+                status.textContent = 'Password must be between 6 and 256 characters.';
+                return;
+            }
+            if (newPassword !== confirmPassword) {
+                status.textContent = 'The new password and confirmation do not match.';
+                return;
+            }
+            if (!initData) {
+                status.textContent = 'Open this page inside the Telegram Mini App to reset your password.';
+                return;
+            }
+
+            submit.disabled = true;
+            status.textContent = 'Verifying Telegram and saving your password…';
+            try {
+                const response = await fetch('/api/auth/telegram/miniapp-reset-password', {
+                    method: 'POST',
+                    cache: 'no-store',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Accept: 'application/json'
+                    },
+                    body: JSON.stringify({ initData, newPassword })
+                });
+                const result = await response.json();
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || `Password reset failed (HTTP ${response.status}).`);
+                }
+                miniAppPasswordResetForm.reset();
+                status.textContent = result.message || 'Password reset successfully.';
+            } catch (error) {
+                console.error('Could not reset password with Telegram:', error);
+                status.textContent = error.message || 'Could not reset your password. Please try again.';
             } finally {
                 submit.disabled = false;
             }
