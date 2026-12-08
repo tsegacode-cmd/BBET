@@ -25,21 +25,25 @@ This project does not use a SQLite database at runtime.
 The existing Telegram Login Widget remains available for browser sign-in. To
 enable Mini App contact-based sign-up and browser QR sign-in, configure the
 bot username and token in Root > Account Configuration > Telegram Hook, set
-the bot's Main Mini App URL to this site's auth page, and configure a public HTTPS
+the bot's Main Mini App URL or menu button to this site's root URL, and configure a public HTTPS
 `PUBLIC_BASE_URL`. Set `ACCOUNT_AUTH_ENCRYPTION_KEY` to a random value of at
 least 32 characters so bot credentials and temporary account-password
 delivery can be encrypted.
 
 After saving the Telegram settings, use **Configure Mini App Contact Webhook**
-in the Telegram Hook panel. This action preserves an unrelated existing bot
-webhook and adds the `message` update type without discarding other allowed
-updates. Opening the Mini App verifies Telegram `initData` on the server and
-automatically signs in an existing linked account. New users are prompted to
-share their own contact; the bot's `/start` command also offers a
-`request_contact` button. New accounts get a random readable password (stored
-as a bcrypt hash) and receive their username, phone, and password in a private
-bot message. Existing accounts matched by phone are linked without changing
-their password. Browser username/phone-and-password login remains available.
+in the Telegram Hook panel. This action preserves unrelated existing bot
+webhook updates and adds `message` and `callback_query` support. Opening the
+Mini App verifies Telegram `initData` on the server and automatically signs
+in an existing linked account. New users are prompted to share their own
+contact; the bot's `/start` command also offers a `request_contact` button.
+New accounts get a random readable password (stored as a bcrypt hash) and
+receive their username, phone, and password in a private bot message. Existing
+accounts matched by phone are linked without changing their password.
+Contact-signup replies remove the contact keyboard and include **🎮 Play / Open
+WebApp** and **🔑 Change Password** buttons. Users can also send
+`/changepassword`. Password changes require a 6–256 character password within
+five minutes; the bot attempts to delete the password message after updating
+the bcrypt hash. Browser username/phone-and-password login remains available.
 Browser QR sign-in expires after five minutes and requires approval in the
 Mini App.
 
