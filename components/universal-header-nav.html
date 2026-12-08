@@ -1,0 +1,153 @@
+<!-- Universal Navigation Header -->
+<nav class="universal-nav" style="position: fixed; top: 0; left: 0; right: 0; z-index: 1000; overflow-x: auto; overflow-y: hidden; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; min-height: 45px; background: #1a1d2e; border-bottom: 3px solid #FFD700;">
+    <!-- Logo on Left Corner -->
+    <div style="display: flex; align-items: flex-start; margin-right: 20px; flex-shrink: 0; margin-top: 10px;">
+        <a href="/index.html">
+            <img src="/media/logo22.png" alt="Kasa Games" style="height: 36px !important; width: auto !important; max-width: 180px !important; cursor: pointer;">
+        </a>
+    </div>
+    
+    <ul class="nav-menu" style="flex-wrap: nowrap; margin-top: 0; display: flex; list-style: none; gap: 2px; margin: 0; padding: 0;">
+        <li data-nav="home"><a href="/index.html" class="nav-link" style="padding: 6px 10px; font-size: 0.7rem; background: transparent; border: none; color: #FFD700; text-transform: uppercase; border-radius: 4px;">🏠 Home</a></li>
+        <li data-nav="bingo"><a href="/pages/bingo/index.html" class="nav-link" style="padding: 6px 10px; font-size: 0.7rem; background: transparent; border: none; color: #FFD700; text-transform: uppercase; border-radius: 4px;">🎱 Bingo</a></li>
+        <li data-nav="leaderboard"><a href="/index.html#/leaderboard" class="nav-link" style="padding: 6px 10px; font-size: 0.7rem; background: transparent; border: none; color: #FFD700; text-transform: uppercase; border-radius: 4px;">🏆 Leaders</a></li>
+        
+        <!-- Sport Menu with Dropdown -->
+        <li class="nav-dropdown" data-nav="sport" style="position: relative;">
+            <a href="#" class="nav-link dropdown-toggle" style="padding: 6px 10px; font-size: 0.7rem; background: transparent; border: none; color: #FFD700; text-transform: uppercase; border-radius: 4px; cursor: pointer;">⚽ Sport ▼</a>
+            <ul class="dropdown-menu" style="display: none; position: absolute; top: 100%; left: 0; background: #1a1d2e; border: 1px solid #FFD700; border-radius: 4px; min-width: 180px; list-style: none; padding: 8px 0; margin: 0; z-index: 1001; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+                <li><a href="/pages/sportbook/index.html" class="nav-link" style="display: block; padding: 8px 16px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase;">🏟️ Sport Book</a></li>
+                <li><a href="/pages/prediction-pool/index.html" class="nav-link" style="display: block; padding: 8px 16px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase;">🔮 Prediction Pool</a></li>
+            </ul>
+        </li>
+        
+        <!-- Virtual Menu with Dropdown -->
+        <li class="nav-dropdown" data-nav="virtual" style="position: relative;">
+            <a href="#" class="nav-link dropdown-toggle" style="padding: 6px 10px; font-size: 0.7rem; background: transparent; border: none; color: #FFD700; text-transform: uppercase; border-radius: 4px; cursor: pointer;">🎮 Virtual ▼</a>
+            <ul class="dropdown-menu" style="display: none; position: absolute; top: 100%; left: 0; background: #1a1d2e; border: 1px solid #FFD700; border-radius: 4px; min-width: 180px; list-style: none; padding: 8px 0; margin: 0; z-index: 1001; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+                <li><a href="/pages/fast-keno/index.html" class="nav-link" style="display: block; padding: 8px 16px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase;">⚡ Fast Keno</a></li>
+                <li><a href="/pages/boom-mines/index.html" class="nav-link" style="display: block; padding: 8px 16px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase;">💣 BoomMines</a></li>
+                <li><a href="/pages/dine/index.html" class="nav-link" style="display: block; padding: 8px 16px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase;">🍽️ Dine</a></li>
+                <li><a href="/pages/color-sort/index.html" class="nav-link" style="display: block; padding: 8px 16px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase;">🎨 Color Sort</a></li>
+            </ul>
+        </li>
+        
+        <li data-nav="speed-bingo"><a href="/pages/speed-bingo/index.html" class="nav-link" style="padding: 6px 10px; font-size: 0.7rem; background: transparent; border: none; color: #FFD700; text-transform: uppercase; border-radius: 4px;">⚡ Speed</a></li>
+        <li data-nav="spin-win"><a href="/pages/spinwin/index.html" class="nav-link" style="padding: 6px 10px; font-size: 0.7rem; background: transparent; border: none; color: #FFD700; text-transform: uppercase; border-radius: 4px;">🎰 Spin</a></li>
+        <li data-nav="leaderboard"><a href="/index.html#/leaderboard" class="nav-link" style="padding: 6px 10px; font-size: 0.7rem; background: transparent; border: none; color: #FFD700; text-transform: uppercase; border-radius: 4px;">🏆 Leaders</a></li>
+        <li data-nav="lucky"><a href="/index.html#/lucky" class="nav-link" data-route="/lucky" style="padding: 6px 10px; font-size: 0.7rem; background: transparent; border: none; color: #FFD700; text-transform: uppercase; border-radius: 4px;">🍀 <span data-page-content-label="lucky-menu">Drink</span></a></li>
+        <li data-nav="fund"><a href="/index.html#/fund" class="nav-link" style="padding: 6px 10px; font-size: 0.7rem; background: transparent; border: none; color: #FFD700; text-transform: uppercase; border-radius: 4px;">ETB Fund</a></li>
+        
+        <!-- Referral Income Menu -->
+        <li data-nav="referral-income"><a href="/user-profile.html?tab=referral&amp;v=20261111150000" class="nav-link" style="padding: 6px 10px; font-size: 0.7rem; background: transparent; border: none; color: #FFD700; text-transform: uppercase; border-radius: 4px;">🤝 Referral Income</a></li>
+        
+        <!-- How to Play Menu -->
+        <li data-nav="how-to-play"><a href="/pages/how-to-play/index.html" class="nav-link" style="padding: 6px 10px; font-size: 0.7rem; background: transparent; border: none; color: #FFD700; text-transform: uppercase; border-radius: 4px;">❓ How to Play</a></li>
+    </ul>
+    
+    <!-- Auth Buttons Container -->
+    <div id="authButtonsContainer" style="display: flex; align-items: center; gap: 8px; margin-left: 15px; flex-shrink: 0;">
+        <button id="themeToggle" style="padding: 4px 8px; border-radius: 12px; font-size: 0.65rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 3px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(0, 0, 0, 0.2); color: white;">
+            <span id="themeIcon">🌙</span>
+            <span id="themeText">Light</span>
+        </button>
+        <button id="createAccountBtn" style="padding: 4px 8px; border-radius: 12px; font-size: 0.65rem; font-weight: 700; border: none; background: #FFD700; color: #000; cursor: pointer;">Create Account</button>
+        <button id="loginBtn" style="padding: 4px 8px; border-radius: 12px; font-size: 0.65rem; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(0, 0, 0, 0.2); color: white; cursor: pointer;">Login</button>
+    </div>
+</nav>
+
+<script>
+// Universal Header Active Page Highlighter
+(function() {
+    function highlightActivePage() {
+        const currentPath = window.location.pathname;
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        navLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            let isActive = false;
+            
+            // Check if current page matches the link
+            if (currentPath.includes('/bingo/') && href.includes('/bingo/')) isActive = true;
+            else if (currentPath.includes('/speed-bingo/') && href.includes('/speed-bingo/')) isActive = true;
+            else if (currentPath.includes('/spinwin/') && href.includes('/spinwin/')) isActive = true;
+            else if (currentPath.includes('/kesh-kesh/') && href.includes('/kesh-kesh/')) isActive = true;
+            else if (currentPath.includes('/sportbook/') && href.includes('/sportbook/')) isActive = true;
+            else if (currentPath.includes('/prediction-pool/') && href.includes('/prediction-pool/')) isActive = true;
+            else if (currentPath.includes('/fast-keno/') && href.includes('/fast-keno/')) isActive = true;
+            else if (currentPath.includes('/boom-mines/') && href.includes('/boom-mines/')) isActive = true;
+            else if (currentPath.includes('/dine/') && href.includes('/dine/')) isActive = true;
+            else if (currentPath.includes('/color-sort/') && href.includes('/color-sort/')) isActive = true;
+            else if (currentPath.includes('/referral-income/') && href.includes('/referral-income/')) isActive = true;
+            else if (currentPath.includes('/how-to-play/') && href.includes('/how-to-play/')) isActive = true;
+            else if (currentPath === '/' || currentPath.includes('/index.html')) {
+                if (href === '/index.html' || href === '/') isActive = true;
+            }
+            
+            // Apply active styles
+            if (isActive) {
+                link.style.background = '#FFD700';
+                link.style.color = '#000';
+                link.style.fontWeight = '700';
+                link.classList.add('active');
+            } else {
+                link.style.background = 'transparent';
+                link.style.color = '#FFD700';
+                link.style.fontWeight = 'normal';
+                link.classList.remove('active');
+            }
+        });
+    }
+    
+    // Dropdown functionality
+    function initDropdowns() {
+        const dropdowns = document.querySelectorAll('.nav-dropdown');
+        
+        dropdowns.forEach(dropdown => {
+            const toggle = dropdown.querySelector('.dropdown-toggle');
+            const menu = dropdown.querySelector('.dropdown-menu');
+            
+            if (toggle && menu) {
+                // Click to toggle
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Close other dropdowns
+                    document.querySelectorAll('.dropdown-menu').forEach(m => {
+                        if (m !== menu) m.style.display = 'none';
+                    });
+                    
+                    // Toggle current
+                    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+                });
+                
+                // Close on click outside
+                document.addEventListener('click', function(e) {
+                    if (!dropdown.contains(e.target)) {
+                        menu.style.display = 'none';
+                    }
+                });
+                
+                // Close on escape key
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') {
+                        menu.style.display = 'none';
+                    }
+                });
+            }
+        });
+    }
+
+    // Run on page load
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() {
+            highlightActivePage();
+            initDropdowns();
+        });
+    } else {
+        highlightActivePage();
+        initDropdowns();
+    }
+})();
+</script>

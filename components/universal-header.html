@@ -1,0 +1,1725 @@
+<!-- Universal Compact Header Component -->
+
+<!-- Mobile Responsive Styles -->
+<style>
+/* Mobile responsive styles for top bar */
+@media (max-width: 768px) {
+    .universal-top-bar {
+        height: 35px !important;
+        min-height: 35px !important;
+        max-height: 35px !important;
+        padding: 4px 8px !important;
+        gap: 6px !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        overflow: hidden !important;
+    }
+    
+    /* Theme toggle - left side, compact */
+    .universal-top-bar > div:first-of-type {
+        order: 1;
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 3px;
+    }
+    
+    .universal-top-bar > div:first-of-type span {
+        font-size: 0.45rem !important;
+    }
+    
+    /* Bonus Menu - left side, compact */
+    .universal-top-bar > div:nth-of-type(2) {
+        order: 2;
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+    }
+    
+    .universal-top-bar > div:nth-of-type(2) #topBonusMenuBtn {
+        font-size: 0.5rem !important;
+        padding: 4px 10px !important;
+        height: 26px !important;
+        border-radius: 13px !important;
+        font-weight: 700 !important;
+    }
+    
+    .universal-top-bar > div:nth-of-type(2) #bonusDropdownMenu {
+        min-width: 140px !important;
+        font-size: 0.65rem !important;
+    }
+    
+    .universal-top-bar .theme-switch {
+        width: 32px !important;
+        height: 16px !important;
+    }
+    
+    .universal-top-bar .theme-slider-icon {
+        height: 12px !important;
+        width: 12px !important;
+        font-size: 7px !important;
+        left: 2px !important;
+        bottom: 1px !important;
+    }
+    
+    /* Telegram Bot button - compact */
+    .universal-top-bar > button:nth-of-type(1) {
+        order: 2;
+        flex: 0 0 auto;
+        font-size: 0.5rem !important;
+        padding: 4px 10px !important;
+        height: 26px !important;
+        border-radius: 13px !important;
+        font-weight: 700 !important;
+    }
+    
+    /* Refresh button - compact */
+    .universal-top-bar > button:nth-of-type(2) {
+        order: 3;
+        flex: 0 0 auto;
+        font-size: 0.5rem !important;
+        padding: 4px 10px !important;
+        height: 26px !important;
+        border-radius: 13px !important;
+        font-weight: 700 !important;
+    }
+    
+    /* Help button - compact */
+    .universal-top-bar > button:nth-of-type(3) {
+        order: 4;
+        flex: 0 0 auto;
+        font-size: 0.5rem !important;
+        padding: 4px 10px !important;
+        height: 26px !important;
+        border-radius: 13px !important;
+        font-weight: 700 !important;
+    }
+    
+    /* Telegram Bot button - compact */
+    .universal-top-bar > button:nth-of-type(4) {
+        order: 5;
+        flex: 0 0 auto;
+        font-size: 0.5rem !important;
+        padding: 4px 10px !important;
+        height: 26px !important;
+        border-radius: 13px !important;
+        font-weight: 700 !important;
+    }
+    
+    /* Language selector - right side, compact */
+    .universal-top-bar > select {
+        order: 7;
+        flex: 0 0 auto;
+        font-size: 0.5rem !important;
+        padding: 4px 8px !important;
+        height: 26px !important;
+        border-radius: 13px !important;
+        font-weight: 700 !important;
+        min-width: 75px;
+        border: 1px solid rgba(255, 215, 0, 0.5) !important;
+    }
+    
+    /* Adjust nav bar position for mobile */
+    .universal-nav {
+        top: 35px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .universal-top-bar {
+        height: 32px !important;
+        min-height: 32px !important;
+        max-height: 32px !important;
+        padding: 3px 6px !important;
+        gap: 5px !important;
+    }
+    
+    .universal-top-bar .theme-switch {
+        width: 30px !important;
+        height: 15px !important;
+    }
+    
+    .universal-top-bar .theme-slider-icon {
+        height: 11px !important;
+        width: 11px !important;
+        font-size: 6px !important;
+    }
+    
+    .universal-top-bar > div:nth-of-type(2) #topBonusMenuBtn {
+        font-size: 0.48rem !important;
+        padding: 3px 8px !important;
+        height: 24px !important;
+    }
+    
+    .universal-top-bar > div:nth-of-type(2) #bonusDropdownMenu {
+        min-width: 130px !important;
+        font-size: 0.6rem !important;
+    }
+    
+    .universal-top-bar > button:nth-of-type(1) {
+        font-size: 0.48rem !important;
+        padding: 3px 8px !important;
+        height: 24px !important;
+    }
+    
+    .universal-top-bar > button:nth-of-type(2) {
+        font-size: 0.48rem !important;
+        padding: 3px 8px !important;
+        height: 24px !important;
+    }
+    
+    .universal-top-bar > button:nth-of-type(3) {
+        font-size: 0.48rem !important;
+        padding: 3px 8px !important;
+        height: 24px !important;
+    }
+    
+    .universal-top-bar > button:nth-of-type(4) {
+        font-size: 0.48rem !important;
+        padding: 3px 8px !important;
+        height: 24px !important;
+    }
+    
+    .universal-top-bar > button:nth-of-type(5) {
+        font-size: 0.48rem !important;
+        padding: 3px 10px !important;
+        height: 24px !important;
+        min-width: 70px;
+    }
+    
+    .universal-top-bar > select {
+        font-size: 0.48rem !important;
+        padding: 3px 6px !important;
+        height: 24px !important;
+        min-width: 70px;
+    }
+    
+    .universal-nav {
+        top: 32px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .universal-top-bar {
+        height: 30px !important;
+        min-height: 30px !important;
+        max-height: 30px !important;
+        padding: 3px 5px !important;
+        gap: 4px !important;
+    }
+    
+    .universal-top-bar > div:first-of-type span {
+        font-size: 0.4rem !important;
+    }
+    
+    .universal-top-bar .theme-switch {
+        width: 28px !important;
+        height: 14px !important;
+    }
+    
+    .universal-top-bar .theme-slider-icon {
+        height: 10px !important;
+        width: 10px !important;
+        font-size: 6px !important;
+        left: 1px !important;
+    }
+    
+    .universal-top-bar > div:nth-of-type(2) #topBonusMenuBtn {
+        font-size: 0.45rem !important;
+        padding: 3px 7px !important;
+        height: 22px !important;
+    }
+    
+    .universal-top-bar > div:nth-of-type(2) #bonusDropdownMenu {
+        min-width: 120px !important;
+        font-size: 0.55rem !important;
+    }
+    
+    .universal-top-bar > button:nth-of-type(1) {
+        font-size: 0.45rem !important;
+        padding: 3px 7px !important;
+        height: 22px !important;
+    }
+    
+    .universal-top-bar > button:nth-of-type(2) {
+        font-size: 0.45rem !important;
+        padding: 3px 7px !important;
+        height: 22px !important;
+    }
+    
+    .universal-top-bar > button:nth-of-type(3) {
+        font-size: 0.45rem !important;
+        padding: 3px 7px !important;
+        height: 22px !important;
+    }
+    
+    .universal-top-bar > button:nth-of-type(4) {
+        font-size: 0.45rem !important;
+        padding: 3px 7px !important;
+        height: 22px !important;
+    }
+    
+    .universal-top-bar > button:nth-of-type(5) {
+        font-size: 0.45rem !important;
+        padding: 3px 8px !important;
+        height: 22px !important;
+        min-width: 60px;
+    }
+    
+    .universal-top-bar > select {
+        font-size: 0.45rem !important;
+        padding: 3px 5px !important;
+        height: 22px !important;
+        min-width: 65px;
+    }
+    
+    .universal-nav {
+        top: 30px !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .universal-top-bar {
+        height: 28px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
+        padding: 2px 4px !important;
+        gap: 3px !important;
+    }
+    
+    .universal-top-bar > div:nth-of-type(2) #topBonusMenuBtn {
+        font-size: 0.4rem !important;
+        padding: 2px 6px !important;
+        height: 20px !important;
+    }
+    
+    .universal-top-bar > div:nth-of-type(2) #bonusDropdownMenu {
+        min-width: 110px !important;
+        font-size: 0.5rem !important;
+    }
+    
+    .universal-top-bar > button:nth-of-type(1) {
+        font-size: 0.4rem !important;
+        padding: 2px 6px !important;
+        height: 20px !important;
+    }
+    
+    .universal-top-bar > button:nth-of-type(2) {
+        font-size: 0.4rem !important;
+        padding: 2px 6px !important;
+        height: 20px !important;
+    }
+    
+    .universal-top-bar > button:nth-of-type(3) {
+        font-size: 0.4rem !important;
+        padding: 2px 6px !important;
+        height: 20px !important;
+    }
+    
+    .universal-top-bar > button:nth-of-type(4) {
+        font-size: 0.4rem !important;
+        padding: 2px 6px !important;
+        height: 20px !important;
+    }
+    
+    .universal-top-bar > button:nth-of-type(5) {
+        font-size: 0.4rem !important;
+        padding: 2px 7px !important;
+        height: 20px !important;
+        min-width: 55px;
+    }
+    
+    .universal-top-bar > select {
+        font-size: 0.4rem !important;
+        padding: 2px 4px !important;
+        height: 20px !important;
+        min-width: 60px;
+    }
+    
+    .universal-nav {
+        top: 28px !important;
+    }
+}
+
+/* Hamburger Menu Styles - Hidden on desktop by default */
+.hamburger-menu-btn {
+    display: none;
+}
+
+/* Hamburger Menu Styles */
+@media (max-width: 768px) {
+    .hamburger-menu-btn {
+        display: flex !important;
+    }
+    
+    .nav-center {
+        display: none !important;
+    }
+    
+    .nav-auth-container {
+        display: none !important;
+    }
+    
+    /* Hamburger animation */
+    .hamburger-menu-btn.active span:nth-child(1) {
+        transform: rotate(45deg) translate(4px, 4px);
+    }
+    .hamburger-menu-btn.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger-menu-btn.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(4px, -4px);
+    }
+    .hamburger-menu-btn span {
+        transition: all 0.3s ease;
+    }
+}
+</style>
+
+<!-- Top Universal Bar (Thin Bar) -->
+<div class="universal-top-bar" style="background: #0B1020; height: 28px; display: flex; align-items: center; justify-content: flex-end; padding: 0 15px; gap: 10px; border-bottom: 1px solid rgba(255, 215, 0, 0.3); position: fixed; top: 0; left: 0; right: 0; z-index: 9998; min-height: 28px; max-height: 28px; overflow: visible; will-change: transform; transform: translateZ(0);">
+
+<script>
+// Initialize only the player site's own theme preference.
+(function() {
+    const themeKey = window.siteThemePresets
+        ? window.siteThemePresets.getThemeStorageKey()
+        : 'gobezTheme:player-site';
+    const savedTheme = window.siteThemePresets
+        ? window.siteThemePresets.getSavedTheme()
+        : localStorage.getItem(themeKey) || 'dark-blue';
+    if (!localStorage.getItem(themeKey)) {
+        if (window.siteThemePresets) window.siteThemePresets.saveTheme(savedTheme);
+        else {
+            localStorage.setItem(themeKey, savedTheme);
+            localStorage.setItem('gobezColorScheme:player-site', 'dark');
+        }
+    }
+    const preset = window.siteThemePresets && window.siteThemePresets.resolve(savedTheme);
+    document.documentElement.setAttribute('data-theme', preset ? preset.scheme : 'dark');
+})();
+</script>
+    <!-- Bonus Menu Dropdown -->
+    <div style="position: relative; display: flex; align-items: center;">
+        <button id="topBonusMenuBtn" onclick="toggleBonusDropdown()" title="Bonus Menu" style="background: linear-gradient(135deg, #FFD700, #FFA500); color: #000; border: none; padding: 3px 8px; border-radius: 12px; font-size: 0.5rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 3px; height: 22px; white-space: nowrap;">
+            🎁 <span>BONUS</span> ▼
+        </button>
+        <ul id="bonusDropdownMenu" style="position: absolute; top: 100%; left: 0; background: #0B1020; border: 1px solid #FFD700; border-radius: 6px; min-width: 160px; list-style: none; padding: 6px 0; margin: 0; z-index: 10001; box-shadow: 0 4px 12px rgba(0,0,0,0.5);">
+            <li><a href="#/prediction-pool" class="bonus-dropdown-item" data-route="/prediction-pool" style="display: block; padding: 8px 14px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase; cursor: pointer; transition: background 0.2s;">🔮 Prediction Win</a></li>
+            <li><a href="#/free-gift" class="bonus-dropdown-item" data-route="/free-gift" style="display: block; padding: 8px 14px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase; cursor: pointer; transition: background 0.2s;">🎁 Free Gift</a></li>
+            <li><a href="#/bingo-bonus" class="bonus-dropdown-item" data-route="/bingo-bonus" style="display: block; padding: 8px 14px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase; cursor: pointer; transition: background 0.2s;">🎯 Bingo Bonus</a></li>
+            <li><a href="#/bingo-knockout" class="bonus-dropdown-item" data-route="/bingo-knockout" style="display: block; padding: 8px 14px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase; cursor: pointer; transition: background 0.2s;">🔴 Bingo Knockout</a></li>
+        </ul>
+    </div>
+
+    <!-- Theme Toggle Switch -->
+    <div style="display: flex; align-items: center; gap: 6px;">
+        <span style="font-size: 0.5rem; color: #ffffff !important; font-weight: 600;" data-translate="theme">Theme</span>
+        <label class="theme-switch" style="position: relative; display: inline-block; width: 40px; height: 20px; cursor: pointer;">
+            <input type="checkbox" id="themeSwitchCheckbox" style="opacity: 0; width: 0; height: 0;">
+            <span class="theme-slider" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #000000 !important; border-radius: 20px; transition: 0.3s; border: 1px solid rgba(255, 255, 255, 0.3);">
+                <span class="theme-slider-icon" id="themeSliderIcon" style="position: absolute; height: 14px; width: 14px; left: 3px; bottom: 2px; background-color: white; border-radius: 50%; transition: 0.3s; display: flex; align-items: center; justify-content: center; font-size: 8px;">🌙</span>
+            </span>
+        </label>
+    </div>
+
+    <!-- Deposit Button -->
+    <button id="topDepositBtn" onclick="openDepositModal()" title="Deposit" style="background: linear-gradient(135deg, #FFD700, #FFA500); color: #000; border: none; padding: 3px 8px; border-radius: 12px; font-size: 0.5rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 3px; height: 22px; white-space: nowrap;">
+        ETB <span data-translate="deposit">DEPOSIT</span>
+    </button>
+
+    <!-- Refresh Button -->
+    <button id="topRefreshBtn" onclick="window.location.reload()" title="Refresh Page" style="background: rgba(255, 215, 0, 0.15); color: #FFD700; border: 1px solid rgba(255, 215, 0, 0.4); padding: 3px 8px; border-radius: 12px; font-size: 0.5rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; height: 22px; width: 30px; transition: all 0.2s;">
+        ⟳
+    </button>
+
+    <!-- How to Play Button -->
+    <button id="topHelpBtn" onclick="openHowToPlayPopup()" title="How to Play" style="background: rgba(255, 215, 0, 0.15); color: #FFD700; border: 1px solid rgba(255, 215, 0, 0.4); padding: 3px 8px; border-radius: 12px; font-size: 0.5rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; height: 22px; width: 30px; transition: all 0.2s;">
+        ?
+    </button>
+
+    <!-- Telegram Bot Button -->
+    <button style="background: #FFD700 !important; color: #000000 !important; border: none; padding: 3px 8px; border-radius: 12px; font-size: 0.5rem; font-weight: 700; cursor: pointer; height: 22px;">📱 <span data-translate="telegram_bot">Telegram Bot</span></button>
+
+    <!-- Language Selector -->
+    <select id="languageSelector" onchange="changeLanguage(this.value)" style="background: #FFD700 !important; color: #000000 !important; border: none; padding: 3px 6px; border-radius: 12px; font-size: 0.5rem; font-weight: 700; cursor: pointer; height: 22px;">
+        <option value="en" style="background: #FFD700; color: #000000;">🇬🇧 English</option>
+        <option value="am" style="background: #FFD700; color: #000000;">🇪🇹 አማርኛ</option>
+    </select>
+    
+    <!-- Language Switcher Script -->
+    <script src="/js/language-switcher.js?v=20261112194926"></script>
+</div>
+
+<nav class="universal-nav" style="background: #0B1020; border-bottom: 3px solid #FFD700; padding: 6px 15px; height: 42px; display: flex; align-items: center; justify-content: space-between; gap: 10px; position: fixed; top: 28px; left: 0; right: 0; z-index: 9999; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); min-height: 42px; overflow: visible; will-change: transform; transform: translateZ(0);">
+    <!-- Logo on Left Corner -->
+    <div class="nav-logo-container" style="display: flex; align-items: center; flex-shrink: 0; height: 38px; width: auto; background: #1a1f3a; padding: 4px 12px; border-radius: 6px;">
+        <img src="media/logo22.png" alt="Gobez Games" class="nav-logo" style="height: 38px; min-height: 38px; max-height: 38px; width: auto; max-width: 180px; min-width: 90px; object-fit: contain; box-shadow: none; filter: none;">
+    </div>
+    
+    <!-- Center Container: Nav Menu + Action Buttons -->
+    <div class="nav-center" style="display: flex; align-items: center; justify-content: center; gap: 12px; flex: 1; overflow: visible;">
+    
+        <!-- Navigation Menu - Center -->
+        <ul class="nav-menu" style="display: flex; list-style: none; margin: 0; padding: 0; gap: 6px; align-items: center; overflow: visible;">
+        <li data-nav="home"><a href="#/" class="nav-link active" data-route="/" style="padding: 6px 12px; border-radius: 4px; font-size: 0.65rem; text-decoration: none; color: #000; background: #FFD700; font-weight: 700; transition: all 0.2s; white-space: nowrap; display: inline-flex; align-items: center; text-transform: uppercase; letter-spacing: 0.5px; height: 28px; border: none;">🏠 <span data-translate="home">HOME</span></a></li>
+        <li data-nav="bingo" class="hide-on-mobile"><a href="#/bingo" class="nav-link" data-route="/bingo" style="padding: 6px 12px; border-radius: 4px; font-size: 0.65rem; text-decoration: none; color: #FFD700; background: transparent; transition: all 0.2s; white-space: nowrap; display: inline-flex; align-items: center; text-transform: uppercase; letter-spacing: 0.5px; height: 28px; border: none;">🎱 <span data-translate="bingo">BINGO</span></a></li>
+        
+        <!-- Games Menu with Dropdown -->
+        <li class="nav-dropdown" data-nav="games" style="position: relative; overflow: visible;">
+            <a href="#" class="nav-link dropdown-toggle" style="padding: 6px 12px; border-radius: 4px; font-size: 0.65rem; text-decoration: none; color: #FFD700; background: transparent; transition: all 0.2s; white-space: nowrap; display: inline-flex; align-items: center; text-transform: uppercase; letter-spacing: 0.5px; height: 28px; border: none; cursor: pointer;">🎮 <span data-translate="games">GAMES</span> ▼</a>
+            <ul class="dropdown-menu" style="display: none; position: absolute; top: 100%; left: 0; background: #0B1020; border: 1px solid #FFD700; border-radius: 4px; min-width: 180px; list-style: none; padding: 8px 0; margin: 0; z-index: 10000; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+                <li><a href="#/speed-bingo" class="nav-link" data-route="/speed-bingo" style="display: block; padding: 8px 16px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase;">⚡ Speed Bingo</a></li>
+                <li><a href="#/spin-win" class="nav-link" data-route="/spin-win" style="display: block; padding: 8px 16px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase;">🎰 Spin & Win</a></li>
+            </ul>
+        </li>
+        
+        <li data-nav="leaderboard" class="hide-on-mobile"><a href="#/leaderboard" class="nav-link" data-route="/leaderboard" style="padding: 6px 12px; border-radius: 4px; font-size: 0.65rem; text-decoration: none; color: #FFD700; background: transparent; transition: all 0.2s; white-space: nowrap; display: inline-flex; align-items: center; text-transform: uppercase; letter-spacing: 0.5px; height: 28px; border: none;">🏆 <span data-translate="leaders">LEADERS</span></a></li>
+        
+        <!-- Sport Menu with Dropdown -->
+        <li class="nav-dropdown" data-nav="sport" style="position: relative; overflow: visible;">
+            <a href="#" class="nav-link dropdown-toggle" style="padding: 6px 12px; border-radius: 4px; font-size: 0.65rem; text-decoration: none; color: #FFD700; background: transparent; transition: all 0.2s; white-space: nowrap; display: inline-flex; align-items: center; text-transform: uppercase; letter-spacing: 0.5px; height: 28px; border: none; cursor: pointer;">⚽ <span data-translate="sport">SPORT</span> ▼</a>
+            <ul class="dropdown-menu" style="display: none; position: absolute; top: 100%; left: 0; background: #0B1020; border: 1px solid #FFD700; border-radius: 4px; min-width: 180px; list-style: none; padding: 8px 0; margin: 0; z-index: 10000; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+                <li><a href="#/sportbook" class="nav-link" data-route="/sportbook" style="display: block; padding: 8px 16px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase;">🏟️ Sport Book</a></li>
+                <li><a href="#/prediction-pool" class="nav-link" data-route="/prediction-pool" style="display: block; padding: 8px 16px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase;">🔮 Prediction Pool</a></li>
+            </ul>
+        </li>
+        
+        <!-- Virtual Menu with Dropdown -->
+        <li class="nav-dropdown" data-nav="virtual" style="position: relative; overflow: visible;">
+            <a href="#" class="nav-link dropdown-toggle" style="padding: 6px 12px; border-radius: 4px; font-size: 0.65rem; text-decoration: none; color: #FFD700; background: transparent; transition: all 0.2s; white-space: nowrap; display: inline-flex; align-items: center; text-transform: uppercase; letter-spacing: 0.5px; height: 28px; border: none; cursor: pointer;">🎮 <span data-translate="virtual">VIRTUAL</span> ▼</a>
+            <ul class="dropdown-menu" style="display: none; position: absolute; top: 100%; left: 0; background: #0B1020; border: 1px solid #FFD700; border-radius: 4px; min-width: 180px; list-style: none; padding: 8px 0; margin: 0; z-index: 10000; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+                <li><a href="#/fast-keno" class="nav-link" data-route="/fast-keno" style="display: block; padding: 8px 16px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase;">⚡ Fast Keno</a></li>
+                <li><a href="#/boom-mines" class="nav-link" data-route="/boom-mines" style="display: block; padding: 8px 16px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase;">💣 BoomMines</a></li>
+                <li><a href="#/dine" class="nav-link" data-route="/dine" style="display: block; padding: 8px 16px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase;">🍽️ Dine</a></li>
+                <li><a href="#/color-sort" class="nav-link" data-route="/color-sort" style="display: block; padding: 8px 16px; font-size: 0.7rem; color: #FFD700; text-decoration: none; text-transform: uppercase;">🎨 Color Sort</a></li>
+            </ul>
+        </li>
+        
+        <li data-nav="lucky" class="hide-on-mobile"><a href="#/lucky" class="nav-link" data-route="/lucky" style="padding: 6px 12px; border-radius: 4px; font-size: 0.65rem; text-decoration: none; color: #FFD700; background: transparent; transition: all 0.2s; white-space: nowrap; display: inline-flex; align-items: center; text-transform: uppercase; letter-spacing: 0.5px; height: 28px; border: none;">🍀 <span data-page-content-label="lucky-menu">DRINK</span></a></li>
+        
+        <li data-nav="fund" class="hide-on-mobile"><a href="#/fund" class="nav-link" data-route="/fund" style="padding: 6px 12px; border-radius: 4px; font-size: 0.65rem; text-decoration: none; color: #FFD700; background: transparent; transition: all 0.2s; white-space: nowrap; display: inline-flex; align-items: center; text-transform: uppercase; letter-spacing: 0.5px; height: 28px; border: none;">ETB <span data-translate="fund">FUND</span></a></li>
+        
+        <!-- Referral Income Menu -->
+        <li data-nav="referral-income" class="hide-on-mobile"><a href="#/referral-income" class="nav-link" data-route="/referral-income" style="padding: 6px 12px; border-radius: 4px; font-size: 0.65rem; text-decoration: none; color: #FFD700; background: transparent; transition: all 0.2s; white-space: nowrap; display: inline-flex; align-items: center; text-transform: uppercase; letter-spacing: 0.5px; height: 28px; border: none;">🤝 <span data-translate="referral_income">REFERRAL INCOME</span></a></li>
+        
+        <!-- How to Play Menu -->
+        <li data-nav="how-to-play" class="hide-on-mobile"><a href="#/how-to-play" class="nav-link" data-route="/how-to-play" style="padding: 6px 12px; border-radius: 4px; font-size: 0.65rem; text-decoration: none; color: #FFD700; background: transparent; transition: all 0.2s; white-space: nowrap; display: inline-flex; align-items: center; text-transform: uppercase; letter-spacing: 0.5px; height: 28px; border: none;">❓ <span data-translate="how_to_play">HOW TO PLAY</span></a></li>
+    </ul>
+
+    </div>
+
+</div>
+    
+    <!-- Auth Buttons and Theme Toggle Container - Right -->
+    <div id="authButtonsContainer" class="nav-auth-container" style="display: flex; align-items: center; gap: 3px; flex-shrink: 0; height: 18px;">
+        <!-- Theme toggle and auth buttons will be inserted here by JavaScript -->
+        <button id="createAccountBtn" style="padding: 2px 5px; border-radius: 8px; font-size: 0.45rem; font-weight: 700; border: none; background: #FFD700; color: #000; cursor: pointer; white-space: nowrap; height: 16px; text-transform: uppercase; letter-spacing: 0.1px;"><span data-translate="sign_up">SIGN UP</span></button>
+        <button id="loginBtn" style="padding: 2px 5px; border-radius: 8px; font-size: 0.45rem; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(0, 0, 0, 0.2); color: #ffffff; cursor: pointer; white-space: nowrap; height: 16px; text-transform: uppercase; letter-spacing: 0.1px;"><span data-translate="login">LOGIN</span></button>
+    </div>
+    
+    <!-- Hamburger Menu Button (Mobile Only) -->
+    <button class="hamburger-menu-btn" onclick="toggleMobileMenu()" style="flex-direction: column; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; gap: 4px; background: rgba(255, 215, 0, 0.1); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 6px; cursor: pointer; flex-shrink: 0;">
+        <span style="display: block; width: 18px; height: 2px; background: #FFD700; border-radius: 2px;"></span>
+        <span style="display: block; width: 18px; height: 2px; background: #FFD700; border-radius: 2px;"></span>
+        <span style="display: block; width: 18px; height: 2px; background: #FFD700; border-radius: 2px;"></span>
+    </button>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobileMenuOverlay" class="mobile-menu-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); z-index: 10000; align-items: center; justify-content: center;">
+    <div class="mobile-menu-content" style="background: #1a1d2e; border-radius: 15px; padding: 20px; max-width: 90%; width: 400px; max-height: 80vh; overflow-y: auto;">
+        <div class="mobile-menu-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 style="color: #FFD700; margin: 0;">Menu</h3>
+            <button onclick="toggleMobileMenu()" style="background: none; border: none; color: #FFD700; font-size: 1.5rem; cursor: pointer;">&times;</button>
+        </div>
+        <ul class="mobile-menu-list" style="list-style: none; padding: 0; margin: 0;">
+            <li style="margin-bottom: 10px;"><a href="#/" data-route="/" style="display: block; padding: 12px; background: rgba(255, 215, 0, 0.1); border-radius: 8px; color: #FFD700; text-decoration: none; font-size: 0.9rem;">🏠 <span data-translate="home">HOME</span></a></li>
+            <li style="margin-bottom: 10px;"><a href="#/bingo" data-route="/bingo" style="display: block; padding: 12px; background: rgba(255, 215, 0, 0.1); border-radius: 8px; color: #FFD700; text-decoration: none; font-size: 0.9rem;">🎱 <span data-translate="bingo">BINGO</span></a></li>
+            
+            <!-- Games Menu (Mobile) -->
+            <li style="margin-bottom: 10px;"><a href="#/speed-bingo" data-route="/speed-bingo" style="display: block; padding: 12px; background: rgba(255, 215, 0, 0.1); border-radius: 8px; color: #FFD700; text-decoration: none; font-size: 0.9rem;">🎮 <span data-translate="games">GAMES</span> <span style="font-size: 0.7rem;">▼</span></a></li>
+            <li style="margin-bottom: 5px; margin-left: 20px;"><a href="#/speed-bingo" data-route="/speed-bingo" style="display: block; padding: 8px 12px; background: rgba(255, 215, 0, 0.05); border-radius: 6px; color: #FFD700; text-decoration: none; font-size: 0.8rem;">⚡ Speed Bingo</a></li>
+            <li style="margin-bottom: 10px; margin-left: 20px;"><a href="#/spin-win" data-route="/spin-win" style="display: block; padding: 8px 12px; background: rgba(255, 215, 0, 0.05); border-radius: 6px; color: #FFD700; text-decoration: none; font-size: 0.8rem;">🎰 Spin & Win</a></li>
+            
+            <li style="margin-bottom: 10px;"><a href="#/leaderboard" data-route="/leaderboard" style="display: block; padding: 12px; background: rgba(255, 215, 0, 0.1); border-radius: 8px; color: #FFD700; text-decoration: none; font-size: 0.9rem;">🏆 <span data-translate="leaders">LEADERS</span></a></li>
+            
+            <!-- Sport Menu (Mobile) -->
+            <li style="margin-bottom: 10px;"><a href="#/sportbook" data-route="/sportbook" style="display: block; padding: 12px; background: rgba(255, 215, 0, 0.1); border-radius: 8px; color: #FFD700; text-decoration: none; font-size: 0.9rem;">⚽ <span data-translate="sport">SPORT</span> <span style="font-size: 0.7rem;">▼</span></a></li>
+            <li style="margin-bottom: 5px; margin-left: 20px;"><a href="#/sportbook" data-route="/sportbook" style="display: block; padding: 8px 12px; background: rgba(255, 215, 0, 0.05); border-radius: 6px; color: #FFD700; text-decoration: none; font-size: 0.8rem;">🏟️ Sport Book</a></li>
+            <li style="margin-bottom: 10px; margin-left: 20px;"><a href="#/prediction-pool" data-route="/prediction-pool" style="display: block; padding: 8px 12px; background: rgba(255, 215, 0, 0.05); border-radius: 6px; color: #FFD700; text-decoration: none; font-size: 0.8rem;">🔮 Prediction Pool</a></li>
+            
+            <!-- Virtual Menu (Mobile) -->
+            <li style="margin-bottom: 10px;"><a href="#/fast-keno" data-route="/fast-keno" style="display: block; padding: 12px; background: rgba(255, 215, 0, 0.1); border-radius: 8px; color: #FFD700; text-decoration: none; font-size: 0.9rem;">🎮 <span data-translate="virtual">VIRTUAL</span> <span style="font-size: 0.7rem;">▼</span></a></li>
+            <li style="margin-bottom: 5px; margin-left: 20px;"><a href="#/fast-keno" data-route="/fast-keno" style="display: block; padding: 8px 12px; background: rgba(255, 215, 0, 0.05); border-radius: 6px; color: #FFD700; text-decoration: none; font-size: 0.8rem;">⚡ Fast Keno</a></li>
+            <li style="margin-bottom: 5px; margin-left: 20px;"><a href="#/boom-mines" data-route="/boom-mines" style="display: block; padding: 8px 12px; background: rgba(255, 215, 0, 0.05); border-radius: 6px; color: #FFD700; text-decoration: none; font-size: 0.8rem;">💣 BoomMines</a></li>
+            <li style="margin-bottom: 5px; margin-left: 20px;"><a href="#/dine" data-route="/dine" style="display: block; padding: 8px 12px; background: rgba(255, 215, 0, 0.05); border-radius: 6px; color: #FFD700; text-decoration: none; font-size: 0.8rem;">🍽️ Dine</a></li>
+            <li style="margin-bottom: 10px; margin-left: 20px;"><a href="#/color-sort" data-route="/color-sort" style="display: block; padding: 8px 12px; background: rgba(255, 215, 0, 0.05); border-radius: 6px; color: #FFD700; text-decoration: none; font-size: 0.8rem;">🎨 Color Sort</a></li>
+            
+            <li style="margin-bottom: 10px;"><a href="#/lucky" data-route="/lucky" style="display: block; padding: 12px; background: rgba(255, 215, 0, 0.1); border-radius: 8px; color: #FFD700; text-decoration: none; font-size: 0.9rem;">🍀 <span data-page-content-label="lucky-menu">DRINK</span></a></li>
+            <li style="margin-bottom: 10px;"><a href="#/fund" data-route="/fund" style="display: block; padding: 12px; background: rgba(255, 215, 0, 0.1); border-radius: 8px; color: #FFD700; text-decoration: none; font-size: 0.9rem;">ETB <span data-translate="fund">FUND</span></a></li>
+            
+            <!-- Referral Income (Mobile) -->
+            <li style="margin-bottom: 10px;"><a href="#/referral-income" data-route="/referral-income" style="display: block; padding: 12px; background: rgba(255, 215, 0, 0.1); border-radius: 8px; color: #FFD700; text-decoration: none; font-size: 0.9rem;">🤝 <span data-translate="referral_income">REFERRAL INCOME</span></a></li>
+            
+            <!-- How to Play (Mobile) -->
+            <li style="margin-bottom: 10px;"><a href="#/how-to-play" data-route="/how-to-play" style="display: block; padding: 12px; background: rgba(255, 215, 0, 0.1); border-radius: 8px; color: #FFD700; text-decoration: none; font-size: 0.9rem;">❓ <span data-translate="how_to_play">HOW TO PLAY</span></a></li>
+        </ul>
+    </div>
+</div>
+
+
+<!-- Deposit Modal -->
+<div id="depositModal" class="deposit-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 10000; align-items: center; justify-content: center; animation: modalFadeIn 0.3s ease;">
+    <div class="deposit-modal-backdrop" onclick="closeDepositModal()" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85);"></div>
+    <div class="deposit-modal-content" style="background: #1a1d2e; border: 2px solid #FFD700; border-radius: 12px; padding: 24px; max-width: 420px; width: 90%; max-height: 85vh; overflow-y: auto; position: relative; z-index: 10001; box-shadow: 0 8px 32px rgba(0,0,0,0.5);">
+        <div class="deposit-modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 style="color: #FFD700; margin: 0; font-size: 1.3rem; font-weight: 700;">ETB Deposit</h2>
+            <button onclick="closeDepositModal()" style="background: none; border: none; color: #FFD700; font-size: 1.8rem; cursor: pointer; line-height: 1; padding: 0;">&times;</button>
+        </div>
+        
+        <div class="deposit-methods" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;">
+            <button class="deposit-method-btn" onclick="selectDepositMethod('telebirr')" style="background: #0B1020; border: 2px solid #FFD700; border-radius: 10px; padding: 16px 12px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                <span style="font-size: 2rem;">📱</span>
+                <span style="color: #FFD700; font-weight: 600; font-size: 0.8rem; text-align: center;">TeleBirr</span>
+            </button>
+            <button class="deposit-method-btn" onclick="selectDepositMethod('ebirr')" style="background: #0B1020; border: 2px solid #FFD700; border-radius: 10px; padding: 16px 12px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                <img src="/media/EBIRR.png" alt="" style="width: 2rem; height: 2rem; object-fit: contain;">
+                <span style="color: #FFD700; font-weight: 600; font-size: 0.8rem; text-align: center;">eBirr</span>
+            </button>
+            <button class="deposit-method-btn" onclick="selectDepositMethod('cbebirr')" style="background: #0B1020; border: 2px solid #FFD700; border-radius: 10px; padding: 16px 12px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                <span style="font-size: 2rem;">🏦</span>
+                <span style="color: #FFD700; font-weight: 600; font-size: 0.8rem; text-align: center;">CBE BIRR</span>
+            </button>
+            <button class="deposit-method-btn" onclick="selectDepositMethod('bank')" style="background: #0B1020; border: 2px solid #FFD700; border-radius: 10px; padding: 16px 12px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                <span style="font-size: 2rem;">🏛️</span>
+                <span style="color: #FFD700; font-weight: 600; font-size: 0.8rem; text-align: center;">Bank Transfer</span>
+            </button>
+            <button class="deposit-method-btn" onclick="selectDepositMethod('crypto')" style="background: #0B1020; border: 2px solid #666; border-radius: 10px; padding: 16px 12px; cursor: not-allowed; opacity: 0.5; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                <span style="font-size: 2rem;">₿</span>
+                <span style="color: #999; font-weight: 600; font-size: 0.8rem; text-align: center;">Crypto</span>
+            </button>
+        </div>
+        
+        <div class="deposit-info" style="margin-top: 20px; padding: 12px; background: rgba(255, 215, 0, 0.1); border-radius: 8px; border: 1px solid rgba(255, 215, 0, 0.2);">
+            <p style="color: #FFD700; margin: 0 0 8px 0; font-size: 0.75rem; font-weight: 600;">💡 Deposit Bonus: 50% on First Deposit</p>
+            <p style="color: #ccc; margin: 0; font-size: 0.7rem;">Min: 100 ETB | Max Bonus: 5,000 ETB</p>
+        </div>
+    </div>
+</div>
+
+<!-- How to Play Popup -->
+<div id="howToPlayPopup" class="how-to-play-popup" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 10000; align-items: center; justify-content: center; animation: modalFadeIn 0.3s ease;">
+    <div class="how-to-play-backdrop" onclick="closeHowToPlayPopup()" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85);"></div>
+    <div class="how-to-play-content" style="background: #1a1d2e; border: 2px solid #FFD700; border-radius: 12px; padding: 24px; max-width: 500px; width: 90%; max-height: 85vh; overflow-y: auto; position: relative; z-index: 10001; box-shadow: 0 8px 32px rgba(0,0,0,0.5);">
+        <div class="how-to-play-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 style="color: #FFD700; margin: 0; font-size: 1.3rem; font-weight: 700;">❓ How to Play</h2>
+            <button onclick="closeHowToPlayPopup()" style="background: none; border: none; color: #FFD700; font-size: 1.8rem; cursor: pointer; line-height: 1; padding: 0;">&times;</button>
+        </div>
+        
+        <div class="how-to-play-tabs" style="display: flex; gap: 4px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px;">
+            <button class="how-to-play-tab active" onclick="switchHowToPlayTab('general')" style="background: #FFD700; color: #000; border: none; padding: 8px 16px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; cursor: pointer; white-space: nowrap;">🎮 General</button>
+            <button class="how-to-play-tab" onclick="switchHowToPlayTab('bingo')" style="background: transparent; color: #FFD700; border: 1px solid #FFD700; padding: 8px 16px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; cursor: pointer; white-space: nowrap;">🎱 Bingo</button>
+            <button class="how-to-play-tab" onclick="switchHowToPlayTab('speed-bingo')" style="background: transparent; color: #FFD700; border: 1px solid #FFD700; padding: 8px 16px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; cursor: pointer; white-space: nowrap;">⚡ Speed Bingo</button>
+            <button class="how-to-play-tab" onclick="switchHowToPlayTab('spin-win')" style="background: transparent; color: #FFD700; border: 1px solid #FFD700; padding: 8px 16px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; cursor: pointer; white-space: nowrap;">🎰 Spin & Win</button>
+        </div>
+        
+        <div id="howToPlayGeneral" class="how-to-play-panel" style="display: block;">
+            <h3 style="color: #FFD700; margin: 0 0 12px 0; font-size: 0.9rem;">🎮 General Rules</h3>
+            <ul style="color: #ddd; margin: 0; padding-left: 18px; font-size: 0.8rem; line-height: 1.8;">
+                <li>Create an account and deposit funds to start playing</li>
+                <li>Choose your game from the menu (Bingo, Speed Bingo, Spin & Win, etc.)</li>
+                <li>Select a room or game mode that fits your budget</li>
+                <li>Place your bets and play responsibly</li>
+                <li>Winnings are automatically added to your wallet</li>
+                <li>Withdraw your earnings via the Fund section</li>
+            </ul>
+        </div>
+        
+        <div id="howToPlayBingo" class="how-to-play-panel" style="display: none;">
+            <h3 style="color: #FFD700; margin: 0 0 12px 0; font-size: 0.9rem;">🎱 Bingo Rules</h3>
+            <ul style="color: #ddd; margin: 0; padding-left: 18px; font-size: 0.8rem; line-height: 1.8;">
+                <li>Buy one or more bingo cards before the game starts</li>
+                <li>Numbers are called randomly (1-75 for 75-ball, 1-90 for 90-ball)</li>
+                <li>Mark numbers on your card as they're called</li>
+                <li>Complete a line (horizontal, vertical, diagonal) to win</li>
+                <li>Full house (all numbers) wins the jackpot</li>
+                <li>Auto-daub feature marks numbers automatically</li>
+            </ul>
+        </div>
+        
+        <div id="howToPlaySpeedBingo" class="how-to-play-panel" style="display: none;">
+            <h3 style="color: #FFD700; margin: 0 0 12px 0; font-size: 0.9rem;">⚡ Speed Bingo Rules</h3>
+            <ul style="color: #ddd; margin: 0; padding-left: 18px; font-size: 0.8rem; line-height: 1.8;">
+                <li>Fast-paced bingo with shorter call intervals</li>
+                <li>Games complete in 2-3 minutes</li>
+                <li>Buy cards quickly before each round starts</li>
+                <li>First to complete pattern wins</li>
+                <li>Multiple winners split the prize pool</li>
+                <li>Perfect for quick gaming sessions</li>
+            </ul>
+        </div>
+        
+        <div id="howToPlaySpinWin" class="how-to-play-panel" style="display: none;">
+            <h3 style="color: #FFD700; margin: 0 0 12px 0; font-size: 0.9rem;">🎰 Spin & Win Rules</h3>
+            <ul style="color: #ddd; margin: 0; padding-left: 18px; font-size: 0.8rem; line-height: 1.8;">
+                <li>Select your bet amount and number of lines</li>
+                <li>Press SPIN to start the reels</li>
+                <li>Match symbols on active paylines to win</li>
+                <li>Special symbols: Wild, Scatter, Bonus</li>
+                <li>Free spins triggered by 3+ scatter symbols</li>
+                <li>Jackpot available on max bet</li>
+            </ul>
+        </div>
+        
+        <div style="margin-top: 20px; padding: 12px; background: rgba(255, 215, 0, 0.1); border-radius: 8px; border: 1px solid rgba(255, 215, 0, 0.2);">
+            <p style="color: #FFD700; margin: 0 0 8px 0; font-size: 0.75rem; font-weight: 600;">🎯 Play Responsibly</p>
+            <p style="color: #ccc; margin: 0; font-size: 0.7rem;">Set limits, take breaks, and never chase losses. Gambling should be fun!</p>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.deposit-method-btn:hover {
+    background: #FFD700 !important;
+    color: #000 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+}
+.deposit-method-btn:hover span {
+    color: #000 !important;
+}
+
+.how-to-play-tab:hover {
+        background: rgba(255, 215, 0, 0.2) !important;
+    }
+
+    .how-to-play-tab.active {
+        background: #FFD700 !important;
+        color: #000 !important;
+    }
+
+    .bonus-dropdown-item:hover {
+        background: rgba(255, 215, 0, 0.15) !important;
+    }
+    
+    /* Bonus dropdown menu visibility */
+    #bonusDropdownMenu {
+        display: none;
+    }
+    
+    #bonusDropdownMenu.bonus-dropdown-show {
+        display: block;
+    }
+
+#topDepositBtn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(255, 215, 0, 0.5) !important;
+    }
+
+    #topRefreshBtn:hover, #topHelpBtn:hover {
+        background: #FFD700 !important;
+        color: #000 !important;
+        border-color: #FFD700 !important;
+    }
+</style>
+<nav class="mobile-bottom-nav" id="mobileBottomNav" role="navigation" aria-label="Main navigation">
+    <a href="#/" class="mobile-bottom-nav-item active" data-route="/" data-nav="home">
+        <span class="bottom-nav-icon">🏠</span>
+        <span class="bottom-nav-label" data-translate="home">Home</span>
+    </a>
+    <a href="#/bingo" class="mobile-bottom-nav-item" data-route="/bingo" data-nav="bingo">
+        <span class="bottom-nav-icon">🎱</span>
+        <span class="bottom-nav-label" data-translate="bingo">Bingo</span>
+    </a>
+    <a href="#/leaderboard" class="mobile-bottom-nav-item" data-route="/leaderboard" data-nav="leaderboard">
+        <span class="bottom-nav-icon">🏆</span>
+        <span class="bottom-nav-label" data-translate="leaders">Leaders</span>
+    </a>
+    <a href="#/lucky" class="mobile-bottom-nav-item" data-route="/lucky" data-nav="lucky">
+        <span class="bottom-nav-icon">🍀</span>
+        <span class="bottom-nav-label" data-page-content-label="lucky-menu">Drink</span>
+    </a>
+    <a href="#/fund" class="mobile-bottom-nav-item" data-route="/fund" data-nav="fund">
+        <span class="bottom-nav-icon">ETB</span>
+        <span class="bottom-nav-label" data-translate="fund">Fund</span>
+    </a>
+    <a href="#/referral-income" class="mobile-bottom-nav-item" data-route="/referral-income" data-nav="referral-income">
+        <span class="bottom-nav-icon">🤝</span>
+        <span class="bottom-nav-label" data-translate="referral_income">Referral</span>
+    </a>
+    <a href="#/how-to-play" class="mobile-bottom-nav-item" data-route="/how-to-play" data-nav="how-to-play">
+        <span class="bottom-nav-icon">❓</span>
+        <span class="bottom-nav-label" data-translate="how_to_play">How to Play</span>
+    </a>
+</nav>
+
+
+<style>
+/* Theme Switch Styles */
+.theme-switch input:checked + .theme-slider {
+    background-color: #000000 !important;
+}
+
+/* Mobile Bottom Navigation Bar */
+.mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 65px;
+    background: #0B1020;
+    border-top: 3px solid #FFD700;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 1000;
+    box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.5);
+    padding: 0 10px;
+    gap: 5px;
+}
+
+.mobile-bottom-nav.hidden {
+    display: none;
+}
+
+.mobile-bottom-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 4px;
+    background: transparent;
+    border: none;
+    color: #FFD700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 8px;
+    min-width: 0;
+    text-decoration: none;
+}
+
+.mobile-bottom-nav-item:hover,
+.mobile-bottom-nav-item:focus {
+    background: rgba(255, 215, 0, 0.1);
+    color: #FFD700;
+    transform: translateY(-2px);
+}
+
+.mobile-bottom-nav-item.active {
+    background: rgba(255, 215, 0, 0.15);
+    color: #FFD700;
+}
+
+.mobile-bottom-nav-item.active .bottom-nav-icon {
+    color: #FFD700;
+}
+
+.mobile-bottom-nav-item .bottom-nav-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+    transition: all 0.2s ease;
+}
+
+.mobile-bottom-nav-item .bottom-nav-label {
+    font-size: 0.55rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+/* Desktop responsive - show as floating bar on larger screens */
+@media (min-width: 769px) {
+    .mobile-bottom-nav {
+        position: fixed;
+        bottom: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        right: auto;
+        width: auto;
+        max-width: 950px;
+        height: 60px;
+        border-radius: 35px;
+        border: 3px solid rgba(255, 215, 0, 0.6);
+        box-shadow: 
+            0 12px 40px rgba(255, 215, 0, 0.25), 
+            0 0 0 1px rgba(255, 215, 0, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(25px);
+        background: linear-gradient(135deg, rgba(11, 16, 32, 0.98) 0%, rgba(26, 31, 58, 0.95) 100%);
+        padding: 0 20px;
+        z-index: 999;
+        animation: bottomNavSlideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    @keyframes bottomNavSlideUp {
+        from {
+            opacity: 0;
+            transform: translateX(-50%) translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    }
+    
+    .mobile-bottom-nav-item {
+        padding: 10px 20px;
+        gap: 5px;
+        border-radius: 25px;
+    }
+    
+    .mobile-bottom-nav-item .bottom-nav-icon {
+        font-size: 1.3rem;
+    }
+    
+    .mobile-bottom-nav-item .bottom-nav-label {
+        font-size: 0.7rem;
+    }
+    
+    .mobile-bottom-nav-item:hover {
+        background: rgba(255, 215, 0, 0.25);
+        transform: translateY(-4px) scale(1.08);
+        box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+    }
+    
+    .mobile-bottom-nav-item.active {
+        background: linear-gradient(135deg, #FFD700, #FFA500);
+        color: #000;
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+    }
+    
+    .mobile-bottom-nav-item.active .bottom-nav-icon,
+    .mobile-bottom-nav-item.active .bottom-nav-label {
+        color: #000;
+    }
+}
+
+/* Tablet adjustments */
+@media (max-width: 768px) and (min-width: 481px) {
+    .mobile-bottom-nav {
+        height: 60px;
+        padding: 0 8px;
+    }
+    
+    .mobile-bottom-nav-item .bottom-nav-icon {
+        font-size: 1.3rem;
+    }
+    
+    .mobile-bottom-nav-item .bottom-nav-label {
+        font-size: 0.5rem;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+    .mobile-bottom-nav {
+        height: 55px;
+        padding: 0 5px;
+        gap: 2px;
+    }
+    
+    .mobile-bottom-nav-item {
+        padding: 5px 3px;
+        gap: 1px;
+    }
+    
+    .mobile-bottom-nav-item .bottom-nav-icon {
+        font-size: 1.1rem;
+    }
+    
+    .mobile-bottom-nav-item .bottom-nav-label {
+        font-size: 0.45rem;
+    }
+}
+
+/* Extra small */
+@media (max-width: 360px) {
+    .mobile-bottom-nav {
+        height: 50px;
+    }
+    
+    .mobile-bottom-nav-item .bottom-nav-icon {
+        font-size: 1rem;
+    }
+    
+    .mobile-bottom-nav-item .bottom-nav-label {
+        font-size: 0.4rem;
+    }
+}
+
+/* Light theme bottom nav */
+[data-theme="light"] .mobile-bottom-nav {
+    background: #1976d2;
+    border-top-color: #1976d2;
+    box-shadow: 0 -2px 15px rgba(25, 118, 210, 0.3);
+}
+
+[data-theme="light"] .mobile-bottom-nav-item {
+    color: #ffffff;
+}
+
+[data-theme="light"] .mobile-bottom-nav-item:hover,
+[data-theme="light"] .mobile-bottom-nav-item:focus {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+[data-theme="light"] .mobile-bottom-nav-item.active {
+    background: #ffffff;
+    color: #1976d2;
+}
+
+[data-theme="light"] .mobile-bottom-nav-item.active .bottom-nav-icon,
+[data-theme="light"] .mobile-bottom-nav-item.active .bottom-nav-label {
+    color: #1976d2;
+}
+
+[data-theme="light"] .mobile-bottom-nav-item .bottom-nav-icon {
+    color: #ffffff;
+}
+
+@media (min-width: 769px) {
+    [data-theme="light"] .mobile-bottom-nav {
+        background: linear-gradient(135deg, rgba(25, 118, 210, 0.98) 0%, rgba(13, 71, 161, 0.95) 100%);
+        border-color: rgba(255, 255, 255, 0.4);
+        box-shadow: 
+            0 12px 40px rgba(25, 118, 210, 0.35), 
+            0 0 0 1px rgba(255, 255, 255, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        animation: bottomNavSlideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    [data-theme="light"] .mobile-bottom-nav-item:hover {
+        background: rgba(255, 255, 255, 0.35);
+        transform: translateY(-4px) scale(1.08);
+        box-shadow: 0 8px 20px rgba(25, 118, 210, 0.3);
+    }
+    
+    [data-theme="light"] .mobile-bottom-nav-item.active {
+        background: #ffffff;
+        color: #1976d2;
+        box-shadow: 0 4px 15px rgba(25, 118, 210, 0.4);
+    }
+    
+    [data-theme="light"] .mobile-bottom-nav-item.active .bottom-nav-icon,
+    [data-theme="light"] .mobile-bottom-nav-item.active .bottom-nav-label {
+        color: #1976d2;
+    }
+}
+
+/* Add bottom padding to body for mobile to prevent content being hidden behind nav */
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 70px;
+    }
+}
+
+.theme-switch input:checked + .theme-slider .theme-slider-icon {
+    transform: translateX(18px);
+}
+
+/* Light theme top bar */
+[data-theme="light"] .universal-top-bar {
+    background: #FFD700 !important;
+}
+</style>
+
+<script>
+// AGGRESSIVE THEME TOGGLE - WORKS IMMEDIATELY
+(function() {
+    console.log('🎨 AGGRESSIVE THEME SYSTEM LOADING...');
+    
+    setTimeout(function() {
+        const checkbox = document.getElementById('themeSwitchCheckbox');
+        const themeSwitch = document.querySelector('.theme-switch');
+        
+        if (!checkbox || !themeSwitch) {
+            console.error('❌ Theme switch not found!');
+            return;
+        }
+        
+        // 🔥🔥🔥 AGGRESSIVE THEME APPLICATION 🔥🔥🔥
+        function APPLY_THEME_NOW(isLight) {
+            console.log('🔥 APPLYING THEME AGGRESSIVELY:', isLight ? 'THEME 2 (CHATKRI GREEN)' : 'THEME 1 (DARK NAVY)');
+            
+            const html = document.documentElement;
+            const body = document.body;
+            
+            // 🖼️ CHANGE LOGO BASED ON THEME
+            const logoImg = document.querySelector('.nav-logo');
+            if (logoImg) {
+                if (isLight) {
+                    logoImg.src = 'media/logo2222.png';
+                    console.log('🖼️ Logo changed to logo2222.png (Theme 2)');
+                } else {
+                    logoImg.src = 'media/logo22.png';
+                    console.log('🖼️ Logo changed to logo22.png (Theme 1)');
+                }
+            }
+            
+            if (isLight) {
+                // 🔥🔥🔥 THEME 2 - CHATKRI GREEN STYLE 🔥🔥🔥
+                console.log('🔥 APPLYING CHATKRI GREEN THEME!');
+                
+                html.setAttribute('data-theme', 'light');
+                
+                // BODY - Light gray
+                body.style.setProperty('background', '#e8e8e8', 'important');
+                body.style.setProperty('color', '#000000', 'important');
+                
+                // ALL MAIN AREAS - Light gray
+                document.querySelectorAll('#app-content, .page-content, main, .home-container, .games-grid').forEach(el => {
+                    el.style.setProperty('background', '#e8e8e8', 'important');
+                    el.style.setProperty('color', '#000000', 'important');
+                });
+                
+                // TOP BAR - BLUE
+                document.querySelectorAll('.universal-top-bar').forEach(el => {
+                    el.style.setProperty('background', '#1976d2', 'important');
+                    el.style.setProperty('border-bottom', 'none', 'important');
+                });
+                
+                // NAVIGATION - BLUE
+                document.querySelectorAll('.universal-nav').forEach(el => {
+                    el.style.setProperty('background', '#1976d2', 'important');
+                    el.style.setProperty('border-bottom', 'none', 'important');
+                });
+                
+                // NAV LINKS - WHITE text, no background
+                document.querySelectorAll('.nav-link').forEach(el => {
+                    if (!el.classList.contains('active')) {
+                        el.style.setProperty('color', '#ffffff', 'important');
+                        el.style.setProperty('background', 'transparent', 'important');
+                        el.style.setProperty('border', 'none', 'important');
+                        el.style.setProperty('font-weight', '600', 'important');
+                    }
+                });
+                
+                // ACTIVE NAV LINK - WHITE background with blue text
+                document.querySelectorAll('.nav-link.active').forEach(el => {
+                    el.style.setProperty('background', '#ffffff', 'important');
+                    el.style.setProperty('color', '#1976d2', 'important');
+                    el.style.setProperty('font-weight', '700', 'important');
+                    el.style.setProperty('border-radius', '4px', 'important');
+                });
+                
+                // CARDS - WHITE with blue borders
+                document.querySelectorAll('.game-card, [class*="card"]').forEach(el => {
+                    if (!el.closest('.universal-nav') && !el.closest('.universal-top-bar') && !el.closest('.mobile-bottom-nav')) {
+                        el.style.setProperty('background', '#ffffff', 'important');
+                        el.style.setProperty('border', '2px solid #1976d2', 'important');
+                        el.style.setProperty('color', '#000000', 'important');
+                        el.style.setProperty('box-shadow', '0 2px 8px rgba(25, 118, 210, 0.15)', 'important');
+                    }
+                });
+                
+                // HEADINGS - BLACK text
+                document.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(el => {
+                    if (!el.closest('.universal-nav') && !el.closest('.universal-top-bar')) {
+                        el.style.setProperty('color', '#000000', 'important');
+                    }
+                });
+                
+                // TEXT - BLACK for all text
+                document.querySelectorAll('p, span, div, a, label, li').forEach(el => {
+                    if (!el.closest('.universal-nav') && !el.closest('.universal-top-bar') && !el.closest('.mobile-bottom-nav') && !el.closest('button')) {
+                        el.style.setProperty('color', '#000000', 'important');
+                    }
+                });
+                
+                // BUTTONS in top bar - Blue with white text
+                document.querySelectorAll('.universal-top-bar button, .universal-top-bar select').forEach(el => {
+                    if (!el.closest('.theme-switch')) {
+                        el.style.setProperty('background', '#ffffff', 'important');
+                        el.style.setProperty('color', '#1976d2', 'important');
+                        el.style.setProperty('border', '1px solid rgba(255, 255, 255, 0.3)', 'important');
+                    }
+                });
+                
+                // LOGO CONTAINER - WHITE background like Telegram Bot button
+                document.querySelectorAll('.nav-logo-container').forEach(el => {
+                    el.style.setProperty('background', '#ffffff', 'important');
+                    el.style.setProperty('border-radius', '6px', 'important');
+                    el.style.setProperty('padding', '4px 12px', 'important');
+                    el.style.setProperty('box-shadow', '0 2px 4px rgba(0, 0, 0, 0.1)', 'important');
+                    el.style.setProperty('margin', '0', 'important');
+                });
+                
+                // AUTH CONTAINER - BLUE background like nav (NO WHITE BOX)
+                document.querySelectorAll('.nav-auth-container').forEach(el => {
+                    el.style.setProperty('background', '#1976d2', 'important');
+                    el.style.setProperty('border-radius', '0px', 'important');
+                    el.style.setProperty('padding', '10px 20px', 'important');
+                    el.style.setProperty('box-shadow', 'none', 'important');
+                    el.style.setProperty('display', 'flex', 'important');
+                    el.style.setProperty('align-items', 'center', 'important');
+                    el.style.setProperty('gap', '12px', 'important');
+                    el.style.setProperty('margin', '0', 'important');
+                    el.style.setProperty('height', '50px', 'important');
+                });
+                
+                // BALANCE/PROFILE BUTTONS - White circular buttons
+                document.querySelectorAll('.nav-auth-container button').forEach(el => {
+                    el.style.setProperty('background', '#ffffff', 'important');
+                    el.style.setProperty('color', '#1976d2', 'important');
+                    el.style.setProperty('border', 'none', 'important');
+                    el.style.setProperty('font-weight', '700', 'important');
+                    el.style.setProperty('font-size', '0.9rem', 'important');
+                    el.style.setProperty('border-radius', '50%', 'important');
+                    el.style.setProperty('width', '40px', 'important');
+                    el.style.setProperty('height', '40px', 'important');
+                    el.style.setProperty('display', 'flex', 'important');
+                    el.style.setProperty('align-items', 'center', 'important');
+                    el.style.setProperty('justify-content', 'center', 'important');
+                });
+                
+                // WALLET BALANCE - YELLOW text on blue
+                document.querySelectorAll('.wallet-balance').forEach(el => {
+                    el.style.setProperty('color', '#FFD700', 'important');
+                    el.style.setProperty('font-weight', '900', 'important');
+                    el.style.setProperty('font-size', '1.1rem', 'important');
+                    el.style.setProperty('display', 'flex', 'important');
+                    el.style.setProperty('align-items', 'center', 'important');
+                    el.style.setProperty('gap', '6px', 'important');
+                });
+                
+                // PROFILE POPUP - Blue theme styling
+                document.querySelectorAll('.profile-popup, .profile-left').forEach(el => {
+                    el.style.setProperty('background', '#1976d2', 'important');
+                });
+                
+                document.querySelectorAll('.profile-header').forEach(el => {
+                    el.style.setProperty('background', '#1565c0', 'important');
+                });
+                
+                document.querySelectorAll('.profile-tab').forEach(el => {
+                    el.style.setProperty('color', '#ffffff', 'important');
+                    el.style.setProperty('background', 'transparent', 'important');
+                });
+                
+                document.querySelectorAll('.profile-tab.active').forEach(el => {
+                    el.style.setProperty('background', '#ffffff', 'important');
+                    el.style.setProperty('color', '#1976d2', 'important');
+                });
+                
+                document.querySelectorAll('.balance-btn, .profile-popup button').forEach(el => {
+                    if (!el.closest('.profile-tab')) {
+                        el.style.setProperty('background', '#1976d2', 'important');
+                        el.style.setProperty('color', '#ffffff', 'important');
+                    }
+                });
+                
+                // Slider
+                const slider = document.querySelector('.theme-slider');
+                if (slider) slider.style.setProperty('background-color', '#000000', 'important');
+                
+                const icon = document.getElementById('themeSliderIcon');
+                if (icon) icon.textContent = '☀️';
+                
+                // Save
+                if (window.siteThemePresets) window.siteThemePresets.saveTheme('pure-white');
+                else {
+                    localStorage.setItem('gobezTheme:player-site', 'pure-white');
+                    localStorage.setItem('gobezColorScheme:player-site', 'light');
+                }
+                
+                console.log('✅ CHATKRI GREEN THEME APPLIED!');
+                
+            } else {
+                // 🔥🔥🔥 THEME 1 - DARK NAVY 🔥🔥🔥
+                console.log('🔥 APPLYING DARK NAVY THEME!');
+                
+                html.setAttribute('data-theme', 'dark');
+                
+                // BODY - Dark navy
+                body.style.setProperty('background', '#0B1020', 'important');
+                body.style.setProperty('color', '#ffffff', 'important');
+                
+                // ALL MAIN AREAS - Dark navy
+                document.querySelectorAll('#app-content, .page-content, main, .home-container, .games-grid').forEach(el => {
+                    el.style.setProperty('background', '#0B1020', 'important');
+                    el.style.setProperty('color', '#ffffff', 'important');
+                });
+                
+                // TOP BAR - Dark navy
+                document.querySelectorAll('.universal-top-bar').forEach(el => {
+                    el.style.setProperty('background', '#0B1020', 'important');
+                    el.style.setProperty('border-bottom', '1px solid rgba(255, 215, 0, 0.3)', 'important');
+                });
+                
+                // NAVIGATION - Dark navy with yellow border
+                document.querySelectorAll('.universal-nav').forEach(el => {
+                    el.style.setProperty('background', '#0B1020', 'important');
+                    el.style.setProperty('border-bottom', '3px solid #FFD700', 'important');
+                });
+                
+                // NAV LINKS - Yellow text
+                document.querySelectorAll('.nav-link').forEach(el => {
+                    if (!el.classList.contains('active')) {
+                        el.style.setProperty('color', '#FFD700', 'important');
+                        el.style.setProperty('background', 'transparent', 'important');
+                        el.style.setProperty('border', 'none', 'important');
+                    }
+                });
+                
+                // ACTIVE NAV LINK - Yellow background
+                document.querySelectorAll('.nav-link.active').forEach(el => {
+                    el.style.setProperty('background', '#FFD700', 'important');
+                    el.style.setProperty('color', '#000000', 'important');
+                    el.style.setProperty('font-weight', '700', 'important');
+                });
+                
+                // CARDS - Dark with yellow borders
+                document.querySelectorAll('.game-card, [class*="card"]').forEach(el => {
+                    if (!el.closest('.universal-nav') && !el.closest('.universal-top-bar') && !el.closest('.mobile-bottom-nav')) {
+                        el.style.setProperty('background', '#1a1f3a', 'important');
+                        el.style.setProperty('color', '#ffffff', 'important');
+                        el.style.setProperty('border', '2px solid #FFD700', 'important');
+                        el.style.setProperty('box-shadow', 'none', 'important');
+                    }
+                });
+                
+                // HEADINGS - White
+                document.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(el => {
+                    if (!el.closest('.universal-nav') && !el.closest('.universal-top-bar')) {
+                        el.style.setProperty('color', '#ffffff', 'important');
+                    }
+                });
+                
+                // Card headings - Yellow
+                document.querySelectorAll('.game-card h3').forEach(el => {
+                    el.style.setProperty('color', '#FFD700', 'important');
+                });
+                
+                // TEXT - White
+                document.querySelectorAll('p').forEach(el => {
+                    if (!el.closest('.universal-nav') && !el.closest('.universal-top-bar')) {
+                        el.style.setProperty('color', '#ffffff', 'important');
+                    }
+                });
+                
+                // BUTTONS in top bar - Yellow
+                document.querySelectorAll('.universal-top-bar button, .universal-top-bar select').forEach(el => {
+                    el.style.setProperty('background', '#FFD700', 'important');
+                    el.style.setProperty('color', '#000000', 'important');
+                });
+                
+                // Slider
+                const slider = document.querySelector('.theme-slider');
+                if (slider) slider.style.setProperty('background-color', '#000000', 'important');
+                
+                const icon = document.getElementById('themeSliderIcon');
+                if (icon) icon.textContent = '🌙';
+                
+                // Save
+                if (window.siteThemePresets) window.siteThemePresets.saveTheme('dark-blue');
+                else {
+                    localStorage.setItem('gobezTheme:player-site', 'dark-blue');
+                    localStorage.setItem('gobezColorScheme:player-site', 'dark');
+                }
+                
+                console.log('✅ DARK NAVY THEME APPLIED!');
+            }
+            
+            console.log('✅ THEME APPLIED SUCCESSFULLY!');
+        }
+        
+        // CLICK HANDLER
+        themeSwitch.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const isChecked = !checkbox.checked;
+            checkbox.checked = isChecked;
+            
+            console.log('🎨 THEME TOGGLE CLICKED! New state:', isChecked ? 'LIGHT' : 'DARK');
+            
+            APPLY_THEME_NOW(isChecked);
+            
+            // Trigger event
+            window.dispatchEvent(new CustomEvent('themeChanged', { 
+                detail: { theme: isChecked ? 'light' : 'dark' } 
+            }));
+        });
+        
+        // INITIALIZE ON LOAD
+        const savedTheme = window.siteThemePresets
+            ? window.siteThemePresets.resolve(window.siteThemePresets.getSavedTheme()).scheme
+            : localStorage.getItem('gobezColorScheme:player-site') || 'dark';
+        const isLight = savedTheme === 'light';
+        checkbox.checked = isLight;
+        APPLY_THEME_NOW(isLight);
+        
+        console.log('✅ THEME SYSTEM READY! Current theme:', savedTheme);
+        
+    }, 100);
+    
+    // MUTATION OBSERVER - Watch for new elements and apply theme (NO INTERVAL - STABLE)
+    const observer = new MutationObserver(function(mutations) {
+        const savedTheme = window.siteThemePresets
+            ? window.siteThemePresets.resolve(window.siteThemePresets.getSavedTheme()).scheme
+            : localStorage.getItem('gobezColorScheme:player-site') || 'dark';
+        const isLight = savedTheme === 'light';
+        
+        mutations.forEach(function(mutation) {
+            mutation.addedNodes.forEach(function(node) {
+                if (node.nodeType === 1) { // Element node
+                    // Apply theme to new cards
+                    if (node.classList && (node.classList.contains('game-card') || node.className.includes('card'))) {
+                        if (isLight) {
+                            node.style.setProperty('background', '#ffffff', 'important');
+                            node.style.setProperty('border', '1px solid #e0e0e0', 'important');
+                            node.style.setProperty('border-color', '#e0e0e0', 'important');
+                            node.style.setProperty('color', '#000000', 'important');
+                            node.style.setProperty('box-shadow', '0 2px 4px rgba(0,0,0,0.08)', 'important');
+                        } else {
+                            node.style.setProperty('background', '#1a1f3a', 'important');
+                            node.style.setProperty('border', '2px solid #FFD700', 'important');
+                            node.style.setProperty('border-color', '#FFD700', 'important');
+                            node.style.setProperty('color', '#ffffff', 'important');
+                        }
+                    }
+                    // Apply to child cards
+                    const childCards = node.querySelectorAll('.game-card, [class*="card"]');
+                    childCards.forEach(card => {
+                        if (!card.closest('.universal-nav') && !card.closest('.universal-top-bar')) {
+                            if (isLight) {
+                                card.style.setProperty('background', '#ffffff', 'important');
+                                card.style.setProperty('border', '1px solid #e0e0e0', 'important');
+                                card.style.setProperty('border-color', '#e0e0e0', 'important');
+                                card.style.setProperty('color', '#000000', 'important');
+                                card.style.setProperty('box-shadow', '0 2px 4px rgba(0,0,0,0.08)', 'important');
+                            } else {
+                                card.style.setProperty('background', '#1a1f3a', 'important');
+                                card.style.setProperty('border', '2px solid #FFD700', 'important');
+                                card.style.setProperty('border-color', '#FFD700', 'important');
+                                card.style.setProperty('color', '#ffffff', 'important');
+                            }
+                        }
+                    });
+                }
+            });
+        });
+    });
+    
+// Start observing
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+
+    // ============ BOTTOM NAVIGATION SYNC ============
+    (function() {
+        console.log('📱 Initializing bottom navigation...');
+        
+        // Function to update active state in bottom nav
+        function updateBottomNavActive(route) {
+            const bottomNavItems = document.querySelectorAll('.mobile-bottom-nav-item');
+            bottomNavItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-route') === route) {
+                    item.classList.add('active');
+                }
+            });
+        }
+        
+        // Function to update active state in top nav
+        function updateTopNavActive(route) {
+            const topNavItems = document.querySelectorAll('.nav-link');
+            topNavItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-route') === route) {
+                    item.classList.add('active');
+                }
+            });
+        }
+        
+        // Sync both navs
+        function syncNavActiveState(route) {
+            updateBottomNavActive(route);
+            updateTopNavActive(route);
+        }
+        
+        // Listen for route changes (from router)
+        window.addEventListener('hashchange', function() {
+            const route = window.location.hash.slice(1) || '/';
+            console.log('🔄 Route changed to:', route);
+            syncNavActiveState(route);
+        });
+        
+        // Also listen for custom route change events
+        window.addEventListener('routeChanged', function(e) {
+            const route = e.detail?.route || window.location.hash.slice(1) || '/';
+            syncNavActiveState(route);
+        });
+        
+        // Initialize on load
+        const currentRoute = window.location.hash.slice(1) || '/';
+        syncNavActiveState(currentRoute);
+        
+        // Handle clicks on bottom nav items
+        document.querySelectorAll('.mobile-bottom-nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                const route = this.getAttribute('data-route');
+                console.log('📱 Bottom nav clicked:', route);
+                syncNavActiveState(route);
+                
+                // Close mobile menu if open
+                const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+                if (mobileMenuOverlay && mobileMenuOverlay.style.display !== 'none') {
+                    toggleMobileMenu();
+                }
+            });
+        });
+        
+        console.log('✅ Bottom navigation initialized!');
+    })();
+
+    // ============ GLOBAL BOTTOM NAV CONTROL FUNCTIONS ============
+    window.BottomNav = {
+        show: function() {
+            const bottomNav = document.getElementById('mobileBottomNav');
+            if (bottomNav) {
+                bottomNav.classList.remove('hidden');
+                bottomNav.style.display = 'flex';
+                console.log('📱 Bottom navigation shown');
+            }
+        },
+        hide: function() {
+            const bottomNav = document.getElementById('mobileBottomNav');
+            if (bottomNav) {
+                bottomNav.classList.add('hidden');
+                bottomNav.style.display = 'none';
+                console.log('📱 Bottom navigation hidden');
+            }
+        },
+        toggle: function() {
+            const bottomNav = document.getElementById('mobileBottomNav');
+            if (bottomNav) {
+                if (bottomNav.classList.contains('hidden') || bottomNav.style.display === 'none') {
+                    window.BottomNav.show();
+                } else {
+                    window.BottomNav.hide();
+                }
+            }
+        },
+        setActive: function(route) {
+            const bottomNavItems = document.querySelectorAll('.mobile-bottom-nav-item');
+            bottomNavItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-route') === route) {
+                    item.classList.add('active');
+                }
+            });
+        }
+    };
+    
+    // ============ DEPOSIT MODAL FUNCTIONS ============
+    window.openDepositModal = function() {
+        const modal = document.getElementById('depositModal');
+        if (modal) {
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            console.log('💰 Deposit modal opened');
+        }
+    };
+    
+    window.closeDepositModal = function() {
+        const modal = document.getElementById('depositModal');
+        if (modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+            console.log('💰 Deposit modal closed');
+        }
+    };
+    
+    window.selectDepositMethod = function(method) {
+        console.log('💳 Deposit method selected:', method);
+        
+        // Close the deposit modal first
+        closeDepositModal();
+        
+        // Try to call page-specific deposit popup functions if they exist
+        const methodFunctions = {
+            'telebirr': 'openTelebirrPopup',
+            'ebirr': 'openEBirrPopup',
+            'cbebirr': 'openCBEBirrPopup',
+            'bank': 'openBankPopup',
+            'crypto': 'openCryptoPopup'
+        };
+        
+        const funcName = methodFunctions[method];
+        if (funcName && typeof window[funcName] === 'function') {
+            window[funcName]();
+            console.log('✅ Called page function:', funcName);
+        } else {
+            // Fallback: show info message
+            alert('Please use the main page deposit options or navigate to the Fund section to deposit via ' + method.toUpperCase());
+        }
+    };
+    
+    // ============ HOW TO PLAY POPUP FUNCTIONS ============
+    window.openHowToPlayPopup = function() {
+        const popup = document.getElementById('howToPlayPopup');
+        if (popup) {
+            popup.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            console.log('❓ How to Play popup opened');
+        }
+    };
+    
+    window.closeHowToPlayPopup = function() {
+        const popup = document.getElementById('howToPlayPopup');
+        if (popup) {
+            popup.style.display = 'none';
+            document.body.style.overflow = '';
+            console.log('❓ How to Play popup closed');
+        }
+    };
+    
+    window.switchHowToPlayTab = function(tabName) {
+        // Update tab buttons
+        document.querySelectorAll('.how-to-play-tab').forEach(tab => {
+            tab.classList.remove('active');
+            tab.style.background = 'transparent';
+            tab.style.color = '#FFD700';
+        });
+        
+        const activeTab = event?.target?.closest('.how-to-play-tab') || document.querySelector(`.how-to-play-tab[onclick*="${tabName}"]`);
+        if (activeTab) {
+            activeTab.classList.add('active');
+            activeTab.style.background = '#FFD700';
+            activeTab.style.color = '#000';
+        }
+        
+        // Show/hide panels
+        document.querySelectorAll('.how-to-play-panel').forEach(panel => {
+            panel.style.display = 'none';
+        });
+        
+        const panel = document.getElementById('howToPlay' + tabName.charAt(0).toUpperCase() + tabName.slice(1));
+        if (panel) {
+            panel.style.display = 'block';
+        }
+    };
+    
+    // Bonus Menu Dropdown Toggle
+    window.toggleBonusDropdown = function() {
+        const menu = document.getElementById('bonusDropdownMenu');
+        if (menu) {
+            const isOpen = menu.classList.contains('bonus-dropdown-show');
+            if (isOpen) {
+                menu.classList.remove('bonus-dropdown-show');
+                console.log('🎁 Bonus dropdown CLOSED');
+            } else {
+                menu.classList.add('bonus-dropdown-show');
+                console.log('🎁 Bonus dropdown OPENED');
+            }
+        }
+    };
+    
+    // Close bonus dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+        const bonusDropdown = document.getElementById('bonusDropdownMenu');
+        const bonusBtn = document.getElementById('topBonusMenuBtn');
+        if (bonusDropdown && bonusDropdown.classList.contains('bonus-dropdown-show')) {
+            if (bonusBtn && !bonusBtn.contains(e.target) && !bonusDropdown.contains(e.target)) {
+                bonusDropdown.classList.remove('bonus-dropdown-show');
+                console.log('🎁 Bonus dropdown closed (clicked outside)');
+            }
+        }
+    });
+    
+    // Bonus dropdown item navigation
+    document.querySelectorAll('.bonus-dropdown-item').forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const route = this.getAttribute('data-route');
+            const bonusDropdown = document.getElementById('bonusDropdownMenu');
+            if (bonusDropdown) bonusDropdown.classList.remove('bonus-dropdown-show');
+            if (window.router) {
+                window.router.navigate(route, true);
+            } else {
+                window.location.hash = route;
+            }
+        });
+    });
+    
+    // Close modals on Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeDepositModal();
+            closeHowToPlayPopup();
+            const bonusDropdown = document.getElementById('bonusDropdownMenu');
+            if (bonusDropdown) bonusDropdown.style.display = 'none';
+        }
+    });
+    
+    // Attach event listeners for Deposit and Help buttons
+    function attachButtonListeners() {
+        const depositBtn = document.getElementById('topDepositBtn');
+        if (depositBtn) {
+            depositBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('💰 Deposit button clicked!');
+                openDepositModal();
+            });
+            console.log('✅ Deposit button listener attached');
+        } else {
+            console.log('⚠️ Deposit button not found, retrying...');
+        }
+        
+        const helpBtn = document.getElementById('topHelpBtn');
+        if (helpBtn) {
+            helpBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('❓ Help button clicked!');
+                openHowToPlayPopup();
+            });
+            console.log('✅ Help button listener attached');
+        } else {
+            console.log('⚠️ Help button not found, retrying...');
+        }
+        
+        const bonusBtn = document.getElementById('topBonusMenuBtn');
+        if (bonusBtn) {
+            bonusBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('🎁 Bonus menu button clicked!');
+                toggleBonusDropdown();
+            });
+            console.log('✅ Bonus button listener attached');
+        } else {
+            console.log('⚠️ Bonus button not found, retrying...');
+        }
+    }
+    
+    // Attach listeners immediately and on DOMContentLoaded for reliability
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attachButtonListeners);
+    } else {
+        attachButtonListeners();
+    }
+    
+    // Fallback: retry after a short delay in case DOM isn't ready
+    setTimeout(attachButtonListeners, 500);
+    
+    console.log('✅ Universal Header action buttons initialized!');
+</script>
