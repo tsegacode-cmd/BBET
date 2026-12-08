@@ -123,8 +123,8 @@
         .form-row .form-group { min-width: 0; }
         .otp-btn { padding: 0 12px; margin-bottom: 14px; white-space: nowrap; }
         .submit-btn { width: 100%; margin-top: 5px; }
-        .form-note, .forgot-link { margin: 14px 0 0; color: var(--auth-muted, #aab3c0); text-align: center; font-size: .9rem; }
-        .form-note a, .forgot-link a { color: var(--auth-accent, #ffd700); }
+        .form-note, .forgot-link, .telegram-password-reset-link { margin: 14px 0 0; color: var(--auth-muted, #aab3c0); text-align: center; font-size: .9rem; }
+        .form-note a, .forgot-link a, .telegram-password-reset-link a { color: var(--auth-accent, #ffd700); }
         .message { display: none; margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; }
         #errorMessage { background: #7f1d1d; color: #fff; }
         #successMessage { background: #14532d; color: #fff; }
@@ -138,6 +138,9 @@
         .telegram-account-reset { padding: 6px 10px; border: 1px solid rgba(34,158,217,.55); border-radius: 8px; background: transparent; color: #8bd8ff; font: inherit; cursor: pointer; }
         .telegram-miniapp-panel { width: 100%; padding: 14px; border: 1px solid rgba(34,158,217,.55); border-radius: 12px; background: rgba(34,158,217,.1); text-align: center; }
         .telegram-miniapp-panel p { margin: 8px 0; color: var(--auth-muted, #aab3c0); }
+        .telegram-password-reset-panel { margin-top: 16px; }
+        .telegram-password-reset-panel h2 { margin: 0 0 8px; color: var(--auth-accent, #ffd700); text-align: center; }
+        .telegram-password-reset-status { color: var(--auth-muted, #aab3c0); text-align: center; overflow-wrap: anywhere; }
         .telegram-qr-image { display: block; width: min(100%, 280px); height: auto; margin: 12px auto; padding: 8px; border-radius: 10px; background: #fff; }
         .telegram-qr-link { color: #8bd8ff; overflow-wrap: anywhere; }
         .telegram-support-buttons { display: grid; gap: 8px; margin: 12px 0; }
@@ -232,6 +235,7 @@
                 <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
             </div>
             <p class="forgot-link"><a href="#" onclick="return openForgotPassword();">Forgot password?</a></p>
+            <p class="telegram-password-reset-link"><a id="telegramPasswordResetLink" href="#">Forgot / Reset Password via Telegram</a></p>
             <button class="submit-btn" type="submit">Login</button>
         </form>
 
@@ -310,6 +314,25 @@
             <p class="form-note"><a href="#" onclick="switchTab('login'); return false;">Back to Login</a></p>
         </form>
 
+        <section id="telegramPasswordResetPanel" class="telegram-miniapp-panel telegram-password-reset-panel" aria-labelledby="telegramPasswordResetTitle" hidden>
+            <h2 id="telegramPasswordResetTitle">Reset Password via Telegram</h2>
+            <p>Verify the Telegram account linked to your website account.</p>
+            <div id="telegramPasswordResetWidget"></div>
+            <form id="telegramPasswordResetForm" hidden>
+                <div class="form-group">
+                    <label for="telegramResetNewPassword">New password</label>
+                    <input id="telegramResetNewPassword" type="password" autocomplete="new-password" minlength="6" maxlength="256" required>
+                </div>
+                <div class="form-group">
+                    <label for="telegramResetConfirmPassword">Confirm password</label>
+                    <input id="telegramResetConfirmPassword" type="password" autocomplete="new-password" minlength="6" maxlength="256" required>
+                </div>
+                <button id="telegramPasswordResetSubmit" class="submit-btn" type="submit">Save new password</button>
+            </form>
+            <p id="telegramPasswordResetStatus" class="telegram-password-reset-status" role="status" aria-live="polite"></p>
+            <p class="form-note"><a id="telegramPasswordResetBack" href="#">Back to Login</a></p>
+        </section>
+
         <section id="passwordResetLinkView" hidden>
             <h2>Password reset</h2>
             <p class="form-note">Confirm this is the account you expected before choosing a new password.</p>
@@ -353,5 +376,162 @@
     <script src="/public/js/country-phone.js?v=20261204-country-phone-3"></script>
     <script src="/js/auth-handler.js?v=20261208-telegram-miniapp-auto-1"></script>
     <script src="/public/js/site-settings.js?v=20261204-country-flag-ui-2"></script>
+    <script>
+        (() => {
+            const panel = document.getElementById('telegramPasswordResetPanel');
+            const widget = document.getElementById('telegramPasswordResetWidget');
+            const passwordForm = document.getElementById('telegramPasswordResetForm');
+            const status = document.getElementById('telegramPasswordResetStatus');
+            const tabs = document.querySelector('.tabs');
+            const authForms = ['loginForm', 'signupForm', 'forgotForm']
+                .map(id => document.getElementById(id))
+                .filter(Boolean);
+            const telegramActions = document.getElementById('telegramActions');
+            let previousVisibility = null;
+            let verifiedTelegramUser = null;
+            let verificationInProgress = false;
+            let resetInProgress = false;
+
+            function setStatus(message) {
+                if (status) status.textContent = message;
+            }
+
+            function openResetPanel(event) {
+                event.preventDefault();
+                if (!panel) return;
+                previousVisibility = {
+                    tabs: tabs ? tabs.hidden : false,
+                    forms: authForms.map(form => form.hidden),
+                    telegramActions: telegramActions ? telegramActions.hidden : true
+                };
+                authForms.forEach(form => { form.hidden = true; });
+                if (tabs) tabs.hidden = true;
+                if (telegramActions) telegramActions.hidden = true;
+                panel.hidden = false;
+                widget.replaceChildren();
+                widget.hidden = false;
+                passwordForm.reset();
+                passwordForm.hidden = true;
+                verifiedTelegramUser = null;
+                setStatus('Loading Telegram sign-in…');
+                loadResetWidget();
+            }
+
+            function closeResetPanel(event) {
+                if (event) event.preventDefault();
+                if (!panel || panel.hidden) return;
+                panel.hidden = true;
+                if (previousVisibility) {
+                    authForms.forEach((form, index) => { form.hidden = previousVisibility.forms[index]; });
+                    if (tabs) tabs.hidden = previousVisibility.tabs;
+                    if (telegramActions) telegramActions.hidden = previousVisibility.telegramActions;
+                }
+                previousVisibility = null;
+                verifiedTelegramUser = null;
+                if (typeof switchTab === 'function') switchTab('login');
+            }
+
+            async function loadResetWidget() {
+                try {
+                    const response = await fetch('/api/auth/options', { cache: 'no-store' });
+                    const data = await response.json();
+                    const options = data && data.options;
+                    if (!response.ok || !data.success) {
+                        throw new Error(data.message || 'Telegram sign-in settings could not be loaded.');
+                    }
+                    if (!options || !options.telegramEnabled || !options.telegramBotUsername) {
+                        throw new Error('Telegram password reset is not available. Please contact support.');
+                    }
+                    if (panel.hidden) return;
+
+                    const script = document.createElement('script');
+                    script.async = true;
+                    script.src = 'https://telegram.org/js/telegram-widget.js?22';
+                    script.setAttribute('data-telegram-login', options.telegramBotUsername.replace(/^@/, ''));
+                    script.setAttribute('data-size', 'large');
+                    script.setAttribute('data-userpic', 'false');
+                    script.setAttribute('data-onauth', 'onTelegramPasswordResetAuth(user)');
+                    widget.replaceChildren(script);
+                    setStatus('Sign in with the Telegram account linked to your website account.');
+                } catch (error) {
+                    setStatus(error.message || 'Could not load the Telegram sign-in widget.');
+                }
+            }
+
+            window.onTelegramPasswordResetAuth = async function(user) {
+                if (panel.hidden || verificationInProgress) return;
+                verificationInProgress = true;
+                setStatus('Verifying your Telegram account…');
+                try {
+                    const response = await fetch('/api/auth/telegram/reset-password/verify', {
+                        method: 'POST',
+                        cache: 'no-store',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ user })
+                    });
+                    const data = await response.json();
+                    if (!response.ok || !data.success) {
+                        throw new Error(data.message || 'This Telegram account could not be verified.');
+                    }
+                    verifiedTelegramUser = user;
+                    widget.hidden = true;
+                    passwordForm.hidden = false;
+                    setStatus('Telegram identity verified. Choose a new password.');
+                    document.getElementById('telegramResetNewPassword').focus();
+                } catch (error) {
+                    verifiedTelegramUser = null;
+                    setStatus(error.message || 'Telegram verification failed. Please try again.');
+                } finally {
+                    verificationInProgress = false;
+                }
+            };
+
+            passwordForm.addEventListener('submit', async event => {
+                event.preventDefault();
+                if (!verifiedTelegramUser || resetInProgress) return;
+                const newPassword = document.getElementById('telegramResetNewPassword').value;
+                const confirmPassword = document.getElementById('telegramResetConfirmPassword').value;
+                if (newPassword.length < 6 || newPassword.length > 256) {
+                    setStatus('Password must be between 6 and 256 characters.');
+                    return;
+                }
+                if (newPassword !== confirmPassword) {
+                    setStatus('The passwords do not match.');
+                    return;
+                }
+
+                const submit = document.getElementById('telegramPasswordResetSubmit');
+                resetInProgress = true;
+                submit.disabled = true;
+                setStatus('Saving your new password…');
+                try {
+                    const response = await fetch('/api/auth/telegram/reset-password', {
+                        method: 'POST',
+                        cache: 'no-store',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ user: verifiedTelegramUser, newPassword })
+                    });
+                    const data = await response.json();
+                    if (!response.ok || !data.success) {
+                        throw new Error(data.message || 'Your password could not be reset.');
+                    }
+                    verifiedTelegramUser = null;
+                    passwordForm.reset();
+                    passwordForm.hidden = true;
+                    setStatus(data.message || 'Password reset successfully. You can now sign in.');
+                } catch (error) {
+                    setStatus(error.message || 'Your password could not be reset. Please try again.');
+                } finally {
+                    resetInProgress = false;
+                    submit.disabled = false;
+                }
+            });
+
+            document.getElementById('telegramPasswordResetLink')
+                .addEventListener('click', openResetPanel);
+            document.getElementById('telegramPasswordResetBack')
+                .addEventListener('click', closeResetPanel);
+        })();
+    </script>
 </body>
 </html>
