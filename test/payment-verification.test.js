@@ -1,0 +1,145 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+
+const databasePath = require.resolve('../database/db');
+require.cache[databasePath] = {
+    id: databasePath,
+    filename: databasePath,
+    loaded: true,
+    exports: {
+        pool: {
+            query: async () => ({ rows: [], rowCount: 0 })
+        }
+    }
+};
+const paymentVerification = require('../api-modules/payment-verification');
+
+test('Payment verification tab and listener endpoint are wired', () => {
+    const server = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
+    const html = fs.readFileSync(
+        path.join(__dirname, '..', 'root', 'portal', 'dashboard', 'index.html'),
+        'utf8'
+    );
+    const dashboard = fs.readFileSync(
+        path.join(__dirname, '..', 'root', 'portal', 'dashboard', 'dashboard.js'),
+        'utf8'
+    );
+    const verification = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'payment-verification.js'),
+        'utf8'
+    );
+
+    assert.match(server, /app\.use\('\/api\/payments', paymentVerificationAPI\.router\)/);
+    assert.match(html, /Payment Verify/);
+    assert.match(html, /\/api\/payments\/verify/);
+    assert.match(dashboard, /savePaymentVerificationSettings/);
+    assert.match(verification, /x-payment-signature/);
+    assert.match(verification, /ON CONFLICT \(transaction_id\) DO NOTHING/);
+    assert.match(verification, /outcome: 'manual_review'|manual_review/);
+});
+
+test('Manual and COREPAY deposit approvals enforce the optional verification gate', () => {
+    const server = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
+    const corepay = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'corepay-store.js'),
+        'utf8'
+    );
+
+    assert.match(server, /requireVerifiedDeposit\(\s*'manual'/);
+    assert.match(corepay, /requireVerifiedDeposit\(\s*'corepay'/);
+    assert.match(corepay, /requireVerifiedDeposit\(\s*'agent_wallet'/);
+});
+
+test('Verify.ET hosted provider settings and webhook are wired', () => {
+    const server = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
+    const verification = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'payment-verification.js'),
+        'utf8'
+    );
+    const html = fs.readFileSync(
+        path.join(__dirname, '..', 'root', 'portal', 'dashboard', 'index.html'),
+        'utf8'
+    );
+
+    assert.match(server, /\/api\/payments\/verify-et\/webhook/);
+    assert.match(verification, /https:\/\/verify\.et\/api\/verify/);
+    assert.match(verification, /X-Webhook-Secret|X-Webhook|whsec_|verify_et_webhook/);
+    assert.match(verification, /Idempotency-Key/);
+    assert.match(verification, /amount_mismatch/);
+    assert.match(html, /Verify\.ET API key/);
+    assert.match(html, /Verify\.ET webhook secret/);
+    assert.match(verification, /Enter and save both the Verify\.ET API key/);
+    assert.match(verification, /cleanVerifyEtTransactionNumber/);
+    assert.match(verification, /transactionNumber/);
+    assert.match(verification, /verification\.completed/);
+    assert.match(verification, /429/);
+    assert.match(verification, /402/);
+    assert.match(verification, /duplicate/);
+});
+
+test('Verify.ET extracts clean references and normalizes provider names', () => {
+    assert.equal(
+        paymentVerification.cleanVerifyEtTransactionNumber(
+            'EBIRR-KAAFI-> Id: 802926616982 transfer complete'
+        ),
+        '802926616982'
+    );
+    assert.equal(paymentVerification.verifyEtBankFromProvider('EBIRR-KAAFI'), 'kaafiebirr');
+    assert.equal(paymentVerification.verifyEtBankFromProvider('CBE Birr'), 'cbebirr');
+    assert.equal(paymentVerification.verifyEtBankFromProvider('Telebirr'), 'telebirr');
+});
+
+test('Verify.ET only treats successful verified events as valid ETB evidence', () => {
+    const completed = paymentVerification.normalizeVerifyEtPayload({
+        type: 'verification.completed',
+        status: 'verified',
+        transactionNumber: '802926616982',
+        amount: 125.5,
+        currency: 'ETB'
+    });
+    assert.equal(completed.verified, true);
+    assert.equal(completed.amountCents, 12550);
+
+    const notFound = paymentVerification.normalizeVerifyEtPayload({
+        type: 'verification.succeeded',
+        status: 'not_found',
+        transactionNumber: '802926616982',
+        amount: 125.5
+    });
+    assert.equal(notFound.isFailure, true);
+    assert.equal(notFound.verified, false);
+
+    const pending = paymentVerification.normalizeVerifyEtPayload({
+        type: 'verification.completed',
+        status: 'pending',
+        transactionNumber: '802926616982',
+        amount: 125.5
+    });
+    assert.equal(pending.verified, false);
+
+    const successOnly = paymentVerification.normalizeVerifyEtPayload({
+        type: 'verification.completed',
+        status: 'success',
+        transactionNumber: '802926616982',
+        amount: 125.5
+    });
+    assert.equal(successOnly.verified, false);
+
+    const unrelated = paymentVerification.normalizeVerifyEtPayload({
+        type: 'account.updated',
+        status: 'verified',
+        transactionNumber: '802926616982',
+        amount: 125.5
+    });
+    assert.equal(unrelated.verified, false);
+
+    const fractionalCent = paymentVerification.normalizeVerifyEtPayload({
+        type: 'verification.completed',
+        status: 'verified',
+        transactionNumber: '802926616982',
+        amount: 1.005
+    });
+    assert.equal(fractionalCent.amountCents, 0);
+});
