@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f2f5f9">
+    <title>Admin Agent Dashboard - Gobez Games</title>
+    <link rel="stylesheet" href="/admin/portal.css?v=20261206-payment-attention-1">
+    <link rel="stylesheet" href="/root/portal/dialogs.css?v=20261204-theme-aware-1">
+    <script src="/cashier/theme.js?v=20261205-agent-portal-themes-1" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="/admin/dashboard.html">
+                <span class="brand-mark" aria-hidden="true">G</span>
+                <span data-site-brand-name>GOBEZ <strong>GAMES</strong></span>
+            </a>
+            <div class="workspace-label" id="workspace-label">MASTER AGENT WORKSPACE</div>
+            <nav aria-label="Main navigation">
+                <a class="nav-link active" href="#overview" data-section="overview" aria-current="page" aria-label="Overview" title="Overview"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Overview</span></a>
+                <a class="nav-link" href="#grand-balance" data-section="grand-balance" aria-label="Wallet" title="Wallet"><span class="nav-icon" aria-hidden="true">◉</span><span class="nav-label">Wallet</span></a>
+                <a class="nav-link" href="#finance" data-section="finance" aria-label="Finance" title="Finance"><span class="nav-icon" aria-hidden="true">↗</span><span class="nav-label">Finance</span><span id="finance-nav-badge" class="nav-badge" hidden>0</span></a>
+                <a class="nav-link" href="#account-opener" data-section="account-opener" aria-label="Account Opener" title="Account Opener"><span class="nav-icon" aria-hidden="true">＋</span><span class="nav-label">Account Opener</span></a>
+                <a class="nav-link" href="#agents" data-section="agents" aria-label="Agents" title="Agents" hidden><span class="nav-icon" aria-hidden="true">♙</span><span class="nav-label">Agents</span></a>
+                <a class="nav-link" href="#my-shop" data-section="my-shop" aria-label="My Shop" title="My Shop"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">My Shop</span></a>
+                <a class="nav-link" href="#agent-control" data-section="agent-control" aria-label="Agent Control" title="Agent Control"><span class="nav-icon" aria-hidden="true">⚙</span><span class="nav-label">Agent Control</span></a>
+                <a class="nav-link" href="#withdrawals" data-section="withdrawals" aria-label="Withdrawals" title="Withdrawals"><span class="nav-icon" aria-hidden="true">⇧</span><span class="nav-label">Withdrawals</span></a>
+                <a class="nav-link" href="#wallet" data-section="wallet" aria-label="Tracking Live" title="Tracking Live"><span class="nav-icon" aria-hidden="true">▣</span><span class="nav-label">Tracking Live</span><span id="wallet-pending-badge" class="nav-badge" hidden>0</span></a>
+                <a class="nav-link" href="#reports" data-section="reports" aria-label="Reports" title="Reports"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">Reports</span></a>
+                <a class="nav-link" href="#settings" data-section="settings" aria-label="Settings" title="Settings"><span class="nav-icon" aria-hidden="true">⚙</span><span class="nav-label">Settings</span></a>
+            </nav>
+            <div class="sidebar-note">
+                <span class="status-dot"></span>
+                <span id="sidebar-portal-label">Master Agent portal<br><small id="sidebar-role">Master Agent</small></span>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Hide sidebar" aria-expanded="true">☰</button>
+                    <span class="eyebrow" id="portal-eyebrow">MASTER AGENT PORTAL</span>
+                    <h1>Overview</h1>
+                </div>
+                <div class="account">
+                    <div class="avatar" id="avatar">M</div>
+                    <div class="account-copy">
+                        <strong id="agent-name">Loading…</strong>
+                        <span id="account-role">Master Agent</span>
+                    </div>
+                    <div class="agent-merchant-badge" aria-live="polite">
+                        <span>Merchant ID</span>
+                        <strong id="agent-merchant-id">Loading…</strong>
+                        <small id="agent-merchant-access">Checking access…</small>
+                    </div>
+                    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Use dark theme</button>
+                    <button id="logout-button" class="logout-button" type="button" data-login-path="/admin/login.html">Sign out</button>
+                </div>
+            </header>
+
+            <section id="overview" class="content overview-content" aria-labelledby="welcome-title">
+                <div class="welcome-card">
+                    <div>
+                        <span class="eyebrow">YOUR PARTNER WORKSPACE</span>
+                        <h2 id="welcome-title">Welcome back</h2>
+                        <p id="agent-overview-copy">Your agent workspace summary will load with your account details.</p>
+                    </div>
+                    <div class="welcome-art" aria-hidden="true"><span>G</span></div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Workspace status</h2>
+                        <p>Your own child users, cashier shops, and account balances</p>
+                    </div>
+                    <button id="refresh-agent-overview" class="logout-button" type="button">Refresh overview</button>
+                </div>
+                <div class="overview-analysis-controls">
+                    <label>Analysis period
+                        <select id="overview-period">
+                            <option value="today">Today</option>
+                            <option value="week" selected>This week</option>
+                            <option value="custom">Calendar range</option>
+                            <option value="all">All time</option>
+                        </select>
+                    </label>
+                    <label class="overview-custom-date" hidden>From
+                        <input id="overview-from" type="date">
+                    </label>
+                    <label class="overview-custom-date" hidden>To
+                        <input id="overview-to" type="date">
+                    </label>
+                    <p id="overview-analysis-note">Balances and account counts are current. Earnings and activity use this period.</p>
+                </div>
+                <div class="status-grid">
+                    <article class="status-card">
+                        <span class="card-icon gold" aria-hidden="true">◎</span>
+                        <div>
+                            <span class="card-label">Account type</span>
+                            <strong id="agent-overview-role">Loading…</strong>
+                            <small id="agent-overview-identity">Loading your account</small>
+                        </div>
+                    </article>
+                    <article class="status-card">
+                        <span class="card-icon blue" aria-hidden="true">⌂</span>
+                        <div>
+                            <span class="card-label">Cashier shops</span>
+                            <strong id="agent-overview-cashier-count">Loading…</strong>
+                            <small id="agent-overview-cashier-detail">Loading your shop cashiers</small>
+                        </div>
+                    </article>
+                    <article class="status-card">
+                        <span class="card-icon green" aria-hidden="true">↗</span>
+                        <div>
+                            <span class="card-label">Child users</span>
+                            <strong id="agent-overview-player-count">Loading…</strong>
+                            <small id="agent-overview-player-detail">Loading your linked accounts</small>
+                        </div>
+                    </article>
+                    <article class="status-card" id="agent-overview-wallet-card">
+                        <span class="card-icon gold" aria-hidden="true">◉</span>
+                        <div>
+                            <span class="card-label">Agent wallet</span>
+                            <strong id="agent-overview-wallet-balance">Loading…</strong>
+                            <small id="agent-overview-wallet-detail">Current balance</small>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="status-grid overview-metric-grid" aria-live="polite">
+                    <article class="status-card">
+                        <span class="card-icon blue" aria-hidden="true">◉</span>
+                        <div>
+                            <span class="card-label">Cashier cash balance</span>
+                            <strong id="agent-overview-cash-balance">Loading…</strong>
+                            <small id="agent-overview-cash-detail">Cashier float and Red Keno balances</small>
+                        </div>
+                    </article>
+                    <article class="status-card">
+                        <span class="card-icon gold" aria-hidden="true">▣</span>
+                        <div>
+                            <span class="card-label">Game package balance</span>
+                            <strong id="agent-overview-package-balance">Loading…</strong>
+                            <small id="agent-overview-package-detail">Current balance across your cashier packages</small>
+                        </div>
+                    </article>
+                    <article class="status-card">
+                        <span class="card-icon green" aria-hidden="true">↗</span>
+                        <div>
+                            <span class="card-label">Profit earned in period</span>
+                            <strong id="agent-overview-period-profit">Loading…</strong>
+                            <small id="agent-overview-period-profit-detail">Filtered earnings total</small>
+                        </div>
+                    </article>
+                    <article class="status-card">
+                        <span class="card-icon blue" aria-hidden="true">▤</span>
+                        <div>
+                            <span class="card-label">Activity in period</span>
+                            <strong id="agent-overview-period-activity">Loading…</strong>
+                            <small id="agent-overview-period-activity-detail">Cashier entries and settled child bets</small>
+                        </div>
+                    </article>
+                </div>
+
+                <section class="notice" aria-label="Setup information">
+                    <div class="notice-icon" aria-hidden="true">i</div>
+                    <div>
+                        <h3>Profit rates are managed by root</h3>
+                        <p>When you accept a customer withdrawal, the requested amount is deducted from the customer and transferred to your agent wallet. Any configured withdrawal profit is credited separately from the platform pool.</p>
+                    </div>
+                </section>
+                <footer class="page-footer"><span data-site-brand-name>Gobez Games</span> · Agent workspace</footer>
+            </section>
+
+            <section id="grand-balance" class="content" aria-labelledby="grand-balance-title" hidden>
+                <div class="section-heading finance-heading">
+                    <div><h2 id="grand-balance-title">Wallet</h2><p>Current account balance and profit earned from linked customer accounts.</p></div>
+                    <button id="refresh-grand-balance" class="logout-button" type="button">Refresh balance</button>
+                </div>
+                <div class="finance-filters grand-balance-filters">
+                    <label>Profit period<select id="grand-period"><option value="today">Today</option><option value="week" selected>This week</option><option value="custom">Calendar period</option><option value="all">All time</option></select></label>
+                    <label class="grand-custom-date" hidden>From<input id="grand-from" type="date"></label>
+                    <label class="grand-custom-date" hidden>To<input id="grand-to" type="date"></label>
+                    <button id="grand-clear-filters" class="logout-button" type="button">Clear period</button>
+                </div>
+                <div class="finance-analysis grand-balance-summary">
+                    <article class="analysis-card"><span>Grand current balance</span><strong id="grand-current-balance">0 ETB</strong><small>Current account wallet</small></article>
+                    <article class="analysis-card"><span>Available to withdraw</span><strong id="grand-available-balance">0 ETB</strong><small id="grand-pending-reserved">Pending withdrawals reserved: 0 ETB</small></article>
+                    <article class="analysis-card profit-card"><span>Profit balance</span><strong id="grand-period-profit">0 ETB</strong><small>Settled earnings in selected period</small></article>
+                    <article class="analysis-card profit-card"><span>Customer withdrawal profit</span><strong id="grand-withdraw-profit">0 ETB</strong><small>COREPAY and Merchant ID</small></article>
+                    <article class="analysis-card profit-card"><span>Deposit profit</span><strong id="grand-deposit-profit">0 ETB</strong><small>COREPAY, wallet, and Merchant ID</small></article>
+                    <article class="analysis-card profit-card"><span>Child-account profit</span><strong id="grand-child-profit">0 ETB</strong><small>Settled child-player earnings</small></article>
+                    <article class="analysis-card"><span>Withdrawal availability</span><strong id="grand-withdrawal-frequency">Any time</strong><small id="grand-withdrawal-availability">Available now</small></article>
+                </div>
+                <p id="grand-balance-status" class="finance-status" role="status">Loading Grand Balance…</p>
+                <section id="grand-balance-corepay-panel" class="wallet-panel profit-withdrawal-panel" hidden aria-labelledby="grand-balance-corepay-title">
+                    <h3 id="grand-balance-corepay-title">COREPAY withdrawal</h3>
+                    <p>Request a withdrawal through your Master Agent. The card is enabled only when your withdrawal availability permits it and at least 10 ETB is available.</p>
+                    <a id="wallet-corepay-payout-card" class="profit-corepay-card is-disabled" href="#" aria-disabled="true" tabindex="-1">
+                        <span class="profit-corepay-card-mark" aria-hidden="true">C</span>
+                        <span class="profit-corepay-card-copy"><strong>COREPAY</strong><small>Open the COREPAY withdrawal page</small></span>
+                        <span class="profit-corepay-card-arrow" aria-hidden="true">→</span>
+                    </a>
+                </section>
+            </section>
+
+            <section id="finance" class="content" aria-labelledby="finance-title" hidden>
+                <div class="section-heading finance-heading">
+                    <div><h2 id="finance-title">Finance <span id="finance-attention-badge" class="finance-attention-badge" hidden aria-live="polite"></span></h2><p>Review COREPAY and Merchant ID requests assigned to you.</p></div>
+                    <button id="refresh-finance" class="logout-button" type="button">Refresh requests</button>
+                </div>
+                <div class="finance-subtabs" role="tablist" aria-label="Finance request types">
+                    <button type="button" class="finance-subtab active" id="finance-corepay-tab"
+                        data-finance-panel="corepay" role="tab" aria-selected="true">COREPAY <span id="finance-corepay-pending-badge" class="finance-subtab-badge" hidden>0</span></button>
+                    <button type="button" class="finance-subtab" id="finance-merchant-tab"
+                        data-finance-panel="merchant" role="tab" aria-selected="false">Merchant ID <span id="finance-merchant-pending-badge" class="finance-subtab-badge" hidden>0</span></button>
+                </div>
+                <div id="financeCorepayPanel" data-finance-panel-content="corepay">
+                <section id="ownShopProfitPayoutPanel" class="wallet-panel" hidden>
+                    <h3>COREPAY: Master Agent → Own Shop wallet transfers</h3>
+                    <p>Approve or reject transfers sent by Master Agents. Approval deducts only from the sending Master Agent’s wallet and credits your Own Shop wallet.</p>
+                    <p id="ownShopProfitPayoutStatus" class="finance-status" role="status">Loading payout requests…</p>
+                    <div id="ownShopProfitPayoutRequests" class="finance-requests"></div>
+                    <div id="ownShopProfitPayoutPagination" class="agent-finance-pagination" aria-label="Own Shop payout request pages"></div>
+                </section>
+                <section id="agentTransferPanel" class="wallet-panel">
+                    <h3>Agent wallet transfers</h3>
+                    <p>Transfer balance between your account and a directly linked Agent or Master Agent. Transfers are recorded immediately.</p>
+                    <form id="agentTransferForm" class="wallet-request-form">
+                        <label>Find recipient by name, username, or phone
+                            <input id="agentTransferSearch" type="search" maxlength="100" autocomplete="off" placeholder="Search linked agents">
+                        </label>
+                        <label>Recipient
+                            <select id="agentTransferRecipient" required><option value="">Search for a recipient</option></select>
+                        </label>
+                        <label>Amount (ETB)
+                            <input id="agentTransferAmount" type="number" min="0.01" max="99999999.99" step="0.01" required>
+                        </label>
+                        <button id="agentTransferSubmit" class="accept-button" type="submit">Transfer balance</button>
+                    </form>
+                    <p id="agentTransferStatus" class="finance-status" role="status"></p>
+                    <h4>Sent and received transfer history</h4>
+                    <div class="finance-filters">
+                        <label>Direction
+                            <select id="agentTransferDirection"><option value="all">All transfers</option><option value="sent">Sent</option><option value="received">Received</option></select>
+                        </label>
+                        <label>Search recipient / sender
+                            <input id="agentTransferHistorySearch" type="search" maxlength="100" placeholder="Name, username, or phone">
+                        </label>
+                        <button id="agentTransferRefresh" class="logout-button" type="button">Refresh history</button>
+                    </div>
+                    <p id="agentTransferHistoryStatus" class="finance-status" role="status">Loading transfer history…</p>
+                    <div class="child-account-table-wrap">
+                        <table class="child-account-table">
+                            <thead><tr><th>Date</th><th>Direction</th><th>Account</th><th>Amount</th><th>Balance after</th></tr></thead>
+                            <tbody id="agentTransferRows"><tr><td colspan="5">Loading…</td></tr></tbody>
+                        </table>
+                    </div>
+                    <div id="agentTransferPagination" class="agent-finance-pagination" aria-label="Wallet transfer history pages"></div>
+                </section>
+                <section id="corepayPaymentSettingsPanel" class="wallet-panel">
+                    <h3>COREPAY payment settings</h3>
+                    <p>Add one or more accounts to appear as a COREPAY recipient. Saved accounts are shown in their matching wallet or bank category.</p>
+                    <p id="corepay-account-category-note" class="finance-status" hidden></p>
+                    <form id="corepay-account-form" class="corepay-account-form">
+                        <label for="corepay-account-provider">Ethiopian bank or wallet
+                            <select id="corepay-account-provider" name="provider" required>
+                                <option value="">Choose a bank or wallet</option>
+                            </select>
+                        </label>
+                        <div id="corepay-account-preview" class="payment-provider-preview" hidden aria-live="polite"></div>
+                        <label id="corepay-custom-account-bank-field" hidden>Other bank or wallet name
+                            <input id="corepay-custom-account-bank" type="text" maxlength="80" autocomplete="organization">
+                        </label>
+                        <input id="corepay-account-bank" name="bankName" type="hidden">
+                        <label>Account holder full name
+                            <input name="accountHolder" type="text" maxlength="100" autocomplete="name" required>
+                        </label>
+                        <label>Account or wallet number
+                            <input name="accountNumber" type="text" maxlength="80" autocomplete="off" required>
+                        </label>
+                        <button id="corepay-account-submit" class="accept-button" type="submit">Save payment account</button>
+                        <button id="corepay-account-cancel-edit" class="corepay-cancel-edit" type="button" hidden>Cancel edit</button>
+                    </form>
+                    <p id="corepay-account-status" class="finance-status" role="status"></p>
+                    <div id="corepay-account-list" class="corepay-payment-account-list"></div>
+                    <div id="corepay-account-pagination" class="agent-finance-pagination" aria-label="COREPAY payment account pages"></div>
+                </section>
+                <section id="corepayRequestListPanel" aria-label="COREPAY requests">
+                <div class="finance-analysis">
+                    <article class="analysis-card"><span>Customer deposits</span><strong id="finance-deposit-total">0 ETB</strong><small id="finance-deposit-count">0 requests</small></article>
+                    <article class="analysis-card"><span>Customer withdrawals</span><strong id="finance-withdraw-total">0 ETB</strong><small id="finance-withdraw-count">0 requests</small></article>
+                    <article class="analysis-card"><span>Pending amount</span><strong id="finance-pending-total">0 ETB</strong><small id="finance-pending-count">0 requests</small></article>
+                    <article class="analysis-card profit-card"><span>Customer withdrawal profit</span><strong id="finance-withdraw-profit">0 ETB</strong><small>Accepted COREPAY and Merchant ID withdrawals</small></article>
+                    <article class="analysis-card profit-card"><span>Total COREPAY customer deposit profit</span><strong id="finance-customer-deposit-profit">0 ETB</strong><small>Credited to the agent wallet when accepted</small></article>
+                    <article class="analysis-card"><span>Pending COREPAY deposit profit</span><strong id="finance-pending-customer-deposit-profit">0 ETB</strong><small>Legacy accepted deposits awaiting settlement review</small></article>
+                    <article class="analysis-card profit-card"><span>Total deposit profit earned</span><strong id="finance-wallet-deposit-profit">0 ETB</strong><small>Approved COREPAY customer and agent-wallet deposits</small></article>
+                </div>
+                <div class="finance-filters">
+                    <label>Search user or method<input id="finance-search" type="search" placeholder="Username, phone, method, transaction ID"></label>
+                    <label>Type<select id="finance-type-filter"><option value="all">All types</option><option value="deposit">Deposits</option><option value="withdraw">Withdrawals</option></select></label>
+                    <label>Period<select id="finance-period"><option value="today">Today</option><option value="week">This week</option><option value="custom">Calendar period</option><option value="all">All time</option></select></label>
+                    <label class="finance-custom-date" hidden>From<input id="finance-from" type="date"></label>
+                    <label class="finance-custom-date" hidden>To<input id="finance-to" type="date"></label>
+                    <button id="finance-clear-filters" class="logout-button" type="button">Clear filters</button>
+                </div>
+                <div class="finance-status-tabs" role="tablist" aria-label="Request status">
+                    <button type="button" class="finance-status-tab active" data-status-filter="all" role="tab" aria-selected="true">All <span class="tab-badge" id="finance-count-all">0</span></button>
+                    <button type="button" class="finance-status-tab" data-status-filter="pending" role="tab" aria-selected="false">Pending <span class="tab-badge pending" id="finance-count-pending">0</span></button>
+                    <button type="button" class="finance-status-tab" data-status-filter="accepted" role="tab" aria-selected="false">Accepted <span class="tab-badge accepted" id="finance-count-accepted">0</span></button>
+                    <button type="button" class="finance-status-tab" data-status-filter="rejected" role="tab" aria-selected="false">Rejected <span class="tab-badge rejected" id="finance-count-rejected">0</span></button>
+                </div>
+                <div id="agentFinanceRefundAlert" class="finance-refund-alert-summary" role="alert" hidden></div>
+                <p id="finance-status" class="finance-status" role="status">Loading assigned requests…</p>
+                <div id="finance-requests" class="finance-requests"></div>
+                <div id="finance-pagination" class="agent-finance-pagination" aria-label="Finance request pages"></div>
+                </section>
+                </div>
+                <div id="financeMerchantPanel" data-finance-panel-content="merchant" hidden>
+                    <div class="wallet-panel merchant-finance-wallet">
+                        <h3>Merchant ID transfers</h3>
+                        <p id="merchant-finance-access-note" class="finance-status">Requests are only accepted when a customer submits a valid Merchant ID.</p>
+                        <p>Your Merchant ID: <strong id="merchant-finance-id">—</strong></p>
+                        <p>Accepted deposits debit your agent wallet and credit the customer. Accepted withdrawals debit the customer and credit your agent wallet.</p>
+                    </div>
+                    <div class="merchant-finance-filters">
+                        <label>Period
+                            <select id="merchant-period">
+                                <option value="all">All time</option>
+                                <option value="today">Today</option>
+                                <option value="week">This week</option>
+                                <option value="custom">Calendar period</option>
+                            </select>
+                        </label>
+                        <label class="merchant-custom-date" hidden>From<input id="merchant-from" type="date"></label>
+                        <label class="merchant-custom-date" hidden>To<input id="merchant-to" type="date"></label>
+                        <label>Status
+                            <select id="merchant-status-filter">
+                                <option value="all">All requests</option>
+                                <option value="pending">Pending</option>
+                                <option value="accepted">Accepted</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </label>
+                        <label>Type
+                            <select id="merchant-type-filter">
+                                <option value="all">All types</option>
+                                <option value="deposit">Deposits</option>
+                                <option value="withdraw">Withdrawals</option>
+                            </select>
+                        </label>
+                        <button id="merchant-clear-period" class="logout-button" type="button">Clear period</button>
+                    </div>
+                    <p id="merchant-finance-status" class="finance-status" role="status">Loading Merchant ID requests…</p>
+                    <div id="merchant-finance-requests" class="finance-requests"></div>
+                    <div id="merchant-finance-pagination" class="agent-finance-pagination" aria-label="Merchant request pages"></div>
+                </div>
+            </section>
+            <section id="account-opener" class="content" aria-labelledby="account-opener-title" hidden>
+                <div class="section-heading finance-heading">
+                    <div><h2 id="account-opener-title">Account Opener</h2><p>Create linked player accounts with a one-time temporary password. Customers must change it at first sign-in; game profit follows the Root-configured rate.</p></div>
+                    <button id="refresh-child-accounts" class="logout-button" type="button">Refresh accounts</button>
+                </div>
+                <div class="finance-analysis">
+                    <article class="analysis-card"><span>Child player accounts</span><strong id="child-account-count">0</strong><small>Created under your account</small></article>
+                    <article class="analysis-card profit-card"><span>Child-player profit earned</span><strong id="child-earned-profit">0 ETB</strong><small id="child-profit-rate">Profit sharing is disabled</small></article>
+                </div>
+                <div class="finance-filters child-account-filters">
+                    <label>Accounts created
+                        <select id="child-account-period">
+                            <option value="all">All time</option>
+                            <option value="today">Today</option>
+                            <option value="week">This week</option>
+                            <option value="custom">Calendar period</option>
+                        </select>
+                    </label>
+                    <label class="child-account-custom-date" hidden>From<input id="child-account-from" type="date"></label>
+                    <label class="child-account-custom-date" hidden>To<input id="child-account-to" type="date"></label>
+                    <button id="child-account-clear-period" class="logout-button" type="button">Clear period</button>
+                </div>
+                <div class="wallet-panel">
+                    <h3>Create a player account</h3>
+                    <form id="child-account-form" class="child-account-form">
+                        <label>Full name<input name="fullname" type="text" maxlength="100" required></label>
+                        <label>Username<input name="username" type="text" minlength="3" maxlength="50" pattern="[A-Za-z0-9._-]{3,50}" autocomplete="off" required></label>
+                        <label>Phone number (Ethiopia)
+                            <span class="ethiopian-phone-field">
+                                <span class="ethiopian-phone-prefix" aria-label="Ethiopia country code"><span aria-hidden="true">🇪🇹</span> +251</span>
+                                <input name="phone" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="9XX XXX XXX" data-child-account-phone required>
+                            </span>
+                        </label>
+                        <label>Temporary password<input name="password" type="password" minlength="6" maxlength="256" autocomplete="new-password" required></label>
+                        <button class="accept-button" type="submit">Create player account</button>
+                    </form>
+                    <p id="child-account-status" class="finance-status" role="status"></p>
+                </div>
+                <div class="wallet-panel">
+                    <h3>Your child player accounts</h3>
+                    <p id="child-account-list-status" class="finance-status" role="status">Loading child accounts…</p>
+                    <div class="child-account-table-wrap">
+                        <table class="child-account-table">
+                            <thead><tr><th>Player</th><th>Username</th><th>Phone</th><th>Referral code</th><th>Wallet</th><th>Earned profit</th><th>Status</th><th>Created</th></tr></thead>
+                            <tbody id="child-account-list"><tr><td colspan="8">Loading…</td></tr></tbody>
+                        </table>
+                    </div>
+                    <div id="child-account-pagination" class="agent-finance-pagination" aria-label="Child player account pages"></div>
+                </div>
+            </section>
+            <section id="agents" class="content" aria-labelledby="agents-title" hidden>
+                <div class="section-heading finance-heading">
+                    <div><h2 id="agents-title">Agent Accounts</h2><p>Create Agent-role accounts linked directly to your Master Agent account.</p></div>
+                    <button id="refresh-child-agents" class="logout-button" type="button">Refresh agents</button>
+                </div>
+                <div class="wallet-panel">
+                    <h3>Create an Agent account</h3>
+                    <p>The Agent will use the temporary password once, then set a new password at first sign-in.</p>
+                    <form id="child-agent-form" class="child-account-form">
+                        <label>Full name<input name="fullname" type="text" maxlength="100" required></label>
+                        <label>Username<input name="username" type="text" minlength="3" maxlength="50" pattern="[A-Za-z0-9._-]{3,50}" autocomplete="off" required></label>
+                        <label>Phone number
+                            <span class="ethiopian-phone-field">
+                                <span class="ethiopian-phone-prefix" aria-label="Ethiopia country code"><span aria-hidden="true">🇪🇹</span> +251</span>
+                                <input name="phone" type="tel" inputmode="numeric" maxlength="30" autocomplete="tel" placeholder="9XX XXX XXX" data-child-agent-phone required>
+                            </span>
+                        </label>
+                        <label>Temporary password<input name="password" type="password" minlength="6" maxlength="256" autocomplete="new-password" required></label>
+                        <button class="accept-button" type="submit">Create Agent account</button>
+                    </form>
+                    <p id="child-agent-status" class="finance-status" role="status" aria-live="polite"></p>
+                </div>
+                <div class="wallet-panel">
+                    <div class="child-team-list-heading">
+                        <h3>Your Agent accounts</h3>
+                        <div class="child-team-balance-controls">
+                            <label class="child-agent-account-category-filter">Payment account category
+                                <select id="child-agent-account-category">
+                                    <option value="all">All bank and wallet categories</option>
+                                </select>
+                            </label>
+                            <button id="balance-child-agent-shifts" class="logout-button" type="button">Balance shifts by groups of six</button>
+                            <button id="refresh-child-agent-teams" class="logout-button" type="button">Refresh teams</button>
+                        </div>
+                    </div>
+                    <p>Only Child Agents with a saved COREPAY bank or wallet are included in shift balancing. Agents without an account remain listed but disabled. Each group of up to six receives its own full 24-hour rotation, divided evenly across its members; separate groups can be online together. Agents with multiple accounts appear in each matching bank or wallet category. Balancing turns shifts OFF, so agents must turn them ON again.</p>
+                    <p id="child-agent-list-status" class="finance-status" role="status">Loading agent accounts…</p>
+                    <div class="child-account-table-wrap">
+                        <table class="child-account-table">
+                            <thead><tr><th>Agent</th><th>Team</th><th>Username</th><th>Phone</th><th>Merchant ID</th><th>Bank / Wallet</th><th>Shift start (EAT, AM/PM)</th><th>Hours</th><th>COREPAY shift</th><th>Balance</th><th>Status</th><th>Created on</th><th>Actions</th></tr></thead>
+                            <tbody id="child-agent-list"><tr><td colspan="13">Loading…</td></tr></tbody>
+                        </table>
+                    </div>
+                    <div id="child-agent-pagination" class="agent-finance-pagination" aria-label="Child agent account pages"></div>
+                </div>
+            </section>
+            <section id="withdrawals" class="content" aria-labelledby="withdrawals-title" hidden>
+                <div class="section-heading finance-heading">
+                    <div><h2 id="withdrawals-title">Agent profit withdrawals</h2><p id="withdrawals-description">Review earned profit and request a Corepay withdrawal from your available profit pool.</p></div>
+                    <button id="refresh-agent-profits" class="logout-button" type="button">Refresh profit</button>
+                </div>
+                <div class="finance-filters profit-filters">
+                    <label>Profit period<select id="profit-period"><option value="today">Today</option><option value="week">This week</option><option value="custom">Calendar period</option><option value="all" selected>All time</option></select></label>
+                    <label class="profit-custom-date" hidden>From<input id="profit-from" type="date"></label>
+                    <label class="profit-custom-date" hidden>To<input id="profit-to" type="date"></label>
+                    <button id="profit-clear-filters" class="logout-button" type="button">Clear period</button>
+                </div>
+                <article class="profit-withdrawal-account">
+                    <span>Agent account</span>
+                    <strong id="profit-withdrawal-account-name">Loading…</strong>
+                    <small id="profit-withdrawal-account-role">Loading role…</small>
+                </article>
+                <div class="finance-analysis profit-withdrawal-analysis">
+                    <article class="analysis-card profit-card"><span>Customer withdrawal profit in period</span><strong id="agent-earned-withdrawal-profit">0 ETB</strong><small>Settled COREPAY and Merchant ID withdrawals</small></article>
+                    <article class="analysis-card"><span>Pending customer withdrawal profit</span><strong id="agent-pending-customer-withdrawal-profit">0 ETB</strong><small>Accepted requests awaiting settlement retry</small></article>
+                    <article class="analysis-card profit-card"><span>COREPAY customer deposit profit in period</span><strong id="agent-earned-customer-deposit-profit">0 ETB</strong><small>Credited to the agent wallet when accepted</small></article>
+                    <article class="analysis-card"><span>Pending COREPAY deposit profit</span><strong id="agent-pending-customer-deposit-profit">0 ETB</strong><small>Accepted deposits awaiting settlement</small></article>
+                    <article class="analysis-card profit-card"><span>Deposit profit earned in period</span><strong id="agent-earned-deposit-profit">0 ETB</strong><small>Approved COREPAY customer, agent-wallet, and Merchant ID deposits</small></article>
+                    <article class="analysis-card profit-card"><span>Child-player profit</span><strong id="agent-earned-child-profit">0 ETB</strong><small>Settled child-player earnings</small></article>
+                    <article class="analysis-card"><span>Profit earned in period</span><strong id="agent-earned-total-profit">0 ETB</strong><small>Settled earnings for the selected period</small></article>
+                    <article class="analysis-card"><span>Current wallet balance</span><strong id="agent-profit-wallet-balance">0 ETB</strong><small>Available account wallet balance</small></article>
+                    <article class="analysis-card profit-card"><span id="agent-available-funds-label">Available profit to withdraw</span><strong id="agent-available-profit">0 ETB</strong><small id="agent-profit-withdrawal-reserved">Pending / completed profit withdrawals: 0 ETB</small></article>
+                </div>
+                <p id="agent-withdrawal-window-status" class="finance-status" role="status">Loading withdrawal availability…</p>
+                <div id="profitWithdrawalCorepayPanel" class="wallet-panel profit-withdrawal-panel">
+                    <h3>COREPAY profit withdrawal</h3>
+                    <p id="profit-withdrawal-corepay-description">Open COREPAY withdrawal. Select an online or offline Own Shop account.</p>
+                    <a id="request-agent-profit-withdrawal" class="profit-corepay-card" href="/corepay/?flow=withdraw&amp;agentPayout=1&amp;portal=admin">
+                        <span class="profit-corepay-card-mark" aria-hidden="true">C</span>
+                        <span class="profit-corepay-card-copy"><strong>COREPAY</strong><small id="request-agent-profit-withdrawal-label">Open the COREPAY withdrawal page</small></span>
+                        <span class="profit-corepay-card-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <p id="agent-profit-withdrawal-status" class="finance-status" role="status"></p>
+                </div>
+            </section>
+            <section id="my-shop" class="content" aria-labelledby="my-shop-title" hidden>
+                <div class="section-heading finance-heading">
+                    <div><h2 id="my-shop-title">My Shop</h2><p>Review cashier accounts, game package balances, and account analysis.</p></div>
+                    <button id="refresh-my-shop" class="logout-button" type="button">Refresh cashiers</button>
+                </div>
+                <div class="finance-analysis">
+                    <article class="analysis-card"><span>Cashiers in analysis</span><strong id="my-shop-cashier-count">0</strong><small>Uses cashier and period filters</small></article>
+                    <article class="analysis-card"><span>Active cashiers</span><strong id="my-shop-active-count">0</strong><small>Within the selected analysis period</small></article>
+                    <article class="analysis-card"><span>Total cashier float</span><strong id="my-shop-total-float">0 ETB</strong><small>New cashier floats start at 0</small></article>
+                    <article class="analysis-card"><span>Total Red Keno wallet</span><strong id="my-shop-total-redkeno">0 ETB</strong><small>Separate from the shop float</small></article>
+                    <article class="analysis-card profit-card"><span>Sportsbook tax collected</span><strong id="my-shop-sportsbook-tax">0 ETB</strong><small>Stake base: <span id="my-shop-taxable-stake">0</span> ETB · stake tax: <span id="my-shop-stake-tax">0</span> ETB</small><small>Possible-win base: <span id="my-shop-taxable-win">0</span> ETB · win tax: <span id="my-shop-win-tax">0</span> ETB</small><small>Current rates: <span id="my-shop-tax-rate">15</span>% stake + <span id="my-shop-win-tax-rate">15</span>% possible win · totals follow cashier and period filters</small></article>
+                </div>
+                <div class="my-shop-note" role="note">Package funding comes from your agent wallet. A grand package is shared across bookings for every game; per-game packages can only be used by that game. The cashier’s funding mode changes with the allocation target.</div>
+                <form id="bulk-game-package-form" class="wallet-panel">
+                    <h3>Cashier package allocation</h3>
+                    <p>Fund one cashier or all active cashiers from your current agent wallet. Choose a grand package for bookings across all games, or a game-specific package.</p>
+                    <p class="bulk-package-balance">Available agent wallet: <strong id="bulk-package-agent-balance">0.00 ETB</strong></p>
+                    <div class="bulk-package-fields">
+                        <label>Package type / game
+                            <select id="bulk-package-game" required>
+                                <option value="grand-package">Grand package · usable by all games</option>
+                                <option value="sportsbook">Sportsbook only</option>
+                                <option value="red-keno">Red Keno</option>
+                                <option value="spin-win-vr">Spin Win</option>
+                                <option value="bingo">Bingo</option>
+                                <option value="virtual-football">Virtual Football</option>
+                                <option value="dog-racing">Dog Racing</option>
+                                <option value="horse-racing">Horse Racing</option>
+                                <option value="car-racing">Car Racing</option>
+                            </select>
+                        </label>
+                        <label>Cashier
+                            <select id="bulk-package-cashiers" aria-label="Choose one cashier or all active cashiers">
+                                <option value="">All active cashiers</option>
+                            </select>
+                        </label>
+                        <label>Amount per cashier (ETB)
+                            <input id="bulk-package-amount" type="number" min="0.01" max="1000000000" step="0.01" required>
+                        </label>
+                        <label>Reason (optional)
+                            <input id="bulk-package-reason" type="text" maxlength="250">
+                        </label>
+                        <button id="bulk-package-submit" class="accept-button" type="submit">Fund package</button>
+                    </div>
+                    <div class="bulk-package-permissions">
+                        <span>COREPAY access for the selected cashier(s):</span>
+                        <button id="bulk-corepay-enable" class="soft-btn" type="button">Enable COREPAY</button>
+                        <button id="bulk-corepay-disable" class="soft-btn" type="button">Disable COREPAY</button>
+                    </div>
+                    <p id="bulk-package-status" class="finance-status" role="status"></p>
+                </form>
+                <div class="finance-filters my-shop-filters">
+                    <label>Cashier<select id="my-shop-cashier-filter"><option value="">All cashiers</option></select></label>
+                    <label>Period<select id="my-shop-period"><option value="all">All time</option><option value="today">Today</option><option value="week">This week</option><option value="custom">Calendar period</option></select></label>
+                    <label class="my-shop-custom-date" hidden>From<input id="my-shop-from" type="date"></label>
+                    <label class="my-shop-custom-date" hidden>To<input id="my-shop-to" type="date"></label>
+                    <button id="my-shop-clear-filters" class="logout-button" type="button">Clear filters</button>
+                </div>
+                <p id="my-shop-status" class="finance-status" role="status">Loading shop cashiers…</p>
+                <div class="child-account-table-wrap">
+                    <table class="child-account-table my-shop-table">
+                        <thead><tr><th>Cashier</th><th>Username</th><th>Phone</th><th>Shop</th><th>Location</th><th>Current float</th><th>Red Keno wallet</th><th>Package mode / balance</th><th>Game package balances</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+                        <tbody id="my-shop-cashier-list"><tr><td colspan="12">Loading…</td></tr></tbody>
+                    </table>
+                </div>
+                <div id="my-shop-cashier-pagination" class="agent-finance-pagination" aria-label="My Shop cashier pages"></div>
+                <div class="my-shop-note my-shop-risk-controls">
+                    <h3>Cashier game risk caps</h3>
+                    <p>Set per-cashier caps below Root's limits. Daily stake exposure counts the total amount wagered today, which is a conservative safety stop rather than an estimate of realized loss.</p>
+                    <div class="finance-filters">
+                        <label>Cashier<select id="my-shop-risk-cashier"><option value="">Select a cashier</option></select></label>
+                        <label>Game
+                            <select id="my-shop-risk-game">
+                                <option value="sportsbook">Sportsbook</option>
+                                <option value="red-keno">Red Keno</option>
+                                <option value="spin-win-vr">Spin Win</option>
+                                <option value="bingo">Bingo</option>
+                                <option value="virtual-football">Virtual Football</option>
+                                <option value="dog-racing">Dog Racing</option>
+                                <option value="horse-racing">Horse Racing</option>
+                                <option value="car-racing">Car Racing</option>
+                            </select>
+                        </label>
+                        <label>Maximum ticket stake (ETB)<input id="my-shop-risk-max-ticket" type="number" min="0.01" max="1000000000" step="0.01" placeholder="Uses Root cap"></label>
+                        <label>Maximum daily stake exposure (ETB)<input id="my-shop-risk-max-daily" type="number" min="0.01" max="1000000000" step="0.01" placeholder="Uses Root cap"></label>
+                        <button id="my-shop-risk-save" class="logout-button" type="button">Save cashier limits</button>
+                    </div>
+                    <p id="my-shop-risk-status" class="finance-status" role="status">Select a cashier and game.</p>
+                </div>
+            </section>
+            <section id="reports" class="content" aria-labelledby="reports-title" hidden>
+                <div class="section-heading finance-heading">
+                    <div><h2 id="reports-title">Cashier Reports</h2><p>Ticket activity for all cashiers assigned to your agent account. Filter by cashier, game, period, and ticket/customer search.</p></div>
+                </div>
+                <div class="finance-status-tabs agent-ticket-status-tabs" role="tablist" aria-label="Report type">
+                    <button id="agent-ticket-detail-tab" type="button" class="finance-status-tab active" role="tab" aria-selected="true" aria-controls="agent-ticket-detail-view" data-agent-report-view="tickets">Ticket details</button>
+                    <button id="agent-grand-report-tab" type="button" class="finance-status-tab" role="tab" aria-selected="false" aria-controls="agent-grand-report-view" data-agent-report-view="grand">Grand report</button>
+                </div>
+                <div id="agent-ticket-detail-view">
+                    <div class="agent-report-actions">
+                        <button id="refresh-agent-ticket-reports" class="logout-button" type="button">Refresh reports</button>
+                        <button id="export-agent-ticket-reports" class="logout-button" type="button">Download Excel</button>
+                        <button id="print-agent-ticket-reports" class="logout-button" type="button">Print filtered report</button>
+                    </div>
+                <div class="finance-filters agent-ticket-filters">
+                    <label>Period<select id="agent-report-period"><option value="today">Today</option><option value="week" selected>This week</option><option value="custom">Calendar period</option><option value="all">All time</option></select></label>
+                    <label class="agent-ticket-custom-date" hidden>From<input id="agent-report-from" type="date"></label>
+                    <label class="agent-ticket-custom-date" hidden>To<input id="agent-report-to" type="date"></label>
+                    <label>Cashier<select id="agent-report-cashier"><option value="">All cashiers</option></select></label>
+                    <label>Game<select id="agent-report-game"><option value="">All games</option><option value="sportsbook">Sportsbook</option><option value="red-keno">Red Keno</option><option value="spin-win-vr">Spin Win</option><option value="bingo">Bingo</option><option value="virtual-football">Virtual Football</option><option value="dog-racing">Dog Racing</option><option value="horse-racing">Horse Racing</option><option value="car-racing">Car Racing</option></select></label>
+                    <label>Ticket number or customer<input id="agent-report-search" type="search" maxlength="100" placeholder="Ticket number, ID, or customer"></label>
+                    <button id="apply-agent-ticket-filters" class="logout-button" type="button">Apply filters</button>
+                </div>
+                <div class="finance-status-tabs agent-ticket-status-tabs" role="tablist" aria-label="Cashier report ticket status">
+                    <button type="button" class="finance-status-tab active" data-agent-report-claim-filter="all" role="tab" aria-selected="true">All tickets</button>
+                    <button type="button" class="finance-status-tab" data-agent-report-claim-filter="unclaimed" role="tab" aria-selected="false">Unclaimed / unredeemed</button>
+                </div>
+                <p id="agent-ticket-report-status" class="finance-status" role="status">Loading cashier reports…</p>
+                <div class="finance-analysis">
+                    <article class="analysis-card"><span>Tickets</span><strong id="agent-report-ticket-count">0</strong><small>Matched report filters</small></article>
+                    <article class="analysis-card"><span>Stake / cash collected</span><strong id="agent-report-stake">0 ETB</strong><small>Matched report filters</small></article>
+                    <article class="analysis-card"><span>Payout</span><strong id="agent-report-payout">0 ETB</strong><small>Matched report filters</small></article>
+                    <article class="analysis-card"><span>Net</span><strong id="agent-report-net">0 ETB</strong><small>Stake less payout</small></article>
+                    <article class="analysis-card"><span>Current package balance</span><strong id="agent-report-package-balance">0 ETB</strong><small>Selected cashier/game or all</small></article>
+                    <article class="analysis-card"><span>Grand package · all games</span><strong id="agent-report-grand-package-balance">0 ETB</strong><small>Shared package funds</small></article>
+                    <article class="analysis-card"><span>Current cash balance</span><strong id="agent-report-cash-balance">0 ETB</strong><small>Selected cashier(s)</small></article>
+                </div>
+                <p class="finance-status">Balances are current and are not limited by the report date range.</p>
+                <div class="child-account-table-wrap">
+                    <table class="child-account-table agent-ticket-report-table">
+                        <thead><tr><th>Game</th><th>Ticket / booking</th><th>Cartela card</th><th>Ticket ID</th><th>Round</th><th>Customer</th><th>Cashier</th><th>Stake</th><th>Payout</th><th>Win amount</th><th>Claim status</th><th>Status</th><th>Date</th><th>Redeem by</th></tr></thead>
+                        <tbody id="agent-ticket-report-rows"><tr><td colspan="14">Loading cashier reports…</td></tr></tbody>
+                    </table>
+                </div>
+                <div id="agent-ticket-report-pagination" class="agent-finance-pagination" aria-label="Cashier report pages"></div>
+                </div>
+                <section id="agent-grand-report-view" class="agent-grand-report" aria-labelledby="agent-grand-report-title" hidden>
+                    <div class="section-heading finance-heading">
+                        <div><h3 id="agent-grand-report-title">Grand sales report</h3><p id="agent-grand-report-agent-name">Agent: —</p><p>Totals for the selected period, summarized by cashier. Choose all cashiers or one child cashier; these filters are independent of ticket details.</p></div>
+                        <div class="agent-report-actions">
+                            <button id="refresh-agent-grand-report" class="logout-button" type="button">Refresh</button>
+                            <button id="export-agent-grand-report" class="logout-button" type="button">Download Excel</button>
+                            <button id="print-agent-grand-report" class="logout-button" type="button">Print report</button>
+                        </div>
+                    </div>
+                    <div class="finance-filters agent-grand-report-filters">
+                        <label>Period<select id="agent-grand-report-period"><option value="today">Today</option><option value="week" selected>This week</option><option value="custom">Calendar period</option><option value="all">All time</option></select></label>
+                        <label class="agent-grand-report-custom-date" hidden>From<input id="agent-grand-report-from" type="date"></label>
+                        <label class="agent-grand-report-custom-date" hidden>To<input id="agent-grand-report-to" type="date"></label>
+                        <label>Cashier<select id="agent-grand-report-cashier"><option value="">All cashiers</option></select></label>
+                        <button id="apply-agent-grand-report-filters" class="logout-button" type="button">Apply period</button>
+                    </div>
+                    <p id="agent-grand-report-status" class="finance-status" role="status">Choose a period to load the grand sales report.</p>
+                    <div class="finance-analysis agent-grand-report-summary">
+                        <article class="analysis-card"><span>Total tickets</span><strong id="agent-grand-report-count">0</strong><small>Across the selected period</small></article>
+                        <article class="analysis-card"><span>Total stakes / sales</span><strong id="agent-grand-report-stake">0 ETB</strong><small>Selected cashier(s) and period</small></article>
+                        <article class="analysis-card"><span>Total payouts</span><strong id="agent-grand-report-payout">0 ETB</strong><small>Recorded ticket payouts</small></article>
+                        <article class="analysis-card"><span>Net sales</span><strong id="agent-grand-report-net">0 ETB</strong><small>Stakes less payouts</small></article>
+                        <article class="analysis-card"><span>Current package balance</span><strong id="agent-grand-report-package-balance">0 ETB</strong><small>Selected cashier(s)</small></article>
+                        <article class="analysis-card"><span>Grand package · all games</span><strong id="agent-grand-report-grand-package-balance">0 ETB</strong><small>Shared package funds</small></article>
+                        <article class="analysis-card"><span>Current cash balance</span><strong id="agent-grand-report-cash-balance">0 ETB</strong><small>Selected cashier(s)</small></article>
+                    </div>
+                    <div class="child-account-table-wrap">
+                        <table class="child-account-table agent-grand-report-table">
+                            <thead><tr><th>Cashier</th><th>Report period</th><th>Tickets sold</th><th>Total stakes / sales</th><th>Total payouts</th><th>Net sales</th><th>Current package balance</th><th>Grand package balance</th><th>Package mode</th><th>Current cash balance</th><th>Print</th></tr></thead>
+                            <tbody id="agent-grand-report-rows"><tr><td colspan="11">Choose a period to load the grand sales report.</td></tr></tbody>
+                            <tfoot id="agent-grand-report-totals"></tfoot>
+                        </table>
+                    </div>
+                    <div id="agent-grand-report-pagination" class="agent-finance-pagination" aria-label="Grand report pages"></div>
+                </section>
+            </section>
+            <section id="agent-control" class="content" aria-labelledby="agent-control-title" hidden>
+                <div class="section-heading finance-heading">
+                    <div><h2 id="agent-control-title">Agent Control</h2><p>Manage customer-deposit access and review cashier financial activity.</p></div>
+                    <button id="refresh-agent-control" class="logout-button" type="button">Refresh activity</button>
+                </div>
+                <div class="wallet-panel agent-control-permission">
+                    <h3>Cashier permissions</h3>
+                    <div class="finance-filters">
+                        <label>Cashier<select id="agent-control-cashier"><option value="">Select a cashier</option></select></label>
+                        <label class="agent-control-permission-choice"><input id="agent-control-deposits-enabled" type="checkbox"> Allow customer deposits</label>
+                        <label class="agent-control-permission-choice"><input id="agent-control-unclaimed-reports-enabled" type="checkbox"> Allow unclaimed / unredeemed ticket reports</label>
+                        <button id="save-agent-control-permission" class="accept-button" type="button" disabled>Save permission</button>
+                    </div>
+                    <p id="agent-control-permission-status" class="finance-status" role="status">Select a cashier to manage cashier permissions.</p>
+                </div>
+                <div class="wallet-panel agent-control-package-mode">
+                    <h3>Grand / normal package mode</h3>
+                    <p>Grand mode gives a cashier one shared wallet usable by every game. Normal mode uses separate package wallets for each game. Stakes are deducted from the selected package balance.</p>
+                    <div class="finance-filters">
+                        <label>Cashier<select id="agent-control-package-cashier"><option value="">All active cashiers</option></select></label>
+                        <label>Package mode
+                            <select id="agent-control-package-mode">
+                                <option value="grand">Grand mode · shared all games</option>
+                                <option value="normal">Normal mode · separate game packages</option>
+                            </select>
+                        </label>
+                        <button id="save-agent-control-package-mode" class="accept-button" type="button">Apply package mode</button>
+                    </div>
+                    <p id="agent-control-package-status" class="finance-status" role="status">Choose one cashier or all active cashiers.</p>
+                </div>
+                <div class="wallet-panel agent-control-wallet-mode">
+                    <h3>Cash / package staking mode</h3>
+                    <p>Package mode deducts each stake from the cashier game package. Cash mode records the stake without deducting a package balance.</p>
+                    <div class="finance-filters">
+                        <label>Cashier<select id="agent-control-wallet-cashier"><option value="">All active cashiers</option></select></label>
+                        <label>Game
+                            <select id="agent-control-wallet-game">
+                                <option value="all">All games</option>
+                                <option value="sportsbook">Sportsbook</option>
+                                <option value="red-keno">Red Keno</option>
+                                <option value="spin-win-vr">Spin Win</option>
+                                <option value="bingo">Bingo</option>
+                                <option value="virtual-football">Virtual Football</option>
+                                <option value="dog-racing">Dog Racing</option>
+                                <option value="horse-racing">Horse Racing</option>
+                                <option value="car-racing">Car Racing</option>
+                            </select>
+                        </label>
+                        <label>Mode
+                            <select id="agent-control-wallet-mode">
+                                <option value="package">Package mode</option>
+                                <option value="cash">Cash mode</option>
+                            </select>
+                        </label>
+                        <button id="save-agent-control-wallet-mode" class="accept-button" type="button">Apply wallet mode</button>
+                    </div>
+                    <p id="agent-control-wallet-status" class="finance-status" role="status">Choose one cashier or all active cashiers.</p>
+                </div>
+                <div class="finance-filters">
+                    <label>Cashier filter<select id="agent-control-cashier-filter"><option value="">All cashiers</option></select></label>
+                    <label>Period<select id="agent-control-period"><option value="today">Today</option><option value="week">This week</option><option value="custom">Custom</option><option value="all">All time</option></select></label>
+                    <label class="agent-control-custom-date" hidden>From<input id="agent-control-from" type="date"></label>
+                    <label class="agent-control-custom-date" hidden>To<input id="agent-control-to" type="date"></label>
+                    <button id="apply-agent-control-filters" class="logout-button" type="button">Apply filters</button>
+                </div>
+                <p id="agent-control-status" class="finance-status" role="status">Loading cashier activity…</p>
+                <div class="child-account-table-wrap">
+                    <table class="child-account-table agent-ticket-report-table">
+                        <thead><tr><th>Date</th><th>Cashier</th><th>Game</th><th>Activity</th><th>Amount</th><th>Balance after</th><th>Actor</th><th>Details</th></tr></thead>
+                        <tbody id="agent-control-rows"><tr><td colspan="8">Loading cashier activity…</td></tr></tbody>
+                    </table>
+                </div>
+                <div id="agent-control-pagination" class="agent-finance-pagination" aria-label="Cashier activity pages"></div>
+            </section>
+            <section id="wallet" class="content" aria-labelledby="wallet-title" hidden>
+                <div class="section-heading finance-heading">
+                    <div><h2 id="wallet-title">Tracking Live</h2><p>Review live wallet activity and submit deposit or withdrawal requests. Master Agent withdrawals can be routed to an Own Shop.</p></div>
+                    <button id="refresh-wallet" class="logout-button" type="button">Refresh wallet</button>
+                </div>
+                <section id="childAgentShiftPanel" class="wallet-panel child-agent-shift-panel" hidden aria-labelledby="childAgentShiftTitle">
+                    <div class="child-agent-shift-heading">
+                        <div>
+                            <h3 id="childAgentShiftTitle">COREPAY working shift</h3>
+                            <p id="childAgentShiftSchedule">Loading your assigned schedule...</p>
+                        </div>
+                        <button id="childAgentShiftToggle" class="child-agent-shift-toggle" type="button" role="switch" aria-checked="false" disabled>
+                            <span class="child-agent-shift-toggle-thumb" aria-hidden="true"></span>
+                            <span id="childAgentShiftToggleLabel">OFF</span>
+                        </button>
+                    </div>
+                    <p id="childAgentShiftStatus" class="finance-status" role="status" aria-live="polite"></p>
+                </section>
+                <div id="childAgentCorepaySettingsMount"></div>
+                <section id="childAgentRequestPanel" class="wallet-panel" hidden aria-labelledby="childAgentRequestTitle">
+                    <div class="section-heading finance-heading">
+                        <div>
+                            <h3 id="childAgentRequestTitle">Assigned payment requests <span id="child-finance-attention-badge" class="finance-attention-badge" hidden aria-live="polite"></span></h3>
+                            <p>Review COREPAY and Merchant ID deposits and withdrawals assigned to your account.</p>
+                        </div>
+                        <button id="refresh-child-agent-requests" class="logout-button" type="button">Refresh requests</button>
+                    </div>
+                    <div id="childAgentRequestTabs" class="finance-subtabs" role="tablist" aria-label="Assigned request types">
+                        <button type="button" class="finance-subtab active" data-child-request-type="corepay"
+                            role="tab" aria-selected="true">COREPAY <span id="child-corepay-pending-badge" class="finance-subtab-badge" hidden>0</span></button>
+                        <button type="button" class="finance-subtab" data-child-request-type="merchant"
+                            role="tab" aria-selected="false">Merchant ID <span id="child-merchant-pending-badge" class="finance-subtab-badge" hidden>0</span></button>
+                    </div>
+                    <div id="childAgentCorepayRequests"></div>
+                    <div id="childAgentMerchantRequests" hidden></div>
+                </section>
+                <div id="agentTransferPanelMount"></div>
+                <div id="agentWalletRequests">
+                <article class="wallet-balance-card">
+                    <span>Available wallet balance</span>
+                    <strong id="wallet-balance">Loading…</strong>
+                    <small id="wallet-profit-rate-note">Deposit profit rate: 0%.</small>
+                </article>
+                <div id="walletPayoutAccountWalletMount">
+                    <section id="walletPayoutAccountPanel" class="wallet-panel wallet-payout-account-panel" aria-labelledby="wallet-payout-account-title">
+                        <div class="wallet-payout-account-heading">
+                            <div class="wallet-payout-account-copy">
+                                <h3 id="wallet-payout-account-title">My withdrawal bank or wallet</h3>
+                                <p>Save one Ethiopian bank or wallet account for your wallet withdrawals.</p>
+                            </div>
+                            <div id="wallet-payout-account-brand" class="wallet-payout-account-brand" hidden aria-live="polite"></div>
+                            <button id="wallet-manage-account" class="logout-button" type="button">Add account</button>
+                        </div>
+                        <div id="wallet-payout-account-details" class="wallet-payout-account-details" aria-live="polite"></div>
+                        <p id="wallet-payout-account-management-status" class="finance-status" role="status"></p>
+                    </section>
+                </div>
+                <p id="wallet-withdrawal-policy-status" class="finance-status" role="status">Loading withdrawal availability…</p>
+                <div class="finance-analysis wallet-analysis">
+                    <article class="analysis-card"><span>Wallet deposits</span><strong id="wallet-deposit-total">0 ETB</strong><small id="wallet-deposit-count">0 requests</small></article>
+                    <article class="analysis-card"><span>Wallet withdrawals</span><strong id="wallet-withdraw-total">0 ETB</strong><small id="wallet-withdraw-count">0 requests</small></article>
+                    <article class="analysis-card profit-card"><span>Deposit profit earned</span><strong id="wallet-deposit-profit">0 ETB</strong><small>Approved deposits</small></article>
+                    <article class="analysis-card"><span>Pending wallet requests</span><strong id="wallet-pending-total">0 ETB</strong><small id="wallet-pending-count">0 requests</small></article>
+                    <article class="analysis-card profit-card"><span>Child-player profit earned</span><strong id="wallet-child-profit">0 ETB</strong><small id="wallet-child-profit-count">0 settled bets</small></article>
+                </div>
+                <div class="wallet-panel">
+                    <h3>New wallet request</h3>
+                    <form id="wallet-request-form" class="wallet-request-form">
+                        <label>Request type<select id="wallet-request-type" name="type"><option value="deposit">Deposit</option><option value="withdraw">Withdraw</option></select></label>
+                        <label><span id="wallet-method-label-text">Payment method</span><select name="method" required><option value="telebirr">Telebirr</option><option value="cbe">CBE BIRR</option><option value="ebirr">KAAFIEBIRR</option></select></label>
+                        <label>Amount (ETB)<input name="amount" type="number" min="10" max="1000000" step="0.01" required></label>
+                        <label id="wallet-reference-field">Payment transaction ID<input name="transactionId" type="text" maxlength="120" autocomplete="off"></label>
+                        <div id="wallet-recipient-field" class="wallet-account-select" hidden>
+                            <label for="wallet-saved-account">Withdrawal account</label>
+                            <select id="wallet-saved-account" name="payoutAccountId">
+                                <option value="">Select a saved account</option>
+                            </select>
+                            <button id="wallet-add-account" class="logout-button" type="button">Add bank or wallet account</button>
+                        </div>
+                        <div id="wallet-profit-payout-recipient-field" class="wallet-account-select" hidden>
+                            <label for="wallet-profit-payout-recipient">Own Shop to receive this withdrawal</label>
+                            <select id="wallet-profit-payout-recipient" name="profitPayoutRecipientId">
+                                <option value="">Select an Own Shop</option>
+                            </select>
+                            <p>Approval deducts the amount from your available wallet balance and credits the selected Own Shop online wallet. Pending requests reserve the amount.</p>
+                            <p id="wallet-profit-payout-status" class="finance-status" role="status"></p>
+                        </div>
+                        <label id="wallet-bank-name-field" hidden>Bank name<input id="wallet-bank-name" type="text" readonly></label>
+                        <label id="wallet-account-holder-field" hidden>Account holder name<input id="wallet-account-holder" type="text" readonly></label>
+                        <label id="wallet-account-number-field" hidden>Account number<input id="wallet-account-number" type="text" readonly></label>
+                        <p id="wallet-account-status" class="finance-status wallet-account-status" role="status"></p>
+                        <label id="wallet-profit-withdrawal-field" class="wallet-profit-withdrawal-option" hidden><input name="profitWithdrawal" type="checkbox" value="true">Use my available earned profit for this withdrawal (reserved while pending)</label>
+                        <label id="wallet-receipt-field">Receipt photo (JPG, PNG, GIF, WEBP, BMP; up to 1.5 MB)<input id="wallet-receipt" type="file" accept="image/jpeg,image/png,image/gif,image/webp,image/bmp"></label>
+                        <label>Message for reviewer<input name="message" type="text" maxlength="1000" placeholder="Optional details for the reviewer"></label>
+                        <button id="wallet-request-submit-button" class="accept-button" type="submit">Submit for review</button>
+                    </form>
+                    <p id="wallet-status" class="finance-status" role="status"></p>
+                </div>
+                <div class="wallet-panel">
+                    <h3>Recent wallet requests</h3>
+                    <div class="finance-filters wallet-filters">
+                        <label>Search reference or message<input id="wallet-search" type="search" placeholder="Transaction ID, recipient, message"></label>
+                        <label>Type<select id="wallet-type-filter"><option value="">All types</option><option value="deposit">Deposits</option><option value="withdraw">Withdrawals</option></select></label>
+                        <label>Status<select id="wallet-status-filter"><option value="">All statuses</option><option value="pending">Pending</option><option value="accepted">Approved</option><option value="rejected">Rejected</option></select></label>
+                        <label>Period<select id="wallet-period"><option value="today">Today</option><option value="week">This week</option><option value="custom">Calendar period</option><option value="all">All time</option></select></label>
+                        <label class="wallet-custom-date" hidden>From<input id="wallet-from" type="date"></label>
+                        <label class="wallet-custom-date" hidden>To<input id="wallet-to" type="date"></label>
+                        <button id="wallet-clear-filters" class="logout-button" type="button">Clear filters</button>
+                    </div>
+                    <div id="wallet-requests" class="finance-requests"></div>
+                    <div id="wallet-profit-payout-pagination" class="agent-finance-pagination" aria-label="Own Shop wallet withdrawal pages"></div>
+                    <div id="wallet-pagination" class="agent-finance-pagination" aria-label="Wallet request pages"></div>
+                </div>
+                </div>
+            </section>
+            <section id="settings" class="content" aria-labelledby="settings-title" hidden>
+                <div class="section-heading finance-heading">
+                    <div><h2 id="settings-title">Account settings</h2><p>Review your account information and manage your sign-in password.</p></div>
+                </div>
+                <div id="walletPayoutAccountSettingsMount"></div>
+                <div class="wallet-panel">
+                    <h3>Account information</h3>
+                    <dl class="agent-account-info">
+                        <div><dt>Full name</dt><dd id="agent-settings-fullname">Loading…</dd></div>
+                        <div><dt>Username</dt><dd id="agent-settings-username">Loading…</dd></div>
+                        <div><dt>Phone</dt><dd id="agent-settings-phone">Loading…</dd></div>
+                        <div><dt>Account role</dt><dd id="agent-settings-role">Loading…</dd></div>
+                    </dl>
+                </div>
+                <div class="wallet-panel">
+                    <h3>Change password</h3>
+                    <form id="agent-settings-password-form" class="wallet-request-form agent-password-form">
+                        <label>Current password<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+                        <label>New password<input name="newPassword" type="password" minlength="8" maxlength="256" autocomplete="new-password" required></label>
+                        <label>Confirm new password<input name="confirmPassword" type="password" minlength="8" maxlength="256" autocomplete="new-password" required></label>
+                        <button class="accept-button" type="submit">Change password</button>
+                    </form>
+                    <p id="agent-settings-password-status" class="finance-status" role="status" aria-live="polite"></p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div id="agentFirstLoginPasswordModal" class="withdraw-payout-modal" hidden role="dialog" aria-modal="true" aria-labelledby="agentFirstLoginPasswordTitle">
+        <form id="agentFirstLoginPasswordForm" class="withdraw-payout-card">
+            <h2 id="agentFirstLoginPasswordTitle">Set your new password</h2>
+            <p>Your Master Agent gave you a temporary password. Change it before using your account.</p>
+            <label for="agentFirstLoginCurrentPassword">Temporary password</label>
+            <input id="agentFirstLoginCurrentPassword" name="currentPassword" type="password" autocomplete="current-password" required>
+            <label for="agentFirstLoginNewPassword">New password</label>
+            <input id="agentFirstLoginNewPassword" name="newPassword" type="password" minlength="8" maxlength="256" autocomplete="new-password" required>
+            <label for="agentFirstLoginConfirmPassword">Confirm new password</label>
+            <input id="agentFirstLoginConfirmPassword" name="confirmPassword" type="password" minlength="8" maxlength="256" autocomplete="new-password" required>
+            <p id="agentFirstLoginPasswordStatus" class="finance-status" role="status" aria-live="polite"></p>
+            <div class="finance-request-actions">
+                <button id="agentFirstLoginPasswordSubmit" class="accept-button" type="submit">Save new password</button>
+            </div>
+        </form>
+    </div>
+    <div id="walletAccountModal" class="withdraw-payout-modal" hidden role="dialog" aria-modal="true" aria-labelledby="walletAccountTitle">
+        <form id="walletAccountForm" class="withdraw-payout-card wallet-account-form">
+            <button id="walletAccountClose" class="receipt-modal-close" type="button" aria-label="Close bank account form">×</button>
+            <h2 id="walletAccountTitle">Add bank or wallet account</h2>
+            <p>Choose an Ethiopian bank or wallet. Only one withdrawal account can be saved.</p>
+            <label for="walletAccountProvider">Ethiopian bank or wallet</label>
+            <select id="walletAccountProvider" required>
+                <option value="">Choose a bank or wallet</option>
+            </select>
+            <div id="walletAccountProviderPreview" class="payment-provider-preview" hidden aria-live="polite"></div>
+            <input id="walletAccountBank" name="bankName" type="hidden">
+            <label for="walletAccountHolder">Account holder name</label>
+            <input id="walletAccountHolder" name="accountHolder" type="text" maxlength="120" autocomplete="name" required>
+            <label for="walletAccountNumber">Account or wallet number</label>
+            <input id="walletAccountNumber" name="accountNumber" type="text" maxlength="80" autocomplete="off" required>
+            <p id="walletAccountStatus" class="finance-status" role="status"></p>
+            <div class="finance-request-actions">
+                <button id="walletAccountSubmit" class="accept-button" type="submit">Save account</button>
+                <button id="walletAccountCancel" class="message-button" type="button">Cancel</button>
+            </div>
+        </form>
+    </div>
+    <div id="agentReceiptModal" class="receipt-modal" hidden role="dialog" aria-modal="true" aria-label="COREPAY receipt image" onclick="if(event.target===this)closeReceiptPreview()">
+        <button class="receipt-modal-close" type="button" aria-label="Close receipt image" onclick="closeReceiptPreview()">×</button>
+        <img id="agentReceiptImage" alt="" onerror="this.hidden=true;document.getElementById('agentReceiptError').hidden=false">
+        <iframe id="agentReceiptPdf" title="Payout receipt PDF" hidden></iframe>
+        <p id="agentReceiptError" class="finance-status" hidden>Could not load the receipt image. Refresh and try again.</p>
+    </div>
+    <div id="agentCorepayConversationModal" class="corepay-conversation-modal" hidden role="dialog" aria-modal="true" aria-labelledby="agentCorepayConversationTitle">
+        <section class="corepay-conversation-dialog">
+            <button type="button" class="receipt-modal-close" aria-label="Close messages" onclick="closeAgentCorepayConversation()">×</button>
+            <h2 id="agentCorepayConversationTitle">COREPAY messages</h2>
+            <div id="agentCorepayConversationList" class="corepay-message-list" role="log" aria-live="polite"></div>
+            <form id="agentCorepayConversationForm" class="corepay-message-form">
+                <label for="agentCorepayConversationInput">Message</label>
+                <textarea id="agentCorepayConversationInput" maxlength="1000" required placeholder="Write a message"></textarea>
+                <p id="agentCorepayConversationStatus" class="finance-status" role="status"></p>
+                <div class="finance-request-actions">
+                    <button id="agentCorepayConversationSend" class="accept-button" type="submit">Send message</button>
+                    <button class="message-button" type="button" onclick="closeAgentCorepayConversation()">Close</button>
+                </div>
+            </form>
+        </section>
+    </div>
+    <div id="withdrawPayoutModal" class="withdraw-payout-modal" hidden role="dialog" aria-modal="true" aria-labelledby="withdrawPayoutTitle">
+        <form id="withdrawPayoutForm" class="withdraw-payout-card">
+            <button id="withdrawPayoutClose" class="receipt-modal-close" type="button" aria-label="Close payout form">×</button>
+            <h2 id="withdrawPayoutTitle">Complete customer withdrawal</h2>
+            <p id="withdrawPayoutSummary"></p>
+            <label for="withdrawPayoutReceipt">Payout receipt (JPG, PNG, or PDF; max 1.5 MB)</label>
+            <input id="withdrawPayoutReceipt" type="file" accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf" required>
+            <label for="withdrawPayoutTransactionId">Transaction ID (optional)</label>
+            <input id="withdrawPayoutTransactionId" type="text" maxlength="120" autocomplete="off">
+            <p id="withdrawPayoutStatus" class="finance-status" role="status"></p>
+            <div class="finance-request-actions">
+                <button class="accept-button request-confirm-action" type="submit">Upload receipt &amp; accept withdrawal <span class="request-attention-badge">NEEDS ATTENTION</span></button>
+                <button id="withdrawPayoutCancel" class="message-button" type="button">Cancel</button>
+            </div>
+        </form>
+    </div>
+    <div id="cashierPasswordModal" class="withdraw-payout-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cashierPasswordTitle">
+        <form id="cashierPasswordForm" class="withdraw-payout-card">
+            <button id="cashierPasswordClose" class="receipt-modal-close" type="button" aria-label="Close password form">×</button>
+            <h2 id="cashierPasswordTitle">Reset cashier password</h2>
+            <p id="cashierPasswordName"></p>
+            <label for="cashierNewPassword">New password</label>
+            <input id="cashierNewPassword" type="password" minlength="6" maxlength="256" autocomplete="new-password" required>
+            <label for="cashierConfirmPassword">Confirm new password</label>
+            <input id="cashierConfirmPassword" type="password" minlength="6" maxlength="256" autocomplete="new-password" required>
+            <p id="cashierPasswordStatus" class="finance-status" role="status"></p>
+            <div class="finance-request-actions">
+                <button class="accept-button" type="submit">Save new password</button>
+                <button id="cashierPasswordCancel" class="message-button" type="button">Cancel</button>
+            </div>
+        </form>
+    </div>
+    <div id="cashierGameFundModal" class="withdraw-payout-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cashierGameFundTitle">
+        <form id="cashierGameFundForm" class="withdraw-payout-card">
+            <button id="cashierGameFundClose" class="receipt-modal-close" type="button" aria-label="Close cashier funding form">×</button>
+            <h2 id="cashierGameFundTitle">Add cashier game funds</h2>
+            <p id="cashierGameFundCashier"></p>
+            <p id="cashierGameFundAgentBalance"></p>
+            <p id="cashierGameFundSource">Funds come from your agent wallet. Grand-package funds are shared across games.</p>
+            <label for="cashierGameFundGame">Package type / game</label>
+            <select id="cashierGameFundGame" required>
+                <option value="grand-package">Grand package · usable by all games</option>
+                <option value="sportsbook">Sportsbook</option>
+                <option value="red-keno">Red Keno</option>
+                <option value="spin-win-vr">Spin Win</option>
+                <option value="bingo">Bingo</option>
+                <option value="virtual-football">Virtual Football</option>
+                <option value="dog-racing">Dog Racing</option>
+                <option value="horse-racing">Horse Racing</option>
+                <option value="car-racing">Car Racing</option>
+            </select>
+            <label for="cashierGameFundAmount">Amount (ETB)</label>
+            <input id="cashierGameFundAmount" type="number" min="0.01" max="1000000000" step="0.01" required>
+            <label for="cashierGameFundReason">Reason (optional)</label>
+            <input id="cashierGameFundReason" type="text" maxlength="250" autocomplete="off">
+            <p id="cashierGameFundStatus" class="finance-status" role="status"></p>
+            <div class="finance-request-actions">
+                <button id="cashierGameFundSubmit" class="accept-button" type="submit">Transfer package funds</button>
+                <button id="cashierGameFundCancel" class="message-button" type="button">Cancel</button>
+            </div>
+        </form>
+    </div>
+    <script src="/public/js/site-settings.js?v=20261115143430"></script>
+    <script src="/public/js/status-tab-badges.js?v=20261114-status-tabs-2"></script>
+    <script src="/root/portal/dialogs.js"></script>
+    <script src="/public/js/ethiopian-payment-providers.js?v=20261205-payment-provider-logos-3"></script>
+    <script src="/public/js/child-agent-shift-time-format.js?v=20261205-corepay-shift-12h-1"></script>
+    <script src="/public/js/child-agent-team-manager.js?v=20261205-corepay-grouped-1"></script>
+    <script src="/public/js/child-agent-shift-control.js?v=20261205-corepay-shift-live-6"></script>
+    <script src="/admin/portal.js?v=20261206-payment-attention-1"></script>
+</body>
+</html>
