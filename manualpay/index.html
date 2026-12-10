@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10172b">
+    <title>Manual Payment | Gobez Games</title>
+    <link rel="stylesheet" href="/manualpay/manualpay.css?v=manualpay-7">
+    <link rel="stylesheet" href="/root/portal/dialogs.css">
+</head>
+<body>
+    <header class="topbar">
+        <a id="manualPayBrandLink" href="/index.html#/sport-prediction" class="brand">GOBEZ <strong>GAMES</strong></a>
+        <div class="topbar-actions">
+            <button id="manualPayLanguageToggle" class="secondary-button language-toggle" type="button" lang="am" aria-label="Switch language">አማርኛ</button>
+            <a id="manualPayBackLink" href="/index.html" class="back-link">Back to Home</a>
+        </div>
+    </header>
+
+    <main>
+        <div id="manualPaymentCountdown" class="payment-countdown" role="timer" aria-label="Payment session time remaining">
+            <span id="manualPaymentCountdownLabel">Deposit session ends in</span>
+            <strong id="manualPaymentCountdownValue">10:00</strong>
+        </div>
+
+        <section class="page-heading">
+            <div class="page-heading-copy">
+                <p class="eyebrow">MANUAL PAYMENT</p>
+                <h1 id="providerPageTitle">Telebirr</h1>
+                <p id="providerPageSummary">Complete your payment with the exact method selected for this request.</p>
+            </div>
+        </section>
+
+        <div class="flow-tabs" role="tablist" aria-label="Manual payment type">
+            <button type="button" class="flow-tab active" data-flow="deposit" role="tab" aria-selected="true">Deposit</button>
+            <button type="button" class="flow-tab" data-flow="withdraw" role="tab" aria-selected="false">Withdraw</button>
+        </div>
+
+        <div class="workflow-grid">
+            <section class="card instructions" aria-labelledby="manualProviderTitle">
+                <p class="eyebrow">PAYMENT INSTRUCTIONS</p>
+                <h2 id="manualProviderTitle">Provider details</h2>
+                <div id="manualProviderHighlight" class="recipient-payment-highlight" aria-live="polite">
+                    <span id="manualProviderLabel" class="recipient-payment-label">Selected method</span>
+                    <button id="manualProviderLogoButton" class="provider-logo-button" type="button" disabled aria-label="Pay with selected provider">
+                        <span id="manualProviderLogo" class="provider-logo-mark"></span>
+                        <span id="manualProviderLogoName" class="provider-logo-name">Telebirr</span>
+                        <span class="provider-pay-badge">PAY</span>
+                    </button>
+                    <span id="manualProviderLogoHint" class="provider-logo-hint"><span class="payment-hand" aria-hidden="true">👆</span> Enter an amount to enable payment</span>
+                    <strong id="manualProviderName" class="recipient-payment-name">Telebirr</strong>
+                    <a id="manualProviderPhone" class="recipient-payment-phone" href="tel:"></a>
+                    <span id="manualProviderMethod" class="recipient-payment-method">Deposit</span>
+                </div>
+                <div id="manualBankAccountPickerWrap" class="form-field" hidden>
+                    <label for="manualBankAccountPicker">Choose a deposit bank account</label>
+                    <select id="manualBankAccountPicker"></select>
+                </div>
+                <div id="manualProviderCard" class="manual-provider-card"></div>
+                <p id="manualDialFormat" class="manual-dial-format" hidden aria-live="polite">
+                    <span>USSD dial format:</span> <code id="manualDialCode"></code>
+                </p>
+                <p id="senderPhoneReminder" class="sender-phone-reminder">
+                    <strong>Before paying, check that the phone you send from matches your website account phone:</strong>
+                    <span id="websiteAccountPhone">Check your profile phone number</span>
+                </p>
+                <ol id="manualProviderSteps">
+                    <li>Select the right payment method and amount.</li>
+                    <li>Send the exact amount to the displayed account details.</li>
+                    <li>After paying, submit the optional transaction reference, mobile receipt text, and receipt photo.</li>
+                </ol>
+                <p class="manual-payment-guidance"><span class="payment-guide-hand" aria-hidden="true">👇</span> Follow the steps above and wait patiently while your request is reviewed. Thank you for using Manual Payment. Best regards.</p>
+                <p class="warning">Never share your password, PIN, or one-time code.</p>
+            </section>
+
+            <section class="card request-card">
+                <h2 id="manualFormTitle">Submit a deposit request</h2>
+                <p id="manualFormDescription">Your wallet is credited after review of the transaction reference and mobile receipt text. A receipt photo is optional.</p>
+                <form id="manualPaymentForm">
+                    <input id="manualRequestType" name="type" type="hidden" value="deposit">
+
+                    <div id="manualSmsField" class="form-field">
+                        <label for="manualAmount">Amount (ETB)</label>
+                        <input id="manualAmount" name="amount" type="number" min="10" max="1000000" step="0.01" placeholder="Enter amount" required>
+                        <p id="manualAmountLimits" role="status" aria-live="polite" style="margin:6px 0 0;color:#aaa;"></p>
+                    </div>
+
+                    <div id="manualDepositFlow">
+                        <button id="manualPayNow" class="pay-now-button" type="button" disabled>Pay now</button>
+                        <p id="manualPayStatus" class="pay-status" role="status" aria-live="polite">Enter an amount to continue.</p>
+                        <div id="manualDepositProof" class="deposit-proof" hidden>
+                            <h3>Payment sent? Complete your deposit request</h3>
+                            <p>Reference or confirmation SMS helps TextBee match the payment automatically. A screenshot is optional; unmatched requests stay pending for Root review.</p>
+                            <div id="manualReferenceField" class="form-field">
+                                <label for="manualReference">Transaction ID or reference <span>(optional)</span></label>
+                                <input id="manualReference" name="reference" type="text" maxlength="120" autocomplete="off" placeholder="Enter the payment transaction ID">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="manualReceiptText">Mobile receipt text <span>(optional)</span></label>
+                                <textarea id="manualReceiptText" name="receiptText" maxlength="2000" rows="4" autocomplete="off" placeholder="Paste the payment confirmation SMS"></textarea>
+                            </div>
+
+                            <div id="manualReceiptField" class="form-field">
+                                <label for="manualReceipt">Receipt screenshot <span>(optional JPG/PNG, max 1.5 MB)</span></label>
+                                <input id="manualReceipt" name="receipt" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png">
+                            </div>
+                            <button id="manualSubmitRequest" class="primary-button" type="submit">Submit deposit request</button>
+                            <button id="manualCheckPayment" class="primary-button" type="button" hidden>Check last payment</button>
+                            <p id="manualVerificationStatus" class="status" role="status" aria-live="polite" hidden></p>
+                        </div>
+                    </div>
+
+                    <div id="manualWithdrawalFlow" hidden>
+                        <div class="form-field">
+                            <label for="manualSavedPayoutAccount">Saved payout account (optional)</label>
+                            <select id="manualSavedPayoutAccount">
+                                <option value="">Enter account details below</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="manualPayoutProvider">Bank or wallet</label>
+                            <select id="manualPayoutProvider" name="payoutProvider" required>
+                                <option value="">Select a bank or wallet</option>
+                                <optgroup label="Ethiopian banks">
+                                    <option>Commercial Bank of Ethiopia (CBE)</option>
+                                    <option>Awash Bank</option>
+                                    <option>Dashen Bank</option>
+                                    <option>BOA</option>
+                                    <option>Wegagen Bank</option>
+                                    <option>United Bank</option>
+                                    <option>Nib International Bank</option>
+                                    <option>ZEMEN</option>
+                                    <option>SIINQEE</option>
+                                    <option>Bunna Bank</option>
+                                    <option>Oromia International Bank</option>
+                                    <option>Enat Bank</option>
+                                    <option>Addis International Bank</option>
+                                    <option>Lion International Bank</option>
+                                    <option>Hijra Bank</option>
+                                    <option>Amhara Bank</option>
+                                    <option>Goh Betoch Bank</option>
+                                </optgroup>
+                                <optgroup label="Mobile wallets">
+                                    <option>Telebirr</option>
+                                    <option>CBE Birr</option>
+                                    <option>KAAFIEBIRR</option>
+                                    <option>COOPAYEBIRR</option>
+                                    <option>Amole</option>
+                                    <option>HelloCash</option>
+                                    <option>MPESA</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="manualAccountHolder">Account holder name</label>
+                            <input id="manualAccountHolder" name="accountHolder" type="text" maxlength="100" autocomplete="name" placeholder="Enter account holder name" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="manualAccountNumber">Bank account or wallet number</label>
+                            <input id="manualAccountNumber" name="accountNumber" type="text" maxlength="80" autocomplete="off" placeholder="Enter account or wallet number" required>
+                        </div>
+                        <button id="manualWithdrawSubmit" class="primary-button" type="submit">Submit withdrawal request</button>
+                    </div>
+
+                    <p id="manualFormStatus" class="status" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script src="/root/portal/dialogs.js"></script>
+    <script src="/public/js/ethiopian-payment-providers.js?v=payment-provider-logos-1"></script>
+    <script src="/manualpay/manualpay.js?v=manualpay-provider-logos-2"></script>
+    <script src="/public/js/page-content.js?v=20261121133000"></script>
+</body>
+</html>
