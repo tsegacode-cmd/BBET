@@ -1,0 +1,1140 @@
+#page-fund,
+#page-lucky {
+    color: var(--theme-text) !important;
+    background-color: var(--theme-page) !important;
+    background-image:
+        radial-gradient(circle, transparent 0 6px, color-mix(in srgb, var(--theme-accent) 24%, transparent) 7px 8px, transparent 9px),
+        radial-gradient(circle, transparent 0 4px, color-mix(in srgb, var(--theme-accent) 18%, transparent) 5px 6px, transparent 7px),
+        radial-gradient(circle, transparent 0 8px, color-mix(in srgb, var(--theme-secondary-accent, var(--theme-accent)) 17%, transparent) 9px 10px, transparent 11px) !important;
+    background-size: 138px 166px, 102px 129px, 189px 214px !important;
+    background-position: 0 0, 40px 72px, 86px 21px !important;
+    background-attachment: fixed !important;
+    animation: fundLuckyBubbles 18s linear infinite;
+}
+
+@keyframes fundLuckyBubbles {
+    to {
+        background-position: 24px -166px, 2px -57px, 132px -193px;
+    }
+}
+
+#fundMainTabs,
+#fundFilterTabs,
+#luckyFilterTabs {
+    color: var(--theme-text) !important;
+    background: linear-gradient(135deg, var(--theme-surface), var(--theme-surface-alt)) !important;
+    border-color: var(--theme-border) !important;
+}
+
+#fundMainTabs > button,
+#fundFilterTabs > button,
+#luckyFilterTabs > button {
+    background: var(--theme-surface-alt) !important;
+    border-color: var(--theme-border) !important;
+    color: var(--theme-muted) !important;
+}
+
+#fundMainTabs > button.active,
+#fundFilterTabs > button.active,
+#luckyFilterTabs > button.active {
+    background: linear-gradient(135deg, var(--theme-accent), var(--theme-accent-hover)) !important;
+    border-color: var(--theme-accent) !important;
+    color: var(--theme-on-accent) !important;
+}
+
+#fundFilterTabs > div:first-child,
+#luckyFilterTabs > div:first-child {
+    color: var(--theme-accent) !important;
+}
+
+#fundMainContent,
+#luckyMainContent,
+#fundCardsSection,
+#luckyCardsSection {
+    color: var(--theme-text);
+}
+
+#fundSectionTitle,
+#luckySectionTitle {
+    color: var(--theme-accent) !important;
+    background: var(--theme-surface) !important;
+    border-color: var(--theme-border) !important;
+    box-shadow: 0 2px 10px var(--theme-border) !important;
+}
+
+.fund-cause-card,
+.lucky-card {
+    isolation: isolate;
+    color: var(--theme-text) !important;
+    background: linear-gradient(145deg, var(--theme-surface), var(--theme-surface-alt)) !important;
+    border: 1px solid var(--theme-accent) !important;
+    box-shadow: 0 0 0 1px var(--theme-border), 0 0 16px var(--theme-border), 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+    animation: fundLuckyCardGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes fundLuckyCardGlow {
+    from {
+        box-shadow: 0 0 0 1px var(--theme-border), 0 0 10px var(--theme-border), 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+    to {
+        box-shadow: 0 0 0 2px var(--theme-accent), 0 0 24px var(--theme-border), 0 10px 28px rgba(0, 0, 0, 0.38);
+    }
+}
+
+.fund-cause-card::before,
+.lucky-card::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--theme-page) 5%, transparent) 0%,
+        color-mix(in srgb, var(--theme-page) 28%, transparent) 36%,
+        color-mix(in srgb, var(--theme-page) 92%, transparent) 100%
+    );
+    content: "";
+    pointer-events: none;
+}
+
+.fund-cause-card > .fund-cause-image,
+.lucky-card > .lucky-card-image {
+    position: absolute !important;
+    z-index: 0;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: inherit !important;
+    object-fit: cover !important;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+.fund-cause-card > .fund-cause-icon,
+.lucky-card > .lucky-card-icon {
+    position: absolute !important;
+    z-index: 0;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: inherit !important;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+}
+
+.fund-cause-card > :not(.fund-cause-image):not(.fund-cause-icon),
+.lucky-card > :not(.lucky-card-image):not(.lucky-card-icon) {
+    position: relative;
+    z-index: 2;
+}
+
+.fund-cause-card:hover > .fund-cause-image,
+.lucky-card:hover > .lucky-card-image {
+    transform: scale(1.05);
+}
+
+.fund-cause-card:hover,
+.lucky-card:hover {
+    border-color: var(--theme-accent) !important;
+    box-shadow: 0 0 0 2px var(--theme-accent), 0 0 28px var(--theme-border), 0 12px 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+.fund-cause-title,
+.fund-cause-progress-value,
+.fund-cause-stats-label,
+.fund-cause-stats-value,
+.fund-cause-goal,
+.lucky-card-title,
+.lucky-card-progress-value,
+.lucky-card-entry-label,
+.lucky-card-entry-value,
+.lucky-card-prize-value {
+    color: var(--theme-accent) !important;
+}
+
+.fund-cause-desc,
+.fund-cause-progress-label,
+.lucky-card-desc,
+.lucky-card-progress-label {
+    color: var(--theme-muted) !important;
+}
+
+.fund-cause-image,
+.lucky-card-image {
+    border-color: var(--theme-border) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #page-fund,
+    #page-lucky,
+    .fund-cause-card,
+    .lucky-card {
+        animation: none !important;
+    }
+
+    .fund-cause-card > .fund-cause-image,
+    .lucky-card > .lucky-card-image {
+        transition: none;
+    }
+}
+
+.fund-cause-icon,
+.lucky-card-icon {
+    background: linear-gradient(135deg, var(--theme-border), var(--theme-surface-alt)) !important;
+    border-color: var(--theme-border) !important;
+    color: var(--theme-accent) !important;
+}
+
+.fund-cause-stats,
+.lucky-card-entry {
+    background: var(--theme-surface-alt) !important;
+    border: 1px solid var(--theme-border) !important;
+}
+
+.fund-cause-progress-bar,
+.lucky-card-progress-bar,
+.fund-tv-bar {
+    background: var(--theme-page) !important;
+    border-color: var(--theme-border) !important;
+}
+
+.fund-cause-progress-fill,
+.lucky-card-progress-fill,
+.fund-tv-fill {
+    background: linear-gradient(90deg, var(--theme-accent), var(--theme-secondary-accent)) !important;
+}
+
+.fund-cause-btn,
+.lucky-card-btn {
+    background: linear-gradient(135deg, var(--theme-accent), var(--theme-accent-hover)) !important;
+    color: var(--theme-on-accent) !important;
+}
+
+.fund-cause-tag,
+.fund-cause-method-badge,
+.lucky-card-tag {
+    background: var(--theme-accent) !important;
+    color: var(--theme-on-accent) !important;
+}
+
+#fundTVScreen,
+#luckyTVScreen {
+    color: var(--theme-text) !important;
+    background: linear-gradient(135deg, var(--theme-surface), var(--theme-page)) !important;
+    border-color: var(--theme-accent) !important;
+    box-shadow: 0 4px 20px var(--theme-border) !important;
+}
+
+#fundTVScreen > div:first-child,
+#luckyTVScreen > div:first-child {
+    color: var(--theme-text) !important;
+    background: var(--theme-surface-alt) !important;
+    border-color: var(--theme-border) !important;
+}
+
+#fundTVScreen h3,
+#luckyTVScreen h3,
+.fund-tv-name,
+.fund-tv-pct,
+#scrollingTicket {
+    color: var(--theme-accent) !important;
+}
+
+#fundTVContent,
+#tvScreenContent {
+    color: var(--theme-text) !important;
+    background: var(--theme-page) !important;
+    scrollbar-color: var(--theme-accent) var(--theme-surface);
+}
+
+.fund-tv-item {
+    color: var(--theme-text) !important;
+    background: var(--theme-surface-alt) !important;
+    border-color: var(--theme-border) !important;
+}
+
+.fund-tv-meta {
+    color: var(--theme-muted) !important;
+}
+
+#fundTVContent > div,
+#tvScreenContent > div {
+    color: var(--theme-text);
+}
+
+#tvScreenContent [style*="color:"] {
+    color: var(--theme-muted) !important;
+}
+
+#tvScreenContent [style*="color: #FFD700"] {
+    color: var(--theme-accent) !important;
+}
+
+#tvScreenContent > div > div[style*="rgba(255,20,147"],
+#tvScreenContent > div > div[style*="rgba(255, 215, 0, 0.3)"] {
+    background: linear-gradient(135deg, var(--theme-surface-alt), var(--theme-surface)) !important;
+    border-color: var(--theme-accent) !important;
+    box-shadow: 0 0 12px var(--theme-border) !important;
+}
+
+#tvScreenContent #scrollingTicket {
+    background: var(--theme-surface-alt) !important;
+    border-color: var(--theme-accent) !important;
+    text-shadow: none !important;
+}
+
+#page-lucky .lucky-card,
+#page-fund .fund-cause-card {
+    --card-accent: var(--theme-accent, #ffd700);
+    --card-accent-2: var(--theme-secondary-accent, #ffb703);
+    --card-text: var(--theme-text, #ffffff);
+    --card-muted: var(--theme-muted, rgba(255,255,255,0.8));
+    --card-surface: color-mix(in srgb, var(--theme-surface, #111827) 82%, black 18%);
+    --card-surface-soft: color-mix(in srgb, var(--theme-surface-alt, #1f2937) 78%, black 22%);
+    box-sizing: border-box;
+    padding: 8px 10px 10px !important;
+    gap: 3px;
+    color: var(--card-text) !important;
+    background: linear-gradient(145deg, var(--card-surface), var(--card-surface-soft)) !important;
+    border-color: color-mix(in srgb, var(--theme-accent, #ffd700) 52%, var(--theme-border, rgba(255,255,255,0.18))) !important;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255,255,255,0.08) !important;
+}
+
+#page-lucky .lucky-card {
+    --lucky-card-accent: var(--theme-accent);
+    --lucky-card-highlight: var(--theme-on-accent, #08110b);
+}
+
+#page-lucky .lucky-card :is(.lucky-card-title, .lucky-card-desc, .lucky-card-progress-row, .lucky-card-progress-label, .lucky-card-progress-value, .lucky-card-entry-label, .lucky-card-entry-value, .lucky-card-prize-value),
+#page-fund .fund-cause-card :is(.fund-cause-title, .fund-cause-desc, .fund-cause-progress-label, .fund-cause-progress-value, .fund-cause-stats-label, .fund-cause-stats-value, .fund-cause-goal) {
+    color: var(--card-text) !important;
+    text-shadow: none !important;
+}
+
+#page-lucky .lucky-card .lucky-card-desc,
+#page-fund .fund-cause-card .fund-cause-desc,
+#page-lucky .lucky-card .lucky-card-progress-label,
+#page-fund .fund-cause-card .fund-cause-progress-label,
+#page-lucky .lucky-card .lucky-card-entry-label,
+#page-fund .fund-cause-card .fund-cause-stats-label {
+    color: var(--card-muted) !important;
+    opacity: 1 !important;
+}
+
+#page-lucky .lucky-card .lucky-card-entry,
+#page-lucky .lucky-card .lucky-card-entry > * ,
+#page-fund .fund-cause-card .fund-cause-stats,
+#page-fund .fund-cause-card .fund-cause-stats > * {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--card-text) !important;
+}
+
+#page-lucky .lucky-card .lucky-card-btn,
+#page-fund .fund-cause-card .fund-cause-btn {
+    background: linear-gradient(135deg, var(--theme-accent, #ffd700), var(--theme-accent-hover, #ffb703)) !important;
+    color: var(--theme-on-accent, #08110b) !important;
+    border: 1px solid color-mix(in srgb, var(--theme-accent, #ffd700) 64%, #000000) !important;
+    box-shadow: 0 5px 14px color-mix(in srgb, var(--theme-accent, #ffd700) 30%, transparent) !important;
+}
+
+#page-lucky .lucky-card :is(.lucky-card-tag, .lucky-card-title, .lucky-card-desc, .lucky-card-progress-row, .lucky-card-progress-label, .lucky-card-progress-value, .lucky-card-entry-label, .lucky-card-entry-value, .lucky-card-prize-value) {
+    text-shadow: none !important;
+}
+
+#page-lucky .lucky-card :is(.lucky-card-title, .lucky-card-desc, .lucky-card-progress, .lucky-card-progress-row, .lucky-card-entry, .lucky-card-entry-label, .lucky-card-entry-value, .lucky-card-prize-value) {
+    box-shadow: none !important;
+}
+
+#page-lucky .lucky-card.equipment {
+    --lucky-card-accent: color-mix(in srgb, var(--theme-accent) 68%, #ff8c00);
+}
+
+#page-lucky .lucky-card.prize {
+    --lucky-card-accent: color-mix(in srgb, var(--theme-accent) 62%, #ff1493);
+}
+
+#page-lucky .lucky-card.has-image::before {
+    background: linear-gradient(
+        180deg,
+        rgba(5, 7, 12, 0.68) 0%,
+        rgba(5, 7, 12, 0.34) 42%,
+        rgba(5, 7, 12, 0.58) 70%,
+        rgba(5, 7, 12, 0.88) 100%
+    );
+}
+
+#page-lucky .lucky-card.no-image::before {
+    background: linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--lucky-card-accent) 24%, transparent),
+        rgba(5, 7, 12, 0.08) 45%,
+        rgba(5, 7, 12, 0.42)
+    );
+}
+
+#page-lucky .lucky-card.no-image > .lucky-card-icon {
+    border: 0 !important;
+    background: transparent !important;
+    opacity: 0.22;
+}
+
+#page-lucky .lucky-card-tag {
+    top: 8px;
+    right: 9px;
+    z-index: 3;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--lucky-card-highlight) !important;
+    font-size: 0.56rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-shadow: none !important;
+}
+
+#page-lucky .lucky-card-title {
+    display: block;
+    max-width: 100%;
+    margin: 17px auto 3px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #fff !important;
+    font-size: clamp(0.82rem, 1.15vw, 1.05rem) !important;
+    font-weight: 900 !important;
+    line-height: 1.2;
+    text-align: center;
+    text-shadow: none !important;
+    overflow-wrap: anywhere;
+}
+
+#page-lucky .lucky-card-desc {
+    margin: 0 0 3px !important;
+    color: rgba(255, 255, 255, 0.96) !important;
+    font-size: 0.66rem !important;
+    font-weight: 700;
+    line-height: 1.25;
+    text-shadow: none !important;
+}
+
+#page-lucky .lucky-card-progress,
+#page-lucky .lucky-card-progress-row,
+#page-lucky .lucky-card-entry {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+#page-lucky .lucky-card-progress {
+    margin: 0 0 2px !important;
+}
+
+#page-lucky .lucky-card-progress-row {
+    color: #fff !important;
+    font-size: 0.61rem;
+    font-weight: 800;
+    text-shadow: none !important;
+}
+
+#page-lucky .lucky-card-progress-label,
+#page-lucky .lucky-card-progress-value {
+    color: #fff !important;
+    font-weight: 900 !important;
+    text-shadow: none !important;
+}
+
+#page-lucky .lucky-card-progress-bar {
+    height: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    background: rgba(0, 0, 0, 0.55) !important;
+}
+
+#page-lucky .lucky-card-progress-fill {
+    background: linear-gradient(90deg, var(--lucky-card-accent), var(--theme-secondary-accent, #ffe16b)) !important;
+}
+
+#page-lucky .lucky-card-entry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2px 6px;
+    margin: 0 0 3px !important;
+    padding: 0 !important;
+    text-align: center;
+}
+
+#page-lucky .lucky-card-entry-label {
+    flex: 0 0 100%;
+    margin: 0 !important;
+    color: var(--lucky-card-highlight) !important;
+    font-size: 0.66rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.08em;
+    text-shadow: none !important;
+}
+
+#page-lucky .lucky-card-entry-value,
+#page-lucky .lucky-card-prize-value {
+    display: block !important;
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #fff !important;
+    font-size: 0.78rem !important;
+    font-weight: 900 !important;
+    line-height: 1.25;
+    text-align: center;
+    text-shadow: none !important;
+    overflow-wrap: anywhere;
+}
+
+#page-lucky .lucky-card-prize-value {
+    color: var(--lucky-card-highlight) !important;
+}
+
+#page-lucky .lucky-card-btn {
+    position: relative;
+    z-index: 2;
+    min-height: 30px;
+    margin-top: auto;
+    background: linear-gradient(135deg, var(--lucky-card-accent), var(--theme-accent-hover, #ffe16b)) !important;
+    color: var(--theme-on-accent, #08110b) !important;
+    font-weight: 900;
+    text-shadow: none;
+}
+
+@media (max-width: 480px) {
+    #page-lucky .lucky-card {
+        gap: 2px;
+        padding: 7px !important;
+    }
+
+    #page-lucky .lucky-card-title {
+        margin-top: 16px !important;
+        font-size: 0.75rem !important;
+    }
+
+    #page-lucky .lucky-card-desc {
+        font-size: 0.58rem !important;
+    }
+
+    #page-lucky .lucky-card-entry-label {
+        font-size: 0.58rem !important;
+    }
+
+    #page-lucky .lucky-card-entry-value,
+    #page-lucky .lucky-card-prize-value {
+        font-size: 0.69rem !important;
+    }
+}
+
+#page-lucky .lucky-card :is(.lucky-card-tag, .lucky-card-title, .lucky-card-desc, .lucky-card-progress-label, .lucky-card-progress-value, .lucky-card-entry-label, .lucky-card-entry-value, .lucky-card-prize-value),
+#page-fund .fund-cause-card :is(.fund-cause-title, .fund-cause-desc, .fund-cause-progress-label, .fund-cause-progress-value, .fund-cause-stats-label, .fund-cause-stats-value, .fund-cause-goal) {
+    font-weight: 800 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 1px rgba(0, 0, 0, 0.95) !important;
+    opacity: 1 !important;
+}
+
+#page-lucky .lucky-card .lucky-card-title {
+    font-size: clamp(0.95rem, 1.5vw, 1.2rem) !important;
+    line-height: 1.25;
+}
+
+#page-lucky .lucky-card .lucky-card-desc {
+    font-size: clamp(0.76rem, 1vw, 0.9rem) !important;
+    line-height: 1.35;
+}
+
+#page-lucky .lucky-card :is(.lucky-card-progress-label, .lucky-card-progress-value, .lucky-card-entry-label) {
+    font-size: clamp(0.72rem, 0.95vw, 0.86rem) !important;
+}
+
+#page-lucky .lucky-card :is(.lucky-card-entry-value, .lucky-card-prize-value) {
+    font-size: clamp(0.9rem, 1.15vw, 1.05rem) !important;
+}
+
+#page-lucky .lucky-card .lucky-card-tag {
+    font-size: 0.68rem !important;
+}
+
+#page-lucky .lucky-card .lucky-card-btn,
+#page-fund .fund-cause-card .fund-cause-btn {
+    font-size: 0.9rem !important;
+    font-weight: 900 !important;
+}
+
+#page-fund .fund-cause-card .fund-cause-title {
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem) !important;
+    line-height: 1.25;
+}
+
+#page-fund .fund-cause-card .fund-cause-desc {
+    font-size: clamp(0.82rem, 1.1vw, 0.98rem) !important;
+    line-height: 1.4;
+}
+
+#page-fund .fund-cause-card :is(.fund-cause-progress-label, .fund-cause-stats-label) {
+    font-size: clamp(0.74rem, 0.95vw, 0.88rem) !important;
+}
+
+#page-fund .fund-cause-card :is(.fund-cause-progress-value, .fund-cause-stats-value, .fund-cause-goal) {
+    font-size: clamp(0.92rem, 1.2vw, 1.08rem) !important;
+}
+
+/* Theme-aware Lucky/Fund controls, history, and compact dialogs */
+#page-lucky,
+#page-fund,
+#causerProfilePopup {
+    --fund-lucky-text: var(--theme-text, #ffffff);
+    --fund-lucky-muted: var(--theme-muted, #c2c8d2);
+    --fund-lucky-surface: var(--theme-surface, #111827);
+    --fund-lucky-surface-alt: var(--theme-surface-alt, #1f2937);
+    --fund-lucky-accent: var(--theme-accent, #ffd700);
+    --fund-lucky-border: var(--theme-border, rgba(255, 255, 255, 0.2));
+    --fund-lucky-on-accent: var(--theme-on-accent, #101010);
+}
+
+#page-fund .fund-cause-card .fund-auto-row {
+    background: var(--fund-lucky-surface-alt) !important;
+    border-color: var(--fund-lucky-border) !important;
+}
+
+#page-fund .fund-cause-card .fund-auto-label {
+    color: var(--fund-lucky-text) !important;
+}
+
+#page-fund .fund-cause-card .fund-auto-rate {
+    color: var(--fund-lucky-muted) !important;
+}
+
+#page-fund .fund-cause-card .fund-switch {
+    position: relative !important;
+    display: inline-block !important;
+    width: 42px !important;
+    height: 24px !important;
+    flex: 0 0 42px !important;
+    cursor: pointer;
+    z-index: 3;
+}
+
+#page-fund .fund-cause-card .fund-switch input {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    opacity: 0 !important;
+    cursor: pointer;
+}
+
+#page-fund .fund-cause-card .fund-slider {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    overflow: hidden;
+    border: 2px solid #334155 !important;
+    border-radius: 999px !important;
+    background: #64748b !important;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, .35), 0 0 0 1px rgba(255, 255, 255, .7);
+    transition: background .2s ease, border-color .2s ease;
+}
+
+#page-fund .fund-cause-card .fund-slider::before {
+    top: 2px !important;
+    left: 2px !important;
+    width: 16px !important;
+    height: 16px !important;
+    border: 1px solid #334155;
+    background: #fff !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+    transform: translateX(0);
+}
+
+#page-fund .fund-cause-card .fund-slider::after {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    color: #fff;
+    content: "OFF";
+    font-size: 7px;
+    font-weight: 900;
+    line-height: 1;
+    transform: translateY(-50%);
+}
+
+#page-fund .fund-cause-card .fund-switch input:checked + .fund-slider {
+    border-color: var(--fund-lucky-accent) !important;
+    background: var(--fund-lucky-accent) !important;
+}
+
+#page-fund .fund-cause-card .fund-switch input:checked + .fund-slider::before {
+    transform: translateX(18px) !important;
+}
+
+#page-fund .fund-cause-card .fund-switch input:checked + .fund-slider::after {
+    right: auto;
+    left: 5px;
+    color: var(--fund-lucky-on-accent);
+    content: "ON";
+}
+
+#page-fund .fund-cause-card .fund-switch input:focus-visible + .fund-slider {
+    outline: 3px solid var(--fund-lucky-accent);
+    outline-offset: 3px;
+}
+
+#page-lucky #luckyFilterTabs,
+#page-fund #fundMainTabs,
+#page-fund #fundFilterTabs {
+    background: linear-gradient(135deg, var(--fund-lucky-surface), var(--fund-lucky-surface-alt)) !important;
+    border-color: var(--fund-lucky-border) !important;
+}
+
+#page-lucky #luckyFilterTabs > div:first-child,
+#page-fund #fundFilterTabs > div:first-child {
+    color: var(--fund-lucky-text) !important;
+}
+
+#page-lucky .lucky-filter-btn,
+#page-fund .fund-main-tab-btn,
+#page-fund .fund-filter-btn {
+    border: 1px solid var(--fund-lucky-border) !important;
+    background: var(--fund-lucky-surface-alt) !important;
+    color: var(--fund-lucky-text) !important;
+    font-weight: 800 !important;
+}
+
+#page-lucky .lucky-filter-btn.active,
+#page-fund .fund-main-tab-btn.active,
+#page-fund .fund-filter-btn.active {
+    border-color: var(--fund-lucky-accent) !important;
+    background: linear-gradient(135deg, var(--theme-accent, #ffd700), var(--theme-accent-hover, #ffb703)) !important;
+    color: var(--fund-lucky-on-accent) !important;
+}
+
+#page-lucky #luckySectionTitle,
+#page-lucky #luckyCardsCount,
+#page-lucky #luckyHistoryContainer,
+#page-fund #fundSectionTitle,
+#page-fund #fundCardsCount {
+    color: var(--fund-lucky-text) !important;
+    font-weight: 800 !important;
+}
+
+#page-lucky #luckyHistoryContainer :is(h3, p) {
+    color: var(--fund-lucky-text) !important;
+}
+
+#page-lucky #luckyQuickStats > div,
+#page-fund #fundQuickStats > div {
+    background: linear-gradient(135deg, var(--fund-lucky-surface), var(--fund-lucky-surface-alt)) !important;
+    border-color: var(--fund-lucky-border) !important;
+}
+
+#page-lucky #luckyQuickStats > div > div,
+#page-fund #fundQuickStats > div > div {
+    color: var(--fund-lucky-text) !important;
+    font-weight: 800 !important;
+}
+
+#page-fund #fundTabPanels {
+    color: var(--fund-lucky-text) !important;
+}
+
+#page-fund #fundTabPanels :is(h2, h3, h4) {
+    color: var(--fund-lucky-accent) !important;
+    font-weight: 800 !important;
+}
+
+#page-fund #fundTabPanels :is(p, label, small) {
+    color: var(--fund-lucky-muted) !important;
+    font-weight: 700 !important;
+}
+
+#page-lucky .history-row {
+    color: var(--fund-lucky-text) !important;
+    background: linear-gradient(135deg, var(--fund-lucky-surface), var(--fund-lucky-surface-alt)) !important;
+    border: 1px solid var(--fund-lucky-border) !important;
+    border-left: 4px solid var(--fund-lucky-accent) !important;
+}
+
+#page-lucky .history-row.equipment {
+    border-left-color: var(--theme-accent, #ffd700) !important;
+}
+
+#page-lucky .history-row.prize {
+    border-left-color: var(--theme-secondary-accent, var(--theme-accent, #ffd700)) !important;
+}
+
+#page-lucky :is(.history-winner, .history-ticket, .history-prize, .history-result, .history-rank) {
+    color: var(--fund-lucky-text) !important;
+    font-weight: 800 !important;
+}
+
+#page-lucky .history-rank {
+    background: var(--fund-lucky-accent) !important;
+    color: var(--fund-lucky-on-accent) !important;
+}
+
+#page-lucky .history-game,
+#page-lucky .history-date {
+    color: var(--fund-lucky-muted) !important;
+    font-weight: 700 !important;
+}
+
+#page-lucky .history-ticket {
+    background: var(--fund-lucky-surface-alt) !important;
+    border-color: var(--fund-lucky-border) !important;
+}
+
+#page-lucky .lucky-history-pagination {
+    flex-wrap: wrap;
+    color: var(--fund-lucky-text) !important;
+    font-weight: 700;
+}
+
+#page-lucky .lucky-history-pagination button {
+    border-color: var(--fund-lucky-accent) !important;
+    background: var(--fund-lucky-surface-alt) !important;
+    color: var(--fund-lucky-text) !important;
+}
+
+#page-lucky :is(#myBookedTicketsPopup, #checkTicketPopup, #myLuckyAmountPopup, #bookingDetailsPopup, #ticketPopup, #prizeTicketPopup) {
+    background: color-mix(in srgb, var(--theme-page, #080b12) 78%, transparent) !important;
+    padding: clamp(8px, 2vw, 16px) !important;
+}
+
+#page-lucky :is(#myBookedTicketsPopup, #checkTicketPopup, #myLuckyAmountPopup, #bookingDetailsPopup, #ticketPopup, #prizeTicketPopup) > div {
+    box-sizing: border-box;
+    width: min(100%, 560px) !important;
+    max-height: min(82dvh, 720px) !important;
+    overflow: auto;
+    padding: clamp(14px, 2.5vw, 22px) !important;
+    border: 1px solid var(--fund-lucky-accent) !important;
+    border-radius: 14px !important;
+    background: linear-gradient(145deg, var(--fund-lucky-surface), var(--fund-lucky-surface-alt)) !important;
+    color: var(--fund-lucky-text) !important;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+}
+
+#page-lucky :is(#myBookedTicketsPopup, #checkTicketPopup, #myLuckyAmountPopup, #bookingDetailsPopup, #ticketPopup, #prizeTicketPopup) :is(h2, h3, p, label, strong) {
+    font-weight: 800 !important;
+}
+
+#page-lucky :is(#myBookedTicketsPopup, #checkTicketPopup, #myLuckyAmountPopup, #bookingDetailsPopup, #ticketPopup, #prizeTicketPopup) :is(p, label) {
+    color: var(--fund-lucky-muted) !important;
+}
+
+#page-lucky :is(#myBookedTicketsPopup, #checkTicketPopup, #myLuckyAmountPopup, #bookingDetailsPopup, #ticketPopup, #prizeTicketPopup) button {
+    border-color: var(--fund-lucky-accent) !important;
+    background: linear-gradient(135deg, var(--theme-accent, #ffd700), var(--theme-accent-hover, #ffb703)) !important;
+    color: var(--fund-lucky-on-accent) !important;
+    font-weight: 800 !important;
+}
+
+#page-lucky :is(#ticketListContainer, #prizeTicketListContainer, #myBookedTicketsList, #myLuckyAmountList, #checkTicketResult) {
+    max-height: min(52dvh, 440px) !important;
+    color: var(--fund-lucky-text) !important;
+    background-color: var(--fund-lucky-surface-alt) !important;
+    border-color: var(--fund-lucky-border) !important;
+}
+
+#page-lucky :is(#checkTicketInput, #bookingNameInput, #bookingPhoneInput) {
+    background: var(--fund-lucky-surface-alt) !important;
+    border-color: var(--fund-lucky-border) !important;
+    color: var(--fund-lucky-text) !important;
+}
+
+#page-lucky :is(#ticketPopupItemName, #prizeTicketPopupItemName, #bookingDetailsTicket, #myTicketsSummary, .my-ticket-name, .my-ticket-num, .my-ticket-fee) {
+    color: var(--fund-lucky-accent) !important;
+    font-weight: 800 !important;
+}
+
+#page-lucky .my-ticket-row {
+    border-color: var(--fund-lucky-border) !important;
+    color: var(--fund-lucky-text) !important;
+}
+
+#page-fund :is(#donatePopup, #myDonationsPopup, #myFundAmountPopup, #fundAutoConfirmPopup, #fundCredentialPopup, #fundRequestPopup, #causeDetailPopup),
+#causerProfilePopup {
+    background: color-mix(in srgb, var(--theme-page, #080b12) 78%, transparent) !important;
+    padding: clamp(8px, 2vw, 16px) !important;
+}
+
+#page-fund :is(#donatePopup, #myDonationsPopup, #myFundAmountPopup, #fundAutoConfirmPopup, #fundCredentialPopup, #fundRequestPopup, #causeDetailPopup) > div,
+#causerProfilePopup > div {
+    box-sizing: border-box;
+    width: min(100%, 680px) !important;
+    max-height: min(84dvh, 760px) !important;
+    overflow: auto;
+    padding: clamp(14px, 2.5vw, 22px) !important;
+    border: 1px solid var(--fund-lucky-accent) !important;
+    border-radius: 14px !important;
+    background: linear-gradient(145deg, var(--fund-lucky-surface), var(--fund-lucky-surface-alt)) !important;
+    color: var(--fund-lucky-text) !important;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+}
+
+#page-fund :is(#donatePopup, #myDonationsPopup, #myFundAmountPopup, #fundAutoConfirmPopup, #fundCredentialPopup, #fundRequestPopup, #causeDetailPopup) :is(h2, h3, h4, p, label, strong, li),
+#causerProfilePopup :is(h2, h3, h4, p, label, strong, li) {
+    font-weight: 700 !important;
+}
+
+#page-fund :is(#donatePopup, #myDonationsPopup, #myFundAmountPopup, #fundAutoConfirmPopup, #fundCredentialPopup, #fundRequestPopup, #causeDetailPopup) :is(p, label),
+#causerProfilePopup :is(p, label) {
+    color: var(--fund-lucky-muted) !important;
+}
+
+#page-fund :is(#donatePopup, #myDonationsPopup, #myFundAmountPopup, #fundAutoConfirmPopup, #fundCredentialPopup, #fundRequestPopup, #causeDetailPopup) button,
+#causerProfilePopup button {
+    border-color: var(--fund-lucky-accent) !important;
+    background: linear-gradient(135deg, var(--theme-accent, #ffd700), var(--theme-accent-hover, #ffb703)) !important;
+    color: var(--fund-lucky-on-accent) !important;
+    font-weight: 800 !important;
+}
+
+#page-fund :is(#donatePopup, #fundAutoConfirmPopup, #fundCredentialPopup, #fundRequestPopup) :is(input:not([type="checkbox"]), textarea, select),
+#page-fund #causeDetailPopup #causeDetailShareLink {
+    box-sizing: border-box;
+    background: var(--fund-lucky-surface-alt) !important;
+    border-color: var(--fund-lucky-border) !important;
+    color: var(--fund-lucky-text) !important;
+}
+
+#page-fund :is(#donatePopup, #myDonationsPopup, #myFundAmountPopup, #fundAutoConfirmPopup, #fundCredentialPopup, #fundRequestPopup, #causeDetailPopup) :is(h2, h3),
+#causerProfilePopup :is(h2, h3) {
+    color: var(--fund-lucky-accent) !important;
+}
+
+@media (max-width: 600px) {
+    #page-lucky :is(#myBookedTicketsPopup, #checkTicketPopup, #myLuckyAmountPopup, #bookingDetailsPopup, #ticketPopup, #prizeTicketPopup),
+    #page-fund :is(#donatePopup, #myDonationsPopup, #myFundAmountPopup, #fundAutoConfirmPopup, #fundCredentialPopup, #fundRequestPopup, #causeDetailPopup),
+    #causerProfilePopup {
+        align-items: flex-start !important;
+        overflow-y: auto !important;
+    }
+
+    #page-lucky :is(#myBookedTicketsPopup, #checkTicketPopup, #myLuckyAmountPopup, #bookingDetailsPopup, #ticketPopup, #prizeTicketPopup) > div,
+    #page-fund :is(#donatePopup, #myDonationsPopup, #myFundAmountPopup, #fundAutoConfirmPopup, #fundCredentialPopup, #fundRequestPopup, #causeDetailPopup) > div,
+    #causerProfilePopup > div {
+        width: 100% !important;
+        max-height: calc(100dvh - 16px) !important;
+        margin: auto 0 !important;
+        border-radius: 12px !important;
+    }
+
+    #page-fund #fundRequestPopup [style*="grid-template-columns"],
+    #page-fund #causeDetailPopup [style*="grid-template-columns"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    #page-lucky .lucky-history-pagination {
+        gap: 6px;
+        font-size: 0.7rem;
+    }
+
+    #page-lucky .lucky-history-pagination button {
+        padding: 7px 9px;
+    }
+}
+
+#fundRequestPopup,
+#causeDetailPopup {
+    z-index: 120100 !important;
+    padding: 10px !important;
+}
+
+#fundRequestPopup {
+    align-items: center !important;
+}
+
+#fundRequestPopup #fundRequestCard {
+    display: flex !important;
+    flex-direction: column !important;
+    width: min(100%, 520px) !important;
+    max-width: 520px !important;
+    max-height: min(82dvh, 620px) !important;
+    min-height: 0 !important;
+    margin: auto !important;
+    padding: 12px !important;
+    overflow: hidden !important;
+    gap: 0 !important;
+}
+
+#fundRequestPopup #fundRequestCard > div:first-of-type {
+    flex: none;
+    margin-bottom: 8px !important;
+    padding: 4px 34px 8px 0 !important;
+    border-bottom: 1px solid rgba(0, 229, 255, .2);
+}
+
+#fundRequestPopup #fundRequestCard > div:first-of-type > div:first-child {
+    display: none;
+}
+
+#fundRequestPopup #fundRequestCard > div:first-of-type > h2 {
+    margin-top: 0 !important;
+    font-size: 1rem !important;
+}
+
+#fundRequestPopup #fundRequestCard > div:first-of-type > div:last-child {
+    font-size: .68rem !important;
+}
+
+#fundRequestPopup #fundRequestForm {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    padding-right: 4px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+#fundRequestPopup #fundRequestForm > div[style*="margin-bottom: 16px"] {
+    margin-bottom: 9px !important;
+    padding-bottom: 8px !important;
+}
+
+#fundRequestPopup #fundRequestForm h3 {
+    margin-bottom: 7px !important;
+    font-size: .74rem !important;
+}
+
+#fundRequestPopup #fundRequestForm label {
+    margin-bottom: 3px !important;
+    font-size: .6rem !important;
+}
+
+#fundRequestPopup #fundRequestForm input:not([type="file"]),
+#fundRequestPopup #fundRequestForm select,
+#fundRequestPopup #fundRequestForm textarea {
+    padding: 7px 9px !important;
+    font-size: .78rem !important;
+}
+
+#fundRequestPopup #fundRequestForm textarea {
+    min-height: 62px;
+}
+
+#fundRequestPopup #fundRequestForm > div:last-child {
+    position: sticky;
+    bottom: 0;
+    flex: none;
+    margin-top: auto !important;
+    padding: 8px 0 2px !important;
+    background: linear-gradient(180deg, transparent, var(--fund-lucky-surface) 24%);
+}
+
+#causeDetailPopup {
+    align-items: center !important;
+}
+
+#causeDetailPopup #causeDetailCard {
+    display: grid !important;
+    grid-template-columns: minmax(130px, .34fr) minmax(0, 1fr) !important;
+    width: min(100%, 680px) !important;
+    max-width: 680px !important;
+    max-height: min(78dvh, 560px) !important;
+    min-height: 0 !important;
+    margin: auto !important;
+    overflow: hidden !important;
+}
+
+#causeDetailPopup #causeDetailMedia {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 150px !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+}
+
+#causeDetailPopup #causeDetailBody {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    min-height: 0 !important;
+    max-height: min(78dvh, 560px) !important;
+    padding: 10px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+#causeDetailPopup #causeDetailBody > div:first-child {
+    position: sticky;
+    top: -10px;
+    z-index: 2;
+    margin: -10px 0 8px !important;
+    padding: 8px 32px 7px 0;
+    background: linear-gradient(145deg, var(--fund-lucky-surface), var(--fund-lucky-surface-alt));
+    border-bottom: 1px solid var(--fund-lucky-border);
+}
+
+#causeDetailPopup #causeDetailBody > div:first-child > button {
+    margin-top: 5px !important;
+    padding: 5px 9px !important;
+}
+
+#causeDetailPopup #causeDetailBody > div:last-child {
+    position: sticky;
+    bottom: -10px;
+    z-index: 2;
+    margin: 0 -10px -10px !important;
+    padding: 8px 10px 10px;
+    background: linear-gradient(0deg, var(--fund-lucky-surface), rgba(0, 0, 0, 0));
+}
+
+@media (max-width: 600px) {
+    #fundRequestPopup {
+        align-items: center !important;
+    }
+
+    #fundRequestPopup #fundRequestCard {
+        width: min(100%, 480px) !important;
+        max-height: min(80dvh, 620px) !important;
+    }
+
+    #fundRequestPopup #fundRequestForm [style*="grid-template-columns: 1fr 1fr"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 7px !important;
+    }
+
+    #fundRequestPopup #fundRequestForm [style*="grid-template-columns: 1fr 1fr 1fr"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 7px !important;
+    }
+
+    #causeDetailPopup #causeDetailCard {
+        display: flex !important;
+        flex-direction: column !important;
+        width: min(100%, 480px) !important;
+        max-height: min(78dvh, 560px) !important;
+    }
+
+    #causeDetailPopup #causeDetailMedia {
+        flex: none !important;
+        height: 72px !important;
+        min-height: 72px !important;
+        max-height: 72px !important;
+    }
+
+    #causeDetailPopup #causeDetailBody {
+        flex: 1 1 auto !important;
+        max-height: calc(min(78dvh, 560px) - 72px) !important;
+    }
+}
