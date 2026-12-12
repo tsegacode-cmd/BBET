@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <title>Cashier Bingo · Selam Games</title>
+  <link rel="stylesheet" href="/cashier/bingo/cashier-bingo.css?v=20261110225100">
+  <link rel="stylesheet" href="/root/portal/dialogs.css">
+</head>
+<body class="cashier-bingo-body">
+  <div class="cashier-bingo-shell">
+    <aside class="cashier-bingo-sidebar">
+      <a class="cashier-bingo-brand" href="/cashier/">
+        <span class="cashier-bingo-brand-icon" aria-hidden="true">B</span>
+        <span><strong>SELAM GAMES</strong><small>CASHIER DESK</small></span>
+      </a>
+      <nav class="cashier-bingo-nav" aria-label="Cashier navigation">
+        <a href="/cashier/"><span aria-hidden="true">⌂</span>Cashier home</a>
+        <a href="/cashier/shop-dashboard/"><span aria-hidden="true">▦</span>Shop dashboard</a>
+        <a href="/cashier/redkeno/"><span aria-hidden="true">●</span>Red Keno</a>
+        <a href="/cashier/virtual%20football/"><span aria-hidden="true">⚽</span>Virtual Football</a>
+        <a href="/cashier/dog-racing/"><span aria-hidden="true">D</span>Dog Racing</a>
+        <a href="/cashier/horse-racing/"><span aria-hidden="true">H</span>Horse Racing</a>
+        <a href="/cashier/car-racing/"><span aria-hidden="true">C</span>Car Racing</a>
+        <a class="active" href="/cashier/bingo/" aria-current="page"><span aria-hidden="true">●</span>Bingo</a>
+        <a href="/cashier/spinwin/" aria-label="Spin Win VR"><span aria-hidden="true">◉</span>Spin Win VR</a>
+      </nav>
+      <button id="bingo-settings-launcher" class="settings-launcher" type="button" title="Open round settings" aria-label="Open round settings" aria-haspopup="dialog" aria-controls="bingo-settings-dialog">
+        <span class="settings-launcher-icon" aria-hidden="true">⚙</span>
+        <span class="settings-launcher-copy"><strong>Round settings</strong><small>Pattern & jackpot</small></span>
+        <span id="settings-lock" class="settings-launcher-lock">OPEN</span>
+      </button>
+      <button id="bingo-checker-launcher" class="settings-launcher checker-launcher" type="button" title="Open BINGO 1, 2, and 3 winner checkers" aria-label="Open BINGO 1, 2, and 3 winner checkers" aria-haspopup="dialog" aria-controls="bingo-checker-dialog">
+        <span class="settings-launcher-icon checker-launcher-icon" aria-hidden="true">✓</span>
+        <span class="settings-launcher-copy"><strong>BINGO 1 / 2 / 3 CHECKER</strong><small>Winner redemption</small></span>
+        <span id="checker-launcher-status" class="settings-launcher-lock">1ST</span>
+      </button>
+      <button id="bingo-download-cards" class="settings-launcher cards-download-launcher" type="button" title="Download all 400 permanent Bingo cards as a PDF">
+        <span class="settings-launcher-icon cards-download-icon" aria-hidden="true">PDF</span>
+        <span class="settings-launcher-copy"><strong>Download 400 Cards</strong><small>Permanent card catalog · PDF</small></span>
+      </button>
+      <a class="settings-launcher cards-app-launcher" href="/bingo-cards-app/">
+        <span class="settings-launcher-icon cards-app-icon" aria-hidden="true">APP</span>
+        <span class="settings-launcher-copy"><strong>Mobile Card Marker</strong><small>Choose &amp; mark up to 4 cards</small></span>
+      </a>
+    </aside>
+
+    <main class="cashier-bingo-main">
+      <header class="cashier-bingo-header">
+        <div class="cashier-bingo-title">
+          <button id="cashier-bingo-sidebar-toggle" class="icon-button" type="button" aria-label="Hide navigation" aria-expanded="true">☰</button>
+          <div><h1>Cashier Bingo</h1><p id="cashier-bingo-profile">Loading cashier account…</p></div>
+        </div>
+        <div class="cashier-bingo-header-actions">
+          <span id="cashier-bingo-balance" class="balance">Balance: -- ETB</span>
+          <button class="button button-outline cashier-bingo-theme-toggle" type="button" data-theme-toggle aria-pressed="false">Use dark theme</button>
+          <button id="cashier-bingo-launch-display" class="button button-outline" type="button">Launch display</button>
+          <button id="cashier-bingo-signout" class="button button-muted" type="button">Sign out</button>
+        </div>
+      </header>
+      <section class="top-game-controls" aria-label="Bingo round and booking controls">
+        <span class="top-controls-label">ROUND ACTIONS</span>
+        <span id="bingo-next-call" class="next-call">WAITING</span>
+        <button id="bingo-shuffle" class="button button-outline" type="button">Shuffle</button>
+        <button id="bingo-ready" class="button button-outline" type="button">Ready</button>
+        <button id="bingo-play" class="button button-primary" type="button">Play</button>
+        <button id="bingo-pause" class="button button-warn" type="button">Pause</button>
+        <button id="bingo-finish-round" class="button button-warn" type="button" disabled>Finish round</button>
+        <button id="bingo-new-round" class="button button-muted" type="button">New round</button>
+        <span class="top-controls-divider" aria-hidden="true"></span>
+        <label class="top-booking-field">Player name (optional)
+          <input id="bingo-player-name" form="bingo-booking-form" maxlength="80" autocomplete="off" placeholder="Walk-in player">
+        </label>
+        <label class="top-booking-field top-stake-field">Stake per card (ETB)
+          <input id="bingo-card-stake" form="bingo-booking-form" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" value="10" required>
+        </label>
+        <button id="bingo-save-stake" class="button button-outline top-save-stake" type="button" disabled>Save stake</button>
+        <button id="bingo-book-card" class="button button-primary top-book-button" type="submit" form="bingo-booking-form" disabled>Book selected card</button>
+      </section>
+      <p id="bingo-notice" class="header-caller-notice notice" role="status" aria-live="polite"></p>
+
+      <section class="round-banner" aria-live="polite">
+        <div><small>CURRENT ROUND</small><strong id="bingo-round-number">—</strong></div>
+        <div><small>STATUS</small><strong id="bingo-round-phase" class="phase-badge">CONNECTING</strong></div>
+        <div><small>CARDS BOOKED</small><strong id="bingo-booked-count">0 / 400</strong></div>
+        <div><small>PLAYERS</small><strong id="bingo-player-count">0</strong></div>
+        <div><small>STAKE POOL</small><strong id="bingo-stake-total">0.00 ETB</strong></div>
+        <div><small>JACKPOT POOL</small><strong id="bingo-prize-pool">0.00 ETB</strong></div>
+      </section>
+
+      <section class="cashier-bingo-workspace">
+        <div class="bingo-cards-column">
+          <section class="panel cards-panel" aria-labelledby="cards-title">
+              <div class="panel-heading cards-heading">
+                <div><h2 id="cards-title">400 permanent cards</h2><p>Select one or more available cards. Click a selected card again to remove it.</p></div>
+                <div class="cards-heading-meta">
+                  <button id="bingo-clear-selection" class="button button-outline clear-selection-button" type="button" disabled>Clear all</button>
+                  <strong id="cards-availability" class="availability">Loading…</strong>
+                  <strong id="bingo-card-potential" class="card-potential card-selection-summary" aria-live="polite">Select one or more cards</strong>
+                </div>
+              </div>
+              <label class="card-search-label" for="bingo-card-search">Find card number
+                <input id="bingo-card-search" type="search" inputmode="numeric" placeholder="Search 1–400">
+              </label>
+              <div id="bingo-card-selector" class="card-selector" role="listbox" aria-label="400 permanent Bingo cards" aria-multiselectable="true"></div>
+              <div class="booking-layout">
+                <div class="selected-card-wrap">
+                  <div class="selected-card-heading"><strong id="selected-card-title">Select one or more cards</strong><span>5 × 5</span></div>
+                  <div id="bingo-selected-card" class="bingo-card bingo-card-preview" aria-label="Selected Bingo card"></div>
+                </div>
+                <form id="bingo-booking-form" class="booking-form">
+                </form>
+              </div>
+          </section>
+
+          <section class="panel booked-panel" aria-labelledby="booked-title">
+              <div class="panel-heading"><div><h2 id="booked-title">Booked cards</h2><p id="booked-subtitle">Current round bookings</p></div><strong id="booked-card-count" class="availability">0</strong></div>
+              <div id="bingo-booked-list" class="booked-list"><p class="empty-state">Loading current bookings…</p></div>
+          </section>
+        </div>
+      </section>
+
+      <footer class="cashier-bingo-footer"><span>Cashier Bingo · 75-ball caller</span><button id="cashier-bingo-open-display-footer" class="text-button" type="button">Open caller display</button></footer>
+    </main>
+  </div>
+
+  <dialog id="bingo-settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+    <section class="panel settings-panel">
+      <div class="panel-heading"><div><h2 id="settings-title">Round settings</h2><p>Set the winning pattern and jackpot split before booking; adjust the caller pace here.</p></div><button id="bingo-settings-close" class="settings-close" type="button" aria-label="Close round settings">×</button></div>
+      <form id="bingo-settings-form" class="settings-grid">
+        <label>Winning pattern
+          <select id="bingo-pattern">
+            <optgroup label="Bingo columns">
+              <option value="b">B column</option>
+              <option value="i">I column</option>
+              <option value="n">N column</option>
+              <option value="g">G column</option>
+              <option value="o">O column</option>
+            </optgroup>
+            <optgroup label="Lines">
+              <option value="line">Any row, column, or diagonal</option>
+              <option value="horizontal">One horizontal line</option>
+              <option value="vertical">One vertical line</option>
+              <option value="two-horizontal">Two horizontal lines</option>
+              <option value="two-vertical">Two vertical lines</option>
+            </optgroup>
+            <optgroup label="Shapes">
+              <option value="four-corners">Four corners</option>
+              <option value="x">X pattern</option>
+              <option value="t">T pattern</option>
+              <option value="l">L pattern</option>
+              <option value="h">H pattern</option>
+              <option value="plus">Plus pattern</option>
+              <option value="diamond">Diamond pattern</option>
+              <option value="blackout">Full card</option>
+            </optgroup>
+          </select>
+        </label>
+        <label>Payout from stake pool (%)
+          <input id="bingo-payout-percent" type="number" min="0" max="100" step="0.01" value="77">
+        </label>
+        <label>Ball interval (seconds)
+          <span class="ball-interval-control">
+            <button class="ball-interval-step" type="button" data-interval-step="-1" aria-label="Decrease ball interval">−</button>
+            <input id="bingo-call-interval" type="number" min="1" max="60" step="1" value="4" inputmode="numeric">
+            <button class="ball-interval-step" type="button" data-interval-step="1" aria-label="Increase ball interval">+</button>
+          </span>
+        </label>
+        <label class="voice-speed-setting">Auto number announcement speed
+          <span class="voice-speed-control">
+            <output id="bingo-number-audio-speed-value" aria-live="polite">1.0×</output>
+            <small>Adjusted to ball interval · 4 sec = 1.0×</small>
+          </span>
+        </label>
+        <fieldset class="share-settings">
+          <legend>Jackpot shares (total 100%)</legend>
+          <label>BINGO 1 <input id="bingo-share-1" type="number" min="0" max="100" step="0.01" value="50"></label>
+          <label>BINGO 2 <input id="bingo-share-2" type="number" min="0" max="100" step="0.01" value="30"></label>
+          <label>BINGO 3 <input id="bingo-share-3" type="number" min="0" max="100" step="0.01" value="20"></label>
+        </fieldset>
+        <button id="bingo-settings-save" class="button button-primary" type="submit">Save settings</button>
+      </form>
+      <div id="bingo-jackpot-estimates" class="jackpot-estimates" aria-live="polite"></div>
+    </section>
+  </dialog>
+  <dialog id="bingo-checker-dialog" class="settings-dialog checker-dialog" aria-labelledby="checker-title">
+    <section class="panel checker-panel">
+      <div class="panel-heading"><div><h2 id="checker-title">BINGO 1 / 2 / 3 checkers</h2><p>Pause the draw, choose the winner count, then verify cards in order.</p></div><button id="bingo-checker-close" class="settings-close" type="button" aria-label="Close Bingo checkers">×</button></div>
+      <fieldset class="winner-count-selector">
+        <legend>Choose how many players receive this round's full prize pool</legend>
+        <div>
+          <button class="button button-outline winner-count-button" type="button" data-winner-count="1" aria-pressed="false">1 winner <small>Full pool</small></button>
+          <button class="button button-outline winner-count-button" type="button" data-winner-count="2" aria-pressed="false">2 winners <small>Full pool split</small></button>
+          <button class="button button-outline winner-count-button" type="button" data-winner-count="3" aria-pressed="false">3 winners <small>Full pool split</small></button>
+        </div>
+        <p id="winner-count-status" aria-live="polite">Pause the draw before choosing.</p>
+      </fieldset>
+      <strong id="checker-order" class="lock-badge">BINGO 1 FIRST</strong>
+      <div class="checker-grid">
+        <form class="checker-card" data-rank="1"><label for="bingo-check-card-1">BINGO 1 · <span id="bingo-check-prize-1">0.00 ETB</span></label><div><input id="bingo-check-card-1" type="number" min="1" max="400" placeholder="Card 1–400" required><button class="button button-primary" type="submit">Check &amp; pay</button></div><p></p></form>
+        <form class="checker-card" data-rank="2"><label for="bingo-check-card-2">BINGO 2 · <span id="bingo-check-prize-2">0.00 ETB</span></label><div><input id="bingo-check-card-2" type="number" min="1" max="400" placeholder="Card 1–400" required><button class="button button-primary" type="submit">Check &amp; pay</button></div><p></p></form>
+        <form class="checker-card" data-rank="3"><label for="bingo-check-card-3">BINGO 3 · <span id="bingo-check-prize-3">0.00 ETB</span></label><div><input id="bingo-check-card-3" type="number" min="1" max="400" placeholder="Card 1–400" required><button class="button button-primary" type="submit">Check &amp; pay</button></div><p></p></form>
+      </div>
+      <div id="bingo-winners" class="winner-list"><p class="empty-state">No verified Bingo winners yet.</p></div>
+    </section>
+  </dialog>
+  <script src="/root/portal/dialogs.js"></script>
+  <script src="/cashier/theme.js?v=20261115143430" defer></script>
+  <script src="/cashier/background-music.js?v=20261116-default-muted" defer></script>
+  <script src="/js/round-format.js?v=20261116-all-game-rounds" defer></script>
+  <script src="/cashier/bingo/cashier-bingo.js?v=20261121-booking-retry-idempotency" defer></script>
+  <script src="/cashier/cashier-wallet-panel.js?v=grand-package-balance-1" defer></script>
+</body>
+</html>

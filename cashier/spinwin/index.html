@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f5f9">
+  <title>Cashier Spin Win VR</title>
+  <link rel="stylesheet" href="/cashier/spinwin/spinwin.css?v=20261114-corner-ticket-qr">
+</head>
+<body class="cashier-spin-body">
+  <div class="cashier-spin-shell">
+    <aside class="cashier-spin-sidebar" id="cashier-spin-sidebar">
+      <a class="cashier-spin-brand" href="/cashier/">
+        <span class="cashier-spin-brand-icon" aria-hidden="true">◉</span>
+        <span><strong>SELAM GAMES</strong><small>CASHIER DESK</small></span>
+      </a>
+      <nav class="cashier-spin-nav" aria-label="Cashier navigation">
+        <a href="/cashier/">⌂ <span>Cashier home</span></a>
+        <a href="/cashier/shop-dashboard/">▦ <span>Shop dashboard</span></a>
+        <a href="/cashier/redkeno/">● <span>Red Keno</span></a>
+        <a href="/cashier/virtual%20football/">⚽ <span>Virtual Football</span></a>
+        <a href="/cashier/dog-racing/">D <span>Dog Racing</span></a>
+        <a href="/cashier/horse-racing/">H <span>Horse Racing</span></a>
+        <a href="/cashier/car-racing/">C <span>Car Racing</span></a>
+        <a href="/cashier/bingo/">● <span>Bingo</span></a>
+        <a class="active" href="/cashier/spinwin/" aria-current="page">◉ <span>Spin Win VR</span></a>
+      </nav>
+      <div class="cashier-spin-tools" aria-label="Ticket tools">
+        <button type="button" id="spin-open-redeem">Ticket redeem</button>
+        <button type="button" id="spin-open-check">Check result</button>
+        <button type="button" id="spin-open-round">Result by round ID</button>
+      </div>
+    </aside>
+
+    <main class="cashier-spin-main">
+      <header class="cashier-spin-header">
+        <div class="cashier-spin-heading">
+          <button id="cashier-spin-menu" class="cashier-spin-menu" type="button" aria-label="Toggle navigation">☰</button>
+          <div><h1>Spin Win <span>VR</span></h1><p id="cashier-spin-profile">Loading cashier account…</p></div>
+        </div>
+        <div class="cashier-spin-actions">
+          <span id="cashier-spin-balance" class="cashier-spin-balance">Float: -- ETB</span>
+          <button type="button" data-theme-toggle aria-pressed="false">Use dark theme</button>
+          <button type="button" id="cashier-spin-display">Launch display</button>
+          <button type="button" id="cashier-spin-signout">Sign out</button>
+        </div>
+      </header>
+
+      <div id="cashier-spin-alert" class="cashier-spin-alert" role="status" aria-live="polite"></div>
+      <section class="cashier-spin-content">
+        <div class="cashier-spin-play">
+          <section class="spin-panel spin-bet-panel">
+            <div class="spin-panel-title"><div><p>BET SLIP</p><h2>Enter customer bet</h2></div><span class="spin-queue-count" id="spin-queue-count">0 bets</span></div>
+            <div class="spin-bet-fields">
+              <label class="spin-field"><span>Customer name</span><input id="spin-customer" type="text" maxlength="80" autocomplete="off" placeholder="Optional"></label>
+              <label class="spin-field"><span>Stake / selection (ETB)</span><input id="spin-stake" type="number" min="0.01" step="0.01" inputmode="decimal" value="5"></label>
+            </div>
+            <p class="spin-limits" id="spin-limits">Loading bet limits…</p>
+            <div class="spin-selected" id="spin-selected">Choose one or more bets. Each selection uses the stake above.</div>
+            <div class="spin-bet-groups" id="spin-bet-groups"></div>
+            <div class="spin-number-group"><h3>STRAIGHT NUMBER</h3><div id="spin-number-grid" class="spin-number-grid"></div></div>
+            <div class="spin-bet-actions">
+              <button type="button" id="spin-add-bet" class="spin-add" disabled>Add selected bets to slip</button>
+              <button type="button" id="spin-slip-toggle" class="spin-slip-toggle" aria-expanded="false" aria-controls="spin-slip-popup">
+                Customer bet slip <span id="spin-slip-badge">0</span>
+              </button>
+              <div class="spin-total"><span>Total stake</span><strong id="spin-total">0.00 ETB</strong></div>
+              <button type="button" id="spin-place" class="spin-place" disabled>Submit bet for round</button>
+              <button type="button" id="spin-resume" class="spin-resume" hidden>Resume pending spin</button>
+            </div>
+            <div class="spin-round-clock" aria-live="polite">
+              <span>BETTING CLOSES IN</span><strong id="spin-round-countdown">01:00</strong>
+              <small id="spin-round-status">Opening betting round…</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="spin-panel spin-tickets">
+          <div class="spin-panel-title"><div><p>RECENT ACTIVITY</p><h2>Tickets &amp; payout</h2></div><button id="spin-refresh" type="button">Refresh</button></div>
+          <div id="spin-ticket-detail" class="spin-ticket-detail" aria-live="polite">Select a ticket action from the left menu or choose a recent ticket.</div>
+          <div class="spin-history-wrap"><table class="spin-history"><thead><tr><th>Round ID</th><th>Ticket</th><th>Customer</th><th>Stake</th><th>Result</th><th>Payout</th><th>Status</th><th></th></tr></thead><tbody id="spin-history"></tbody></table></div>
+          <div class="spin-history-pagination" aria-label="Ticket history pages">
+            <button type="button" id="spin-history-previous" disabled>Previous</button>
+            <span id="spin-history-page" aria-live="polite">Loading tickets…</span>
+            <button type="button" id="spin-history-next" disabled>Next</button>
+          </div>
+        </section>
+        <section class="spin-panel spin-result-panel">
+          <div class="spin-panel-title"><div><p>EUROPEAN ROULETTE</p><h2>Spin Win VR</h2></div><span id="spin-game-state" class="spin-state">Loading</span></div>
+          <div class="spin-result" id="spin-result" aria-live="polite"><span>LAST RESULT</span><strong>--</strong><small>Waiting for the first spin</small></div>
+          <div class="spin-proof" id="spin-proof">Each outcome is committed by the server before the spin.</div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <div id="spin-slip-popup" class="spin-slip-backdrop" hidden>
+    <section class="spin-slip-dialog" role="dialog" aria-modal="true" aria-labelledby="spin-slip-title">
+      <header class="spin-slip-dialog-head">
+        <div><h2 id="spin-slip-title">Customer bet slip</h2><small id="spin-slip-popup-count">0 selections</small></div>
+        <button type="button" id="spin-slip-close" class="spin-slip-close" aria-label="Close bet slip">×</button>
+      </header>
+      <div class="spin-slip-dialog-list" id="spin-slip"><p class="spin-empty">No selections added.</p></div>
+      <footer class="spin-slip-dialog-foot">
+        <strong>Total stake <span id="spin-popup-total">0.00 ETB</span></strong>
+        <button type="button" id="spin-clear-slip">Clear selections</button>
+      </footer>
+    </section>
+  </div>
+  <dialog id="spin-action-dialog" class="spin-action-dialog">
+    <form method="dialog" class="spin-action-form">
+      <div class="spin-action-header"><h2 id="spin-action-title">Ticket tools</h2><button type="button" id="spin-action-close" aria-label="Close">×</button></div>
+      <label id="spin-action-label" for="spin-action-input">Ticket number</label>
+      <div class="spin-action-controls">
+        <input id="spin-action-input" type="text" autocomplete="off" required>
+        <button id="spin-action-submit" type="button">Check</button>
+      </div>
+      <div id="spin-action-result" class="spin-action-result" aria-live="polite"></div>
+      <button id="spin-action-pay" class="spin-action-pay" type="button" hidden>Pay winning ticket</button>
+      <button id="spin-action-print" type="button" hidden>Print ticket</button>
+    </form>
+  </dialog>
+  <section id="spin-receipt" class="spin-receipt" aria-label="Spin Win ticket receipt"></section>
+  <script src="/cashier/theme.js?v=20261115143430" defer></script>
+  <script src="/cashier/background-music.js?v=20261116-default-muted" defer></script>
+  <script src="/js/round-format.js?v=20261116-all-game-rounds" defer></script>
+  <script src="/cashier/spinwin/spinwin.js?v=20261121-scanner-prefix" defer></script>
+  <script src="/cashier/cashier-wallet-panel.js?v=grand-package-balance-1" defer></script>
+</body>
+</html>
