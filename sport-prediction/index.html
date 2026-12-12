@@ -1,0 +1,398 @@
+<!-- Opened directly (e.g. http://localhost:3000/sport%20prediction) this fragment renders
+     outside the SPA shell, where the router never injects sport-prediction.css and
+     sport-prediction.js, so nothing on the page reacts to clicks. Bounce those visits
+     to the hash route. Inline scripts stay inert when the router injects this
+     markup through innerHTML, so in-app navigation is untouched. -->
+<script>
+    if (!document.getElementById('app-content')) {
+        window.location.replace('/index.html#/sport-prediction');
+    }
+</script>
+
+<main class="page-content sp-page" id="page-sport-prediction">
+
+    <!-- ===== HEADER ===== -->
+    <header class="sp-header">
+        <div class="sp-head-left">
+            <button class="sp-sidebar-toggle" id="spSidebarToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <span class="sp-logo" aria-hidden="true">⚽</span>
+            <div class="sp-head-text">
+                <h1 class="sp-title">SPORT <span>PREDICTION</span></h1>
+                <span class="sp-status" id="spStatus">loading fixtures&hellip;</span>
+            </div>
+        </div>
+        <div class="sp-head-right">
+            <div class="sp-balance">
+                <span class="sp-balance-label">BALANCE</span>
+                <span class="sp-balance-value" data-wallet-display>0.00 ETB</span>
+            </div>
+            <button class="sp-sidebar-toggle" id="spRightbarToggle" type="button" aria-label="Open betslip" aria-expanded="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== MAIN 3-COLUMN LAYOUT ===== -->
+    <div class="sp-layout-main">
+
+        <!-- ================= LEFT SIDEBAR (FIXED) ================= -->
+        <aside class="sp-sidebar" id="spSidebar">
+            <nav class="sp-mobile-shortcuts" id="spMobileShortcuts" aria-label="Quick sports navigation">
+                <button class="sp-mobile-shortcut" type="button" data-mobile-action="check-bet"><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="1"></rect><path d="M7 10h10M7 14h6M5 4h14M5 21h14"></path></svg></span><span>Check Bet</span></button>
+                <button class="sp-mobile-shortcut" type="button" data-mobile-action="search-event"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></span><span>Search Event</span></button>
+                <button class="sp-side-tab sp-mobile-shortcut" type="button" data-side="in-play"><span aria-hidden="true">⏱</span><span>IN-PLAY</span></button>
+                <button class="sp-side-tab sp-mobile-shortcut" type="button" data-side="today"><span aria-hidden="true">◷</span><span>TODAY</span></button>
+                <button class="sp-side-tab sp-mobile-shortcut" type="button" data-side="upcoming"><span aria-hidden="true">▦</span><span>UPCOMING</span></button>
+                <button class="sp-side-tab sp-mobile-shortcut" type="button" data-side="popular"><span aria-hidden="true">★</span><span>POPULAR</span></button>
+                <button class="sp-side-tab sp-mobile-shortcut" type="button" data-side="football"><span aria-hidden="true">⚑</span><span>LEAGUES</span></button>
+            </nav>
+            <!-- Top-level nav tabs -->
+            <nav class="sp-side-nav" id="spSideNav">
+                <button class="sp-side-tab" data-side="today" type="button"><span class="sp-side-tab-icon" aria-hidden="true">◷</span><span class="sp-side-tab-label">TODAY</span><span class="sp-unread-badge" data-unread-badge="today" hidden></span></button>
+                <button class="sp-side-tab" data-side="in-play" type="button"><span class="sp-side-tab-icon" aria-hidden="true">⏱</span><span class="sp-side-tab-label">IN-PLAY</span><span class="sp-unread-badge" data-unread-badge="in-play" hidden></span></button>
+                <button class="sp-side-tab" data-side="upcoming" type="button"><span class="sp-side-tab-icon" aria-hidden="true">▦</span><span class="sp-side-tab-label">UPCOMING</span><span class="sp-unread-badge" data-unread-badge="upcoming" hidden></span></button>
+                <button class="sp-side-tab" data-side="popular" type="button"><span class="sp-side-tab-icon" aria-hidden="true">★</span><span class="sp-side-tab-label">POPULAR</span><span class="sp-unread-badge" data-unread-badge="popular" hidden></span></button>
+                <button class="sp-side-tab is-on" data-side="football" type="button"><span class="sp-side-tab-icon" aria-hidden="true">⚑</span><span class="sp-side-tab-label">LEAGUES</span><span class="sp-unread-badge" data-unread-badge="football" hidden></span></button>
+            </nav>
+
+            <!-- Sport categories (populated from published matches) -->
+            <div class="sp-side-sub" id="spSportSub">
+                <div class="sp-side-sub-head">SPORTS</div>
+                <div class="sp-side-sub-list" id="spSportSubList">
+                    <button class="sp-sub-tab is-on" data-sport="" type="button"><span class="sp-sport-icon" aria-hidden="true">▦</span><span>All sports</span></button>
+                </div>
+            </div>
+
+            <!-- League filters (populated from published matches) -->
+            <div class="sp-side-sub" id="spFootballSub" hidden>
+                <div class="sp-side-sub-head">LEAGUES</div>
+                <div class="sp-side-sub-list" id="spLeagueSubList">
+                    <button class="sp-sub-tab is-on" data-league="" type="button">All leagues</button>
+                </div>
+            </div>
+
+            <!-- Additional info panel -->
+            <div class="sp-side-info">
+                <div class="sp-side-info-title">LIVE STATS</div>
+                <div class="sp-side-info-body" id="spSideStats">
+                    <div class="sp-side-stat-row"><span>Matches</span><span id="spSideMatchCount">0</span></div>
+                    <div class="sp-side-stat-row"><span>Leagues</span><span id="spSideLeagueCount">0</span></div>
+                    <div class="sp-side-stat-row"><span>Selections</span><span id="spSideSelCount">0</span></div>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- ================= CENTER SECTION (FIXED / SCROLLABLE) ================= -->
+        <section class="sp-main" id="spMain">
+            <!-- Date filter header -->
+            <div class="sp-main-head">
+                <div class="sp-date-bar">
+                    <span class="sp-date-label" id="spDateLabel">PUBLISHED MATCHES</span>
+                    <div class="sp-date-filters" id="spDateFilters">
+                        <button class="sp-date-filter-btn is-on" data-filter="all" type="button">ALL</button>
+                        <button class="sp-date-filter-btn" data-filter="today" type="button">TODAY</button>
+                        <button class="sp-date-filter-btn" data-filter="tomorrow" type="button">TOMORROW</button>
+                        <button class="sp-date-filter-btn" data-filter="week" type="button">THIS WEEK</button>
+                        <button class="sp-date-filter-btn" data-filter="month" type="button">THIS MONTH</button>
+                    </div>
+                </div>
+            </div>
+
+            <section class="sp-campaign-promo-section" id="spCampaignPromoSection" aria-labelledby="spCampaignPromoTitle" hidden>
+                <h2 class="sp-match-promo-title" id="spCampaignPromoTitle">FEATURED PROMOTIONS</h2>
+                <div class="sp-campaign-promo-track" id="spCampaignPromoTrack" aria-live="polite"></div>
+                <button class="sp-campaign-arrow sp-campaign-arrow-prev" id="spCampaignPromoPrev" type="button" aria-label="Previous promotion" hidden>‹</button>
+                <button class="sp-campaign-arrow sp-campaign-arrow-next" id="spCampaignPromoNext" type="button" aria-label="Next promotion" hidden>›</button>
+            </section>
+
+            <section class="sp-match-promo-section" aria-labelledby="spMatchPromoTitle">
+                <h2 class="sp-match-promo-title" id="spMatchPromoTitle">PUBLISHED MATCH PROMOTIONS</h2>
+                <div class="sp-match-promo-track" id="spMatchPromoTrack" aria-live="polite"></div>
+            </section>
+
+            <!-- Match list grouped by league -->
+            <div class="sp-match-groups" id="spMatchGroups">
+                <!-- Injected by JS -->
+            </div>
+        </section>
+
+        <!-- ================= RIGHT SIDEBAR (FIXED) ================= -->
+        <aside class="sp-rightbar" id="spRightbar">
+            <!-- Search section -->
+            <section class="sp-panel sp-searchpanel">
+                <div class="sp-panel-head">
+                    <span class="sp-panel-title">SEARCH</span>
+                </div>
+                <div class="sp-search-wrap">
+                    <input class="sp-search-input" id="spSearchInput" type="text" placeholder="Search team / league..." autocomplete="off">
+                    <div class="sp-search-results" id="spSearchResults" hidden></div>
+                </div>
+            </section>
+
+            <section class="sp-panel sp-stadium-panel" aria-labelledby="spStadiumTitle">
+                <div class="sp-panel-head sp-stadium-head">
+                    <span class="sp-panel-title" id="spStadiumTitle">🏟️ FOOTBALL STADIUM</span>
+                    <span class="sp-stadium-promo" id="spStadiumPromo" title="Sports promotions" hidden>🔥 PROMO</span>
+                </div>
+                <div class="sp-stadium-scene" id="spStadiumScene" aria-live="polite">
+                    <div class="sp-empty">Select a football match to view the stadium.</div>
+                </div>
+            </section>
+
+            <!-- Betslip section with tabs -->
+            <section class="sp-panel sp-slippanel">
+                <div class="sp-panel-head">
+                    <span class="sp-panel-title">BETSLIP</span>
+                    <span class="sp-badge" id="spSlipCount">0</span>
+                    <button class="sp-slip-circle" id="spSlipCircle" type="button" aria-label="Open bet slip">
+                        <span class="sp-slip-circle-text">BETSLIP</span>
+                        <span class="sp-slip-circle-badge" id="spCircleBadge" hidden>0</span>
+                    </button>
+                </div>
+
+                <!-- Betslip / Booking tabs -->
+                <div class="sp-slip-tabs" id="spRightSlipTabs" role="tablist">
+                    <button class="sp-slip-tab is-on" data-tab="open" role="tab">OPEN</button>
+                    <button class="sp-slip-tab" data-tab="won" role="tab">WON</button>
+                    <button class="sp-slip-tab" data-tab="lost" role="tab">LOST</button>
+                    <button class="sp-slip-tab" data-tab="history" role="tab">HISTORY</button>
+                </div>
+
+                <div class="sp-slip-list" id="spSlipList">
+                    <div class="sp-empty">no selection yet</div>
+                </div>
+
+                <div class="sp-slip-stake">
+                    <label class="sp-stake-label" for="spStake">STAKE</label>
+                    <input class="sp-stake-input" id="spStake" type="number" min="1" step="1" value="10"
+                           inputmode="numeric" placeholder="ETB">
+                    <div class="sp-stake-presets" id="spPresets"></div>
+                    <button class="sp-btn sp-btn-info" id="spStakeLimitsBtn" type="button" aria-label="Show stake limits" title="Stake limits">?</button>
+                </div>
+
+                <div class="sp-slip-foot">
+                    <button class="sp-btn sp-btn-ghost" id="spClear" type="button">CLEAR</button>
+                    <span class="sp-slip-total" id="spTotal">0.00 ETB</span>
+                    <span class="sp-slip-totalwin" id="spTotalWin">0.00 ETB</span>
+                    <button class="sp-btn sp-btn-primary" id="spConfirm" type="button" disabled>PLACE BET</button>
+                </div>
+            </section>
+
+            <!-- ===== RECENT WINNERS ===== -->
+            <section class="sp-panel sp-winnerspanel">
+                <div class="sp-panel-head">
+                    <span class="sp-panel-title">RECENT WINNERS</span>
+                    <span class="sp-badge sp-badge-dim" id="spWinnersCount">0</span>
+                </div>
+                <div class="sp-winners" id="spWinners"></div>
+            </section>
+        </aside>
+
+    </div>
+
+    <!-- ===== FLOATING BETSLIP BAR (mobile dock) ===== -->
+    <button class="sp-dock" id="spDock" type="button" aria-label="Open bet slip" hidden>
+        <span class="sp-dock-icon" aria-hidden="true">🧾</span>
+        <span class="sp-dock-text">BETSLIP</span>
+        <span class="sp-dock-badge" id="spDockBadge" hidden>0</span>
+    </button>
+
+    <!-- ===== BET SLIP POPUP (bottom-right overlay) ===== -->
+    <dialog class="sp-slip-pop" id="spBetOverlay" aria-label="Bet slip">
+        <div class="sp-slip-pop-card">
+            <div class="sp-slip-pop-head">
+                <span class="sp-panel-title">BET_SLIP</span>
+                <span class="sp-badge" id="spSlipCount2">0</span>
+                <button class="sp-slip-pop-x" id="spOverlayCancel" type="button" aria-label="Close">&times;</button>
+            </div>
+
+            <!-- Bet slip tabs: OPEN / WON / LOST / HISTORY -->
+            <div class="sp-slip-tabs" id="spSlipTabs" role="tablist"></div>
+
+            <div class="sp-slip-pop-list" id="spSlipPopList">
+                <div class="sp-empty">no selection yet</div>
+            </div>
+
+            <div class="sp-slip-pop-stake">
+                <label class="sp-stake-label" for="spOverlayStake">STAKE</label>
+                <input class="sp-stake-input" id="spOverlayStake" type="number" min="1" step="1" value="10"
+                       inputmode="numeric" placeholder="ETB">
+                <div class="sp-stake-presets" id="spPopPresets"></div>
+            </div>
+
+            <div class="sp-slip-pop-foot">
+                <button class="sp-btn sp-btn-ghost" id="spOverlayClear" type="button">CLEAR</button>
+                <span class="sp-slip-total" id="spOverlayTotal">0.00 ETB</span>
+                <span class="sp-slip-totalwin" id="spOverlayTotalWin">0.00 ETB</span>
+                <button class="sp-btn sp-btn-primary" id="spOverlayConfirm" type="button" disabled>PLACE BET</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="sp-modal sp-bet-review-modal" id="spBetReviewModal" hidden>
+        <div class="sp-modal-backdrop" id="spBetReviewBackdrop"></div>
+        <section class="sp-modal-card sp-bet-review-card" role="dialog" aria-modal="true" aria-labelledby="spBetReviewTitle">
+            <div class="sp-modal-head">
+                <div class="sp-bet-review-heading">
+                    <span class="sp-panel-title" id="spBetReviewTitle">CONFIRM YOUR BET</span>
+                    <div class="sp-bet-review-paper-id">
+                        <strong>PAPER BET ID</strong>
+                        <code id="spBetReviewPaperId"></code>
+                        <button class="sp-bet-review-copy" id="spBetReviewPaperCopy" type="button" aria-label="Copy Paper Bet ID" title="Copy Paper Bet ID">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+                        </button>
+                        <span id="spBetReviewPaperCopyStatus" role="status" aria-live="polite"></span>
+                    </div>
+                </div>
+                <button class="sp-modal-close" id="spBetReviewClose" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="sp-modal-body sp-bet-review-body">
+                <div class="sp-bet-review-summary" id="spBetReviewSummary"></div>
+                <p class="sp-bet-review-choice-note">Online bets deduct this stake from your wallet. Choose the cashier option to create the displayed Paper Bet ID; pay the stake at the cashier.</p>
+                <div class="sp-bet-review-list" id="spBetReviewSelections"></div>
+                <p class="sp-bet-review-message" id="spBetReviewMessage" role="status" aria-live="polite"></p>
+            </div>
+            <div class="sp-bet-review-actions">
+                <button class="sp-btn sp-btn-ghost" id="spBetReviewCancel" type="button">Back to slip</button>
+                <button class="sp-btn sp-btn-paper" id="spBetReviewPaper" type="button">Create Paper Bet ID</button>
+                <button class="sp-btn sp-btn-primary" id="spBetReviewOnline" type="button">Place Online Bet</button>
+            </div>
+        </section>
+    </div>
+
+    <div class="sp-modal sp-paper-slip-modal" id="spPaperSlipModal" hidden>
+        <div class="sp-modal-backdrop" id="spPaperSlipBackdrop"></div>
+        <section class="sp-modal-card" role="dialog" aria-modal="true" aria-labelledby="spPaperSlipTitle">
+            <div class="sp-modal-head">
+                <span class="sp-panel-title" id="spPaperSlipTitle">PAPER BET ID</span>
+                <button class="sp-modal-close" id="spPaperSlipClose" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="sp-modal-body sp-paper-slip-body">
+                <p class="sp-paper-slip-note">Show this ID to a cashier. Your bet is not booked and your wallet is not charged until the cashier takes your stake and prints the ticket.</p>
+                <div class="sp-paper-slip-code">
+                    <strong id="spPaperSlipCode"></strong>
+                    <button class="sp-btn sp-btn-ghost" id="spPaperSlipCopy" type="button" aria-label="Copy Bet ID">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg>
+                        <span>Copy ID</span>
+                    </button>
+                </div>
+                <p class="sp-paper-slip-copy-status" id="spPaperSlipCopyStatus" role="status" aria-live="polite"></p>
+                <div class="sp-paper-slip-summary" id="spPaperSlipSummary"></div>
+                <div class="sp-paper-slip-selections" id="spPaperSlipSelections"></div>
+            </div>
+        </section>
+    </div>
+
+    <div class="sp-modal sp-check-bet-modal" id="spCheckBetModal" hidden>
+        <div class="sp-modal-backdrop" id="spCheckBetBackdrop"></div>
+        <section class="sp-modal-card sp-check-bet-card" role="dialog" aria-modal="true" aria-labelledby="spCheckBetTitle">
+            <div class="sp-modal-head">
+                <span class="sp-panel-title" id="spCheckBetTitle">CHECK YOUR BETS</span>
+                <button class="sp-modal-close" id="spCheckBetClose" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="sp-check-bet-tabs" id="spCheckBetTabs" role="tablist" aria-label="Filter booked bets"></div>
+            <div class="sp-check-bet-status" id="spCheckBetStatus" aria-live="polite"></div>
+            <div class="sp-modal-body sp-check-bet-body" id="spCheckBetList">
+                <div class="sp-empty">Loading booked bets&hellip;</div>
+            </div>
+            <div class="sp-check-bet-footer">
+                <button class="sp-btn sp-btn-ghost" id="spCheckBetRefresh" type="button">REFRESH</button>
+            </div>
+        </section>
+    </div>
+
+    <div class="sp-modal sp-cashout-modal" id="spCashoutModal" hidden>
+        <div class="sp-modal-backdrop" id="spCashoutBackdrop"></div>
+        <section class="sp-modal-card sp-cashout-card" role="dialog" aria-modal="true" aria-labelledby="spCashoutTitle">
+            <div class="sp-modal-head">
+                <span class="sp-panel-title" id="spCashoutTitle">CASH OUT LIVE SLIP</span>
+                <button class="sp-modal-close" id="spCashoutClose" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="sp-cashout-body">
+                <p>Current full offer: <strong id="spCashoutQuote">0.00 ETB</strong></p>
+                <label for="spCashoutAmount">Amount to cash out (ETB)</label>
+                <input id="spCashoutAmount" type="number" min="0.01" step="0.01" inputmode="decimal">
+                <p class="sp-cashout-note">A smaller amount leaves the remaining portion of your slip active. The quote is recalculated when you confirm.</p>
+                <p class="sp-cashout-message" id="spCashoutMessage" aria-live="polite"></p>
+            </div>
+            <div class="sp-cashout-actions">
+                <button class="sp-btn sp-btn-ghost" id="spCashoutCancel" type="button">CANCEL</button>
+                <button class="sp-btn sp-btn-primary" id="spCashoutConfirm" type="button">CONFIRM CASH OUT</button>
+            </div>
+        </section>
+    </div>
+
+    <div class="sp-toast" id="spToast" hidden></div>
+
+    <!-- ===== STAKE LIMITS INFO MODAL ===== -->
+    <div class="sp-modal sp-limits-modal" id="spStakeLimitsModal" hidden>
+        <div class="sp-modal-backdrop" id="spStakeLimitsBackdrop"></div>
+        <div class="sp-modal-card sp-limits-card">
+            <div class="sp-modal-head sp-limits-head">
+                <span class="sp-panel-title">STAKE LIMITS</span>
+                <button class="sp-modal-close" id="spStakeLimitsClose" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="sp-modal-body sp-limits-body" id="spStakeLimitsBody">
+                <div class="sp-limits-loading">Loading stake limits&hellip;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== STAKE LIMIT VIOLATION MODAL ===== -->
+    <div class="sp-modal sp-violation-modal" id="spStakeViolationModal" hidden>
+        <div class="sp-modal-backdrop" id="spStakeViolationBackdrop"></div>
+        <div class="sp-modal-card sp-violation-card">
+            <div class="sp-modal-head sp-violation-head">
+                <span class="sp-panel-title">⚠️ STAKE LIMIT EXCEEDED</span>
+                <button class="sp-modal-close" id="spStakeViolationClose" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="sp-modal-body sp-violation-body" id="spStakeViolationBody">
+                <div class="sp-violation-icon">⚠️</div>
+                <div class="sp-violation-message" id="spStakeViolationMessage"></div>
+                <div class="sp-violation-details" id="spStakeViolationDetails"></div>
+            </div>
+            <div class="sp-modal-foot sp-violation-foot">
+                <button class="sp-btn sp-btn-primary" id="spStakeViolationOk" type="button">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MATCH ODDS MODAL ===== -->
+    <div class="sp-modal sp-mkmodal" id="spMatchModal" hidden>
+        <div class="sp-modal-backdrop" id="spMatchModalBackdrop"></div>
+        <div class="sp-modal-card sp-mkmodal-card">
+            <div class="sp-modal-head sp-mkmodal-head">
+                <span class="sp-panel-title">MATCH MARKETS</span>
+                <button class="sp-modal-close" id="spMatchModalClose" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="sp-modal-body sp-mkmodal-body" id="spMatchModalBody"></div>
+        </div>
+    </div>
+
+<!-- ===== BET DETAIL MODAL ===== -->
+    <div class="sp-modal" id="spBetModal" hidden>
+        <div class="sp-modal-backdrop" id="spModalBackdrop"></div>
+        <div class="sp-modal-card">
+            <div class="sp-modal-head">
+                <span class="sp-panel-title">BET_DETAILS</span>
+                <button class="sp-modal-close" id="spModalClose" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="sp-modal-body" id="spModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ===== MATCH LIST MODAL (centered, fixed) ===== -->
+    <div class="sp-modal sp-mlmodal" id="spMatchListModal" hidden>
+        <div class="sp-modal-backdrop" id="spMatchListModalBackdrop"></div>
+        <div class="sp-modal-card sp-mlmodal-card">
+            <div class="sp-modal-head sp-mlmodal-head">
+                <span class="sp-panel-title">ALL MATCHES</span>
+                <button class="sp-modal-close" id="spMatchListModalClose" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="sp-modal-body sp-mlmodal-body" id="spMatchListModalBody"></div>
+        </div>
+    </div>
+</main>

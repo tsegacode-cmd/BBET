@@ -1,0 +1,636 @@
+/* Root Portal login - compact layout, gold-on-navy identity.
+   Sized in rem so the whole card scales with the user's browser setting. */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --ink: #e8ecf5;
+    --ink-dim: #9aa3bb;
+    --ink-faint: #6b748d;
+    --gold: #FFD700;
+    --gold-warm: #FFA500;
+    --navy-0: #0a0e27;
+    --navy-1: #141a35;
+    --navy-2: #1a1f3a;
+    --edge: #2d3561;
+    --green: #00ff88;
+    --red: #ff6666;
+}
+
+html {
+    /* 100dvh follows the mobile URL bar, 100vh is the fallback for older engines. */
+    min-height: 100vh;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(900px 520px at 50% -10%, rgba(255, 215, 0, 0.09), transparent 70%),
+        linear-gradient(135deg, var(--navy-0) 0%, var(--navy-2) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    /* margin:auto on the child, not align-items:center: with a block taller than
+       the viewport, centring clips the top and it cannot be scrolled to. */
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* Background Animation */
+.bg-animation {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    color: var(--gold);
+    font-size: 0.85rem;
+    animation: starFloat 3.4s ease-in-out infinite;
+    opacity: 0.45;
+}
+
+.star-1 { top: 10%; left: 15%; animation-delay: 0s; }
+.star-2 { top: 20%; right: 20%; animation-delay: 0.5s; }
+.star-3 { top: 60%; left: 10%; animation-delay: 1s; }
+.star-4 { bottom: 20%; right: 15%; animation-delay: 1.5s; }
+.star-5 { top: 40%; left: 5%; animation-delay: 2s; }
+.star-6 { top: 70%; right: 10%; animation-delay: 2.5s; }
+.star-7 { top: 30%; right: 5%; animation-delay: 0.8s; }
+.star-8 { bottom: 30%; left: 20%; animation-delay: 1.8s; }
+
+@keyframes starFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.35;
+    }
+    50% {
+        transform: translateY(-12px) scale(1.15);
+        opacity: 0.8;
+    }
+}
+
+/* Login Container */
+.login-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    /* auto margins centre it vertically without ever clipping the top */
+    flex: 1 0 auto;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 760px;
+    padding: 16px 14px;
+    /* Keep clear of notches and home indicators. */
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+/* Login Box */
+.login-box {
+    background: linear-gradient(180deg, rgba(30, 37, 68, 0.96) 0%, rgba(20, 26, 53, 0.96) 100%);
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    padding: 18px 18px 14px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.05) inset,
+        0 10px 30px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+}
+
+.logo-section {
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.logo-icon {
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 5px;
+    animation: pulse 2.4s ease-in-out infinite;
+}
+
+.login-brand-logo {
+    display: block;
+    width: auto;
+    height: 48px;
+    max-width: min(180px, 70vw);
+    margin: 0 auto 6px;
+    object-fit: contain;
+}
+
+.site-responsible-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(255, 215, 0, .35);
+    background: rgba(10, 14, 39, .96);
+    color: var(--ink);
+}
+
+.site-responsible-age {
+    display: grid;
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    place-items: center;
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    background: rgba(255, 215, 0, .12);
+    color: var(--gold);
+    font-size: 1.65rem;
+    font-weight: 1000;
+    line-height: 1;
+    box-shadow: 0 0 0 3px var(--navy-0), 0 0 0 5px rgba(255, 215, 0, .35);
+}
+
+.site-responsible-copy {
+    display: grid;
+    gap: 4px;
+    max-width: min(720px, calc(100% - 86px));
+}
+
+.site-responsible-copy strong {
+    color: var(--gold);
+    font-size: .8rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+}
+
+.site-responsible-copy span,
+.site-copyright {
+    color: var(--ink-dim);
+    font-size: .72rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.site-copyright {
+    flex: 1 0 100%;
+    text-align: center;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+.logo-section h1 {
+    color: var(--gold);
+    font-size: 1.15rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 0 0 14px rgba(255, 215, 0, 0.35);
+    margin-bottom: 2px;
+}
+
+.subtitle {
+    color: var(--ink-faint);
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+}
+
+/* Form */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.alert {
+    padding: 5px 8px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.68rem;
+    line-height: 1.35;
+    animation: alertIn 0.2s ease;
+}
+
+@keyframes alertIn {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.alert-error {
+    background: rgba(255, 102, 102, 0.1);
+    border: 1px solid rgba(255, 102, 102, 0.5);
+    color: #ff9b9b;
+}
+
+.alert-icon {
+    font-size: 0.8rem;
+    line-height: 1;
+    flex: 0 0 auto;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-group label {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.66rem;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.label-icon {
+    font-size: 0.75rem;
+    line-height: 1;
+}
+
+.form-group input {
+    background: var(--navy-0);
+    border: 1px solid var(--edge);
+    border-radius: 7px;
+    padding: 7px 9px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.78rem;
+    width: 100%;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-group input::placeholder {
+    color: #565f7a;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.16);
+}
+
+.password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-input-wrapper input {
+    padding-right: 32px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 3px;
+    /* 30x30 keeps the tap target usable without inflating the compact row. */
+    min-width: 30px;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    line-height: 1;
+    padding: 0;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.toggle-password:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: scale(1.08);
+}
+
+.toggle-password:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.66rem;
+    flex-wrap: wrap;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--ink-dim);
+    cursor: pointer;
+    /* Comfortable to hit on a touch screen despite the compact row height. */
+    padding: 3px 0;
+}
+
+.remember-me input {
+    cursor: pointer;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    accent-color: var(--gold);
+    flex: 0 0 auto;
+}
+
+.forgot-password {
+    color: var(--gold);
+    text-decoration: none;
+    padding: 3px 0;
+}
+
+.forgot-password:hover {
+    color: var(--gold-warm);
+    text-decoration: underline;
+}
+
+.btn-login {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-warm) 100%);
+    color: #14100a;
+    border: none;
+    border-radius: 7px;
+    padding: 8px;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.btn-login:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(255, 215, 0, 0.3);
+    filter: brightness(1.05);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+}
+
+.btn-login:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.btn-login.loading {
+    pointer-events: none;
+    opacity: 0.75;
+}
+
+.btn-loader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loader {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #14100a;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-5px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+}
+
+.login-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(45, 53, 97, 0.7);
+    text-align: center;
+}
+
+.security-notice {
+    color: var(--green);
+    font-size: 0.6rem;
+    margin-bottom: 2px;
+}
+
+.copyright {
+    color: var(--ink-faint);
+    font-size: 0.56rem;
+}
+
+/* Info Panel */
+.info-panel {
+    background: linear-gradient(180deg, rgba(30, 37, 68, 0.7) 0%, rgba(20, 26, 53, 0.7) 100%);
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    padding: 14px;
+    width: 100%;
+    max-width: 320px;
+    backdrop-filter: blur(8px);
+}
+
+.info-panel h2 {
+    color: var(--gold);
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.info-panel ul {
+    list-style: none;
+    margin-bottom: 10px;
+}
+
+.info-panel li {
+    color: var(--ink-dim);
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(45, 53, 97, 0.55);
+    font-size: 0.66rem;
+    line-height: 1.4;
+}
+
+.info-panel li:last-child {
+    border-bottom: none;
+}
+
+.system-status {
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(45, 53, 97, 0.6);
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+
+.system-status h3 {
+    color: var(--gold);
+    margin-bottom: 6px;
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 0;
+    color: var(--ink-dim);
+    font-size: 0.64rem;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    animation: statusPulse 2.4s ease-in-out infinite;
+}
+
+.status-online {
+    background: var(--green);
+    box-shadow: 0 0 7px var(--green);
+}
+
+.status-offline {
+    background: var(--red);
+    box-shadow: 0 0 7px var(--red);
+}
+
+@keyframes statusPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+/* ============================================================================
+   Responsive
+   ========================================================================= */
+
+/* Below this the two cards stop fitting side by side. */
+@media (max-width: 720px) {
+    .login-container {
+        flex-direction: column;
+        gap: 12px;
+        max-width: 380px;
+    }
+
+    .login-box,
+    .info-panel {
+        max-width: 100%;
+    }
+}
+
+/* Phones. iOS and Android zoom the page in when a focused field is under
+   16px, so the inputs and their labels step up while everything else stays
+   compact. */
+@media (max-width: 560px) {
+    .login-container {
+        padding: 12px 10px;
+    }
+
+    .login-box {
+        padding: 15px 14px 12px;
+    }
+
+    .logo-icon {
+        font-size: 1.7rem;
+    }
+
+    .logo-section h1 {
+        font-size: 1.05rem;
+    }
+
+    .form-group input {
+        font-size: 16px;
+        padding: 8px 10px;
+    }
+
+    .form-group label,
+    .form-options {
+        font-size: 0.7rem;
+    }
+
+    .btn-login {
+        font-size: 0.8rem;
+        padding: 9px;
+    }
+
+    .alert {
+        font-size: 0.72rem;
+    }
+
+    .info-panel li,
+    .status-item,
+    .system-status h3 {
+        font-size: 0.68rem;
+    }
+}
+
+/* Very short viewports - a phone in landscape. Drop the decorative field and
+   tighten further so the form is not pushed below the fold. */
+@media (max-height: 520px) and (orientation: landscape) {
+    .bg-animation {
+        display: none;
+    }
+
+    .login-container {
+        flex-direction: row;
+        max-width: 700px;
+        gap: 12px;
+    }
+
+    .logo-icon {
+        display: none;
+    }
+
+    .login-brand-logo {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .star,
+    .logo-icon,
+    .status-dot,
+    .loader {
+        animation: none;
+    }
+
+    .login-box {
+        animation: none;
+    }
+}
