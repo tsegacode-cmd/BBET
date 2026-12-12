@@ -1,0 +1,2264 @@
+.cashier-vf-body,
+.cashier-vf-body *,
+.cashier-vf-body *::before,
+.cashier-vf-body *::after {
+  box-sizing: border-box;
+}
+
+.cashier-vf-body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #07141d;
+  color: #edf7ff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.cashier-vf-shell {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #081a27, #0b1723);
+}
+
+.cashier-vf-sidebar {
+  display: flex;
+  flex: 0 0 250px;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 14px;
+  border-right: 1px solid rgba(144, 176, 205, .18);
+  background: rgba(8, 18, 28, .96);
+  transition: flex-basis .2s ease, padding .2s ease;
+}
+
+.cashier-vf-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #edf7ff;
+  text-decoration: none;
+}
+
+.cashier-vf-brand-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2dd4bf, #0ea5e9);
+  color: #03141d;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.cashier-vf-brand-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.cashier-vf-brand-label strong {
+  font-size: .9rem;
+  letter-spacing: .12em;
+}
+
+.cashier-vf-brand-label small {
+  opacity: .7;
+  letter-spacing: .08em;
+}
+
+.cashier-vf-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cashier-vf-nav a {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  color: rgba(237, 247, 255, .8);
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease;
+}
+
+.cashier-vf-nav a > :first-child {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(51, 153, 255, .08);
+}
+
+.cashier-vf-nav a.active,
+.cashier-vf-nav a:hover,
+.cashier-vf-nav a:focus-visible {
+  background: rgba(23, 153, 222, .16);
+  color: #fff;
+}
+
+.cashier-vf-main {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.cashier-vf-bar {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(144, 176, 205, .14);
+  background: rgba(9, 23, 34, .9);
+}
+
+.cashier-vf-heading {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.cashier-vf-sidebar-toggle,
+.cashier-vf-header-actions button {
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid rgba(134, 159, 188, .3);
+  border-radius: 10px;
+  background: rgba(10, 24, 35, .72);
+  color: #edf7ff;
+  cursor: pointer;
+}
+
+.cashier-vf-heading strong,
+.cashier-vf-heading span {
+  display: block;
+}
+
+.cashier-vf-heading strong {
+  font-size: 1.05rem;
+}
+
+.cashier-vf-heading span {
+  margin-top: 3px;
+  color: rgba(237, 247, 255, .7);
+  font-size: .78rem;
+}
+
+.cashier-vf-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cashier-vf-game {
+  min-width: 0;
+  flex: 1;
+  padding: 10px;
+  background: #07141d;
+}
+
+.cashier-vf-game button,
+.cashier-vf-dialog button {
+  font: inherit;
+}
+
+.cashier-vf-game-header,
+.cashier-vf-panel {
+  border: 1px solid rgba(120, 140, 190, .22);
+  border-radius: 12px;
+  background: #080e19;
+}
+
+.cashier-vf-game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 7px;
+  padding: 9px 13px;
+}
+
+.cashier-vf-game-header strong {
+  letter-spacing: .04em;
+}
+
+.cashier-vf-game-header small,
+.cashier-vf-panel-heading small {
+  display: block;
+  margin-top: 3px;
+  color: #8793a7;
+  font-size: .68rem;
+}
+
+.cashier-vf-live {
+  color: #35e084;
+  font-size: .75rem;
+  font-weight: 800;
+}
+
+.cashier-vf-leagues {
+  display: flex;
+  gap: 5px;
+  margin: 0 0 8px;
+  overflow-x: auto;
+}
+
+.cashier-vf-leagues button,
+.cashier-vf-market-tabs button,
+.cashier-vf-odds button,
+.cashier-vf-match {
+  border: 1px solid rgba(120, 140, 190, .22);
+  background: #111b29;
+  color: #dce8f7;
+  cursor: pointer;
+}
+
+.cashier-vf-leagues button {
+  flex: 1 0 105px;
+  min-height: 36px;
+  border-radius: 8px;
+  font-size: .72rem;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.cashier-vf-leagues button.active,
+.cashier-vf-market-tabs button.active {
+  border-color: #19c66a;
+  background: #19c66a;
+  color: #03150b;
+}
+
+.cashier-vf-columns {
+  display: grid;
+  grid-template-columns: minmax(250px, .95fr) minmax(300px, 1fr) minmax(240px, .72fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.cashier-vf-panel {
+  min-width: 0;
+  padding: 9px;
+}
+
+.cashier-vf-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: #35e084;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.cashier-vf-featured {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  min-height: 130px;
+  padding: 12px 8px;
+  border: 1px solid rgba(25, 198, 106, .38);
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(10, 52, 30, .65), rgba(8, 14, 25, .92));
+  text-align: center;
+}
+
+.cashier-vf-featured strong {
+  display: block;
+  font-size: clamp(.85rem, 1.4vw, 1.15rem);
+}
+
+.cashier-vf-featured .score {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.cashier-vf-match-list,
+.cashier-vf-ticket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cashier-vf-match {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-left: 3px solid #12994e;
+  border-radius: 7px;
+  text-align: left;
+}
+
+.cashier-vf-match.active {
+  border-color: #2de67d;
+  background: #102a24;
+}
+
+.cashier-vf-match span {
+  min-width: 0;
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+.cashier-vf-match small {
+  color: #a4afbd;
+  white-space: nowrap;
+}
+
+.cashier-vf-market-tabs,
+.cashier-vf-odds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cashier-vf-market-tabs {
+  margin-top: 8px;
+}
+
+.cashier-vf-market-tabs button {
+  min-height: 29px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: .63rem;
+  font-weight: 750;
+}
+
+.cashier-vf-odds {
+  margin-top: 7px;
+}
+
+.cashier-vf-odds button {
+  display: flex;
+  min-width: 76px;
+  flex: 1 1 30%;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 6px;
+  border-radius: 7px;
+  font-size: .65rem;
+}
+
+.cashier-vf-odds button strong {
+  color: #d9303e;
+  font-size: .9rem;
+  font-weight: 900;
+}
+
+.cashier-vf-odds button.selected {
+  border-color: #19c66a;
+  background: rgba(25, 198, 106, .18);
+}
+
+.cashier-vf-odds.is-correct-score {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-height: 300px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.cashier-vf-odds.is-goals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-height: 260px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.cashier-vf-odds.is-goals button {
+  min-width: 0;
+  flex: initial;
+  overflow-wrap: anywhere;
+}
+
+.cashier-vf-odds.is-correct-score button {
+  min-width: 0;
+  min-height: 44px;
+  flex: initial;
+  gap: 2px;
+  padding: 4px 2px;
+  font-size: .58rem;
+}
+
+.cashier-vf-odds.is-correct-score button strong {
+  font-size: .68rem;
+}
+
+.cashier-vf-slip {
+  margin-top: 8px;
+}
+
+.cashier-vf-slip-row,
+.cashier-vf-ticket-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 5px;
+  border-bottom: 1px solid rgba(120, 140, 190, .13);
+  font-size: .72rem;
+}
+
+.cashier-vf-slip-row button,
+.cashier-vf-ticket-row button {
+  border: 0;
+  background: transparent;
+  color: #f87171;
+  cursor: pointer;
+}
+
+.cashier-vf-slip-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.cashier-vf-slip-controls input {
+  width: 120px;
+  min-height: 36px;
+  padding: 6px 9px;
+  border: 1px solid rgba(120, 140, 190, .3);
+  border-radius: 7px;
+  background: #0b1321;
+  color: #fff;
+}
+
+.cashier-vf-slip-controls button,
+.cashier-vf-dialog-actions button {
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid rgba(120, 140, 190, .3);
+  border-radius: 8px;
+  background: #111b29;
+  color: #fff;
+  cursor: pointer;
+}
+
+.cashier-vf-slip-controls button.primary,
+.cashier-vf-dialog-actions button[type="submit"] {
+  border-color: #19c66a;
+  background: #19c66a;
+  color: #03150b;
+  font-weight: 800;
+}
+
+.cashier-vf-slip-controls button:disabled,
+.cashier-vf-dialog-actions button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.cashier-vf-notice {
+  min-height: 1.2em;
+  margin: 8px 0 0;
+  color: #facc15;
+  font-size: .76rem;
+}
+
+.cashier-vf-dialog {
+  width: min(460px, calc(100vw - 28px));
+  border: 1px solid rgba(120, 140, 190, .35);
+  border-radius: 14px;
+  background: #0b1321;
+  color: #edf7ff;
+}
+
+.cashier-vf-dialog::backdrop {
+  background: rgba(0, 0, 0, .7);
+}
+
+.cashier-vf-dialog form {
+  display: grid;
+  gap: 12px;
+}
+
+.cashier-vf-round-results-checker {
+  display: grid;
+  gap: 7px;
+  padding: 9px;
+  border: 1px solid rgba(74, 222, 128, .28);
+  border-radius: 8px;
+  background: rgba(3, 10, 18, .45);
+}
+
+.cashier-vf-round-results-checker[hidden] {
+  display: none;
+}
+
+.cashier-vf-round-results-checker > strong,
+.cashier-vf-round-results-league {
+  color: #86efac;
+  font-size: .68rem;
+  font-weight: 900;
+  letter-spacing: .06em;
+}
+
+.cashier-vf-round-results-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cashier-vf-round-results-controls input {
+  min-width: 120px;
+  min-height: 34px;
+  flex: 1 1 120px;
+}
+
+.cashier-vf-round-results-controls button {
+  min-height: 34px;
+  padding: 5px 9px;
+  border: 1px solid rgba(120, 140, 190, .3);
+  border-radius: 7px;
+  background: #111b29;
+  color: #fff;
+  cursor: pointer;
+  font-size: .7rem;
+  font-weight: 800;
+}
+
+.cashier-vf-round-results-controls button:hover {
+  border-color: #19c66a;
+}
+
+.cashier-vf-round-results-controls button:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
+.cashier-vf-round-results-heading {
+  margin: 0 0 8px;
+  color: #86efac;
+  font-size: .9rem;
+}
+
+.cashier-vf-round-results-list {
+  display: grid;
+  gap: 4px;
+  max-height: min(44vh, 360px);
+  overflow: auto;
+  padding-right: 3px;
+}
+
+.cashier-vf-round-results-league {
+  margin: 7px 0 2px;
+}
+
+.cashier-vf-round-result-row {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid rgba(120, 140, 190, .16);
+  border-radius: 6px;
+  background: #080e19;
+  font-size: .7rem;
+}
+
+.cashier-vf-round-result-number {
+  color: #86efac;
+  font-size: .58rem;
+  font-weight: 900;
+}
+
+.cashier-vf-round-result-team:last-child {
+  text-align: right;
+}
+
+.cashier-vf-round-result-score {
+  color: #fef08a;
+  white-space: nowrap;
+}
+
+.cashier-vf-dialog h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.cashier-vf-dialog input {
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid rgba(120, 140, 190, .3);
+  border-radius: 8px;
+  background: #080e19;
+  color: #fff;
+  font: inherit;
+}
+
+.cashier-vf-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.cashier-vf-ticket-summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+  font-size: .8rem;
+}
+
+.cashier-vf-ticket-summary strong {
+  color: #4ade80;
+}
+
+.cashier-vf-balance {
+  color: #dce8f7;
+  font-size: .78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+body.cashier-vf-body {
+  background: #f3f6f8;
+  color: #17212b;
+  color-scheme: light;
+}
+
+body.cashier-vf-body .cashier-vf-shell {
+  background: #f3f6f8;
+}
+
+body.cashier-vf-body .cashier-vf-sidebar {
+  border-color: #dce3e9;
+  background: #fff;
+}
+
+body.cashier-vf-body .cashier-vf-brand,
+body.cashier-vf-body .cashier-vf-nav a {
+  color: #263545;
+}
+
+body.cashier-vf-body .cashier-vf-nav a > :first-child {
+  background: #edf5f1;
+  color: #16834a;
+}
+
+body.cashier-vf-body .cashier-vf-nav a.active,
+body.cashier-vf-body .cashier-vf-nav a:hover,
+body.cashier-vf-body .cashier-vf-nav a:focus-visible {
+  background: #e5f5ec;
+  color: #126a3d;
+}
+
+body.cashier-vf-body .cashier-vf-bar {
+  border-color: #dce3e9;
+  background: #fff;
+}
+
+body.cashier-vf-body .cashier-vf-heading span {
+  color: #657487;
+}
+
+body.cashier-vf-body .cashier-vf-sidebar-toggle,
+body.cashier-vf-body .cashier-vf-header-actions button {
+  border-color: #d2dbe3;
+  background: #fff;
+  color: #263545;
+}
+
+body.cashier-vf-body .cashier-vf-game {
+  background: #f3f6f8;
+}
+
+body.cashier-vf-body .cashier-vf-game-header,
+body.cashier-vf-body .cashier-vf-panel {
+  border-color: #dce3e9;
+  background: #fff;
+  color: #17212b;
+  box-shadow: 0 2px 8px rgba(25, 45, 65, .04);
+}
+
+body.cashier-vf-body .cashier-vf-game-header small,
+body.cashier-vf-body .cashier-vf-panel-heading small {
+  color: #6b7787;
+}
+
+body.cashier-vf-body .cashier-vf-live,
+body.cashier-vf-body .cashier-vf-panel-heading {
+  color: #16834a;
+}
+
+body.cashier-vf-body .cashier-vf-leagues button,
+body.cashier-vf-body .cashier-vf-market-tabs button,
+body.cashier-vf-body .cashier-vf-odds button,
+body.cashier-vf-body .cashier-vf-match {
+  border-color: #d8e0e7;
+  background: #f8fafb;
+  color: #29394a;
+}
+
+body.cashier-vf-body .cashier-vf-leagues button.active,
+body.cashier-vf-body .cashier-vf-market-tabs button.active {
+  border-color: #159447;
+  background: #159447;
+  color: #fff;
+}
+
+body.cashier-vf-body .cashier-vf-featured {
+  border-color: #a9dec0;
+  background: linear-gradient(135deg, #eaf8ef, #f8fbf9);
+  color: #1b3024;
+}
+
+body.cashier-vf-body .cashier-vf-featured .score {
+  color: #17212b;
+}
+
+body.cashier-vf-body .cashier-vf-match {
+  border-left-color: #159447;
+}
+
+body.cashier-vf-body .cashier-vf-match.active,
+body.cashier-vf-body .cashier-vf-odds button.selected {
+  border-color: #68bd8a;
+  background: #e8f7ed;
+  color: #155e35;
+}
+
+body.cashier-vf-body .cashier-vf-match small {
+  color: #69798a;
+}
+
+body.cashier-vf-body .cashier-vf-odds button strong {
+  color: #c62836;
+  font-size: .9rem;
+  font-weight: 900;
+}
+
+body.cashier-vf-body .cashier-vf-slip-row,
+body.cashier-vf-body .cashier-vf-ticket-row {
+  border-color: #e2e7ec;
+}
+
+body.cashier-vf-body .cashier-vf-slip-controls input,
+body.cashier-vf-body .cashier-vf-dialog input {
+  border-color: #cfd9e1;
+  background: #fff;
+  color: #17212b;
+}
+
+body.cashier-vf-body .cashier-vf-slip-controls input::placeholder,
+body.cashier-vf-body .cashier-vf-dialog input::placeholder {
+  color: #7a8795;
+}
+
+body.cashier-vf-body .cashier-vf-slip-controls input:focus,
+body.cashier-vf-body .cashier-vf-dialog input:focus {
+  border-color: #159447;
+  outline: 2px solid rgba(21, 148, 71, .16);
+}
+
+body.cashier-vf-body .cashier-vf-slip-controls button,
+body.cashier-vf-body .cashier-vf-dialog-actions button,
+body.cashier-vf-body .cashier-vf-round-results-controls button {
+  border-color: #d2dbe3;
+  background: #f6f8fa;
+  color: #263545;
+}
+
+body.cashier-vf-body .cashier-vf-slip-controls button.primary,
+body.cashier-vf-body .cashier-vf-dialog-actions button[type="submit"] {
+  border-color: #159447;
+  background: #159447;
+  color: #fff;
+}
+
+body.cashier-vf-body .cashier-vf-dialog {
+  border-color: #dce3e9;
+  background: #fff;
+  color: #17212b;
+  box-shadow: 0 18px 56px rgba(24, 39, 55, .2);
+}
+
+body.cashier-vf-body .cashier-vf-dialog::backdrop {
+  background: rgba(25, 38, 51, .38);
+}
+
+body.cashier-vf-body .cashier-vf-round-results-checker {
+  border-color: #c9e6d4;
+  background: #f4faf6;
+}
+
+body.cashier-vf-body .cashier-vf-round-results-checker > strong,
+body.cashier-vf-body .cashier-vf-round-results-league,
+body.cashier-vf-body .cashier-vf-round-results-heading,
+body.cashier-vf-body .cashier-vf-round-result-number {
+  color: #16834a;
+}
+
+body.cashier-vf-body .cashier-vf-round-result-row {
+  border-color: #e2e7ec;
+  background: #f8fafb;
+}
+
+body.cashier-vf-body .cashier-vf-round-result-score {
+  color: #775900;
+}
+
+body.cashier-vf-body .cashier-vf-ticket-summary strong {
+  color: #16834a;
+}
+
+body.cashier-vf-body .cashier-vf-balance {
+  color: #263545;
+}
+
+.cashier-vf-display-page {
+  min-height: 100vh;
+  padding: 14px;
+  background: #050a12;
+  color: #f0f5ff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.cashier-vf-display-page main {
+  min-width: 0;
+}
+
+.cashier-vf-display-events-panel {
+  min-width: 0;
+  min-height: calc(100vh - 130px);
+  padding: 14px;
+  border: 1px solid rgba(35, 221, 113, .45);
+  border-radius: 12px;
+  background: radial-gradient(ellipse at center, #123b27, #07111a 76%);
+}
+
+.cashier-vf-display-layout {
+  display: grid;
+  grid-template-columns: minmax(340px, 1.5fr) minmax(280px, 1fr);
+  gap: 10px;
+}
+
+.cashier-vf-display-feature {
+  position: relative;
+  isolation: isolate;
+  min-height: 0;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 9px;
+  border: 1px solid rgba(35, 221, 113, .45);
+  border-radius: 14px;
+  background: radial-gradient(ellipse at center, #123b27, #07111a 76%);
+  text-align: center;
+}
+
+.cashier-vf-booking-mode .cashier-vf-display-feature {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  min-height: 0;
+}
+
+.cashier-vf-booking-mode .cashier-vf-display-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cashier-vf-booking-mode .cashier-vf-display-markets {
+  max-height: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.cashier-vf-booking-mode .cashier-vf-display-markets-panel {
+  align-self: stretch;
+  min-width: 0;
+  border-color: rgba(74, 222, 128, .48);
+  box-shadow: inset 0 0 22px rgba(22, 101, 52, .12);
+}
+
+.cashier-vf-display-feature > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cashier-vf-display-feature::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cashier-vf-display-feature strong {
+  font-size: clamp(2rem, 5vw, 5rem);
+}
+
+.cashier-vf-display-feature .score {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: 900;
+}
+
+.cashier-vf-display-feature > div:first-child {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+}
+
+.cashier-vf-display-feature > div:first-child strong {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+}
+
+.cashier-vf-display-feature > div:first-child small {
+  color: #86efac;
+  font-size: .75rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+
+.cashier-vf-display-team strong {
+  font-size: clamp(.85rem, 1.5vw, 1.25rem);
+  text-align: inherit;
+}
+
+.cashier-vf-display-team {
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+
+.cashier-vf-display-team.is-attacking {
+  border-color: #34d399;
+  background: linear-gradient(135deg, rgba(16, 185, 129, .42), rgba(6, 78, 59, .2));
+  box-shadow: 0 0 18px rgba(52, 211, 153, .52), inset 0 0 12px rgba(52, 211, 153, .17);
+  transform: translateY(-2px);
+}
+
+.cashier-vf-display-team.is-attacking strong {
+  color: #d1fae5;
+  text-shadow: 0 0 12px rgba(52, 211, 153, .85);
+}
+
+.cashier-vf-display-team.is-attacking::after {
+  color: #6ee7b7;
+  content: "ATTACKING";
+  font-size: .58rem;
+  font-weight: 1000;
+  letter-spacing: .13em;
+  text-shadow: 0 0 8px rgba(52, 211, 153, .7);
+}
+
+.cashier-vf-display-team:last-child.is-attacking {
+  border-color: #60a5fa;
+  background: linear-gradient(135deg, rgba(37, 99, 235, .18), rgba(59, 130, 246, .42));
+  box-shadow: 0 0 18px rgba(96, 165, 250, .55), inset 0 0 12px rgba(96, 165, 250, .18);
+}
+
+.cashier-vf-display-team:last-child.is-attacking strong {
+  color: #dbeafe;
+  text-shadow: 0 0 12px rgba(96, 165, 250, .9);
+}
+
+.cashier-vf-display-team:last-child.is-attacking::after {
+  color: #93c5fd;
+  text-shadow: 0 0 8px rgba(96, 165, 250, .8);
+}
+
+.cashier-vf-display-matches {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  min-width: 0;
+  overflow: visible;
+}
+
+.cashier-vf-display-match {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  min-height: 18px;
+  padding: 3px 4px;
+  border: 1px solid rgba(120, 140, 190, .2);
+  border-radius: 8px;
+  background: #0b1321;
+  font-weight: 700;
+}
+
+.cashier-vf-display-match span:last-child {
+  text-align: right;
+}
+
+.cashier-vf-display-row-details {
+  grid-column: 1 / -1;
+  padding-top: 3px;
+  border-top: 1px solid rgba(120, 140, 190, .12);
+  color: #86efac;
+  font-size: .72rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.cashier-vf-display-match-number {
+  color: #86efac;
+  font-size: .55rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.cashier-vf-display-match.is-current {
+  border-color: #4ade80;
+  background: linear-gradient(90deg, rgba(22, 101, 52, .65), #0b1321);
+  box-shadow: inset 4px 0 #4ade80;
+}
+
+.cashier-vf-display-match.is-attacking-home .cashier-vf-display-match-home,
+.cashier-vf-display-match.is-attacking-away .cashier-vf-display-match-away {
+  border-radius: 5px;
+  background: rgba(52, 211, 153, .2);
+  color: #a7f3d0;
+  text-shadow: 0 0 9px rgba(52, 211, 153, .8);
+}
+
+.cashier-vf-display-match.is-attacking-away .cashier-vf-display-match-away {
+  background: rgba(96, 165, 250, .22);
+  color: #bfdbfe;
+  text-shadow: 0 0 9px rgba(96, 165, 250, .85);
+}
+
+.cashier-vf-display-feature.match-slide-in {
+  animation: cashier-vf-match-slide .55s cubic-bezier(.2, .75, .25, 1);
+}
+
+.cashier-vf-display-feature.goal-flash {
+  animation: cashier-vf-goal-flash .8s ease-in-out 3;
+}
+
+.cashier-vf-display-feature.goal-flash::after {
+  opacity: .46;
+  background: linear-gradient(115deg,
+    rgba(255, 0, 68, .68),
+    rgba(255, 221, 0, .54),
+    rgba(0, 255, 153, .52),
+    rgba(0, 170, 255, .6),
+    rgba(199, 0, 255, .62));
+  background-size: 300% 300%;
+  animation: cashier-vf-goal-disco .38s linear 6;
+}
+
+.cashier-vf-display-scoreboard .score.score-goal-pop {
+  animation: cashier-vf-score-double-step .65s ease-out 2;
+  color: #fff3a3;
+  text-shadow: 0 0 28px rgba(255, 221, 0, .9);
+}
+
+.cashier-vf-display-markets-panel {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(120, 140, 190, .24);
+  border-radius: 10px;
+  background: rgba(3, 10, 18, .78);
+  text-align: left;
+}
+
+.cashier-vf-display-markets-panel.is-kickoff-countdown {
+  border-color: #4ade80;
+  box-shadow: 0 0 26px rgba(74, 222, 128, .3);
+  animation: cashier-vf-markets-slide-in .65s cubic-bezier(.2, .75, .25, 1);
+}
+
+.cashier-vf-display-markets-panel.match-slide-in {
+  animation: cashier-vf-market-match-change .45s ease-out;
+}
+
+.cashier-vf-display-feature.is-results .cashier-vf-display-markets-panel {
+  border-color: rgba(250, 204, 21, .5);
+}
+
+.cashier-vf-display-markets-heading {
+  margin-bottom: 9px;
+  color: #86efac;
+  font-size: clamp(.85rem, 1.4vw, 1.1rem);
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-align: center;
+}
+
+.cashier-vf-display-markets-panel.is-kickoff-countdown .cashier-vf-display-markets-heading {
+  color: #fef08a;
+  animation: cashier-vf-goal-pop .7s ease-in-out infinite alternate;
+}
+
+.cashier-vf-display-odds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.cashier-vf-display-odd {
+  padding: 10px;
+  border: 1px solid rgba(120, 140, 190, .2);
+  border-radius: 8px;
+  background: #0b1321;
+  text-align: center;
+}
+
+.cashier-vf-display-odd b {
+  display: block;
+  color: #86efac;
+  font-size: clamp(1.15rem, 1.8vw, 1.6rem);
+  font-weight: 1000;
+  line-height: 1.1;
+  text-shadow: 0 0 16px rgba(74, 222, 128, .35);
+}
+
+.cashier-vf-display-clock {
+  color: #4ade80;
+  font-size: clamp(1.3rem, 3vw, 2.4rem);
+  font-weight: 900;
+}
+
+.cashier-vf-display-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cashier-vf-display-actions button {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid rgba(74, 222, 128, .55);
+  border-radius: 7px;
+  background: #111b29;
+  color: #dce8f7;
+  cursor: pointer;
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 800;
+}
+
+.cashier-vf-display-actions button:hover {
+  background: #19c66a;
+  color: #03150b;
+}
+
+.cashier-vf-display-scoreboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(8px, 2vw, 24px);
+}
+
+.cashier-vf-display-scoreboard strong {
+  min-width: 0;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+  font-size: clamp(1rem, 2vw, 2rem);
+}
+
+.cashier-vf-display-scoreboard strong:last-child {
+  text-align: left;
+}
+
+.cashier-vf-display-scoreboard strong:first-child {
+  text-align: right;
+}
+
+.cashier-vf-display-team {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  justify-items: end;
+}
+
+.cashier-vf-display-team:last-child {
+  justify-items: start;
+}
+
+.cashier-vf-display-card-count {
+  display: flex;
+  min-height: 18px;
+  gap: 3px;
+}
+
+.cashier-vf-card {
+  display: grid;
+  width: 13px;
+  height: 18px;
+  place-items: center;
+  border-radius: 3px;
+  color: #101820;
+  font-size: .6rem;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.cashier-vf-card.yellow {
+  background: #facc15;
+}
+
+.cashier-vf-card.red {
+  background: #ef4444;
+  color: #fff;
+}
+
+.cashier-vf-display-pitch {
+  position: relative;
+  height: clamp(48px, 6vh, 60px);
+  margin: 2px 0;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, .38);
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.07), transparent 22%, transparent 78%, rgba(0,0,0,.28)),
+    repeating-linear-gradient(90deg, #202b3e 0 3%, #334155 3% 3.5%, #172338 3.5% 7%);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, .55), 0 8px 18px rgba(0, 0, 0, .24);
+}
+
+.cashier-vf-display-stands {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(250, 204, 21, .22), transparent 72%),
+    repeating-linear-gradient(90deg, rgba(248, 113, 113, .58) 0 3px, transparent 3px 11px),
+    repeating-linear-gradient(180deg, #27354b 0 8px, #1a2639 8px 13px);
+  opacity: .8;
+}
+
+.cashier-vf-display-ground {
+  position: absolute;
+  z-index: 1;
+  top: 16%;
+  right: 2%;
+  bottom: 16%;
+  left: 2%;
+  overflow: hidden;
+  border: 2px solid rgba(226, 255, 232, .85);
+  border-radius: 5px;
+  background: repeating-linear-gradient(90deg, #16813d 0 12.5%, #126f36 12.5% 25%);
+  box-shadow: 0 0 18px rgba(0, 0, 0, .55), inset 0 0 24px rgba(0, 0, 0, .25);
+}
+
+.cashier-vf-display-pitch-overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cashier-vf-display-pitch-event {
+  position: absolute;
+  left: -100%;
+  max-width: 75%;
+  overflow: hidden;
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 999px;
+  background: rgba(5, 10, 18, .86);
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  animation: cashier-vf-pitch-event 2.7s ease-out forwards;
+}
+
+.cashier-vf-display-pitch-event.is-away {
+  animation-name: cashier-vf-pitch-event-away;
+}
+
+.cashier-vf-display-pitch-event.is-goal {
+  border-color: #facc15;
+  background: rgba(133, 77, 14, .92);
+  color: #fef08a;
+}
+
+.cashier-vf-display-pitch-event.is-red_card {
+  border-color: #ef4444;
+  background: rgba(127, 29, 29, .92);
+}
+
+.cashier-vf-display-ground::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(44px, 8vw, 92px);
+  height: 76%;
+  border: 2px solid rgba(235, 255, 238, .6);
+  border-radius: 50%;
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.cashier-vf-display-pitch-center {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 1;
+  border-left: 2px solid rgba(235, 255, 238, .6);
+}
+
+.cashier-vf-display-pitch-box {
+  position: absolute;
+  z-index: 1;
+  top: 18%;
+  bottom: 18%;
+  width: 10%;
+  border: 2px solid rgba(235, 255, 238, .72);
+}
+
+.cashier-vf-display-pitch-box-home {
+  left: -2px;
+  border-left: 0;
+}
+
+.cashier-vf-display-pitch-box-away {
+  right: -2px;
+  border-right: 0;
+}
+
+.cashier-vf-display-ball {
+  position: absolute;
+  top: 50%;
+  left: 15%;
+  width: 17px;
+  height: 17px;
+  border: 2px solid #142019;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 35%, #cbd5d0 38% 100%);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.cashier-vf-display-player {
+  position: absolute;
+  z-index: 2;
+  width: clamp(10px, 1.15vw, 15px);
+  height: clamp(10px, 1.15vw, 15px);
+  border: 2px solid rgba(255, 255, 255, .9);
+  border-radius: 50%;
+}
+
+.player-home-one,
+.player-home-two {
+  background: #34d399;
+}
+
+.player-away-one,
+.player-away-two {
+  background: #60a5fa;
+}
+
+.player-home-one { top: 28%; left: 28%; }
+.player-home-two { top: 67%; left: 42%; }
+.player-away-one { top: 29%; right: 31%; }
+.player-away-two { top: 65%; right: 42%; }
+
+.cashier-vf-display-goal-net {
+  position: absolute;
+  top: 36%;
+  bottom: 36%;
+  width: 10px;
+  border: 2px solid rgba(255, 255, 255, .9);
+}
+
+.cashier-vf-display-goal-net.goal-home {
+  left: -2px;
+  border-left: 0;
+}
+
+.cashier-vf-display-goal-net.goal-away {
+  right: -2px;
+  border-right: 0;
+}
+
+.cashier-vf-display-feature.is-playing .cashier-vf-display-ball {
+  opacity: 1;
+  animation: cashier-vf-ball-home 3.2s ease-in-out infinite alternate;
+}
+
+.cashier-vf-display-feature.is-playing.is-away-attack .cashier-vf-display-ball {
+  animation-name: cashier-vf-ball-away;
+}
+
+.cashier-vf-display-feature.card-flash {
+  box-shadow: 0 0 30px rgba(250, 204, 21, .38);
+}
+
+.cashier-vf-display-match.is-playing {
+  border-color: rgba(74, 222, 128, .35);
+  animation: cashier-vf-live-pulse 1.8s ease-in-out infinite alternate;
+}
+
+.cashier-vf-display-match.goal-flash {
+  border-color: #ffe66d;
+  background: #433711;
+}
+
+.cashier-vf-display-activity-panel {
+  margin-top: 10px;
+}
+
+.cashier-vf-display-activity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.cashier-vf-display-activity-item {
+  padding: 8px 11px;
+  border: 1px solid rgba(120, 140, 190, .25);
+  border-radius: 999px;
+  background: #0b1321;
+  color: #dbeafe;
+  font-size: .85rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.cashier-vf-display-activity-item.is-goal {
+  border-color: #facc15;
+  background: rgba(133, 77, 14, .35);
+  color: #fde68a;
+}
+
+.cashier-vf-display-activity-item.is-card {
+  border-color: rgba(250, 204, 21, .62);
+  color: #fde68a;
+}
+
+.cashier-vf-display-activity-item.is-penalty {
+  border-color: rgba(251, 146, 60, .65);
+  color: #fdba74;
+}
+
+.cashier-vf-display-markets {
+  display: block;
+  max-height: none;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding-right: 0;
+}
+
+.cashier-vf-display-events-panel .cashier-vf-display-markets {
+  max-height: none;
+}
+
+.cashier-vf-market-table {
+  min-width: 1200px;
+  color: #e2e8f0;
+  font-variant-numeric: tabular-nums;
+}
+
+.cashier-vf-market-row {
+  display: grid;
+  grid-template-columns:
+    minmax(170px, 1.6fr)
+    repeat(3, minmax(54px, .52fr))
+    minmax(120px, 1.12fr)
+    minmax(165px, 1.55fr)
+    minmax(76px, .72fr)
+    repeat(2, minmax(120px, 1.12fr))
+    minmax(180px, 1.7fr);
+  align-items: stretch;
+  border-bottom: 1px solid rgba(120, 140, 190, .17);
+}
+
+.cashier-vf-market-header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: #101b2c;
+}
+
+.cashier-vf-market-cell {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 5px 3px;
+  border-right: 1px solid rgba(120, 140, 190, .12);
+  text-align: center;
+}
+
+.cashier-vf-market-header .cashier-vf-market-cell {
+  min-height: 28px;
+  color: #86efac;
+  font-size: .62rem;
+  font-weight: 900;
+  letter-spacing: .025em;
+  white-space: nowrap;
+}
+
+.cashier-vf-market-fixture:nth-child(even) {
+  background: rgba(11, 19, 33, .76);
+}
+
+.cashier-vf-market-fixture.is-active {
+  background: rgba(22, 101, 52, .18);
+  box-shadow: inset 3px 0 #4ade80;
+}
+
+.cashier-vf-market-fixture .cashier-vf-market-cell {
+  align-content: center;
+}
+
+.cashier-vf-display-events-panel .cashier-vf-market-fixture-names {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+  font-size: .72rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.market-column-match {
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.market-column-match .cashier-vf-display-match-number {
+  color: #86efac;
+  font-size: .55rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.cashier-vf-display-fixture-score {
+  color: #fef08a;
+  font-size: .68rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.cashier-vf-market-price {
+  display: inline-flex;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  color: #ff626b;
+  font-size: .78rem;
+  font-weight: 900;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.cashier-vf-market-price b {
+  color: #ff626b;
+  font-size: clamp(.78rem, .9vw, 1rem);
+  font-weight: 1000;
+  text-shadow: 0 0 8px rgba(255, 75, 85, .2);
+}
+
+.cashier-vf-market-price small {
+  color: #94a3b8;
+  font-size: .52rem;
+}
+
+.cashier-vf-market-carousel {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.cashier-vf-market-carousel-track {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  transition: transform .45s ease-in-out;
+}
+
+.cashier-vf-market-carousel[data-active-slide="1"] .cashier-vf-market-carousel-track {
+  transform: translateX(-100%);
+}
+
+.cashier-vf-market-carousel[data-active-slide="2"] .cashier-vf-market-carousel-track {
+  transform: translateX(-200%);
+}
+
+.cashier-vf-market-carousel[data-active-slide="3"] .cashier-vf-market-carousel-track {
+  transform: translateX(-300%);
+}
+
+.cashier-vf-market-carousel[data-active-slide="4"] .cashier-vf-market-carousel-track {
+  transform: translateX(-400%);
+}
+
+.cashier-vf-market-carousel[data-active-slide="5"] .cashier-vf-market-carousel-track {
+  transform: translateX(-500%);
+}
+
+.cashier-vf-market-carousel[data-active-slide="6"] .cashier-vf-market-carousel-track {
+  transform: translateX(-600%);
+}
+
+.cashier-vf-market-carousel[data-active-slide="7"] .cashier-vf-market-carousel-track {
+  transform: translateX(-700%);
+}
+
+.cashier-vf-market-carousel[data-active-slide="8"] .cashier-vf-market-carousel-track {
+  transform: translateX(-800%);
+}
+
+.cashier-vf-market-carousel[data-active-slide="9"] .cashier-vf-market-carousel-track {
+  transform: translateX(-900%);
+}
+
+.cashier-vf-market-carousel[data-active-slide="10"] .cashier-vf-market-carousel-track {
+  transform: translateX(-1000%);
+}
+
+.cashier-vf-market-carousel[data-active-slide="11"] .cashier-vf-market-carousel-track {
+  transform: translateX(-1100%);
+}
+
+.cashier-vf-market-carousel[data-active-slide="12"] .cashier-vf-market-carousel-track {
+  transform: translateX(-1200%);
+}
+
+.cashier-vf-market-carousel[data-active-slide="13"] .cashier-vf-market-carousel-track {
+  transform: translateX(-1300%);
+}
+
+.cashier-vf-market-carousel-slide {
+  display: grid;
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 4px 3px;
+  border-radius: 4px;
+  background: rgba(3, 10, 18, .58);
+}
+
+.cashier-vf-market-slide-label {
+  grid-column: 1 / -1;
+  color: #cbd5e1;
+  font-size: .58rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.cashier-vf-market-carousel-slide .cashier-vf-market-price {
+  gap: 2px;
+  font-size: .58rem;
+}
+
+.cashier-vf-market-carousel-slide .cashier-vf-market-price b {
+  color: #ff626b;
+  font-size: clamp(.78rem, .9vw, 1rem);
+  font-weight: 1000;
+}
+
+.cashier-vf-market-carousel-slide.is-goal-line {
+  grid-template-rows: auto auto;
+}
+
+.cashier-vf-market-carousel-slide.is-goal-line .cashier-vf-market-price {
+  box-sizing: border-box;
+  width: 100%;
+  gap: 2px;
+  padding: 3px 1px;
+  border: 1px solid rgba(120, 140, 190, .18);
+  border-radius: 3px;
+  background: #0b1321;
+}
+
+.cashier-vf-market-carousel-slide.is-goal-line .cashier-vf-market-price small {
+  color: #86efac;
+  font-size: .58rem;
+  font-weight: 900;
+}
+
+.market-column-chance .cashier-vf-market-carousel-slide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.market-column-chance .cashier-vf-market-carousel-slide .cashier-vf-market-price {
+  grid-column: 1;
+}
+
+.market-column-correctScore .cashier-vf-market-carousel-slide.is-correct-score {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.market-column-correctScore .cashier-vf-market-slide-label {
+  grid-column: 1 / -1;
+}
+
+.market-column-correctScore .cashier-vf-market-price {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 3px 1px;
+  border: 1px solid rgba(120, 140, 190, .18);
+  border-radius: 3px;
+  background: #0b1321;
+}
+
+.market-column-correctScore .cashier-vf-market-price small {
+  color: #cbd5e1;
+  font-size: .54rem;
+  font-weight: 800;
+}
+
+.market-column-correctScore .cashier-vf-market-price b {
+  color: #ff626b;
+  font-size: clamp(.72rem, .82vw, .92rem);
+  font-weight: 1000;
+}
+
+.cashier-vf-market-options {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.market-column-chance .cashier-vf-market-options,
+.market-column-btts .cashier-vf-market-options {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+.market-column-home,
+.market-column-draw,
+.market-column-away {
+  background: rgba(3, 10, 18, .2);
+}
+
+@media (max-width: 620px) {
+  .cashier-vf-display-markets {
+    max-height: none;
+  }
+
+  .cashier-vf-market-table {
+    min-width: 1200px;
+  }
+
+  .cashier-vf-market-row {
+    grid-template-columns:
+      minmax(150px, 1.45fr)
+      repeat(3, minmax(50px, .48fr))
+      minmax(112px, 1.05fr)
+      minmax(155px, 1.5fr)
+      minmax(72px, .7fr)
+      repeat(2, minmax(112px, 1.05fr))
+      minmax(170px, 1.6fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cashier-vf-market-carousel-track {
+    transition: none;
+  }
+}
+
+@keyframes cashier-vf-ball-home {
+  from { left: 14%; transform: translate(-50%, -50%) rotate(0deg); }
+  to { left: 83%; transform: translate(-50%, -50%) rotate(540deg); }
+}
+
+@keyframes cashier-vf-ball-away {
+  from { left: 83%; transform: translate(-50%, -50%) rotate(0deg); }
+  to { left: 14%; transform: translate(-50%, -50%) rotate(-540deg); }
+}
+
+@keyframes cashier-vf-goal-pop {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@keyframes cashier-vf-goal-flash {
+  50% { box-shadow: 0 0 42px rgba(250, 204, 21, .75); }
+}
+
+@keyframes cashier-vf-goal-disco {
+  0% { background-position: 0% 50%; filter: hue-rotate(0deg) brightness(1.1); }
+  50% { background-position: 100% 50%; filter: hue-rotate(55deg) brightness(1.65); }
+  100% { background-position: 0% 50%; filter: hue-rotate(0deg) brightness(1.1); }
+}
+
+@keyframes cashier-vf-score-double-step {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-18px) scale(1.18); }
+  65% { transform: translateY(0) scale(1); }
+  82% { transform: translateY(-8px) scale(1.08); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes cashier-vf-markets-slide-in {
+  from { opacity: .35; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cashier-vf-market-match-change {
+  from { opacity: .4; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cashier-vf-live-pulse {
+  to { box-shadow: inset 0 0 16px rgba(74, 222, 128, .16); }
+}
+
+@keyframes cashier-vf-pitch-event {
+  0% { left: -75%; opacity: 0; transform: translateX(0) scale(.8); }
+  12% { opacity: 1; transform: translateX(0) scale(1); }
+  72% { opacity: 1; }
+  100% { left: 110%; opacity: 0; transform: translateX(0) scale(.9); }
+}
+
+@keyframes cashier-vf-pitch-event-away {
+  0% { left: 110%; opacity: 0; transform: scale(.8); }
+  12% { opacity: 1; transform: scale(1); }
+  72% { opacity: 1; }
+  100% { left: -75%; opacity: 0; transform: scale(.9); }
+}
+
+@keyframes cashier-vf-match-slide {
+  from { opacity: .25; transform: translateX(52px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cashier-vf-display-feature.is-playing .cashier-vf-display-ball,
+  .cashier-vf-display-feature.goal-flash,
+  .cashier-vf-display-match.is-playing,
+  .cashier-vf-display-feature.match-slide-in,
+  .cashier-vf-display-feature.goal-flash::after,
+  .cashier-vf-display-scoreboard .score.score-goal-pop,
+  .cashier-vf-display-markets-panel.is-kickoff-countdown,
+  .cashier-vf-display-markets-panel.match-slide-in {
+    animation: none;
+  }
+  .cashier-vf-display-pitch-event {
+    animation: none;
+    left: 50%;
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background: #07141d;
+  color: #edf7ff;
+}
+
+html[data-theme="dark"] body.cashier-vf-body { background: #07141d; color: #edf7ff; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-shell { background: linear-gradient(180deg, #081a27, #0b1723); }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-sidebar { border-color: rgba(144, 176, 205, .18); background: rgba(8, 18, 28, .96); }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-brand,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-nav a { color: #edf7ff; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-brand-label small { color: #a9bac9; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-nav a { color: rgba(237, 247, 255, .8); }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-nav a > :first-child { background: rgba(51, 153, 255, .08); color: inherit; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-nav a.active,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-nav a:hover,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-nav a:focus-visible { background: rgba(23, 153, 222, .16); color: #fff; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-bar { border-color: rgba(144, 176, 205, .14); background: rgba(9, 23, 34, .9); }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-heading span { color: rgba(237, 247, 255, .7); }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-sidebar-toggle,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-header-actions button { border-color: rgba(134, 159, 188, .3); background: rgba(10, 24, 35, .72); color: #edf7ff; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-game { background: #07141d; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-game-header,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-panel { border-color: rgba(120, 140, 190, .22); background: #080e19; color: #edf7ff; box-shadow: none; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-game-header small,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-panel-heading small { color: #8793a7; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-live,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-panel-heading { color: #35e084; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-leagues button,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-market-tabs button,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-odds button,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-match { border-color: rgba(120, 140, 190, .22); background: #111b29; color: #dce8f7; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-leagues button.active,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-market-tabs button.active { border-color: #19c66a; background: #19c66a; color: #03150b; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-featured { border-color: rgba(25, 198, 106, .38); background: linear-gradient(135deg, rgba(10, 52, 30, .65), rgba(8, 14, 25, .92)); color: #edf7ff; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-featured .score { color: #fff; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-match { border-left-color: #12994e; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-match.active,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-odds button.selected { border-color: #2de67d; background: #102a24; color: #dce8f7; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-match small { color: #a4afbd; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-odds button strong { color: #d9303e; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-slip-row,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-ticket-row { border-color: rgba(120, 140, 190, .13); }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-slip-controls input,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-dialog input { border-color: rgba(120, 140, 190, .3); background: #0b1321; color: #fff; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-slip-controls input::placeholder,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-dialog input::placeholder { color: #94a3b8; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-slip-controls button,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-dialog-actions button,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-round-results-controls button { border-color: rgba(120, 140, 190, .3); background: #111b29; color: #fff; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-slip-controls button.primary,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-dialog-actions button[type="submit"] { border-color: #19c66a; background: #19c66a; color: #03150b; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-dialog { border-color: rgba(120, 140, 190, .35); background: #0b1321; color: #edf7ff; box-shadow: none; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-dialog::backdrop { background: rgba(0, 0, 0, .7); }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-round-results-checker { border-color: rgba(74, 222, 128, .28); background: rgba(3, 10, 18, .45); }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-round-results-checker > strong,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-round-results-league,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-round-results-heading,
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-round-result-number { color: #86efac; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-round-result-row { border-color: rgba(120, 140, 190, .16); background: #080e19; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-round-result-score { color: #fef08a; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-ticket-summary strong { color: #4ade80; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-balance { color: #dce8f7; }
+html[data-theme="dark"] body.cashier-vf-body .cashier-vf-theme-toggle { white-space: nowrap; }
+
+html[data-theme="light"] body.cashier-vf-display-page {
+  background: #f3f6f8;
+  color: #17212b;
+  color-scheme: light;
+}
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-game-header,
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-feature,
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-markets-panel {
+  border-color: #d5dfe6;
+  background: #fff;
+  color: #17212b;
+  box-shadow: 0 3px 14px rgba(25, 52, 74, .08);
+}
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-game-header small,
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-feature > div:first-child small { color: #596e7f; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-clock { color: #087c58; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-leagues button {
+  border-color: #cbd6dd;
+  background: #fff;
+  color: #304459;
+}
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-leagues button.active {
+  border-color: #159447;
+  background: #159447;
+  color: #fff;
+}
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-matches { color: #17212b; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-match {
+  border-color: #d5dfe6;
+  background: #fff;
+  color: #263545;
+  box-shadow: 0 2px 8px rgba(25, 45, 65, .05);
+}
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-match.is-current {
+  border-color: #159447;
+  background: linear-gradient(90deg, #e5f5ec, #fff);
+  box-shadow: inset 4px 0 #159447;
+}
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-match-number,
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-row-details,
+html[data-theme="light"] .cashier-vf-display-page .market-column-match .cashier-vf-display-match-number { color: #087c58; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-match-home,
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-match-away { color: #263545; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-match.is-attacking-home .cashier-vf-display-match-home {
+  background: #d9f4e5;
+  color: #075d36;
+  text-shadow: none;
+}
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-match.is-attacking-away .cashier-vf-display-match-away {
+  background: #e0edff;
+  color: #174b91;
+  text-shadow: none;
+}
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-team.is-attacking strong {
+  color: #075d36;
+  text-shadow: none;
+}
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-team:last-child.is-attacking strong {
+  color: #174b91;
+  text-shadow: none;
+}
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-markets-heading { color: #087c58; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-market-table { color: #263545; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-market-row { border-color: #dce4e9; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-market-header { background: #eaf0f4; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-market-header .cashier-vf-market-cell { color: #087c58; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-market-cell { border-color: #e2e8ed; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-market-fixture:nth-child(even) { background: #f7fafb; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-market-fixture.is-active { background: #e8f7ed; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-fixture-score { color: #775900; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-market-price,
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-market-price b { color: #c62836; text-shadow: none; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-market-price small { color: #657487; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-market-carousel-slide { background: #f1f5f7; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-market-slide-label { color: #46596a; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-market-carousel-slide.is-goal-line .cashier-vf-market-price,
+html[data-theme="light"] .cashier-vf-display-page .market-column-correctScore .cashier-vf-market-price {
+  border-color: #d5dfe6;
+  background: #fff;
+}
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-market-carousel-slide.is-goal-line .cashier-vf-market-price small { color: #087c58; }
+html[data-theme="light"] .cashier-vf-display-page .market-column-correctScore .cashier-vf-market-price small { color: #46596a; }
+html[data-theme="light"] .cashier-vf-display-page .market-column-home,
+html[data-theme="light"] .cashier-vf-display-page .market-column-draw,
+html[data-theme="light"] .cashier-vf-display-page .market-column-away { background: #f7fafb; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-activity-item {
+  border-color: #d5dfe6;
+  background: #f1f5f7;
+  color: #263545;
+}
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-activity-item.is-goal { background: #fff4cc; color: #775900; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-activity-item.is-card { color: #775900; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-activity-item.is-penalty { color: #9a4b0d; }
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-events-panel {
+  border-color: #d5dfe6;
+  background: #f6f9fa;
+}
+html[data-theme="light"] .cashier-vf-display-page .cashier-vf-display-pitch-event { box-shadow: 0 2px 8px #0005; }
+
+@media (max-width: 1000px) {
+  .cashier-vf-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cashier-vf-columns > :last-child {
+    grid-column: 1 / -1;
+  }
+  .cashier-vf-display-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cashier-vf-booking-mode .cashier-vf-display-feature {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .cashier-vf-booking-mode .cashier-vf-display-markets {
+    max-height: none;
+  }
+
+  .cashier-vf-display-markets {
+    max-height: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .cashier-vf-bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .cashier-vf-header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .cashier-vf-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cashier-vf-columns > :last-child {
+    grid-column: auto;
+  }
+  .cashier-vf-game {
+    padding: 6px;
+  }
+
+  .cashier-vf-display-markets {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cashier-vf-display-page .cashier-vf-leagues {
+  margin-top: 9px;
+}
+
+.cashier-vf-display-page .cashier-vf-leagues button {
+  flex-basis: 110px;
+}
+
+.cashier-vf-sidebar-collapsed .cashier-vf-sidebar {
+  flex-basis: 72px;
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+.cashier-vf-sidebar-collapsed .cashier-vf-brand-label,
+.cashier-vf-sidebar-collapsed .cashier-vf-nav a > :last-child {
+  display: none;
+}
+
+.cashier-vf-sidebar-collapsed .cashier-vf-nav a {
+  justify-content: center;
+  padding-right: 8px;
+  padding-left: 8px;
+}
+
+@media (max-width: 760px) {
+  .cashier-vf-shell {
+    flex-direction: column;
+  }
+
+  .cashier-vf-display-team.is-defending {
+    border-color: rgba(148, 163, 184, .55);
+    background: rgba(71, 85, 105, .22);
+  }
+
+  .cashier-vf-display-team.is-attacking::after,
+  .cashier-vf-display-team.is-defending::after {
+    display: inline-block;
+    justify-self: inherit;
+    margin-top: 3px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: clamp(.72rem, 1vw, 1rem);
+    font-weight: 1000;
+    letter-spacing: .12em;
+    text-shadow: none;
+  }
+
+  .cashier-vf-display-team.is-attacking::after { content: "ATTACKING"; }
+  .cashier-vf-display-team.is-defending::after { content: "DEFENDING"; color: #e2e8f0; background: #334155; }
+  .cashier-vf-display-team:first-child.is-attacking::after { color: #052e1b; background: #4ade80; }
+  .cashier-vf-display-team:last-child.is-attacking::after { color: #102a56; background: #93c5fd; }
+
+  .cashier-vf-display-activity-panel {
+    padding: 10px 12px;
+    border: 1px solid rgba(120, 140, 190, .25);
+    border-radius: 10px;
+    background: rgba(3, 10, 18, .58);
+    text-align: left;
+  }
+
+  .cashier-vf-display-activity-heading {
+    display: block;
+    color: #f0f5ff;
+    font-size: clamp(.9rem, 1.15vw, 1.15rem);
+    font-weight: 1000;
+    letter-spacing: .08em;
+  }
+
+  .cashier-vf-display-activity {
+    gap: 8px;
+    padding-top: 8px;
+  }
+
+  .cashier-vf-display-activity-item {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-width: 2px;
+    font-size: clamp(.9rem, 1.15vw, 1.15rem);
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  .cashier-vf-display-activity-item.is-home { border-color: #34d399; }
+  .cashier-vf-display-activity-item.is-away { border-color: #60a5fa; }
+  .cashier-vf-display-activity-item.is-attack { box-shadow: 0 0 12px rgba(52, 211, 153, .24); }
+
+  html[data-theme="light"] .cashier-vf-display-team.is-defending {
+    border-color: #cbd5e1;
+    background: #eef2f6;
+  }
+
+  html[data-theme="light"] .cashier-vf-display-team.is-defending::after {
+    color: #334155;
+    background: #dce4ec;
+  }
+
+  html[data-theme="light"] .cashier-vf-display-team:first-child.is-attacking::after {
+    color: #fff;
+    background: #087c58;
+  }
+
+  html[data-theme="light"] .cashier-vf-display-team:last-child.is-attacking::after {
+    color: #fff;
+    background: #1d5ca8;
+  }
+
+  html[data-theme="light"] .cashier-vf-display-activity-panel {
+    border-color: #cbd6dd;
+    background: #f7fafb;
+  }
+
+  html[data-theme="light"] .cashier-vf-display-activity-heading { color: #263545; }
+
+  html[data-theme="light"] .cashier-vf-display-activity-item.is-home {
+    border-color: #087c58;
+    background: #e2f5eb;
+    color: #075d36;
+  }
+
+  html[data-theme="light"] .cashier-vf-display-activity-item.is-away {
+    border-color: #1d5ca8;
+    background: #e8f1ff;
+    color: #174b91;
+  }
+
+  html[data-theme="dark"] .cashier-vf-display-team.is-defending {
+    border-color: #718096;
+    background: rgba(71, 85, 105, .35);
+  }
+
+  html[data-theme="dark"] .cashier-vf-display-activity-panel {
+    border-color: #354757;
+    background: #101b29;
+  }
+
+  html[data-theme="dark"] .cashier-vf-display-activity-heading { color: #f0f5ff; }
+
+  html[data-theme="dark"] .cashier-vf-display-activity-item.is-home {
+    border-color: #34d399;
+    background: #12392e;
+    color: #a7f3d0;
+  }
+
+  html[data-theme="dark"] .cashier-vf-display-activity-item.is-away {
+    border-color: #60a5fa;
+    background: #142b48;
+    color: #bfdbfe;
+  }
+
+  .cashier-vf-sidebar {
+    flex: 0 0 auto;
+    gap: 12px;
+    padding: 12px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(144, 176, 205, .18);
+  }
+
+  .cashier-vf-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .cashier-vf-nav a {
+    flex: 1 1 145px;
+  }
+
+  .cashier-vf-bar {
+    padding: 12px;
+  }
+
+  .cashier-vf-sidebar-collapsed .cashier-vf-sidebar {
+    flex-basis: auto;
+  }
+}
