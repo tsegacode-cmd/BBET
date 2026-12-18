@@ -1,0 +1,753 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+
+const databasePath = require.resolve('../database/db');
+const mockPool = {
+    query: async () => ({ rows: [], rowCount: 0 })
+};
+require.cache[databasePath] = {
+    id: databasePath,
+    filename: databasePath,
+    loaded: true,
+    exports: {
+        pool: mockPool
+    }
+};
+const paymentVerification = require('../api-modules/payment-verification');
+
+test('Payment verification tab and listener endpoint are wired', () => {
+    const server = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
+    const html = fs.readFileSync(
+        path.join(__dirname, '..', 'root', 'portal', 'dashboard', 'index.html'),
+        'utf8'
+    );
+    const dashboard = fs.readFileSync(
+        path.join(__dirname, '..', 'root', 'portal', 'dashboard', 'dashboard.js'),
+        'utf8'
+    );
+    const verification = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'payment-verification.js'),
+        'utf8'
+    );
+
+    assert.match(server, /app\.use\('\/api\/payments', paymentVerificationAPI\.router\)/);
+    assert.match(html, /Payment Verify/);
+    assert.match(html, /\/api\/payments\/verify/);
+    assert.match(dashboard, /savePaymentVerificationSettings/);
+    assert.match(verification, /x-payment-signature/);
+    assert.match(verification, /ON CONFLICT \(transaction_id\) DO NOTHING/);
+    assert.match(verification, /outcome: 'manual_review'|manual_review/);
+});
+
+test('Manual and COREPAY operator approvals bypass verification gate but reject duplicate receipts', () => {
+    const server = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
+    const corepay = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'corepay-store.js'),
+        'utf8'
+    );
+    const manualApproval = server.slice(
+        server.indexOf("// POST /api/requests/:id/approve"),
+        server.indexOf("// POST /api/requests/:id/reject")
+    );
+    const corepayReview = corepay.slice(
+        corepay.indexOf('async function reviewRequest('),
+        corepay.indexOf('async function reviewAgentWalletRequest(')
+    );
+    const agentWalletReview = corepay.slice(
+        corepay.indexOf('async function reviewAgentWalletRequest('),
+        corepay.indexOf('ready.then(async () =>')
+    );
+
+    assert.doesNotMatch(manualApproval, /requireVerifiedDeposit/);
+    assert.match(manualApproval, /rejectDuplicateReceiptBeforeManualApproval/);
+    assert.doesNotMatch(corepayReview, /requireVerifiedDeposit/);
+    assert.match(corepayReview, /rejectDuplicateReceiptBeforeManualApproval/);
+    assert.match(corepayReview, /lockVerifyEtReceipt\(client, initialRequest\.transaction_id\)[\s\S]*SELECT \* FROM corepay_requests WHERE id = \$1 FOR UPDATE/);
+    assert.doesNotMatch(agentWalletReview, /requireVerifiedDeposit/);
+    assert.match(agentWalletReview, /rejectDuplicateReceiptBeforeManualApproval/);
+    assert.match(corepay, /requireVerifiedDeposit\(\s*'merchant'/);
+});
+
+test('Manual approval duplicate receipt guard rejects without approving', async () => {
+    const calls = [];
+    const transaction = {
+        query: async (sql, params = []) => {
+            calls.push({ sql, params });
+            if (sql.includes('SELECT EXISTS')) {
+                return { rows: [{ already_approved: true }] };
+            }
+            return { rows: [], rowCount: 1 };
+        }
+    };
+
+    const rejected = await paymentVerification.rejectDuplicateReceiptBeforeManualApproval(
+        transaction,
+        'manual',
+        42,
+        'Ref: FT123456789',
+        'root-admin'
+    );
+
+    assert.equal(rejected, true);
+    assert.ok(calls.some(call => call.sql.includes('pg_advisory_xact_lock')));
+    const rejectUpdate = calls.find(call => call.sql.includes('UPDATE requests'));
+    assert.ok(rejectUpdate);
+    assert.match(rejectUpdate.sql, /status = 'rejected'/);
+    assert.match(rejectUpdate.sql, /duplicate_receipt_repeated/);
+});
+
+test('Manual Pay creation and review keep status and balance changes atomic', () => {
+    const server = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
+    const dashboard = fs.readFileSync(
+        path.join(__dirname, '..', 'root', 'portal', 'dashboard', 'dashboard.js'),
+        'utf8'
+    );
+    const creation = server.slice(
+        server.indexOf("app.post('/api/requests/create'"),
+        server.indexOf("// GET /api/requests — all requests")
+    );
+    const approval = server.slice(
+        server.indexOf("app.post('/api/requests/:id/approve'"),
+        server.indexOf("// POST /api/requests/:id/reject")
+    );
+    const rejection = server.slice(
+        server.indexOf("app.post('/api/requests/:id/reject'"),
+        server.indexOf('// DEPOSIT SETTINGS API')
+    );
+    const approveUi = dashboard.slice(
+        dashboard.indexOf('async function approveBalanceRequest('),
+        dashboard.indexOf('async function rejectBalanceRequest(')
+    );
+    const rejectUi = dashboard.slice(
+        dashboard.indexOf('async function rejectBalanceRequest('),
+        dashboard.indexOf('async function exportBalanceRequestsReport(')
+    );
+
+    assert.match(creation, /VALUES[\s\S]*'pending'/);
+    assert.match(creation, /status: 'pending'/);
+    assert.match(approval, /dbTransaction\(async tx/);
+    assert.match(approval, /lockVerifyEtReceipt\(tx, initialReceipt\)[\s\S]*SELECT \* FROM requests WHERE id = \$1 FOR UPDATE/);
+    assert.match(approval, /SELECT \* FROM requests WHERE id = \$1 FOR UPDATE/);
+    assert.match(approval, /request\.status !== 'pending'/);
+    assert.match(approval, /WHERE id = \$2 AND status = \$3/);
+    assert.match(approval, /UPDATE users SET balance/);
+    assert.match(approval, /status: 'approved'/);
+    assert.match(rejection, /WHERE id = \$2 AND status = \$3/);
+    assert.match(rejection, /status: 'rejected'/);
+    assert.doesNotMatch(rejection, /UPDATE users SET balance/);
+    assert.match(approveUi, /balanceRequestActionsInFlight/);
+    assert.match(approveUi, /catch \(e\)[\s\S]*loadBalanceRequests\(\)/);
+    assert.match(rejectUi, /catch \(e\)[\s\S]*loadBalanceRequests\(\)/);
+});
+
+test('Verify.ET polling, sport timeout throttling, and single-credit guards are isolated', () => {
+    const verification = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'payment-verification.js'),
+        'utf8'
+    );
+    const corepay = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'corepay-store.js'),
+        'utf8'
+    );
+    const server = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
+    assert.match(verification, /method: 'GET'/);
+    assert.match(verification, /lower\(status\) IN \('pending', 'verifying', 'submitted', 'unknown', 'not_verified'\)/);
+    assert.match(verification, /WHERE id = \$4::bigint AND status = 'pending'/);
+    assert.match(verification, /approvedUpdate\.rowCount !== 1/);
+    assert.match(verification, /normalized\.status === 'not_found'/);
+    assert.match(corepay, /const requestCounts = await client\.query[\s\S]*const reservationCounts = await client\.query[\s\S]*const parentResult = await client\.query/);
+    assert.match(server, /SPORT_FREE_RESULT_HINT_TIMEOUT_LOG_INTERVAL_MS/);
+    assert.match(server, /lookup timed out/);
+});
+
+test('Verify.ET status normalization uses toLowerCase and not_found stays terminal', () => {
+    const verification = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'payment-verification.js'),
+        'utf8'
+    );
+    assert.doesNotMatch(verification, /\.trim\([^;\n]*\)\.toLower\b/);
+    assert.doesNotMatch(verification, /\.toLower\b/);
+    assert.match(verification, /terminalStatus\.includes\(status\)/);
+    assert.match(verification, /retryable = \['not found'/);
+    assert.match(verification, /terminal = \['not_found'/);
+
+    const notFound = paymentVerification.normalizeVerifyEtPayload({
+        type: 'verification.completed',
+        status: 'not_found',
+        verified: false,
+        transactionNumber: '802926616982'
+    });
+    assert.equal(notFound.status, 'not_found');
+    assert.equal(notFound.verified, false);
+    assert.equal(notFound.isFailure, true);
+});
+
+test('Agent portal availability and Verify.ET not_found avoid duplicate responses and re-submission', () => {
+    const agentPortal = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'agent-portal-api.js'),
+        'utf8'
+    );
+    const verification = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'payment-verification.js'),
+        'utf8'
+    );
+    const presenceRoute = agentPortal.slice(
+        agentPortal.indexOf("router.post('/corepay/presence'"),
+        agentPortal.indexOf("router.get('/merchant/requests'")
+    );
+    assert.match(presenceRoute, /if \(res\.headersSent\) return;/);
+    assert.match(presenceRoute, /return res\.json\(\{ success: true \}\)/);
+    assert.match(presenceRoute, /catch \(error\)[\s\S]*if \(res\.headersSent\) return;/);
+    assert.match(verification, /normalized\.status === 'not_found' && normalized\.verified === false/);
+    assert.match(verification, /status = 'not_found'/);
+    assert.match(verification, /no re-POST loop/);
+    assert.match(verification, /lower\(status\) IN \('pending', 'verifying', 'submitted', 'unknown', 'not_verified'\)/);
+});
+
+test('Verify.ET hosted provider settings and webhook are wired', () => {
+    const server = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
+    const verification = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'payment-verification.js'),
+        'utf8'
+    );
+    const html = fs.readFileSync(
+        path.join(__dirname, '..', 'root', 'portal', 'dashboard', 'index.html'),
+        'utf8'
+    );
+
+    assert.match(server, /\/api\/payments\/verify-et\/webhook/);
+    assert.match(verification, /https:\/\/verify\.et\/api\/verify/);
+    assert.match(verification, /X-Webhook-Secret|X-Webhook|whsec_|verify_et_webhook/);
+    assert.match(verification, /Idempotency-Key/);
+    assert.match(verification, /amount_mismatch/);
+    assert.match(html, /Verify\.ET API key/);
+    assert.match(html, /Verify\.ET webhook secret/);
+    assert.match(verification, /Enter and save both the Verify\.ET API key/);
+    assert.match(verification, /cleanVerifyEtTransactionNumber/);
+    assert.match(verification, /transactionNumber/);
+    assert.match(verification, /verification\.completed/);
+    assert.match(verification, /raw_transaction_id=/);
+    assert.match(verification, /AUTO-APPROVED/);
+    assert.match(verification, /transactionNumber:\s*matchedTransactionId/);
+    assert.match(verification, /const matchedTransactionId = mapping\.match_method === 'amount_reference_fallback'\s+\? mapping\.transaction_id/);
+    assert.doesNotMatch(verification, /if \(testEvent\) return res\.sendStatus\(204\)/);
+    assert.match(verification, /429/);
+    assert.match(verification, /402/);
+    assert.match(verification, /duplicate/);
+});
+
+test('Verify.ET submitted request IDs stay verifying and poll through the status GET endpoint', () => {
+    const verification = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'payment-verification.js'),
+        'utf8'
+    );
+    assert.match(verification, /GET status request_id=/);
+    assert.match(verification, /https:\/\/verify\.et\/api\/verify\/\$\{encodeURIComponent\(mapping\.verify_request_id\)\}/);
+    assert.match(verification, /method: 'GET'/);
+    assert.match(verification, /keepVerifying/);
+    assert.match(verification, /status = 'verifying'/);
+    assert.match(verification, /verify_request_id = \$2::text/);
+    assert.match(verification, /top_keys=/);
+});
+
+test('Verify.ET extracts submit and nested status request IDs', () => {
+    assert.equal(
+        paymentVerification.extractVerifyEtRequestId({
+            requestId: 'verify-request-123'
+        }),
+        'verify-request-123'
+    );
+    assert.equal(
+        paymentVerification.extractVerifyEtRequestId({
+            verification: { requestId: 'verify-request-456', status: 'pending' }
+        }),
+        'verify-request-456'
+    );
+    assert.equal(
+        paymentVerification.mergeVerifyEtStatusPayload({
+            requestId: 'verify-request-789',
+            verification: { status: 'submitted', processingStatus: 'running', verified: false }
+        }).status,
+        'submitted'
+    );
+});
+
+test('Verify.ET deposits are durably queued for automatic verification', async () => {
+    const calls = [];
+    mockPool.query = async (sql, params = []) => {
+        calls.push({ sql, params });
+        return { rows: [], rowCount: 0 };
+    };
+
+    await paymentVerification.queueVerifyEtVerification({
+        sourceType: 'manual',
+        sourceRequestId: 314,
+        transactionId: 'FT123456789',
+        provider: 'telebirr',
+        amount: 25
+    });
+
+    const enqueue = calls.find(call =>
+        call.sql.includes('INSERT INTO payment_verification_verify_et_jobs')
+    );
+    assert.ok(enqueue);
+    assert.deepEqual(JSON.parse(enqueue.params[2]), {
+        sourceType: 'manual',
+        sourceRequestId: 314,
+        transactionId: 'FT123456789',
+        provider: 'telebirr',
+        amount: 25
+    });
+    await assert.rejects(
+        paymentVerification.queueVerifyEtVerification({
+            sourceType: 'withdrawal',
+            sourceRequestId: 315
+        }),
+        /supported deposit source/
+    );
+});
+
+test('Verify.ET extracts clean references and normalizes provider names', () => {
+    assert.equal(
+        paymentVerification.cleanVerifyEtTransactionNumber(
+            'EBIRR-KAAFI-> Id: 802926616982 transfer complete'
+        ),
+        '802926616982'
+    );
+    assert.equal(
+        paymentVerification.cleanVerifyEtTransactionNumber(
+            'SMS payment reference: AB-123-XY9 received'
+        ),
+        'AB123XY9'
+    );
+    assert.equal(
+        paymentVerification.cleanVerifyEtTransactionNumber('AB123XYZ'),
+        'AB123XYZ'
+    );
+    assert.equal(paymentVerification.verifyEtBankFromProvider('EBIRR-KAAFI'), 'kaafiebirr');
+    assert.equal(paymentVerification.verifyEtBankFromProvider('CBE Birr'), 'cbebirr');
+    assert.equal(paymentVerification.verifyEtBankFromProvider('Telebirr'), 'telebirr');
+});
+
+test('Verify.ET normalizes Ethiopian phones and extracts sender and receiver numbers', () => {
+    assert.equal(paymentVerification.normalizeVerifyEtPhone('+251 911 223 344'), '0911223344');
+    assert.equal(paymentVerification.normalizeVerifyEtPhone('911223344'), '0911223344');
+    assert.equal(
+        paymentVerification.extractVerifyEtPhone(
+            'EBIRR SMS: You sent ETB10 from +251 911 223 344. Receipt FT123456789.'
+        ),
+        '0911223344'
+    );
+    assert.equal(
+        paymentVerification.extractVerifyEtPhone('Payment sent to wallet 0911333555'),
+        ''
+    );
+    assert.equal(
+        paymentVerification.extractVerifyEtReceiverAccount(
+            {},
+            {},
+            ['Payment of ETB10 sent to wallet 0911333555']
+        ),
+        '0911333555'
+    );
+    assert.equal(
+        paymentVerification.normalizeVerifyEtPayload({
+            account_number: '0911223344',
+            transactionNumber: 'FT123456789',
+            amount_cents: 1000
+        }).receiverAccount,
+        ''
+    );
+    assert.equal(
+        paymentVerification.normalizeVerifyEtPayload({
+            data: { to_account: '0911333555' }
+        }).receiverAccount,
+        '0911333555'
+    );
+});
+
+test('Verify.ET builds strict provider-specific direct verification payloads', () => {
+    const extracted = paymentVerification.extractVerifyEtReference(
+        'EBIRR-KAAFI-> Id: 802926616982, You sent ETB10, from 0911223344'
+    );
+    assert.equal(extracted.reference, '802926616982');
+    assert.equal(extracted.phone, '0911223344');
+    assert.deepEqual(
+        paymentVerification.buildVerifyEtPayload(
+            { transactionId: 'FT123456789', settlementAccount: '1000123456789012' },
+            'FT123456789',
+            'cbe'
+        ),
+        {
+            bank: 'cbe',
+            referenceNumber: 'FT123456789',
+            reference: 'FT123456789',
+            accountSuffix: '56789012'
+        }
+    );
+    assert.deepEqual(
+        paymentVerification.buildVerifyEtPayload(
+            { transactionId: 'AB123XYZ', settlementAccount: '123456789012' },
+            'AB123XYZ',
+            'boa'
+        ),
+        { bank: 'boa', referenceNumber: 'AB123XYZ', reference: 'AB123XYZ', accountNumber: '123456789012' }
+    );
+    assert.deepEqual(
+        paymentVerification.buildVerifyEtPayload(
+            { transactionId: '802926616982', sms: 'Transaction 802926616982 complete' },
+            '802926616982',
+            'cbebirr'
+        ),
+        {
+            bank: 'cbebirr',
+            receiptNumber: '802926616982',
+            reference: '802926616982',
+        }
+    );
+    assert.deepEqual(
+        paymentVerification.buildVerifyEtPayload(
+            { transactionId: '802926616982', sms: 'receipt.ebirr.com/coopay/CoopAyToken123', phone: '+251911223344' },
+            '802926616982',
+            'coopayebirr'
+        ),
+        {
+            bank: 'coopayebirr',
+            referenceNumber: '802926616982',
+            reference: '802926616982',
+            receiptUrl: 'https://receipt.ebirr.com/coopay/CoopAyToken123',
+            phone: '251911223344'
+        }
+    );
+    assert.equal(paymentVerification.verifyEtBankFromProvider('Zemen Bank'), 'zemen');
+});
+
+test('COREPAY Verify.ET extraction prefers direct references, then SMS, then receipt QR', async () => {
+    const direct = paymentVerification.extractVerifyEtDepositInput({
+        transactionId: 'FT123456789',
+        sms_text: 'Transaction reference: AB987654321'
+    }, 'cbe');
+    assert.equal(direct.transactionId, 'FT123456789');
+    assert.equal(direct.source, 'direct_reference');
+
+    const sms = paymentVerification.extractVerifyEtDepositInput({
+        sms_text: 'Telebirr transaction ID: TXN987654321 paid'
+    }, 'telebirr');
+    assert.equal(sms.transactionId, 'TXN987654321');
+    assert.equal(sms.source, 'sms');
+
+    const qrPng = await require('qrcode').toBuffer(
+        'https://receipt.ebirr.com/coopay/CoopAyToken123'
+    );
+    const qrText = paymentVerification.decodeVerifyEtReceiptQr({
+        receiptMime: 'image/png',
+        receiptData: qrPng
+    });
+    const fromPng = paymentVerification.extractVerifyEtDepositInput({}, 'coopayebirr', qrText);
+    assert.equal(fromPng.source, 'receipt_qr');
+    assert.equal(fromPng.receiptUrl, 'https://receipt.ebirr.com/coopay/CoopAyToken123');
+
+    const png = require('pngjs').PNG.sync.read(qrPng);
+    const jpeg = require('jpeg-js').encode({
+        data: png.data,
+        width: png.width,
+        height: png.height
+    }, 85).data;
+    const jpegText = paymentVerification.decodeVerifyEtReceiptQr({
+        receiptMime: 'image/jpeg',
+        receiptData: jpeg
+    });
+    assert.equal(jpegText, qrText);
+
+    assert.equal(paymentVerification.verifyEtBankForInput({
+        sourceType: 'corepay',
+        provider: 'ebirr'
+    }, 'ebirr'), 'kaafiebirr');
+    assert.equal(paymentVerification.verifyEtBankForInput({
+        sourceType: 'corepay',
+        bankName: 'Commercial Bank of Ethiopia',
+        provider: 'bank'
+    }, 'bank'), 'cbe');
+    assert.equal(
+        paymentVerification.extractVerifyEtDepositInput({}, 'boa').source,
+        'missing'
+    );
+
+    const mappedBanks = [
+        ['cbe', 'referenceNumber'],
+        ['boa', 'referenceNumber'],
+        ['telebirr', 'transactionNumber'],
+        ['mpesa', 'transactionNumber'],
+        ['cbebirr', 'receiptNumber'],
+        ['dashen', 'referenceNumber'],
+        ['awash', 'referenceNumber'],
+        ['siinqee', 'referenceNumber'],
+        ['kaafiebirr', 'referenceNumber'],
+        ['coopayebirr', 'referenceNumber']
+    ];
+    for (const [bank, referenceField] of mappedBanks) {
+        const payload = paymentVerification.buildVerifyEtPayload({
+            sourceType: 'corepay',
+            reference: 'TX123456789',
+            receiptUrl: 'https://receipts.example/verify/tx123456789',
+            phone: '0911223344',
+            senderAccount: '123456789012'
+        }, 'TX123456789', bank);
+        assert.equal(payload.bank, bank);
+        assert.equal(payload[referenceField], 'TX123456789');
+        if (['awash', 'siinqee', 'kaafiebirr', 'coopayebirr'].includes(bank)) {
+            assert.equal(payload.receiptUrl, 'https://receipts.example/verify/tx123456789');
+        }
+    }
+
+    const corepayApi = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'corepay-api.js'),
+        'utf8'
+    );
+    const verification = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'payment-verification.js'),
+        'utf8'
+    );
+    const corepayStore = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'corepay-store.js'),
+        'utf8'
+    );
+    assert.match(corepayApi, /body\.transaction_id[\s\S]*body\.referenceNumber[\s\S]*sms_text/);
+    assert.match(verification, /r\.receipt_data IS NOT NULL/);
+    assert.match(verification, /receipt_image_identity/);
+    assert.match(verification, /receiptImageVerified: mapping\.receipt_image_identity === true/);
+    assert.match(corepayStore, /receiptBackedIdentity[\s\S]*request\.receipt_data[\s\S]*proof\.receiptImageVerified/);
+    assert.match(verification, /'missing_reference_or_receipt'/);
+    assert.match(verification, /terminal: true/);
+});
+
+test('Verify.ET only treats successful verified events as valid ETB evidence', () => {
+    const nested = paymentVerification.normalizeVerifyEtPayload({
+        type: 'verification.succeeded',
+        data: {
+            transactionNumber: '802926616982',
+            amount_cents: 12550,
+            verificationStatus: 'verified'
+        }
+    });
+    assert.equal(nested.transactionId, '802926616982');
+    assert.equal(nested.amountCents, 12550);
+    assert.equal(nested.verified, true);
+
+    const receiptReference = paymentVerification.normalizeVerifyEtPayload({
+        status: 'verified',
+        referenceNumber: 'EBIRR-KAAFI-> Id: 802926616982',
+        amount_cents: 12550
+    });
+    assert.equal(receiptReference.transactionId, '802926616982');
+
+    const receiptField = paymentVerification.normalizeVerifyEtPayload({
+        data: {
+            receipt: 'Receipt Ref: FT123456789',
+            amount_cents: 12550
+        },
+        status: 'verified'
+    });
+    assert.equal(receiptField.transactionId, 'FT123456789');
+
+    const completed = paymentVerification.normalizeVerifyEtPayload({
+        type: 'verification.completed',
+        status: 'verified',
+        transactionNumber: '802926616982',
+        amount: 125.5,
+        currency: 'ETB'
+    });
+    assert.equal(completed.verified, true);
+    assert.equal(completed.amountCents, 12550);
+
+    const notFound = paymentVerification.normalizeVerifyEtPayload({
+        type: 'verification.succeeded',
+        status: 'not_found',
+        transactionNumber: '802926616982',
+        amount: 125.5
+    });
+    assert.equal(notFound.isFailure, true);
+    assert.equal(notFound.verified, false);
+
+    const pending = paymentVerification.normalizeVerifyEtPayload({
+        type: 'verification.completed',
+        status: 'pending',
+        transactionNumber: '802926616982',
+        amount: 125.5
+    });
+    assert.equal(pending.verified, false);
+
+    const successOnly = paymentVerification.normalizeVerifyEtPayload({
+        type: 'verification.completed',
+        status: 'success',
+        transactionNumber: '802926616982',
+        amount: 125.5
+    });
+    assert.equal(successOnly.verified, true);
+
+    const succeededEvent = paymentVerification.normalizeVerifyEtPayload({
+        event: 'verification.succeeded',
+        transactionNumber: '802926616982',
+        amount: 125.5
+    });
+    assert.equal(succeededEvent.verified, true);
+
+    const unrelated = paymentVerification.normalizeVerifyEtPayload({
+        type: 'account.updated',
+        status: 'verified',
+        verified: true,
+        transactionNumber: '802926616982',
+        amount: 125.5
+    });
+    assert.equal(unrelated.verified, false);
+
+    const fractionalCent = paymentVerification.normalizeVerifyEtPayload({
+        type: 'verification.completed',
+        status: 'verified',
+        transactionNumber: '802926616982',
+        amount: 1.005
+    });
+    assert.equal(fractionalCent.amountCents, 0);
+});
+
+test('Webhook matching checks pending Manual Pay and COREPAY requests by reference and exact cents', async () => {
+    const calls = [];
+    mockPool.query = async (sql, params = []) => {
+        calls.push({ sql, params });
+        if (sql.includes('FROM requests r')) {
+            return { rows: [{ id: 1, amount: 125, status: 'pending', type: 'Deposit', transaction_id: 'EBIRR-> Id: 802926616982' }] };
+        }
+        if (sql.includes('FROM corepay_requests')) {
+            return { rows: [{ id: 2, amount: 125, status: 'pending', type: 'deposit', transaction_id: '802926616982' }] };
+        }
+        if (sql.includes('FROM agent_wallet_requests')) {
+            return { rows: [{ id: 3, amount: 125, status: 'pending', type: 'deposit', transaction_id: 'SMS: 802926616982' }] };
+        }
+        return { rows: [], rowCount: 0 };
+    };
+
+    const matched = await paymentVerification.findPendingRequest({
+        transactionId: '802926616982',
+        amountCents: 12500,
+        unlimited: true,
+        sourceTypes: ['manual', 'corepay', 'agent_wallet']
+    });
+    assert.deepEqual(
+        matched.candidates.map(candidate => candidate.table),
+        ['manual', 'corepay', 'agent_wallet']
+    );
+    assert.ok(calls.every(call => !/LIMIT 20/i.test(call.sql)));
+    assert.ok(calls.every(call => call.sql.includes(' ~* $2::text')));
+    assert.ok(calls
+        .filter(call => call.sql.includes('FROM agent_wallet_requests'))
+        .every(call => !/account_number/i.test(call.sql)));
+    assert.ok(calls.every(call =>
+        call.params[1].startsWith('(^|[^A-Z0-9])8[^A-Z0-9]*0')
+    ));
+
+    const mismatch = await paymentVerification.findPendingRequest({
+        transactionId: '802926616982',
+        amountCents: 12501,
+        unlimited: true,
+        sourceTypes: ['manual', 'corepay']
+    });
+    assert.equal(mismatch.candidates.length, 0);
+    assert.equal(mismatch.referenceCandidates.length, 2);
+    assert.equal(mismatch.accountCandidates.length, 2);
+
+    calls.length = 0;
+    await paymentVerification.findPendingRequest({
+        requestId: 3,
+        amountCents: 12500,
+        sourceTypes: ['agent_wallet']
+    });
+    const walletByIdLookup = calls.find(call =>
+        call.sql.includes('FROM agent_wallet_requests')
+    );
+    assert.ok(walletByIdLookup);
+    assert.doesNotMatch(walletByIdLookup.sql, /account_number/i);
+});
+
+test('Webhook duplicate blocking and user ownership use receipt/request identity, not amount', () => {
+    const verification = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'payment-verification.js'),
+        'utf8'
+    );
+
+    assert.match(verification, /regexp_replace\(upper\(COALESCE\(transaction_id, ''\)\), '\[\^A-Z0-9\]', '', 'g'\) = \$1::text/);
+    assert.match(verification, /lower\(status\) IN \('approved', 'accepted'\)/);
+    assert.match(verification, /FROM corepay_requests\s+WHERE lower\(type\) = 'deposit'/);
+    assert.match(verification, /details = \$1::text/);
+    assert.match(verification, /if \(eventId && outcome\.processed && !duplicateEvent\)/);
+    assert.match(verification, /candidate\.table === 'corepay' \? row\.user_id \|\| row\.agent_id : row\.user_id/);
+    assert.match(verification, /const requestOwnerId = mapping\.source_type === 'agent_wallet'\s+\? pendingRequest\.agent_id\s+: pendingRequest\.user_id/);
+    assert.match(verification, /webhookUserId !== String\(requestOwnerId\)/);
+    assert.match(verification, /pending request\(s\), but none belong to webhook user/);
+    assert.doesNotMatch(verification, /webhook amount-only match selected newest/);
+});
+
+test('Repeated Verify.ET receipts reject only a pending duplicate request', () => {
+    const verification = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'payment-verification.js'),
+        'utf8'
+    );
+
+    assert.match(verification, /async function rejectVerifyEtPendingDuplicate/);
+    assert.match(verification, /UPDATE requests\s+SET status = 'rejected'/);
+    assert.match(verification, /UPDATE corepay_requests\s+SET status = 'rejected'/);
+    assert.match(verification, /Verify\.ET rejected: '\s*\|\| \$2::text/);
+    assert.match(verification, /lower\(status\) = 'pending'\s+RETURNING id/);
+    assert.match(verification, /result\.isVerifyEtWebhook !== true/);
+    assert.match(verification, /await isVerifyEtReceiptAlreadyApproved\(mapping\.transaction_id\)/);
+    assert.match(verification, /async function getVerifyEtPreviouslyApprovedReceipts/);
+    assert.match(verification, /getVerifyEtPreviouslyApprovedReceipts\([\s\S]{0,100}receiptValues/);
+    assert.match(verification, /normalized\.verified && !normalized\.isFailure &&\s+normalized\.currency === 'ETB'/);
+    assert.match(verification, /Math\.round\(Number\(request\.amount\) \* 100\) !== Number\(mapping\.amount_cents\)/);
+});
+
+test('Webhook fallback uses exact amount and available payment evidence when receipt differs', () => {
+    const verification = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'payment-verification.js'),
+        'utf8'
+    );
+
+    assert.match(verification, /Verify\.ET webhook request ID \$\{verifyRequestId\} was not found/);
+    assert.match(verification, /allowFallbackMatch = true/);
+    assert.match(verification, /normalized\.verified && !normalized\.isFailure[\s\S]{0,100}normalized\.amountCents > 0/);
+    assert.match(verification, /FROM requests r[\s\S]{0,220}\(\$1::text = '' OR r\.user_id::text = \$1::text\)[\s\S]{0,100}ROUND\(r\.amount::numeric \* 100\)::integer = \$2::integer/);
+    assert.match(verification, /FROM corepay_requests r[\s\S]{0,220}\(\$1::text = '' OR r\.user_id::text = \$1::text\)[\s\S]{0,100}ROUND\(r\.amount::numeric \* 100\)::integer = \$2::integer/);
+    assert.match(verification, /!mapping && !duplicateReceiptBlocked && allowFallbackMatch &&\s+!exactReferenceCandidatesFound/);
+    assert.match(verification, /match_method: 'amount_reference_fallback'/);
+    assert.match(verification, /fallbackCandidates\.length === 1/);
+    assert.match(verification, /fallbackCandidates\.length > 1/);
+    assert.match(verification, /await isVerifyEtReceiptAlreadyApproved\(normalized\.transactionId\)/);
+    assert.match(verification, /verifyEtReference: normalized\.transactionId \|\| matchedTransactionId/);
+    assert.match(verification, /COALESCE\(raw_message, ''\) ~\* \$2::text/);
+    assert.match(verification, /unlimited: true/);
+    assert.match(verification, /const resultLimit = unlimited \? '' : ' LIMIT 20'/);
+    assert.match(verification, /match_method: 'receipt_reference'/);
+    assert.match(verification, /normalizeVerifyEtPhone\(row\.phone\) !== payerPhone/);
+    assert.match(verification, /manualReceiverAccounts\.includes\(receiverAccount\)/);
+    assert.match(verification, /verifyEtProviderMatchesConfigured\(normalized\.provider, value\)/);
+    assert.doesNotMatch(verification, /if \(!senderPhone \|\| !requestedPhone/);
+    assert.doesNotMatch(verification, /webhook has no exact user identifier/);
+    assert.match(verification, /previously credited event_id=\$\{eventId\}/);
+});
+
+test('Webhook requires matching requester phone and configured receiver before approval', () => {
+    const verification = fs.readFileSync(
+        path.join(__dirname, '..', 'api-modules', 'payment-verification.js'),
+        'utf8'
+    );
+
+    assert.match(verification, /senderPhone !== requestedPhone/);
+    assert.match(verification, /FROM agent_corepay_payment_accounts/);
+    assert.match(verification, /FROM deposit_settings/);
+    assert.match(verification, /receiverAccount !== requestAccount/);
+    assert.match(verification, /receiverMatches/);
+    assert.match(verification, /The payment sender phone does not match the requesting user phone/);
+    assert.match(verification, /The receiver account does not match a configured Manual Pay wallet\/bank account/);
+    assert.match(verification, /isVerifyEtReceiptAlreadyApproved/);
+});
