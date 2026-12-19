@@ -1,0 +1,85 @@
+<main id="quizPage" class="quiz-page">
+    <header class="quiz-hero">
+        <div>
+            <p id="quizEyebrow" class="quiz-eyebrow">QUIZ BONUS</p>
+            <h1 id="quizHeroTitle">Play. Answer. Earn.</h1>
+            <p id="quizHeroDescription">Daily Ethiopian knowledge in Amharic, plus world questions in English. Earn a share of the prize for every correct answer.</p>
+        </div>
+        <label class="quiz-language-control" for="quizLanguageSelect">
+            <span>Display language</span>
+            <select id="quizLanguageSelect" aria-label="Quiz display language">
+                <option value="en">English</option>
+                <option value="am">አማርኛ</option>
+            </select>
+        </label>
+        <div class="quiz-prize-card">
+            <span id="quizPrizeLabel">Full prize</span>
+            <strong id="quizPrizeAmount">—</strong>
+            <small id="quizPrizeNote">Paid to your balance · prorated by correct answers</small>
+        </div>
+    </header>
+
+    <section class="quiz-event-card" aria-live="polite">
+        <div class="quiz-event-top">
+            <span id="quizEventBadge" class="quiz-event-badge">Checking event…</span>
+            <span id="quizEventCountdown" class="quiz-event-countdown"></span>
+            <span id="quizRoundTag" class="quiz-round-tag" hidden></span>
+        </div>
+        <h2 id="quizEventTitle">Quiz event</h2>
+        <p id="quizEventMessage">Loading the current schedule…</p>
+        <div id="quizProgress" class="quiz-progress" hidden>
+            <div class="quiz-progress-label"><span id="quizProgressText"></span><span id="quizScoreText"></span></div>
+            <div class="quiz-progress-track"><span id="quizProgressFill"></span></div>
+        </div>
+    </section>
+
+    <section id="quizQuestionPanel" class="quiz-question-panel" hidden aria-live="polite">
+        <div class="quiz-question-header">
+            <span id="quizQuestionMeta"></span>
+            <span id="quizQuestionNumber"></span>
+            <span id="quizAnswerTimer" class="quiz-answer-timer" aria-live="off">—</span>
+        </div>
+        <h2 id="quizQuestionPrompt"></h2>
+        <form id="quizAnswerForm">
+            <div id="quizAnswerChoices" class="quiz-answer-choices"></div>
+            <div id="quizAnswerTextWrap" class="quiz-answer-text-wrap" hidden>
+                <label for="quizAnswerText">Your answer</label>
+                <input id="quizAnswerText" type="text" maxlength="1000" autocomplete="off">
+            </div>
+            <p id="quizAnswerFeedback" class="quiz-answer-feedback" role="status" aria-live="polite"></p>
+            <div class="quiz-question-actions">
+                <button id="quizSubmitAnswer" class="quiz-primary-button" type="submit">Submit answer</button>
+                <button id="quizNextQuestion" class="quiz-primary-button" type="button" hidden>Next question</button>
+            </div>
+        </form>
+    </section>
+
+    <aside class="quiz-rules">
+        <strong id="quizRulesTitle">How rewards work</strong>
+        <p id="quizRulesText">Answer every question. Your prize is split evenly across the quiz: each correct answer earns its share, and wrong answers earn nothing. For example, 1 correct answer out of 2 earns half the prize. One attempt is allowed per scheduled event.</p>
+    </aside>
+
+    <dialog id="quizResultDialog" class="quiz-result-dialog" aria-labelledby="quizResultTitle">
+        <div class="quiz-result-content">
+            <div id="quizResultIcon" class="quiz-result-icon" aria-hidden="true">🏆</div>
+            <h2 id="quizResultTitle">Quiz complete</h2>
+            <p id="quizResultMessage"></p>
+            <button id="quizResultClose" class="quiz-primary-button" type="button">Continue</button>
+        </div>
+    </dialog>
+
+    <dialog id="quizInstructionsDialog" class="quiz-result-dialog quiz-instructions-dialog" aria-labelledby="quizInstructionsTitle">
+        <div class="quiz-result-content">
+            <div class="quiz-result-icon" aria-hidden="true">🧠</div>
+            <h2 id="quizInstructionsTitle">How to play</h2>
+            <div class="quiz-instruction-copy">
+                <p id="quizInstructionsText" lang="en">Answer each question before its timer runs out. Correct answers earn an equal share of the prize; wrong or timed-out answers earn nothing. You get one attempt per event. Your current quiz is saved if you leave.</p>
+            </div>
+            <p id="quizInstructionsRound" class="quiz-instruction-round"></p>
+            <div class="quiz-instruction-actions">
+                <button id="quizInstructionsCancel" class="quiz-secondary-button" type="button">Not now</button>
+                <button id="quizStartButton" class="quiz-primary-button" type="button">Start quiz</button>
+            </div>
+        </div>
+    </dialog>
+</main>
