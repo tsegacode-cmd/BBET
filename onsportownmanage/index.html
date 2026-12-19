@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sport Own Manage - League & Tournament Management</title>
+    <link rel="stylesheet" href="onsportownmanage.css?v=20261205-modal-fix">
+</head>
+<body>
+    <div class="som-app" id="somApp">
+        <!-- Header -->
+        <header class="som-header">
+            <div class="som-header-left">
+                <span class="som-logo" aria-hidden="true">⚽</span>
+                <h1 class="som-title">SPORT <span>OWN MANAGE</span></h1>
+            </div>
+            <div class="som-header-center">
+                <div class="som-search">
+                    <input type="text" id="somSearchInput" placeholder="Search leagues, tournaments, matches..." autocomplete="off">
+                    <div class="som-search-results" id="somSearchResults" hidden></div>
+                </div>
+            </div>
+            <div class="som-header-right">
+                <div class="som-status" id="somStatus">Ready</div>
+                <button class="som-btn som-btn-primary" id="somPublishAll" type="button">Publish All to Main</button>
+                <button class="som-btn som-btn-secondary" id="somLogoutBtn" type="button">Logout</button>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <div class="som-layout">
+            <!-- Left Sidebar: League & Tournament Tree -->
+            <aside class="som-sidebar" id="somSidebar">
+                <div class="som-bar-head">
+                    <span class="som-bar-title">LEAGUES & TOURNAMENTS</span>
+                    <div class="som-bar-actions">
+                        <button class="som-icon-btn" id="somAddLeagueBtn" type="button" title="Add League" aria-label="Add League">➕</button>
+                        <button class="som-icon-btn" id="somAddTournamentBtn" type="button" title="Add Tournament" aria-label="Add Tournament">🏆</button>
+                    </div>
+                </div>
+
+                <div class="som-tree" id="somTree">
+                    <!-- Leagues and tournaments injected here -->
+                </div>
+
+                <!-- League/Tournament Form Modal -->
+                <div class="som-modal" id="somLeagueModal" hidden>
+                    <div class="som-modal-backdrop" id="somLeagueModalBackdrop"></div>
+                    <div class="som-modal-card">
+                        <div class="som-modal-head">
+                            <h3 id="somLeagueModalTitle">Add League</h3>
+                            <button class="som-modal-close" id="somLeagueModalClose" type="button" aria-label="Close">&times;</button>
+                        </div>
+                        <form class="som-modal-form" id="somLeagueForm">
+                            <input type="hidden" id="somLeagueEditId" name="editId">
+                            <input type="hidden" id="somLeagueType" name="type" value="league">
+                            <div class="som-form-row">
+                                <label>Code:
+                                    <input type="text" name="code" required placeholder="e.g., EPL, UCL, CUP" maxlength="10">
+                                </label>
+                            </div>
+                            <div class="som-form-row">
+                                <label>Name:
+                                    <input type="text" name="name" required placeholder="e.g., Premier League, Champions League">
+                                </label>
+                            </div>
+                            <div class="som-form-row">
+                                <label>Sport:
+                                    <select name="sport" required>
+                                        <option value="football">Football</option>
+                                        <option value="basketball">Basketball</option>
+                                        <option value="tennis">Tennis</option>
+                                        <option value="handball">Handball</option>
+                                        <option value="ice-hockey">Ice Hockey</option>
+                                        <option value="volleyball">Volleyball</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="som-form-row">
+                                <label>Type:
+                                    <select name="leagueType" required>
+                                        <option value="league">League</option>
+                                        <option value="tournament">Tournament</option>
+                                        <option value="cup">Cup</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="som-form-row">
+                                <label>Country:
+                                    <input type="text" name="country" placeholder="e.g., England, International, Ethiopia">
+                                </label>
+                            </div>
+                            <div class="som-form-row">
+                                <label>Season:
+                                    <input type="text" name="season" placeholder="e.g., 2024/25, 2024">
+                                </label>
+                            </div>
+                            <div class="som-form-row">
+                                <label>
+                                    <input type="checkbox" name="isActive" checked>
+                                    <span class="som-toggle-slider"></span>
+                                    <span class="som-toggle-label">Active</span>
+                                </label>
+                            </div>
+                            <div class="som-form-row">
+                                <label>
+                                    <input type="checkbox" name="isPublished">
+                                    <span class="som-toggle-slider"></span>
+                                    <span class="som-toggle-label">Published</span>
+                                </label>
+                            </div>
+                            <div class="som-modal-actions">
+                                <button type="button" class="som-btn som-btn-secondary" id="somLeagueCancelBtn">Cancel</button>
+                                <button type="submit" class="som-btn som-btn-primary">Save</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center: Calendar & Match List -->
+            <section class="som-main" id="somMain">
+                <nav class="som-main-tabs" aria-label="Sport management tabs">
+                    <button class="som-main-tab is-on" data-main-tab="matches" type="button" aria-selected="true">Matches</button>
+                    <button class="som-main-tab" data-main-tab="picked" type="button" aria-selected="false">Picked Matches</button>
+                    <button class="som-main-tab" data-main-tab="risk" type="button" aria-selected="false">Odd &amp; Risk</button>
+                </nav>
+
+                <section class="som-main-panel som-picked-panel" id="somPickedPanel" hidden>
+                    <div class="som-feature-head">
+                        <div>
+                            <h2>Picked match cards</h2>
+                            <p>Five upcoming posted matches are prefilled with the lowest available winner odd. Change any selection before saving and publishing.</p>
+                        </div>
+                        <span class="som-publish-mode">AUTO PUBLISH ON SAVE</span>
+                    </div>
+                    <form id="somPickedCardForm" class="som-picked-form">
+                        <input type="hidden" id="somPickedCardId">
+                        <label class="som-picked-title-label" for="somPickedCardTitle">Card title</label>
+                        <input id="somPickedCardTitle" class="som-picked-title-input" type="text" maxlength="80" placeholder="Multiple of the Day" required>
+                        <div id="somPickedMatchRows" class="som-picked-match-rows"></div>
+                        <div class="som-picked-form-actions">
+                            <button class="som-btn som-btn-primary" id="somPickedCardSave" type="submit">Save &amp; Publish Card</button>
+                            <button class="som-btn som-btn-secondary" id="somPickedCardCancel" type="button" hidden>Cancel Edit</button>
+                        </div>
+                    </form>
+                    <div class="som-picked-cards-head">
+                        <h3>Published and draft cards</h3>
+                        <button class="som-btn som-btn-secondary" id="somPickedCardsRefresh" type="button">Refresh list</button>
+                    </div>
+                    <div id="somPickedCardsList" class="som-picked-cards-list" aria-live="polite"></div>
+                </section>
+
+                <section class="som-main-panel som-risk-panel" id="somRiskPanel" hidden>
+                    <div class="som-feature-head">
+                        <div>
+                            <h2>Odds &amp; risk controls</h2>
+                            <p>Limit the maximum open potential payout on any single match market selection.</p>
+                        </div>
+                    </div>
+                    <form id="somRiskSettingsForm" class="som-risk-form">
+                        <label class="som-risk-limit-label" for="somRiskLiabilityLimit">Maximum selection liability (ETB)</label>
+                        <input id="somRiskLiabilityLimit" type="number" min="1" max="1000000000" step="1" required>
+                        <label class="som-risk-toggle">
+                            <input id="somRiskEnabled" type="checkbox">
+                            <span>Enforce maximum liability and reject bets that would exceed it</span>
+                        </label>
+                        <label class="som-risk-toggle">
+                            <input id="somAutoOddsEnabled" type="checkbox">
+                            <span>Auto-fill default markets and odds when adding a match</span>
+                        </label>
+                        <label class="som-risk-toggle">
+                            <input id="somAutoRiskOddsEnabled" type="checkbox">
+                            <span>Automatically lower odds as exposure approaches the limit</span>
+                        </label>
+                        <p class="som-risk-note">Automatic odds only move down, by at most 10% per adjustment. Adjustment starts at 75% of the limit; odds never increase without a manual change. Customers see the changed price in red and must accept it before a bet is booked.</p>
+                        <button class="som-btn som-btn-primary" id="somRiskSettingsSave" type="submit">Save Odd &amp; Risk Settings</button>
+                    </form>
+                </section>
+
+                <!-- Calendar Bar -->
+                <div class="som-calendar-bar" id="somCalendarBar">
+                    <div class="som-calendar-nav">
+                        <button class="som-cal-nav-btn" id="somCalPrevMonth" type="button" aria-label="Previous month">‹</button>
+                        <span class="som-cal-month-year" id="somCalMonthYear">October 2026</span>
+                        <button class="som-cal-nav-btn" id="somCalNextMonth" type="button" aria-label="Next month">›</button>
+                    </div>
+                    <div class="som-calendar-weekdays" id="somCalWeekdays"></div>
+                    <div class="som-calendar-grid" id="somCalGrid"></div>
+                </div>
+
+                <!-- Date Filter Tabs -->
+                <div class="som-date-filters" id="somDateFilters">
+                    <button class="som-date-filter-btn is-on" data-filter="all" type="button">ALL</button>
+                    <button class="som-date-filter-btn" data-filter="today" type="button">TODAY</button>
+                    <button class="som-date-filter-btn" data-filter="tomorrow" type="button">TOMORROW</button>
+                    <button class="som-date-filter-btn" data-filter="week" type="button">THIS WEEK</button>
+                    <button class="som-date-filter-btn" data-filter="month" type="button">THIS MONTH</button>
+                    <button class="som-date-filter-btn" data-filter="custom" type="button">CUSTOM</button>
+                </div>
+
+                <!-- Match List Grouped by League -->
+                <div class="som-match-groups" id="somMatchGroups">
+                    <!-- Match groups injected here -->
+                </div>
+
+                <!-- Match Odds Modal -->
+                <div class="som-modal" id="somMatchModal" hidden>
+                    <div class="som-modal-backdrop" id="somMatchModalBackdrop"></div>
+                    <div class="som-modal-card som-modal-wide">
+                        <div class="som-modal-head">
+                            <span class="som-panel-title">MATCH MARKETS</span>
+                            <button class="som-modal-close" id="somMatchModalClose" type="button" aria-label="Close">&times;</button>
+                        </div>
+                        <div class="som-modal-body" id="somMatchModalBody"></div>
+                        <div class="som-modal-foot">
+                            <button type="button" class="som-btn som-btn-secondary" id="somMatchCancelBtn">Cancel</button>
+                            <button type="button" class="som-btn som-btn-primary" id="somMatchSaveBtn">Save Odds</button>
+                            <button type="button" class="som-btn som-btn-success" id="somMatchPublishBtn">Save & Publish</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Match Modal -->
+                <div class="som-modal" id="somAddMatchModal" hidden>
+                    <div class="som-modal-backdrop" id="somAddMatchModalBackdrop"></div>
+                    <div class="som-modal-card">
+                        <div class="som-modal-head">
+                            <h3>Add Match</h3>
+                            <button class="som-modal-close" id="somAddMatchModalClose" type="button" aria-label="Close">&times;</button>
+                        </div>
+                        <form class="som-modal-form" id="somAddMatchForm">
+                            <div class="som-form-row">
+                                <label>League:
+                                    <div class="som-league-select-wrapper">
+                                        <input type="text" id="somAddMatchLeagueSearch" class="som-league-search-input" placeholder="Search leagues..." autocomplete="off" aria-label="Search leagues">
+                                        <select name="league_code" id="somAddMatchLeagueCode" required>
+                                            <option value="">Select League</option>
+                                            <option value="__new__">+ Add New League...</option>
+                                        </select>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="som-form-row" id="somAddMatchNewLeagueRow" hidden>
+                                <label>New League Details:
+                                    <input type="text" id="somAddMatchNewLeagueCode" placeholder="League Code (e.g., EPL)" maxlength="10">
+                                    <input type="text" id="somAddMatchNewLeagueName" placeholder="League Name (e.g., Premier League)">
+                                    <select id="somAddMatchNewLeagueSport">
+                                        <option value="football">Football</option>
+                                        <option value="basketball">Basketball</option>
+                                        <option value="tennis">Tennis</option>
+                                        <option value="handball">Handball</option>
+                                        <option value="ice-hockey">Ice Hockey</option>
+                                        <option value="volleyball">Volleyball</option>
+                                    </select>
+                                    <input type="text" id="somAddMatchNewLeagueCountry" placeholder="Country (e.g., England)">
+                                    <button type="button" class="som-btn som-btn-primary" id="somAddMatchSaveNewLeague">Save League</button>
+                                    <button type="button" class="som-btn som-btn-secondary" id="somAddMatchCancelNewLeague">Cancel</button>
+                                </label>
+                            </div>
+                            <div class="som-form-row">
+                                <label>League Name (auto-filled):
+                                    <input type="text" id="somAddMatchLeagueName" name="league_name" readonly placeholder="League name will appear here">
+                                </label>
+                            </div>
+                            <div class="som-form-row">
+                                <label>Home Team:
+                                    <div class="som-club-select-wrapper">
+                                        <input type="text" id="somAddMatchHomeSearch" class="som-club-search-input" placeholder="Search or type new club..." autocomplete="off" aria-label="Search home clubs">
+                                        <select name="home_team_name" id="somAddMatchHomeClub" required>
+                                            <option value="">Select Club</option>
+                                            <option value="__new__">+ Add New Club...</option>
+                                        </select>
+                                        <input type="hidden" name="home_team_code" id="somAddMatchHomeCode">
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="som-form-row">
+                                <label>Away Team:
+                                    <div class="som-club-select-wrapper">
+                                        <input type="text" id="somAddMatchAwaySearch" class="som-club-search-input" placeholder="Search or type new club..." autocomplete="off" aria-label="Search away clubs">
+                                        <select name="away_team_name" id="somAddMatchAwayClub" required>
+                                            <option value="">Select Club</option>
+                                            <option value="__new__">+ Add New Club...</option>
+                                        </select>
+                                        <input type="hidden" name="away_team_code" id="somAddMatchAwayCode">
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="som-form-row" id="somAddMatchNewClubRow" hidden>
+                                <label>New Club Details:
+                                    <input type="text" id="somAddMatchNewClubName" placeholder="Club Name (e.g., Arsenal)">
+                                    <input type="text" id="somAddMatchNewClubCode" placeholder="Club Code (e.g., ARS)" maxlength="5">
+                                    <select id="somAddMatchNewClubLeague">
+                                        <option value="">Select League for Club</option>
+                                    </select>
+                                    <input type="text" id="somAddMatchNewClubCountry" placeholder="Country (e.g., England)">
+                                    <input type="file" id="somAddMatchNewClubLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-label="Upload club logo">
+                                    <small id="somAddMatchNewClubLogoHint">Upload a club logo (PNG, JPG, WEBP or SVG). Maximum 1.5 MB.</small>
+                                    <img id="somAddMatchNewClubLogoPreview" alt="New club logo preview" hidden>
+                                    <input type="color" id="somAddMatchNewClubPrimaryColor" value="#334155">
+                                    <input type="color" id="somAddMatchNewClubSecondaryColor" value="#94a3b8">
+                                    <select id="somAddMatchNewClubKitType">
+                                        <option value="solid">Solid</option>
+                                        <option value="stripes">Stripes</option>
+                                        <option value="hoops">Hoops</option>
+                                        <option value="halves">Halves</option>
+                                        <option value="sash">Sash</option>
+                                    </select>
+                                    <button type="button" class="som-btn som-btn-primary" id="somAddMatchSaveNewClub">Save Club</button>
+                                    <button type="button" class="som-btn som-btn-secondary" id="somAddMatchCancelNewClub">Cancel</button>
+                                </label>
+                            </div>
+                            <div class="som-form-row">
+                                <label>Kickoff Date & Time:
+                                    <input type="datetime-local" name="kickoff" required>
+                                </label>
+                            </div>
+                            <div class="som-form-row">
+                                <label>Sport:
+                                    <select name="sport" id="somAddMatchSport" required>
+                                        <option value="football">Football</option>
+                                        <option value="basketball">Basketball</option>
+                                        <option value="tennis">Tennis</option>
+                                        <option value="handball">Handball</option>
+                                        <option value="ice-hockey">Ice Hockey</option>
+                                        <option value="volleyball">Volleyball</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="som-modal-actions">
+                                <button type="button" class="som-btn som-btn-secondary" id="somAddMatchCancelBtn">Cancel</button>
+                                <button type="submit" class="som-btn som-btn-primary">Save Match</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Bulk Publish Modal -->
+                <div class="som-modal" id="somBulkPublishModal" hidden>
+                    <div class="som-modal-backdrop" id="somBulkPublishBackdrop"></div>
+                    <div class="som-modal-card">
+                        <div class="som-modal-head">
+                            <h3>Bulk Publish</h3>
+                            <button class="som-modal-close" id="somBulkPublishClose" type="button" aria-label="Close">&times;</button>
+                        </div>
+                        <div class="som-modal-body">
+                            <p>Publish <strong id="somBulkCount">0</strong> matches to main page?</p>
+                            <div class="som-form-row">
+                                <label>
+                                    <input type="checkbox" id="somBulkIncludeOdds" checked>
+                                    <span class="som-toggle-slider"></span>
+                                    <span class="som-toggle-label">Include odds updates</span>
+                                </label>
+                            </div>
+                            <div class="som-form-row">
+                                <label>
+                                    <input type="checkbox" id="somBulkNotify">
+                                    <span class="som-toggle-slider"></span>
+                                    <span class="som-toggle-label">Notify users</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="som-modal-actions">
+                            <button type="button" class="som-btn som-btn-secondary" id="somBulkCancelBtn">Cancel</button>
+                            <button type="button" class="som-btn som-btn-primary" id="somBulkConfirmBtn">Publish</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Sidebar: Quick Actions & Stats -->
+            <aside class="som-rightbar" id="somRightbar">
+                <!-- Quick Stats -->
+                <section class="som-panel som-statspanel">
+                    <div class="som-panel-head">
+                        <span class="som-panel-title">QUICK STATS</span>
+                    </div>
+                    <div class="som-stats-grid" id="somStatsGrid">
+                        <div class="som-stat-card">
+                            <span class="som-stat-label">Leagues</span>
+                            <span class="som-stat-value" id="somStatLeagues">0</span>
+                        </div>
+                        <div class="som-stat-card">
+                            <span class="som-stat-label">Tournaments</span>
+                            <span class="som-stat-value" id="somStatTournaments">0</span>
+                        </div>
+                        <div class="som-stat-card">
+                            <span class="som-stat-label">Matches (Draft)</span>
+                            <span class="som-stat-value" id="somStatDraft">0</span>
+                        </div>
+                        <div class="som-stat-card">
+                            <span class="som-stat-label">Matches (Published)</span>
+                            <span class="som-stat-value" id="somStatPublished">0</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Actions -->
+                <section class="som-panel som-actionspanel">
+                    <div class="som-panel-head">
+                        <span class="som-panel-title">QUICK ACTIONS</span>
+                    </div>
+                    <div class="som-actions-grid" id="somActionsGrid">
+                        <button class="som-action-btn" id="somActionAddMatch" type="button">
+                            <span class="som-action-icon">➕</span>
+                            <span class="som-action-text">Add Match</span>
+                        </button>
+                        <button class="som-action-btn" id="somActionImport" type="button">
+                            <span class="som-action-icon">📥</span>
+                            <span class="som-action-text">Import Fixtures</span>
+                        </button>
+                        <button class="som-action-btn" id="somActionExport" type="button">
+                            <span class="som-action-icon">📤</span>
+                            <span class="som-action-text">Export Data</span>
+                        </button>
+                        <button class="som-action-btn" id="somActionAutoOdds" type="button">
+                            <span class="som-action-icon">🎲</span>
+                            <span class="som-action-text">Auto Generate Odds</span>
+                        </button>
+                        <button class="som-action-btn" id="somActionValidate" type="button">
+                            <span class="som-action-icon">✅</span>
+                            <span class="som-action-text">Validate All</span>
+                        </button>
+                        <button class="som-action-btn" id="somActionClearDrafts" type="button">
+                            <span class="som-action-icon">🗑️</span>
+                            <span class="som-action-text">Clear Drafts</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Recent Activity -->
+                <section class="som-panel som-activitypanel">
+                    <div class="som-panel-head">
+                        <span class="som-panel-title">RECENT ACTIVITY</span>
+                    </div>
+                    <div class="som-activity-list" id="somActivityList">
+                        <div class="som-empty">No activity yet</div>
+                    </div>
+                </section>
+            </aside>
+        </div>
+
+        <!-- Toast Container -->
+        <div class="som-toast-container" id="somToastContainer"></div>
+    </div>
+
+    <script src="onsportownmanage.js?v=20261105194301"></script>
+</body>
+</html>
