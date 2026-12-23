@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <title>Cashier Bingo · Caller Display</title>
+  <link rel="stylesheet" href="/cashier/bingo/display.css?v=20261120-background-call-audio">
+  <script src="/cashier/theme.js?v=20261115143430" defer></script>
+</head>
+<body>
+  <main class="bingo-display" id="bingo-display">
+    <header class="display-header">
+      <div class="display-brand"><span class="display-logo">B</span><div><strong>SELAM GAMES</strong><small>75-BALL BINGO</small></div></div>
+      <div class="display-round"><small>ROUND</small><strong id="display-round">—</strong></div>
+      <div class="display-status"><span id="display-status-dot"></span><strong id="display-status">CONNECTING</strong></div>
+      <div class="display-clock"><small id="display-timer-label">NEXT BALL</small><strong id="display-timer">—</strong></div>
+      <button id="display-sound-toggle" type="button" class="fullscreen-button" aria-pressed="true">Mute call audio</button>
+      <button id="display-fullscreen" type="button" class="fullscreen-button">⛶ Fullscreen</button>
+    </header>
+
+    <section class="display-summary">
+      <div><small>PER CARD STAKE</small><strong id="display-card-stake">—</strong></div>
+      <div><small>JACKPOT</small><strong id="display-jackpot">0.00 ETB</strong></div>
+      <div class="pattern-summary"><small>WINNING PATTERN</small><strong id="display-pattern">LINE</strong><span id="display-pattern-label">Any row, column, or diagonal</span><div id="display-pattern-grid" class="pattern-grid" aria-label="Animated winning pattern"></div></div>
+    </section>
+
+    <section id="display-booking-panel" class="display-booking-panel" hidden>
+      <div class="display-section-heading">
+        <div><p class="display-eyebrow">LIVE CARD AVAILABILITY</p><h2>400 permanent cards</h2></div>
+        <span id="display-booking-counts">0 booked · 0 selected · 400 available</span>
+      </div>
+      <div class="display-card-legend" aria-label="Card status legend">
+        <span><i class="booked-mark"></i>Booked · red</span>
+        <span><i class="selected-mark"></i>Selected · green</span>
+        <span><i class="available-mark"></i>Available</span>
+      </div>
+      <div id="display-card-availability" class="display-card-availability" role="list" aria-label="Live availability of cards 1 through 400"></div>
+    </section>
+
+    <section id="display-live-row" class="display-live-row" hidden>
+      <div class="current-ball-panel">
+        <p class="display-eyebrow">CURRENT BALL</p>
+        <div id="display-current-ball" class="current-ball empty"><span>—</span></div>
+        <div id="display-recent-balls" class="recent-balls" aria-label="Last three called balls"></div>
+      </div>
+      <div class="caller-board-panel">
+        <div class="caller-board-heading"><div><p class="display-eyebrow">CALLED NUMBERS</p><h2>Live caller board</h2></div><strong id="display-called-count">0 / 75</strong></div>
+        <div id="display-bingo-columns" class="bingo-rows" aria-label="Bingo numbers arranged in B I N G O rows"></div>
+      </div>
+    </section>
+
+    <section id="display-winners" class="display-winners" hidden>
+      <div class="display-section-heading"><div><p class="display-eyebrow">VERIFIED CLAIMS</p><h2>Winning cards</h2></div><span id="display-winner-count">0 / 3 CHECKS</span></div>
+      <div id="display-winner-cards" class="display-winner-cards"><p class="display-empty">Winners will appear here after the caller verifies each card.</p></div>
+    </section>
+  </main>
+  <section id="display-winner-notification" class="winner-notification" aria-live="assertive" aria-label="New Bingo winner" hidden>
+    <div class="winner-notification-heading">
+      <div><p class="display-eyebrow">WINNER VERIFIED</p><h2 id="notification-winner-title">BINGO!</h2></div>
+      <button id="notification-dismiss" type="button" aria-label="Dismiss winner notification">×</button>
+    </div>
+    <div class="winner-notification-body">
+      <div id="notification-winner-card" class="display-winner-card notification-card"></div>
+      <div class="winner-notification-details">
+        <strong id="notification-winner-player"></strong>
+        <span id="notification-winner-payout"></span>
+        <small id="notification-winner-round"></small>
+      </div>
+    </div>
+  </section>
+  <div id="display-error" class="display-error" role="status" aria-live="polite"></div>
+  <script src="/cashier/background-music.js?v=20261116-default-muted" defer></script>
+  <script src="/js/round-format.js?v=20261116-all-game-rounds" defer></script>
+  <script src="/cashier/bingo/display.js?v=20261120-background-call-audio-auto-1" defer></script>
+</body>
+</html>

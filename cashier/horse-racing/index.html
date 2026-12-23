@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07121e">
+  <title>Cashier Horse Racing</title>
+  <link rel="stylesheet" href="/cashier/racing/racing.css?v=20261121-ticket-check-redeem">
+</head>
+<body data-race-game="horse">
+  <div class="race-shell">
+    <aside class="race-sidebar">
+      <a class="race-brand" href="/cashier/"><span class="race-brand-icon">G</span><span><strong>SELAM GAMES</strong><small>CASHIER RACING</small></span></a>
+      <nav class="race-nav" aria-label="Cashier navigation">
+        <a href="/cashier/">Cashier home</a>
+        <a href="/cashier/shop-dashboard/">Shop dashboard</a>
+        <a href="/cashier/virtual%20football/">Virtual Football</a>
+        <a href="/cashier/dog-racing/">Dog Racing</a>
+        <a class="active" href="/cashier/horse-racing/">Horse Racing</a>
+        <a href="/cashier/car-racing/">Car Racing</a>
+        <a href="/cashier/redkeno/">Red Keno</a>
+        <a href="/cashier/spinwin/">Spin Win VR</a>
+      </nav>
+      <div class="race-sidebar-note">Virtual race animation · Server-set official results</div>
+    </aside>
+    <main class="race-main">
+      <header class="race-topbar">
+        <div class="race-heading">
+          <button class="race-menu race-top-actions" id="race-menu" type="button" aria-label="Toggle navigation">Menu</button>
+          <div><h1 id="race-game-title">Horse Racing</h1><p id="race-profile">Loading cashier account…</p></div>
+        </div>
+        <div class="race-top-actions">
+          <span class="race-balance" id="race-balance">Cash float · -- ETB</span>
+          <button id="race-launch-display" type="button">Launch display</button>
+          <button id="race-refresh" type="button">Refresh</button>
+          <button id="race-signout" type="button">Sign out</button>
+        </div>
+      </header>
+      <div class="race-alert" id="race-alert" role="status" aria-live="polite"></div>
+      <div class="race-grid">
+        <section class="race-panel race-stage-panel" aria-label="Horse race live animation">
+          <div class="race-stage-top"><h2>LIVE RACE ARENA <span id="race-round"></span></h2><span class="race-phase phase-betting" id="race-phase">CONNECTING</span></div>
+          <canvas class="race-scene" id="race-canvas" aria-label="Animated horse race track"></canvas>
+          <div class="race-scene-caption"><span>Official results are produced by the race service.</span><button class="race-top-actions" id="race-fullscreen" type="button">Fullscreen</button></div>
+          <div class="race-winner" id="race-result" hidden><strong></strong><span></span></div>
+        </section>
+        <section class="race-panel race-bet-panel">
+          <div class="race-countdown-box">
+            <small id="race-countdown-caption">BETTING CLOSES IN</small>
+            <span class="race-round">Select one horse to win</span>
+            <strong class="race-clock" id="race-clock">--:--</strong>
+          </div>
+          <h2>Choose your runner</h2>
+          <div class="race-runners" id="race-runners"></div>
+          <div class="race-form">
+            <label for="race-customer">Customer name (optional)</label>
+            <input id="race-customer" maxlength="60" autocomplete="off" placeholder="Walk-in customer">
+            <label for="race-stake">Stake amount · ETB</label>
+            <input id="race-stake" type="number" min="0.01" max="1000000" step="0.01" value="10" inputmode="decimal">
+            <div class="race-selection-summary"><span>Selection</span><strong id="race-selected-runner">Choose a racer</strong></div>
+            <div class="race-selection-summary"><span>Possible win</span><strong class="race-potential" id="race-potential">0.00 ETB</strong></div>
+            <button class="race-place" id="race-place" type="button" disabled>BOOK BET &amp; PRINT TICKET</button>
+            <p class="race-note">Possible win includes the original stake. Bets close when the countdown ends.</p>
+          </div>
+        </section>
+      </div>
+      <section class="race-panel race-history-panel">
+        <div class="race-history-heading"><h2>Recent horse-racing tickets</h2><div class="race-history-actions"><button id="race-check-ticket" type="button">Check result</button><button id="race-redeem-ticket" type="button">Redeem ticket</button><button id="race-history-refresh" type="button">Refresh</button></div></div>
+        <div class="race-history-scroll"><table class="race-history"><thead><tr><th>Race</th><th>Ticket</th><th>Horse</th><th>Stake</th><th>Possible win</th><th>Status</th><th>Actions</th></tr></thead><tbody id="race-history"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+  <section class="race-receipt" id="race-receipt" aria-label="Race betting ticket"></section>
+  <dialog class="race-ticket-dialog" id="race-ticket-dialog" aria-labelledby="race-ticket-dialog-title">
+    <form id="race-ticket-form">
+      <header><h2 id="race-ticket-dialog-title">Check racing ticket result</h2><button id="race-ticket-close" type="button" aria-label="Close">×</button></header>
+      <label for="race-ticket-code">Ticket number</label>
+      <input id="race-ticket-code" autocomplete="off" maxlength="32" placeholder="Scan or enter ticket number" required>
+      <div id="race-ticket-result" aria-live="polite"></div>
+      <footer><button id="race-ticket-check" type="submit">Check result</button><button id="race-ticket-redeem" type="button" hidden>Redeem ticket</button></footer>
+    </form>
+  </dialog>
+  <script src="/public/js/site-settings.js?v=20261115143430"></script>
+  <script src="/js/round-format.js?v=20261116-all-game-rounds" defer></script>
+  <script src="/cashier/racing/racing-canvas.js?v=20261116-all-game-rounds" defer></script>
+  <script src="/cashier/racing/racing.js?v=20261121-ticket-check-redeem" defer></script>
+  <script src="/cashier/cashier-wallet-panel.js?v=grand-package-balance-1" defer></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07141d">
+  <title>Cashier Red Keno</title>
+  <link rel="stylesheet" href="/red-keno/red-keno.css?v=20261121-single-paper-print">
+  <link rel="stylesheet" href="/cashier/redkeno/redkeno.css?v=20261116-standard-hit-rtp-levels-1">
+  <script src="/cashier/theme.js?v=20261115143430" defer></script>
+</head>
+<body class="cashier-redkeno-body">
+  <div class="cashier-redkeno-shell">
+    <aside class="cashier-redkeno-sidebar" id="cashier-redkeno-sidebar">
+      <a class="cashier-redkeno-brand" href="/cashier/">
+        <span class="cashier-redkeno-brand-icon" aria-hidden="true">80</span>
+        <span class="cashier-redkeno-brand-label">
+          <strong>SELAM GAMES</strong>
+          <small>CASHIER DESK</small>
+        </span>
+      </a>
+      <nav class="cashier-redkeno-nav" aria-label="Cashier navigation">
+        <a href="/cashier/" aria-label="Cashier home"><span class="cashier-redkeno-nav-icon" aria-hidden="true">⌂</span><span class="cashier-redkeno-nav-label">Cashier home</span></a>
+        <a href="/cashier/shop-dashboard/" aria-label="Shop dashboard"><span class="cashier-redkeno-nav-icon" aria-hidden="true">▦</span><span class="cashier-redkeno-nav-label">Shop dashboard</span></a>
+        <a class="active" href="/cashier/redkeno/" aria-label="Red Keno"><span class="cashier-redkeno-nav-icon" aria-hidden="true">●</span><span class="cashier-redkeno-nav-label">Red Keno</span></a>
+        <a href="/cashier/virtual%20football/" aria-label="Virtual Football"><span class="cashier-redkeno-nav-icon" aria-hidden="true">⚽</span><span class="cashier-redkeno-nav-label">Virtual Football</span></a>
+        <a href="/cashier/dog-racing/" aria-label="Dog Racing"><span class="cashier-redkeno-nav-icon" aria-hidden="true">D</span><span class="cashier-redkeno-nav-label">Dog Racing</span></a>
+        <a href="/cashier/horse-racing/" aria-label="Horse Racing"><span class="cashier-redkeno-nav-icon" aria-hidden="true">H</span><span class="cashier-redkeno-nav-label">Horse Racing</span></a>
+        <a href="/cashier/car-racing/" aria-label="Car Racing"><span class="cashier-redkeno-nav-icon" aria-hidden="true">C</span><span class="cashier-redkeno-nav-label">Car Racing</span></a>
+        <a href="/cashier/bingo/" aria-label="Bingo"><span class="cashier-redkeno-nav-icon" aria-hidden="true">●</span><span class="cashier-redkeno-nav-label">Bingo</span></a>
+        <a href="/cashier/spinwin/" aria-label="Spin Win VR"><span class="cashier-redkeno-nav-icon" aria-hidden="true">◉</span><span class="cashier-redkeno-nav-label">Spin Win VR</span></a>
+      </nav>
+    </aside>
+
+    <main class="cashier-redkeno-main">
+      <header class="cashier-redkeno-bar">
+        <div class="cashier-redkeno-heading">
+          <button class="cashier-redkeno-sidebar-toggle" id="cashier-redkeno-sidebar-toggle" type="button" aria-label="Toggle navigation" aria-expanded="true">☰</button>
+          <div>
+            <strong>Red Keno</strong>
+            <span id="cashier-redkeno-profile">Loading cashier account…</span>
+          </div>
+        </div>
+        <div class="cashier-redkeno-header-actions">
+          <span class="cashier-redkeno-balance" id="cashier-redkeno-balance">Balance: -- ETB</span>
+          <button class="cashier-redkeno-display" id="cashier-redkeno-open-display" type="button">Launch display</button>
+          <button class="cashier-redkeno-results" id="cashier-redkeno-open-results" type="button">Result checker</button>
+          <button class="cashier-redkeno-redeem" id="cashier-redkeno-open-redeem" type="button">Redeem ticket</button>
+          <button class="cashier-redkeno-signout" id="cashier-redkeno-signout" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <section id="cashier-redkeno-game" aria-live="polite">
+        <p class="cashier-redkeno-error">Loading Red Keno…</p>
+      </section>
+
+      <dialog class="cashier-redkeno-print-pending" id="cashier-redkeno-print-pending" aria-labelledby="cashier-redkeno-print-title" aria-describedby="cashier-redkeno-print-description">
+        <div class="cashier-redkeno-print-copy">
+          <h2 id="cashier-redkeno-print-title">Confirm ticket print</h2>
+          <p id="cashier-redkeno-print-description">Confirm only if the ticket paper printed.</p>
+        </div>
+        <div class="cashier-redkeno-print-pending-actions">
+          <button id="cashier-redkeno-print-not-printed" type="button" disabled>Not printed</button>
+          <button id="cashier-redkeno-print-confirmed" class="primary" type="button" disabled>Printed · Book &amp; collect</button>
+        </div>
+      </dialog>
+    </main>
+  </div>
+
+  <dialog class="cashier-redkeno-redeem-dialog" id="cashier-redkeno-redeem-dialog">
+    <form id="cashier-redkeno-redeem-form" method="dialog">
+      <h2>Redeem Red Keno ticket</h2>
+      <p>Scan the ticket barcode or enter its 19-digit number. Only settled tickets can be redeemed.</p>
+      <label for="cashier-redkeno-ticket-code">Ticket number</label>
+      <input id="cashier-redkeno-ticket-code" name="ticketCode" inputmode="numeric" autocomplete="off" maxlength="32" required>
+      <p class="cashier-redkeno-redeem-result" id="cashier-redkeno-redeem-result" role="status" aria-live="polite"></p>
+      <div class="cashier-redkeno-redeem-actions">
+        <button type="button" id="cashier-redkeno-redeem-close">Close</button>
+        <button type="submit" id="cashier-redkeno-redeem-submit">Check &amp; redeem</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="cashier-redkeno-results-dialog" id="cashier-redkeno-results-dialog">
+    <form id="cashier-redkeno-results-form" method="dialog">
+      <h2>Red Keno result checker</h2>
+      <div class="cashier-redkeno-result-row cashier-redkeno-result-row--draw">
+        <label for="cashier-redkeno-draw-id">Draw ID</label>
+        <input id="cashier-redkeno-draw-id" name="drawId" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="Enter round number">
+        <button type="button" id="cashier-redkeno-result-load-draw">Load draw</button>
+      </div>
+      <div class="cashier-redkeno-result-row cashier-redkeno-result-row--ticket">
+        <label for="cashier-redkeno-result-ticket">Ticket number</label>
+        <input id="cashier-redkeno-result-ticket" name="resultTicket" inputmode="numeric" autocomplete="off" maxlength="32" placeholder="Scan or enter 19-digit ticket">
+        <button type="button" id="cashier-redkeno-result-check-ticket">Check ticket</button>
+      </div>
+      <div class="cashier-redkeno-result-body" id="cashier-redkeno-result-body" aria-live="polite"></div>
+      <div class="cashier-redkeno-results-actions">
+        <button type="button" id="cashier-redkeno-results-close">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/cashier/background-music.js?v=20261116-default-muted" defer></script>
+  <script src="/cashier/redkeno/redkeno.js?v=20261121-redkeno-single-call-fallback" defer></script>
+  <script src="/cashier/cashier-wallet-panel.js?v=grand-package-balance-1" defer></script>
+</body>
+</html>

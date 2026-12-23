@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/media/logo22.png">
+    <title>Root Portal - Kasa Games</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="dialogs.css?v=20261202-central-dialogs-1">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Background Animation -->
+        <div class="bg-animation">
+            <div class="star star-1">✦</div>
+            <div class="star star-2">✦</div>
+            <div class="star star-3">✦</div>
+            <div class="star star-4">✦</div>
+            <div class="star star-5">✦</div>
+            <div class="star star-6">✦</div>
+            <div class="star star-7">✦</div>
+            <div class="star star-8">✦</div>
+        </div>
+        
+        <!-- Login Box -->
+        <div class="login-box">
+            <div class="logo-section">
+                <img class="login-brand-logo" src="/media/logo22.png" alt="Gobez Games" data-site-brand-logo>
+                <h1>ROOT PORTAL</h1>
+                <p class="subtitle"><span data-site-brand-name>Gobez Games</span> Administration</p>
+            </div>
+            
+            <form id="loginForm" class="login-form" data-portal="root">
+                <div class="alert alert-error" id="errorAlert" role="alert" aria-live="assertive" style="display: none;">
+                    <span class="alert-icon">⚠️</span>
+                    <span class="alert-message" id="errorMessage"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="username">
+                        <span class="label-icon">👤</span>
+                        Username
+                    </label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        placeholder="Enter your username"
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">
+                        <span class="label-icon">🔒</span>
+                        Password
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Enter your password"
+                            required
+                            autocomplete="current-password"
+                        >
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                            <span id="toggleIcon">👁️</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="btn-login" id="loginBtn">
+                    <span class="btn-text">LOGIN</span>
+                    <span class="btn-loader" style="display: none;">
+                        <span class="loader"></span>
+                    </span>
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                <p class="security-notice">
+                    🔐 Secure connection established
+                </p>
+            </div>
+        </div>
+        
+        <!-- Info Panel -->
+        <div class="info-panel">
+            <h2>🛡️ Security Notice</h2>
+            <ul>
+                <li>✓ This is a restricted area</li>
+                <li>✓ All access attempts are logged</li>
+                <li>✓ Unauthorized access is prohibited</li>
+                <li>✓ Use strong passwords</li>
+            </ul>
+            
+            <div class="system-status">
+                <h3>System Status</h3>
+                <div class="status-item">
+                    <span class="status-dot status-online"></span>
+                    <span>Server: Online</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-dot status-online"></span>
+                    <span>Database: Connected</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-dot status-online"></span>
+                    <span>API: Active</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="dialogs.js?v=20261202-central-dialogs-1"></script>
+    <script src="login.js?v=20261119-portal-sessions-1"></script>
+    <script src="../../public/js/site-settings.js?v=20261115143430"></script>
+</body>
+</html>

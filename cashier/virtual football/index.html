@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07141d">
+  <title>Cashier Virtual Football</title>
+  <link rel="stylesheet" href="/cashier/virtual%20football/cashier-shell.css?v=20261114-package-controls">
+</head>
+<body class="cashier-vf-body">
+  <div class="cashier-vf-shell">
+    <aside class="cashier-vf-sidebar" id="cashier-vf-sidebar">
+      <a class="cashier-vf-brand" href="/cashier/">
+        <span class="cashier-vf-brand-icon" aria-hidden="true">⚽</span>
+        <span class="cashier-vf-brand-label">
+          <strong>SELAM GAMES</strong>
+          <small>CASHIER DESK</small>
+        </span>
+      </a>
+      <nav class="cashier-vf-nav" aria-label="Cashier navigation">
+        <a href="/cashier/" aria-label="Cashier home"><span aria-hidden="true">⌂</span><span>Cashier home</span></a>
+        <a href="/cashier/shop-dashboard/" aria-label="Shop dashboard"><span aria-hidden="true">▦</span><span>Shop dashboard</span></a>
+        <a href="/cashier/redkeno/" aria-label="Red Keno"><span aria-hidden="true">●</span><span>Red Keno</span></a>
+        <a class="active" href="/cashier/virtual%20football/" aria-current="page" aria-label="Virtual Football"><span aria-hidden="true">⚽</span><span>Virtual Football</span></a>
+        <a href="/cashier/dog-racing/" aria-label="Dog Racing"><span aria-hidden="true">D</span><span>Dog Racing</span></a>
+        <a href="/cashier/horse-racing/" aria-label="Horse Racing"><span aria-hidden="true">H</span><span>Horse Racing</span></a>
+        <a href="/cashier/car-racing/" aria-label="Car Racing"><span aria-hidden="true">C</span><span>Car Racing</span></a>
+        <a href="/cashier/bingo/" aria-label="Bingo"><span aria-hidden="true">●</span><span>Bingo</span></a>
+        <a href="/cashier/spinwin/" aria-label="Spin Win VR"><span aria-hidden="true">◉</span><span>Spin Win VR</span></a>
+      </nav>
+    </aside>
+
+    <main class="cashier-vf-main">
+      <header class="cashier-vf-bar">
+        <div class="cashier-vf-heading">
+          <button class="cashier-vf-sidebar-toggle" id="cashier-vf-sidebar-toggle" type="button" aria-controls="cashier-vf-sidebar" aria-expanded="true" aria-label="Hide navigation">☰</button>
+          <div>
+            <strong>Virtual Football</strong>
+            <span id="cashier-virtual-football-profile">Loading cashier account…</span>
+          </div>
+        </div>
+        <div class="cashier-vf-header-actions">
+          <span class="cashier-vf-balance" id="cashier-vf-balance">Balance: -- ETB</span>
+          <button class="cashier-vf-theme-toggle" type="button" data-theme-toggle aria-pressed="false">Use dark theme</button>
+          <button id="cashier-vf-open-display" type="button">Launch display</button>
+          <button id="cashier-vf-open-results" type="button">Result checker</button>
+          <button id="cashier-vf-open-redeem" type="button">Redeem ticket</button>
+          <button id="cashier-vf-signout" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <section id="cashier-virtual-football-game" class="cashier-vf-game" aria-live="polite">
+        <p>Loading Virtual Football…</p>
+      </section>
+    </main>
+  </div>
+  <dialog class="cashier-vf-dialog" id="cashier-vf-ticket-dialog">
+    <form id="cashier-vf-ticket-form">
+      <h2 id="cashier-vf-ticket-title">Virtual Football ticket</h2>
+      <section id="cashier-vf-round-results-checker" class="cashier-vf-round-results-checker">
+        <strong>CHECK ROUND RESULTS</strong>
+        <div class="cashier-vf-round-results-controls">
+          <input id="cashier-vf-round-number" inputmode="numeric" autocomplete="off" maxlength="15"
+            aria-label="Round number" placeholder="Enter round number">
+          <button type="button" id="cashier-vf-check-round">Check round</button>
+          <button type="button" id="cashier-vf-latest-round">Last result</button>
+        </div>
+      </section>
+      <label for="cashier-vf-ticket-code">Ticket number</label>
+      <input id="cashier-vf-ticket-code" inputmode="numeric" autocomplete="off" maxlength="32" required>
+      <div id="cashier-vf-ticket-result" role="status" aria-live="polite"></div>
+      <div class="cashier-vf-dialog-actions">
+        <button type="button" id="cashier-vf-ticket-close">Close</button>
+        <button type="button" id="cashier-vf-ticket-print" hidden>Print ticket</button>
+        <button type="submit" id="cashier-vf-ticket-submit">Check ticket</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/cashier/theme.js?v=20261115143430" defer></script>
+  <script src="/cashier/background-music.js?v=20261116-default-muted" defer></script>
+  <script src="/js/round-format.js?v=20261116-all-game-rounds" defer></script>
+  <script src="/cashier/virtual%20football/cashier-shell.js?v=20261121-scanner-prefix" defer></script>
+  <script src="/cashier/cashier-wallet-panel.js?v=grand-package-balance-1" defer></script>
+</body>
+</html>

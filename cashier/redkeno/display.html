@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160305">
+  <title>Red Keno Draw Display</title>
+  <link rel="stylesheet" href="/red-keno/red-keno.css?v=20261116-standard-hit-rtp-levels-1">
+  <link rel="stylesheet" href="/cashier/redkeno/display.css?v=20261121-female-caller-hidden-tab">
+</head>
+<body class="cashier-redkeno-display-page">
+  <header class="cashier-redkeno-display-header">
+    <strong>RED KENO</strong>
+    <div class="cashier-redkeno-display-call-status">
+      <span>CALLED <b id="cashier-redkeno-display-called">0 / 20</b></span>
+      <span>ROUND <b id="cashier-redkeno-display-round">—</b></span>
+      <span class="cashier-redkeno-display-timer" id="cashier-redkeno-display-timer">
+        <small>NEXT DRAW</small><b id="cashier-redkeno-display-countdown">--:--</b>
+      </span>
+      <span class="cashier-redkeno-display-actions">
+        <button id="cashier-redkeno-display-sound" type="button" aria-pressed="true">Mute call audio</button>
+        <button id="cashier-redkeno-display-fullscreen" type="button">Fullscreen</button>
+        <button id="cashier-redkeno-display-close" type="button" aria-label="Close display">×</button>
+      </span>
+    </div>
+  </header>
+
+  <main class="cashier-redkeno-display-layout">
+    <aside class="cashier-redkeno-display-sidebar">
+      <section class="fk-panel cashier-redkeno-display-pay">
+        <div class="fk-panel-head">
+          <span class="fk-panel-title">PAYOUT TABLE</span>
+          <span id="cashier-redkeno-display-page">—</span>
+        </div>
+        <div class="cashier-redkeno-display-pay-window">
+          <div class="cashier-redkeno-display-slides" id="cashier-redkeno-display-slides"></div>
+        </div>
+      </section>
+      <section class="fk-panel cashier-redkeno-display-draw">
+        <div class="fk-panel-head"><span class="fk-panel-title">DRAW MACHINE</span></div>
+        <div class="cashier-redkeno-display-draw-panel" id="cashier-redkeno-display-draw-panel">
+          <section class="fk-panel fk-draw-panel">
+            <div class="fk-panel-head"><span class="fk-panel-title">WAITING FOR DRAW</span></div>
+            <div class="fk-red-stage" id="fkMachineStage" data-drawn="0">
+              <div class="fk-red-machine" aria-label="Red Keno draw machine">
+                <div class="fk-machine-neck"></div>
+                <div class="fk-machine-glass">
+                  <span class="fk-machine-orb orb-one">12</span>
+                  <span class="fk-machine-orb orb-two">38</span>
+                  <span class="fk-machine-orb orb-three">71</span>
+                  <div class="fk-machine-ball"><span>--</span></div>
+                </div>
+                <div class="fk-machine-collar"></div>
+                <div class="fk-machine-base"></div>
+              </div>
+              <div class="fk-red-output">
+                <div class="fk-balls"><span class="fk-balls-empty">awaiting draw...</span></div>
+                <div class="fk-machine-progress">WAITING FOR NEXT DRAW</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </aside>
+
+    <section class="fk-panel cashier-redkeno-display-board-panel">
+      <div class="fk-panel-head">
+        <span class="fk-panel-title" id="cashier-redkeno-display-content-title">NUMBER MATRIX [1-80]</span>
+        <span class="cashier-redkeno-display-round">CURRENT <b id="cashier-redkeno-display-current">—</b> · LEFT <b id="cashier-redkeno-display-remaining">20</b></span>
+      </div>
+      <div class="cashier-redkeno-display-content-viewport">
+        <div class="cashier-redkeno-display-content-track" id="cashier-redkeno-display-content-track">
+          <section class="cashier-redkeno-display-content-view">
+            <p class="cashier-redkeno-display-waiting" id="cashier-redkeno-display-content-subtitle">RED KENO</p>
+            <div class="cashier-redkeno-display-board" id="cashier-redkeno-display-board">
+              <div class="fk-board" aria-label="Red Keno numbers"></div>
+            </div>
+          </section>
+          <section class="cashier-redkeno-display-content-view">
+            <div class="cashier-redkeno-display-history" id="cashier-redkeno-display-history"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/cashier/background-music.js?v=20261116-default-muted" defer></script>
+  <script src="/js/round-format.js?v=20261116-all-game-rounds" defer></script>
+  <script src="/cashier/redkeno/display.js?v=20261121-redkeno-single-call-fallback" defer></script>
+</body>
+</html>

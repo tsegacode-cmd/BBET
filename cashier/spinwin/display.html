@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-default-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09131b">
+  <title>Spin Win VR · Live Display</title>
+  <link rel="stylesheet" href="/cashier/spinwin/display.css?v=202611111353">
+</head>
+<body>
+  <main class="spin-display">
+    <header class="display-header">
+      <a class="display-brand" href="/cashier/spinwin/" aria-label="Return to cashier Spin Win">
+        <span class="display-brand-mark" aria-hidden="true">S</span>
+        <span><strong>SELAM GAMES</strong><small>SPIN WIN VR</small></span>
+      </a>
+      <div class="display-live-tag"><i></i> LIVE GAME</div>
+      <div class="display-round-clock" aria-live="polite">
+        <span id="display-round-status">BETTING OPEN</span>
+        <strong id="display-round-countdown">01:00</strong>
+        <small id="display-round-label">Connecting to round…</small>
+      </div>
+      <div class="display-header-actions">
+        <button type="button" id="display-fullscreen" aria-pressed="false">Enter fullscreen</button>
+        <button type="button" data-theme-toggle aria-pressed="false">Use light theme</button>
+        <a href="/cashier/spinwin/">Cashier desk</a>
+      </div>
+    </header>
+
+    <section class="display-layout">
+      <section class="wheel-stage" aria-label="Spin Win live roulette">
+        <div class="wheel-heading">
+          <div><p class="display-eyebrow">EUROPEAN ROULETTE</p><h1>Spin <span>Win</span></h1></div>
+          <div class="wheel-live-pill"><span></span> LIVE SPIN</div>
+        </div>
+        <div class="display-wheel">
+          <span class="display-pointer" aria-hidden="true"></span>
+          <canvas id="display-wheel" width="640" height="640" role="img" aria-label="Spin Win roulette wheel with six color blocks"></canvas>
+        </div>
+        <div id="display-result" class="display-result" aria-live="polite">
+          <span class="result-orb"><strong>--</strong></span>
+          <span class="result-copy"><small>LAST WINNING NUMBER</small><strong>Waiting for next round</strong></span>
+        </div>
+        <p class="display-proof">ROUND COMMITMENT <code id="display-round-proof">Connecting…</code></p>
+        <div id="display-bets" class="display-bets" aria-label="Latest ticket bets"></div>
+        <p id="display-status" class="display-status" aria-live="polite">Connecting to cashier spin…</p>
+      </section>
+
+      <aside class="display-board" aria-label="Game information">
+        <section class="display-panel paytable-panel">
+          <div class="panel-heading"><div><p>GAME GUIDE</p><h2>Paytable</h2></div><span>RETURNS</span></div>
+          <div id="display-color-paytable" class="display-color-paytable"></div>
+          <div id="display-odds-table" class="display-odds-table"></div>
+          <p class="paytable-note">Returns shown before configured house edge.</p>
+        </section>
+
+        <section class="display-panel history-panel">
+          <div class="panel-heading"><div><p>ROUND TRACKER</p><h2>Previous games</h2></div><span>LAST 5</span></div>
+          <div id="display-history" class="display-history"><p>Completed results will appear here.</p></div>
+        </section>
+
+        <section class="display-panel winners-panel">
+          <div class="panel-heading"><div><p>PRIZE BOARD</p><h2>Round winners</h2></div><span id="display-winner-count">0 WINNERS</span></div>
+          <div id="display-winners" class="display-winners"><p>Winners will appear after the round closes.</p></div>
+        </section>
+      </aside>
+    </section>
+  </main>
+  <script src="/cashier/theme.js?v=20261115143430" defer></script>
+  <script src="/cashier/background-music.js?v=20261116-default-muted" defer></script>
+  <script src="/js/round-format.js?v=20261116-all-game-rounds" defer></script>
+  <script src="/cashier/spinwin/display.js?v=20261116-all-game-rounds" defer></script>
+</body>
+</html>

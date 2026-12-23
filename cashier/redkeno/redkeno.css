@@ -1,0 +1,2041 @@
+.cashier-redkeno-body,
+.cashier-redkeno-body *,
+.cashier-redkeno-body *::before,
+.cashier-redkeno-body *::after {
+  box-sizing: border-box;
+}
+
+.cashier-redkeno-body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: #07141d;
+  color: #edf7ff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-slip-print,
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-slip-print-all {
+  display: none;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-slip-tabs {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-slip-tab {
+  display: flex;
+  min-width: 0;
+  min-height: 27px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 3px 2px;
+  border: 1px solid rgba(255, 69, 69, .38);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, .3);
+  color: rgba(237, 247, 255, .76);
+  font: 700 8px Arial, sans-serif;
+  cursor: pointer;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-slip-tab.active {
+  border-color: #ff4545;
+  background: rgba(255, 32, 32, .2);
+  color: #fff;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-slip-tab:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-slip-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-slip-actions .fk-mini-btn {
+  min-height: 26px;
+  padding: 4px 7px;
+  font-size: 8px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-slip-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-slip-picks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  align-content: start;
+  flex: 1 1 auto;
+  gap: 5px;
+  width: 100%;
+  min-height: 0;
+  max-height: 270px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-right: 4px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-slip-picks::-webkit-scrollbar {
+  width: 8px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-slip-picks::-webkit-scrollbar-track {
+  background: rgba(255, 32, 32, .08);
+  border: 1px solid rgba(255, 76, 76, .2);
+  border-radius: 8px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-slip-picks::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(255, 104, 84, .9), rgba(255, 35, 35, .9));
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(255, 220, 220, .18);
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-sub-slip-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  min-width: 0;
+  padding: 5px 6px;
+  border: 1px solid rgba(255, 82, 82, .6);
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(28, 9, 11, .92), rgba(11, 5, 7, .88));
+  box-shadow: inset 0 0 0 1px rgba(255, 98, 98, .12), 0 0 0 1px rgba(255, 53, 53, .08);
+  position: relative;
+  overflow: hidden;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-sub-slip-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, #ff6a5a, #ff2a2a);
+  box-shadow: 0 0 12px rgba(255, 42, 42, .8);
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-sub-slip-head {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  padding-left: 6px;
+  color: #ffe8e8;
+  font-size: 9px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-sub-slip-stake-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: rgba(237, 247, 255, .76);
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-sub-slip-stake {
+  width: 76px;
+  min-width: 62px;
+  min-height: 27px;
+  padding: 3px 5px;
+  border: 1px solid rgba(255, 69, 69, .55);
+  border-radius: 5px;
+  background: #100a0b;
+  color: #fff;
+  font: 700 11px Arial, sans-serif;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-sub-slip-head span {
+  overflow-wrap: anywhere;
+  color: rgba(237, 247, 255, .76);
+  font-size: 8px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-sub-slip-head .fk-sub-slip-details {
+  grid-column: 1 / -1;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-sub-slip-details {
+  grid-column: 1 / -1;
+  padding-left: 6px;
+  color: rgba(237, 247, 255, .86);
+  font-size: 8px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-sub-slip-booked-stake {
+  grid-column: 2;
+  text-align: right;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-sub-slip-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding-left: 6px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-sub-slip-numbers .fk-tk-num,
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-sub-slip-ticket {
+  background: linear-gradient(180deg, rgba(255, 121, 77, .22), rgba(255, 54, 54, .12));
+  border: 1px solid rgba(255, 110, 90, .7);
+  box-shadow: 0 0 10px rgba(255, 80, 80, .12);
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-sub-slip-cancel {
+  align-self: center;
+  min-height: 26px;
+  padding: 3px 7px;
+  color: #ffe8e8;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-sub-slip-ticket {
+  grid-column: 1 / -1;
+  color: #c4e7ff;
+  font: 700 8px/1.3 Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-panel .fk-sub-slip-detail {
+  min-height: 25px;
+  padding: 4px 7px;
+  border-color: rgba(255, 104, 84, .72);
+  color: #fff;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-detail-dialog {
+  width: min(440px, calc(100vw - 28px));
+  max-height: min(620px, calc(100dvh - 28px));
+  padding: 0;
+  overflow: auto;
+  border: 1px solid rgba(255, 69, 69, .72);
+  border-radius: 14px;
+  background: linear-gradient(160deg, #21070a, #100204 75%);
+  color: #ffe8e8;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, .75);
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-detail-dialog::backdrop {
+  background: rgba(0, 0, 0, .72);
+  backdrop-filter: blur(3px);
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-detail-card {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-detail-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-detail-heading h2 {
+  margin: 4px 0 0;
+  color: #fff;
+  font-size: 18px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-detail-eyebrow {
+  margin: 0;
+  color: #ff7777;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-detail-close {
+  min-width: 32px;
+  min-height: 30px;
+  padding: 3px 8px;
+  font-size: 18px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-detail-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-height: 42px;
+  align-content: flex-start;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-detail-numbers .fk-tk-num {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-detail-stake-label {
+  margin-bottom: -10px;
+  color: rgba(255, 232, 232, .78);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-detail-stake {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1px solid rgba(255, 69, 69, .58);
+  border-radius: 8px;
+  background: #100a0b;
+  color: #fff;
+  font: 700 18px Arial, sans-serif;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-detail-summary {
+  padding: 10px;
+  border: 1px solid rgba(255, 69, 69, .22);
+  border-radius: 8px;
+  background: rgba(255, 32, 32, .08);
+  color: #ffd5d5;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-detail-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-detail-actions .fk-mini-btn {
+  min-height: 36px;
+  padding: 7px 11px;
+  font-size: 10px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-slip-detail-cancel {
+  border-color: rgba(255, 69, 69, .5);
+  color: #ffb1b1;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno #fkSelectionNumbers {
+  min-height: 48px;
+  max-height: 62px;
+  align-content: flex-start;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-selection-section {
+  min-height: 78px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-selection-head {
+  min-height: 26px;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-selection-clear {
+  min-width: 58px;
+  min-height: 26px;
+  padding: 3px 8px;
+}
+
+.cashier-redkeno-shell {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  transition: grid-template-columns .22s ease;
+}
+
+.cashier-redkeno-shell.sidebar-collapsed {
+  grid-template-columns: 68px minmax(0, 1fr);
+}
+
+.cashier-redkeno-sidebar {
+  --cashier-redkeno-accent: #ff2020;
+  --cashier-redkeno-accent-soft: rgba(255, 32, 32, .14);
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  z-index: 10002;
+  min-width: 0;
+  overflow: hidden;
+  visibility: visible;
+  padding: 22px 16px;
+  background: linear-gradient(180deg, #1b0508, #100204);
+  border-right: 2px solid var(--cashier-redkeno-accent);
+  box-shadow: 8px 0 24px rgba(0, 0, 0, .55), 2px 0 16px rgba(255, 32, 32, .12);
+}
+
+.cashier-redkeno-shell.sidebar-collapsed .cashier-redkeno-sidebar {
+  padding-right: 8px;
+  padding-left: 8px;
+}
+
+.cashier-redkeno-shell.sidebar-collapsed .cashier-redkeno-brand {
+  justify-content: center;
+  margin-right: 0;
+  margin-left: 0;
+}
+
+.cashier-redkeno-shell.sidebar-collapsed .cashier-redkeno-brand-label,
+.cashier-redkeno-shell.sidebar-collapsed .cashier-redkeno-nav-label {
+  display: none;
+}
+
+.cashier-redkeno-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 34px 0 30px;
+  color: #edf7ff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cashier-redkeno-sidebar-close {
+  display: none;
+}
+
+.cashier-redkeno-brand > span:last-child {
+  display: grid;
+  gap: 4px;
+}
+
+.cashier-redkeno-brand small {
+  color: rgba(255, 205, 205, .68);
+  font-size: 10px;
+  letter-spacing: .14em;
+}
+
+.cashier-redkeno-brand strong {
+  font-size: 20px;
+}
+
+.cashier-redkeno-brand-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 120, 120, .75);
+  background: radial-gradient(circle at 32% 28%, #ff8c8c, #c41414 62%, #53070b);
+  color: #fff4f4;
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(255, 32, 32, .3);
+}
+
+.cashier-redkeno-nav {
+  display: grid;
+  gap: 8px;
+}
+
+.cashier-redkeno-nav a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #edf7ff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cashier-redkeno-nav-icon {
+  display: inline-grid;
+  width: 18px;
+  flex: 0 0 18px;
+  place-items: center;
+  color: rgba(255, 205, 205, .6);
+  font-size: 19px;
+}
+
+.cashier-redkeno-shell.sidebar-collapsed .cashier-redkeno-nav a {
+  justify-content: center;
+  gap: 0;
+  padding-right: 8px;
+  padding-left: 8px;
+}
+
+.cashier-redkeno-nav a:hover,
+.cashier-redkeno-nav a.active {
+  border-color: rgba(255, 69, 69, .55);
+  background: linear-gradient(90deg, rgba(255, 32, 32, .18), rgba(255, 32, 32, .06));
+  color: #ffe8e8;
+  box-shadow: inset 3px 0 0 var(--cashier-redkeno-accent), 0 0 12px rgba(255, 32, 32, .1);
+}
+
+.cashier-redkeno-nav a:hover span,
+.cashier-redkeno-nav a.active span {
+  color: #ff6b6b;
+}
+
+.cashier-redkeno-shell.sidebar-collapsed .cashier-redkeno-nav a {
+  position: relative;
+}
+
+.cashier-redkeno-shell.sidebar-collapsed .cashier-redkeno-nav a:hover::after,
+.cashier-redkeno-shell.sidebar-collapsed .cashier-redkeno-nav a:focus-visible::after {
+  position: absolute;
+  left: calc(100% + 10px);
+  z-index: 3;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 69, 69, .45);
+  border-radius: 7px;
+  background: #1b0508;
+  color: #ffe8e8;
+  content: attr(aria-label);
+  font-size: 12px;
+}
+
+.cashier-redkeno-main {
+  min-width: 0;
+}
+
+.cashier-redkeno-bar {
+  position: relative;
+  z-index: 10003;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 68px;
+  padding: 10px 18px;
+  background:
+    linear-gradient(110deg, rgba(255, 32, 32, .12), transparent 48%),
+    #160305;
+  border-bottom: 1px solid rgba(255, 69, 69, .42);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .28);
+}
+
+.cashier-redkeno-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.cashier-redkeno-heading > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.cashier-redkeno-heading > div > strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cashier-redkeno-sidebar-toggle,
+.cashier-redkeno-signout,
+.cashier-redkeno-display,
+.cashier-redkeno-redeem {
+  border: 1px solid rgba(255, 69, 69, .4);
+  border-radius: 9px;
+  background: #24080b;
+  color: #ffe8e8;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+
+.cashier-redkeno-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.cashier-redkeno-display {
+  min-height: 40px;
+  padding: 9px 14px;
+  background: linear-gradient(135deg, #7d1018, #31070b);
+  font-weight: 700;
+}
+
+.cashier-redkeno-redeem {
+  min-height: 40px;
+  padding: 9px 14px;
+  background: linear-gradient(135deg, #176c53, #0d352d);
+  font-weight: 700;
+}
+
+.cashier-redkeno-sidebar-toggle {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  font-size: 19px;
+}
+
+.cashier-redkeno-sidebar-toggle:hover,
+.cashier-redkeno-signout:hover,
+.cashier-redkeno-display:hover,
+.cashier-redkeno-redeem:hover {
+  border-color: #ff4545;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(255, 32, 32, .2);
+}
+
+.cashier-redkeno-signout:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.cashier-redkeno-print-pending {
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 32px));
+  min-height: 190px;
+  margin: auto;
+  padding: 28px;
+  border: 1px solid rgba(255, 69, 69, .65);
+  border-radius: 14px;
+  background: #100204;
+  color: #ffe8e8;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, .72);
+}
+
+.cashier-redkeno-print-pending::backdrop {
+  background: rgba(0, 0, 0, .76);
+}
+
+.cashier-redkeno-print-copy h2,
+.cashier-redkeno-print-copy p {
+  margin: 0;
+}
+
+.cashier-redkeno-print-copy h2 {
+  font-size: 22px;
+}
+
+.cashier-redkeno-print-copy p {
+  margin-top: 10px;
+  color: rgba(255, 232, 232, .78);
+  font-size: 15px;
+}
+
+.cashier-redkeno-print-pending-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+  gap: 8px;
+}
+
+.cashier-redkeno-print-pending-actions button {
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 69, 69, .5);
+  border-radius: 8px;
+  background: #24080b;
+  color: #ffe8e8;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cashier-redkeno-print-pending-actions button.primary {
+  border-color: #1d956f;
+  background: #176c53;
+}
+
+.cashier-redkeno-print-pending-actions button:disabled {
+  cursor: wait;
+  opacity: .55;
+}
+
+@media (max-width: 520px) {
+  .cashier-redkeno-print-pending {
+    min-height: 170px;
+    padding: 22px;
+  }
+
+  .cashier-redkeno-print-copy h2 {
+    font-size: 20px;
+  }
+
+  .cashier-redkeno-print-copy p {
+    font-size: 14px;
+  }
+
+  .cashier-redkeno-print-pending-actions button {
+    flex: 1 1 0;
+  }
+}
+
+.cashier-redkeno-redeem-dialog {
+  box-sizing: border-box;
+  width: min(440px, calc(100vw - 28px));
+  padding: 0;
+  border: 1px solid rgba(255, 69, 69, .65);
+  border-radius: 14px;
+  background: #100204;
+  color: #ffe8e8;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, .7);
+}
+
+.cashier-redkeno-redeem-dialog::backdrop {
+  background: rgba(0, 0, 0, .72);
+}
+
+.cashier-redkeno-redeem-dialog form {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+}
+
+.cashier-redkeno-redeem-dialog h2,
+.cashier-redkeno-redeem-dialog p {
+  margin: 0;
+}
+
+.cashier-redkeno-redeem-dialog h2 {
+  font-size: 19px;
+}
+
+.cashier-redkeno-redeem-dialog form > p:first-of-type {
+  color: rgba(255, 232, 232, .76);
+  font-size: 13px;
+}
+
+.cashier-redkeno-redeem-dialog label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cashier-redkeno-redeem-dialog input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 69, 69, .55);
+  border-radius: 8px;
+  background: #21070a;
+  color: #fff;
+  font: 700 20px/1.2 monospace;
+  letter-spacing: .08em;
+}
+
+.cashier-redkeno-redeem-result {
+  min-height: 20px;
+  color: #ffe8e8;
+  font-size: 13px;
+}
+
+.cashier-redkeno-redeem-result.success {
+  color: #72e6ae;
+}
+
+.cashier-redkeno-redeem-result.warning {
+  color: #ffd34e;
+}
+
+.cashier-redkeno-redeem-result.error {
+  color: #ff7777;
+}
+
+.cashier-redkeno-redeem-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.cashier-redkeno-redeem-actions button {
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid rgba(255, 69, 69, .5);
+  border-radius: 8px;
+  background: #24080b;
+  color: #ffe8e8;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cashier-redkeno-redeem-actions button[type="submit"] {
+  border-color: #1d956f;
+  background: #176c53;
+}
+
+.cashier-redkeno-redeem-actions button:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.cashier-redkeno-balance {
+  color: #ffd34e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#cashier-redkeno-game {
+  min-width: 0;
+}
+
+.cashier-redkeno-error {
+  margin: 24px auto;
+  max-width: 700px;
+  padding: 18px;
+  border: 1px solid #f87171;
+  border-radius: 12px;
+  color: #fecaca;
+}
+
+@media (min-width: 721px) {
+  #cashier-redkeno-game #page-red-keno {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  #cashier-redkeno-game #page-red-keno > .fk-header,
+  #cashier-redkeno-game #page-red-keno > .fk-status {
+    width: 100%;
+    max-width: none;
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-board-panel {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 1100px) {
+  .cashier-redkeno-shell {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  .cashier-redkeno-main {
+    display: grid;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  #cashier-redkeno-game {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #cashier-redkeno-game #page-red-keno {
+    display: flex;
+    height: 100%;
+    min-height: 0;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px 6px;
+    overflow: hidden;
+  }
+
+  #cashier-redkeno-game #page-red-keno > .fk-header,
+  #cashier-redkeno-game #page-red-keno > .fk-status {
+    flex: 0 0 auto;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-body {
+    display: grid;
+    flex: 1 1 auto;
+    width: 100%;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: minmax(145px, .72fr) minmax(240px, 1.28fr);
+    gap: 4px;
+    justify-content: stretch;
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-side {
+    display: contents;
+  }
+
+  #cashier-redkeno-game #page-red-keno > .fk-body > .fk-board-panel {
+    display: flex;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    flex-direction: column;
+    grid-column: 1 / 10;
+    grid-row: 2;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-draw-panel {
+    grid-column: 4 / 10;
+    grid-row: 1;
+    align-self: stretch;
+    min-height: 0;
+    max-height: 220px;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-bet-panel {
+    grid-column: 10 / 13;
+    grid-row: 2;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-slip-panel {
+    grid-column: 10 / 13;
+    grid-row: 1;
+    align-self: stretch;
+    min-height: 0;
+    margin-bottom: -4px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-drawid-panel {
+    grid-column: 1 / 4;
+    grid-row: 1;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-pay-panel {
+    grid-column: 10 / 13;
+    grid-row: 1;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-draw-panel {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-red-stage {
+    grid-template-columns: minmax(82px, .55fr) minmax(0, 1.45fr);
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 5px;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-red-machine {
+    transform: scale(.82);
+    transform-origin: center;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-drawid-panel {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-slip-panel {
+    min-height: 0;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-slip-content {
+    min-height: 0;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-draw-list {
+    max-height: 82px;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-board {
+    display: grid;
+    width: 100%;
+    flex: 1 1 auto;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(18px, 1fr));
+    justify-content: stretch;
+    min-height: 0;
+    padding: 4px;
+  }
+
+  #cashier-redkeno-game #page-red-keno > .fk-body > .fk-board-panel {
+    grid-row: 2;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-num {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1099px) {
+  #cashier-redkeno-game #page-red-keno .fk-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-side {
+    display: contents;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-panel {
+    grid-column: 1;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-drawid-panel { grid-row: 1; }
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-draw-panel { grid-row: 2; }
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-pay-panel { grid-row: 3; }
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-slip-panel { grid-row: 4; }
+  #cashier-redkeno-game #page-red-keno > .fk-body > .fk-board-panel { grid-row: 5; }
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-bet-panel { grid-row: 6; }
+}
+
+@media (min-width: 900px) and (max-width: 1099px) {
+  .cashier-redkeno-shell {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  .cashier-redkeno-main {
+    display: grid;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  #cashier-redkeno-game {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #cashier-redkeno-game #page-red-keno {
+    display: flex;
+    height: 100%;
+    min-height: 0;
+    flex-direction: column;
+    gap: 4px;
+    overflow: hidden;
+  }
+
+  #cashier-redkeno-game #page-red-keno > .fk-header,
+  #cashier-redkeno-game #page-red-keno > .fk-status {
+    flex: 0 0 auto;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-body {
+    grid-template-columns: minmax(0, 1.15fr) minmax(250px, .85fr);
+    grid-template-rows: minmax(150px, 1fr) minmax(80px, .7fr) minmax(100px, .8fr) minmax(110px, .9fr);
+    align-items: stretch;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-side {
+    display: contents;
+  }
+
+  #cashier-redkeno-game #page-red-keno > .fk-body > .fk-board-panel {
+    display: flex;
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-draw-panel,
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-slip-panel,
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-drawid-panel,
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-bet-panel {
+    grid-column: 2;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-draw-panel { grid-row: 1; }
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-slip-panel { grid-row: 2; }
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-drawid-panel { grid-row: 3; }
+  #cashier-redkeno-game #page-red-keno .fk-side > .fk-bet-panel { grid-row: 4; }
+
+  #cashier-redkeno-game #page-red-keno .fk-board {
+    display: grid;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(16px, 1fr));
+    padding: 4px;
+    justify-content: center;
+  }
+
+  #cashier-redkeno-game #page-red-keno .fk-num {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1099px) and (max-height: 620px) {
+  .cashier-redkeno-shell,
+  .cashier-redkeno-main {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .cashier-redkeno-main {
+    overflow: visible;
+  }
+
+  #cashier-redkeno-game {
+    overflow: visible;
+  }
+
+  #cashier-redkeno-game #page-red-keno {
+    height: auto;
+    min-height: calc(100vh - 68px);
+    min-height: calc(100dvh - 68px);
+    overflow: visible;
+  }
+}
+
+@media (min-width: 1100px) and (max-height: 620px) {
+  .cashier-redkeno-shell {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .cashier-redkeno-main {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  #cashier-redkeno-game {
+    overflow: visible;
+  }
+
+  #cashier-redkeno-game #page-red-keno {
+    height: auto;
+    min-height: calc(100vh - 68px);
+    min-height: calc(100dvh - 68px);
+    overflow: visible;
+  }
+}
+
+@media (max-width: 720px) {
+  .cashier-redkeno-body {
+    overflow-x: hidden;
+  }
+
+  .cashier-redkeno-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cashier-redkeno-shell.sidebar-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cashier-redkeno-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 10004;
+    width: min(280px, 82vw);
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 18px 16px;
+    border-right-width: 2px;
+  }
+
+  .cashier-redkeno-shell.sidebar-collapsed .cashier-redkeno-sidebar {
+    display: block;
+    width: 68px;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .cashier-redkeno-shell.sidebar-collapsed .cashier-redkeno-brand {
+    justify-content: center;
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .cashier-redkeno-shell.sidebar-collapsed .cashier-redkeno-brand-label,
+  .cashier-redkeno-shell.sidebar-collapsed .cashier-redkeno-nav-label {
+    display: none;
+  }
+
+  .cashier-redkeno-shell.sidebar-collapsed .cashier-redkeno-nav a {
+    justify-content: center;
+    gap: 0;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .cashier-redkeno-shell.sidebar-collapsed .cashier-redkeno-sidebar {
+    display: none;
+  }
+
+  .cashier-redkeno-shell.sidebar-collapsed .cashier-redkeno-sidebar-close {
+    display: none;
+  }
+
+  #cashier-redkeno-game #page-red-keno {
+    --shell-bottom-nav-h: 0px;
+    padding-bottom: 4px;
+  }
+
+  .cashier-redkeno-sidebar-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid rgba(255, 69, 69, .5);
+    border-radius: 9px;
+    background: #24080b;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 420px) {
+  .cashier-redkeno-bar {
+    box-sizing: border-box;
+    min-height: 52px;
+    gap: 5px;
+    padding: 6px 8px;
+  }
+
+  .cashier-redkeno-header-actions {
+    gap: 4px;
+  }
+
+  .cashier-redkeno-display,
+  .cashier-redkeno-redeem {
+    min-height: 32px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    font-size: 11px;
+  }
+
+  .cashier-redkeno-heading {
+    flex: 1 1 auto;
+    gap: 6px;
+  }
+
+  .cashier-redkeno-heading > div {
+    gap: 2px;
+  }
+
+  .cashier-redkeno-heading > div > strong {
+    max-width: 120px;
+    font-size: 12px;
+  }
+
+  .cashier-redkeno-sidebar-toggle {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+    font-size: 16px;
+  }
+
+  .cashier-redkeno-balance {
+    font-size: 10px;
+  }
+
+  .cashier-redkeno-signout {
+    min-height: 32px;
+    padding: 6px 7px;
+    border-radius: 7px;
+    font-size: 11px;
+  }
+
+  .cashier-redkeno-redeem {
+    padding: 6px 6px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cashier-redkeno-shell {
+    transition: none;
+  }
+}
+
+@keyframes cashierRedKenoMachineShuffle {
+  to { transform: rotate(360deg); }
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-cashier-shuffle {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: none;
+  animation: cashierRedKenoMachineShuffle .22s linear infinite;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-red-stage.shuffling .fk-cashier-shuffle {
+  display: block;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-cashier-shuffle-ball {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 8px;
+  height: 8px;
+  place-items: center;
+  border: 1px solid #fff0a0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 24%, #fffde0, #ffdb4a 55%, #c76b0a);
+  color: #42130c;
+  font: 800 4px Arial, sans-serif;
+  box-shadow: 0 0 3px rgba(255, 198, 55, .7);
+  transform:
+    rotate(calc(var(--ball-position) * 9deg + var(--ball-ring) * 4.5deg))
+    translateY(calc(-17px - var(--ball-ring) * 12px));
+  transform-origin: 0 0;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-red-stage.shuffling .fk-machine-orb {
+  visibility: hidden;
+}
+
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-red-stage.shuffling .fk-machine-glass,
+.cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-red-stage.drawing .fk-machine-glass {
+  animation: cashierRedKenoMachineShuffle .32s linear infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-red-stage.shuffling .fk-machine-glass,
+  .cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-red-stage.drawing .fk-machine-glass,
+  .cashier-redkeno-body #cashier-redkeno-game #page-red-keno .fk-cashier-shuffle {
+    animation: none;
+  }
+}
+
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+
+  .fk-print-ticket {
+    color: #111;
+    font: 8pt/1.3 Arial, sans-serif;
+  }
+
+  .fk-print-brand-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 1.5mm;
+  }
+
+  .fk-print-logo {
+    display: block;
+    width: 34mm;
+    height: 13mm;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .fk-print-site-name {
+    font-size: 7pt;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .fk-print-header {
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2mm;
+    text-align: center;
+  }
+
+  .fk-print-header .fk-print-brand-block {
+    flex: 1 1 auto;
+  }
+
+  .fk-print-header .fk-ticket-qr {
+    display: block;
+    flex: 0 0 15mm;
+    width: 15mm;
+    height: 15mm;
+    object-fit: contain;
+  }
+
+  .fk-print-header h1 {
+    margin: 0;
+    font-size: 13pt;
+    letter-spacing: .5mm;
+  }
+
+  .fk-print-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.3mm 2mm;
+    padding: 2mm 0;
+    border-top: 1px dashed #555;
+    border-bottom: 1px dashed #555;
+  }
+
+  .fk-print-meta-item {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+  }
+
+  .fk-print-meta-item > span {
+    color: #444;
+    font-size: 6pt;
+    font-weight: 700;
+  }
+
+  .fk-print-meta-item > strong {
+    font-size: 7pt;
+  }
+
+  .fk-print-slip-list {
+    display: grid;
+    gap: 1.5mm;
+    margin-top: 2mm;
+  }
+
+  .fk-print-sub-slip {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .8mm 1.5mm;
+    padding: 1.5mm 0;
+    border-bottom: 1px dashed #777;
+    break-inside: avoid;
+  }
+
+  .fk-print-sub-slip > strong {
+    grid-row: span 2;
+    align-self: start;
+    font-size: 11pt;
+  }
+
+  .fk-print-sub-slip-numbers {
+    font-size: 8pt;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .fk-print-sub-slip-metrics {
+    font-size: 6.5pt;
+    overflow-wrap: anywhere;
+  }
+
+  .fk-print-sub-slip-index {
+    grid-column: 2;
+    color: #444;
+    font-size: 6pt;
+  }
+
+  .fk-print-total-summary {
+    display: grid;
+    gap: 1mm;
+    margin-top: 2mm;
+    padding: 2mm 0;
+    border-top: 1px solid #222;
+    border-bottom: 1px dashed #555;
+  }
+
+  .fk-print-total-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2mm;
+  }
+
+  .fk-print-total-item > span {
+    font-size: 6.5pt;
+    font-weight: 700;
+  }
+
+  .fk-print-total-item > strong {
+    font-size: 8pt;
+    text-align: right;
+  }
+
+  .fk-print-barcode-wrap {
+    display: block;
+    width: 100%;
+    margin-top: 2.5mm;
+  }
+
+  .fk-ticket-barcode {
+    display: block;
+    width: 100%;
+    height: 18mm;
+    overflow: visible;
+    shape-rendering: crispEdges;
+    fill: #000;
+  }
+
+  .fk-print-barcode-label {
+    font-size: 6pt;
+    font-weight: 700;
+    letter-spacing: .3mm;
+    text-align: center;
+  }
+
+  .fk-slip-print-code {
+    font: 700 10pt/1.2 monospace;
+    letter-spacing: .7mm;
+    text-align: center;
+  }
+
+  .fk-print-terms {
+    margin-top: 2mm;
+    padding-top: 1.5mm;
+    border-top: 1px dashed #555;
+    font-size: 6pt;
+    text-align: center;
+  }
+
+  .fk-print-terms small {
+    display: block;
+    margin-top: 1mm;
+  }
+
+  .fk-print-notice {
+    display: none !important;
+  }
+}
+
+body.cashier-redkeno-body[data-theme="light"] {
+  color-scheme: light;
+  background: #f3f6f8;
+  color: #17212b;
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-shell {
+  background: #f3f6f8;
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-sidebar {
+  border-color: #e9b8bc;
+  background: linear-gradient(180deg, #fff, #f8f2f3);
+  box-shadow: 4px 0 18px rgba(45, 28, 32, .08);
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-brand,
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-nav a {
+  color: #263545;
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-brand small,
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-nav-icon {
+  color: #718093;
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-nav a:hover,
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-nav a.active {
+  border-color: #e7b4b8;
+  background: #fff0f1;
+  color: #8e1c25;
+  box-shadow: inset 3px 0 0 #c52a35;
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-nav a:hover span,
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-nav a.active span {
+  color: #a2222b;
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-bar {
+  border-color: #ead9db;
+  background: linear-gradient(110deg, #fff0f1, transparent 70%), #fff;
+  box-shadow: 0 3px 12px rgba(37, 46, 57, .07);
+  color: #17212b;
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-heading > div > span {
+  color: #657487;
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-sidebar-toggle,
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-signout {
+  border-color: #e1c5c8;
+  background: #fff;
+  color: #374354;
+  box-shadow: none;
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-display {
+  border-color: #c52a35;
+  background: #c52a35;
+  color: #fff;
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-redeem {
+  border-color: #16834a;
+  background: #16834a;
+  color: #fff;
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-sidebar-toggle:hover,
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-signout:hover,
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-display:hover,
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-redeem:hover {
+  border-color: #a2222b;
+  color: #fff;
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-balance {
+  color: #765600;
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-error {
+  border-color: #e3a9ad;
+  background: #fff;
+  color: #8a1f27;
+}
+
+body.cashier-redkeno-body[data-theme="light"] #cashier-redkeno-game #page-red-keno {
+  --fk-green: #c52a35;
+  --fk-green-dim: #a2222b;
+  --fk-amber: #9c6600;
+  --fk-green-soft: rgba(197, 42, 53, .32);
+  --fk-green-ghost: rgba(197, 42, 53, .06);
+  --fk-green-line: rgba(158, 36, 45, .2);
+  --fk-panel-bg: #fff;
+  --fk-panel-bg-solid: #fff;
+  --fk-text: #263545;
+  --fk-text-dim: #687789;
+}
+
+body.cashier-redkeno-body[data-theme="light"] #cashier-redkeno-game #page-red-keno::before {
+  background-color: #f3f6f8;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(197, 42, 53, .045), transparent 60%),
+    linear-gradient(rgba(40, 58, 76, .025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40, 58, 76, .025) 1px, transparent 1px);
+}
+
+body.cashier-redkeno-body[data-theme="light"] #cashier-redkeno-game #page-red-keno .fk-board {
+  border-color: #e1c5c8;
+  background: linear-gradient(rgba(197, 42, 53, .025), rgba(197, 42, 53, .01)), #f7f9fa;
+  box-shadow: inset 0 0 18px rgba(48, 62, 78, .04);
+}
+
+body.cashier-redkeno-body[data-theme="light"] #cashier-redkeno-game #page-red-keno .fk-panel,
+body.cashier-redkeno-body[data-theme="light"] #cashier-redkeno-game #page-red-keno .fk-stat,
+body.cashier-redkeno-body[data-theme="light"] #cashier-redkeno-game #page-red-keno .fk-header,
+body.cashier-redkeno-body[data-theme="light"] #cashier-redkeno-game #page-red-keno .fk-status {
+  border-color: #e0e5ea;
+  background: #fff;
+  color: #263545;
+  box-shadow: 0 2px 8px rgba(28, 43, 58, .04);
+}
+
+body.cashier-redkeno-body[data-theme="light"] #cashier-redkeno-game #page-red-keno .fk-panel-head {
+  border-color: #eadadd;
+}
+
+body.cashier-redkeno-body[data-theme="light"] #cashier-redkeno-game #page-red-keno .fk-num,
+body.cashier-redkeno-body[data-theme="light"] #cashier-redkeno-game #page-red-keno .fk-mini-btn {
+  border-color: #e2c6c9;
+  background: #fff;
+  color: #8e1c25;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+body.cashier-redkeno-body[data-theme="light"] #cashier-redkeno-game #page-red-keno .fk-num:hover,
+body.cashier-redkeno-body[data-theme="light"] #cashier-redkeno-game #page-red-keno .fk-mini-btn:hover {
+  background: #fff0f1;
+}
+
+body.cashier-redkeno-body[data-theme="light"] #cashier-redkeno-game #page-red-keno .fk-num.selected {
+  border-color: #c52a35;
+  background: #c52a35;
+  color: #fff;
+}
+
+body.cashier-redkeno-body[data-theme="light"] #cashier-redkeno-game #page-red-keno input,
+body.cashier-redkeno-body[data-theme="light"] #cashier-redkeno-game #page-red-keno select,
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-redeem-dialog input,
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-results-dialog input {
+  border-color: #d3dce4;
+  background: #fff;
+  color: #263545;
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-redeem-dialog,
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-results-dialog {
+  border-color: #e0d4d6;
+  background: #fff;
+  color: #263545;
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-redeem-dialog form > p:first-of-type,
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-redeem-result {
+  color: #657487;
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-redeem-actions button,
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-results-dialog button {
+  border-color: #d3dce4;
+  background: #f6f8fa;
+  color: #263545;
+}
+
+body.cashier-redkeno-body[data-theme="light"] .cashier-redkeno-redeem-actions button[type="submit"] {
+  border-color: #16834a;
+  background: #16834a;
+  color: #fff;
+}
+
+.cashier-redkeno-results {
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 69, 69, .45);
+  border-radius: 9px;
+  background: rgba(80, 18, 20, .7);
+  color: #ffe8e8;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cashier-redkeno-results-dialog {
+  box-sizing: border-box;
+  width: min(760px, calc(100vw - 24px));
+  padding: 0;
+  border: 1px solid rgba(255, 69, 69, .6);
+  border-radius: 16px;
+  background: #12080b;
+  color: #fff;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .7);
+}
+
+.cashier-redkeno-results-dialog::backdrop {
+  background: rgba(0, 0, 0, .72);
+}
+
+.cashier-redkeno-results-dialog form {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+}
+
+.cashier-redkeno-results-dialog h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.cashier-redkeno-result-row {
+  display: grid;
+  gap: 8px;
+}
+
+.cashier-redkeno-result-row label {
+  color: #f7d9d9;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.cashier-redkeno-results-dialog input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 69, 69, .55);
+  border-radius: 8px;
+  background: #1d0509;
+  color: #fff;
+  font: 700 16px/1.2 monospace;
+  letter-spacing: .08em;
+}
+
+.cashier-redkeno-result-row--draw,
+.cashier-redkeno-result-row--ticket {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+.cashier-redkeno-result-row--draw label,
+.cashier-redkeno-result-row--ticket label {
+  grid-column: 1 / -1;
+}
+
+.cashier-redkeno-result-row button,
+.cashier-redkeno-results-actions button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 69, 69, .55);
+  border-radius: 8px;
+  background: #2b0d13;
+  color: #ffe8e8;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cashier-redkeno-result-row button {
+  min-width: 130px;
+}
+
+.cashier-redkeno-results-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cashier-redkeno-result-body {
+  display: grid;
+  gap: 14px;
+  min-height: 180px;
+  max-height: 52vh;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid rgba(255, 69, 69, .35);
+  border-radius: 12px;
+  background: rgba(17, 11, 13, .7);
+}
+
+.cashier-redkeno-result-draw-summary {
+  display: grid;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 69, 69, .38);
+  border-radius: 10px;
+  background: rgba(41, 12, 17, .5);
+}
+
+.cashier-redkeno-result-draw-summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cashier-redkeno-result-draw-summary-top strong {
+  color: #fff3f3;
+  font-size: 18px;
+}
+
+.cashier-redkeno-result-draw-summary-top span {
+  color: #ffd4d4;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.cashier-redkeno-result-draw-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.cashier-redkeno-result-number {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .04);
+  color: #e6f3ff;
+  font: 700 12px/1 Arial, sans-serif;
+}
+
+.cashier-redkeno-result-number.called {
+  border-color: rgba(95, 241, 160, .8);
+  background: rgba(23, 108, 83, .7);
+  box-shadow: 0 0 12px rgba(58, 188, 125, .3);
+}
+
+.cashier-redkeno-result-slip-list {
+  display: grid;
+  gap: 10px;
+}
+
+.cashier-redkeno-result-slip {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 69, 69, .45);
+  background: rgba(23, 11, 14, .8);
+}
+
+.cashier-redkeno-result-slip.win {
+  border-color: rgba(82, 214, 142, .7);
+  background: rgba(5, 28, 20, .7);
+}
+
+.cashier-redkeno-result-slip.lose {
+  border-color: rgba(255, 105, 105, .7);
+  background: rgba(38, 12, 14, .7);
+}
+
+.cashier-redkeno-result-slip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cashier-redkeno-result-slip-head strong {
+  color: #fff;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.cashier-redkeno-result-slip-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.cashier-redkeno-result-slip.win .cashier-redkeno-result-slip-status {
+  background: rgba(28, 153, 94, .2);
+  color: #85efb4;
+}
+
+.cashier-redkeno-result-slip.lose .cashier-redkeno-result-slip-status {
+  background: rgba(182, 60, 60, .18);
+  color: #ff9ca0;
+}
+
+.cashier-redkeno-result-slip-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #f4d7d7;
+  font-size: 12px;
+}
+
+.cashier-redkeno-result-slip-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cashier-redkeno-result-slip-number {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .03);
+  color: #eaf7ff;
+  font: 700 10px/1 Arial, sans-serif;
+}
+
+.cashier-redkeno-result-slip-number.hit {
+  border-color: rgba(109, 250, 162, .75);
+  background: rgba(21, 116, 80, .75);
+}
+
+.cashier-redkeno-result-slip-number.miss {
+  border-color: rgba(255, 120, 120, .76);
+  background: rgba(111, 20, 16, .78);
+}
+
+.cashier-redkeno-result-empty {
+  color: rgba(255, 232, 232, .72);
+  font-size: 14px;
+}
+
+@media (max-width: 620px) {
+  .cashier-redkeno-result-row--draw,
+  .cashier-redkeno-result-row--ticket {
+    grid-template-columns: 1fr;
+  }
+
+  .cashier-redkeno-result-row button {
+    width: 100%;
+  }
+}
+
+.fk-standard-odds-panel {
+    flex: 0 0 auto;
+    margin-top: 6px;
+    border: 1px solid var(--fk-green-line, rgba(255, 20, 20, .35));
+    border-radius: 6px;
+    background: rgba(0, 0, 0, .28);
+    color: var(--fk-text, #fff);
+    font-family: var(--fk-mono, monospace);
+    font-size: 10px;
+}
+.fk-standard-odds-panel summary {
+    padding: 7px 9px;
+    color: var(--fk-green, #ff3333);
+    cursor: pointer;
+    font-weight: 700;
+    list-style-position: inside;
+}
+.fk-standard-odds-scroll {
+    max-height: 150px;
+    overflow: auto;
+    border-top: 1px solid var(--fk-green-line, rgba(255, 20, 20, .25));
+}
+.fk-standard-odds-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+.fk-standard-odds-table th,
+.fk-standard-odds-table td {
+    padding: 5px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.fk-standard-odds-table th {
+    position: sticky;
+    top: 0;
+    background: #101510;
+    color: var(--fk-text-dim, #aaa);
+}
+.fk-standard-odds-table tr.is-current td {
+    color: var(--fk-green, #ff3333);
+    font-weight: 700;
+}
