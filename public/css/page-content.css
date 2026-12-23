@@ -1,0 +1,63 @@
+.page-content-custom {
+    display: grid;
+    gap: 12px;
+    width: min(100% - 24px, 1180px);
+    margin: 16px auto;
+}
+
+.home-page-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.home-page-content > .page-content-custom {
+    box-sizing: border-box;
+    width: min(calc(100% - 24px), 1180px);
+    margin: 16px auto;
+}
+
+.page-content-custom-entry {
+    padding: 14px 18px;
+    border: 1px solid var(--theme-border, rgba(255, 215, 0, .35));
+    border-radius: 12px;
+    background: var(--theme-surface, rgba(15, 23, 42, .88));
+    color: var(--theme-text, #fff);
+    overflow-wrap: anywhere;
+}
+
+.page-content-custom-entry > :first-child { margin-top: 0; }
+.page-content-custom-entry > :last-child { margin-bottom: 0; }
+.page-content-custom-title { line-height: 1.25; }
+.page-content-custom-subtitle,
+.page-content-custom-body { line-height: 1.55; white-space: pre-wrap; }
+
+.page-content-custom-button {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: var(--theme-accent, #ffd700);
+    color: var(--theme-on-accent, #171717);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.page-content-custom-button:hover { filter: brightness(1.08); }
+.page-content-animation-none { animation: none; }
+.page-content-animation-fade { animation: pageContentFade .8s ease both; }
+.page-content-animation-slide { animation: pageContentSlide .55s ease both; }
+.page-content-animation-pulse { animation: pageContentPulse 2.2s ease-in-out infinite; }
+.page-content-animation-glow { animation: pageContentGlow 2s ease-in-out infinite alternate; }
+.page-content-3d { text-shadow: 0 1px 0 rgba(0,0,0,.4), 0 3px 0 rgba(0,0,0,.28), 0 7px 12px rgba(0,0,0,.25); }
+
+@keyframes pageContentFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pageContentSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pageContentPulse { 50% { transform: scale(1.01); } }
+@keyframes pageContentGlow { to { filter: drop-shadow(0 0 8px currentColor); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .page-content-custom [class*="page-content-animation-"] { animation: none; }
+}
