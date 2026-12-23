@@ -1,0 +1,495 @@
+.lucky-global-tv {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10030;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    box-sizing: border-box;
+    padding: 4px 12px;
+    border-bottom: 1px solid rgba(255, 215, 0, .5);
+    color: #fff;
+    background: linear-gradient(100deg, #090d18, #18212e 50%, #090d18);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .5);
+    font: 750 12px/1.2 system-ui, sans-serif;
+    cursor: pointer;
+    transition: filter .18s ease, box-shadow .18s ease;
+}
+
+.lucky-global-tv:hover,
+.lucky-global-tv:focus-visible {
+    filter: brightness(1.12);
+    box-shadow: 0 0 22px rgba(255, 215, 0, .35);
+}
+
+.lucky-global-tv:focus-visible {
+    outline: 2px solid #ffd700;
+    outline-offset: -2px;
+}
+
+.lucky-global-tv[hidden] {
+    display: none !important;
+}
+
+.lucky-global-tv__logo {
+    display: block;
+    flex: 0 0 31px;
+    width: 31px;
+    height: 31px;
+    object-fit: contain;
+    border-radius: 50%;
+    padding: 2px;
+    background: #fff;
+}
+
+.lucky-global-tv__indicator {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 5px;
+    color: #ff4141;
+    font-size: .62rem;
+    font-weight: 950;
+    letter-spacing: .045em;
+    white-space: nowrap;
+}
+
+.lucky-global-tv__indicator i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff3030;
+    box-shadow: 0 0 9px #ff3030;
+    animation: luckyBroadcastPulse .8s ease-in-out infinite;
+}
+
+.lucky-global-tv__copy {
+    display: grid;
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 2px;
+}
+
+.lucky-global-tv__eyebrow {
+    overflow: hidden;
+    color: #ffd700;
+    font-size: .59rem;
+    font-weight: 850;
+    letter-spacing: .035em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lucky-global-tv__eyebrow.is-sliding {
+    animation: luckyGlobalEventSlide .45s ease-out;
+}
+
+.lucky-global-tv__message {
+    overflow: hidden;
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 900;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lucky-global-tv__ticket {
+    flex: 0 0 auto;
+    padding: 4px 7px;
+    border: 1px solid rgba(255, 215, 0, .7);
+    border-radius: 5px;
+    color: #ffd700;
+    background: rgba(0, 0, 0, .5);
+    font: 900 .76rem/1 monospace;
+    letter-spacing: .08em;
+}
+
+.lucky-global-tv__ticket[hidden] {
+    display: none !important;
+}
+
+.lucky-global-tv__tap-cue {
+    flex: 0 0 auto;
+    font-size: 1.15rem;
+    line-height: 1;
+    animation: luckyTapCue 1s ease-in-out infinite;
+}
+
+@keyframes luckyTapCue {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(4px) scale(1.12); }
+}
+
+.lucky-global-tv__link {
+    flex: 0 0 auto;
+    color: #ffd700;
+    font-size: .67rem;
+    font-weight: 850;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+}
+
+.lucky-global-tv-dialog {
+    width: min(460px, calc(100vw - 28px));
+    max-height: min(80vh, 620px);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 215, 0, .7);
+    border-radius: 18px;
+    color: #fff;
+    background: linear-gradient(145deg, #121a2a, #080d17);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .75), 0 0 36px rgba(255, 215, 0, .18);
+}
+
+.lucky-global-tv-dialog::backdrop {
+    background: rgba(3, 7, 15, .78);
+    backdrop-filter: blur(5px);
+}
+
+.lucky-global-tv-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border-bottom: 1px solid rgba(255, 215, 0, .22);
+}
+
+.lucky-global-tv-dialog__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #ff5555;
+    font-size: .75rem;
+    font-weight: 950;
+    letter-spacing: .08em;
+}
+
+.lucky-global-tv-dialog__badge i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff3030;
+    box-shadow: 0 0 10px #ff3030;
+    animation: luckyBroadcastPulse .8s ease-in-out infinite;
+}
+
+.lucky-global-tv-dialog__close {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 50%;
+    color: #fff;
+    background: rgba(255, 255, 255, .08);
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.lucky-global-tv-dialog__content {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 25px 20px;
+    text-align: center;
+}
+
+.lucky-global-tv-dialog__eyebrow {
+    color: #ffd700;
+    font-size: .72rem;
+    font-weight: 850;
+}
+
+.lucky-global-tv-dialog__content h2 {
+    margin: 0;
+    font-size: clamp(1.2rem, 5vw, 1.65rem);
+}
+
+.lucky-global-tv-dialog__winner {
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.lucky-global-tv-dialog__ticket {
+    padding: 9px 14px;
+    border: 2px solid rgba(255, 215, 0, .75);
+    border-radius: 10px;
+    color: #ffd700;
+    background: rgba(0, 0, 0, .4);
+    font: 950 1.55rem/1.1 monospace;
+    letter-spacing: .12em;
+    text-shadow: 0 0 14px rgba(255, 215, 0, .8);
+}
+
+.lucky-global-tv-dialog__ticket[hidden] {
+    display: none !important;
+}
+
+.lucky-global-tv-dialog__detail {
+    margin: 0;
+    color: rgba(255, 255, 255, .82);
+    font-size: .9rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.lucky-global-tv-dialog__action {
+    display: block;
+    width: calc(100% - 32px);
+    margin: 0 16px 16px;
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 215, 0, .8);
+    border-radius: 10px;
+    color: #111827;
+    background: linear-gradient(110deg, #ffe16b, #ffbd24);
+    font: inherit;
+    font-weight: 950;
+    text-align: center;
+    transition: filter .18s ease, transform .18s ease;
+    cursor: pointer;
+}
+
+.lucky-global-tv-dialog__action:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+body.has-lucky-global-tv {
+    padding-top: calc(var(--shell-total-h, 144px) + 42px) !important;
+}
+
+body.has-lucky-global-tv .site-shell {
+    top: 42px;
+}
+
+.lucky-global-tv.is-drawing .lucky-global-tv__indicator {
+    color: #ff4141;
+}
+
+.lucky-global-tv.is-winner .lucky-global-tv__indicator {
+    color: #ffd700;
+}
+
+.lucky-global-tv.is-winner .lucky-global-tv__indicator i {
+    background: #ffd700;
+    box-shadow: 0 0 10px #ffd700;
+}
+
+.lucky-global-tv.is-winner-highlight {
+    border-bottom-color: #ffd700;
+    background: linear-gradient(100deg, #342407, #1d2733 50%, #342407);
+    box-shadow: 0 0 22px rgba(255, 215, 0, .55);
+}
+
+.lucky-global-tv.is-promotion {
+    border-bottom-color: rgba(34, 201, 131, .6);
+}
+
+.lucky-tv-countdown-glow {
+    animation: luckyTvGoldGlow 1.2s ease-in-out infinite alternate !important;
+}
+
+.lucky-tv-live-glow {
+    animation: luckyTvLiveGlow .9s ease-in-out infinite alternate !important;
+}
+
+.lucky-tv-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 900 !important;
+    letter-spacing: .04em;
+}
+
+.lucky-tv-status-badge .lucky-broadcast-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff3030;
+    box-shadow: 0 0 10px #ff3030;
+    animation: luckyBroadcastPulse .8s ease-in-out infinite;
+}
+
+.lucky-tv-live-content .lucky-broadcast-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: #ff3030;
+    box-shadow: 0 0 10px #ff3030;
+    animation: luckyBroadcastPulse .8s ease-in-out infinite;
+}
+
+.lucky-tv-status-badge.is-countdown .lucky-broadcast-dot {
+    background: #ffd700;
+    box-shadow: 0 0 10px #ffd700;
+}
+
+.lucky-tv-countdown-content,
+.lucky-tv-live-content {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: center;
+}
+
+.lucky-tv-countdown-content > strong,
+.lucky-tv-live-content > strong {
+    color: #ffd700;
+    font-size: 1.08rem;
+    font-weight: 950;
+    letter-spacing: .07em;
+    text-shadow: 0 0 14px currentColor;
+}
+
+.lucky-tv-countdown-content > span:not(.lucky-tv-item-name),
+.lucky-tv-live-content > span {
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 900;
+}
+
+.lucky-tv-item-name {
+    color: #ff9a39;
+    font-size: .9rem;
+    font-weight: 900;
+}
+
+.lucky-tv-countdown-content > b {
+    color: #fff;
+    font-size: 2.8rem;
+    font-weight: 950;
+    line-height: 1;
+    text-shadow: 0 0 18px rgba(255, 215, 0, .9);
+}
+
+.lucky-tv-live-content > b {
+    padding: 8px 12px;
+    border: 2px solid rgba(255, 215, 0, .75);
+    border-radius: 10px;
+    color: #ffd700;
+    background: rgba(0, 0, 0, .4);
+    font: 900 1.5rem/1.1 monospace;
+    letter-spacing: .1em;
+    text-shadow: 0 0 14px rgba(255, 215, 0, .85);
+}
+
+.lucky-tv-countdown-content > small,
+.lucky-tv-live-content > small {
+    color: rgba(255, 255, 255, .8);
+    font-size: .72rem;
+    font-weight: 750;
+}
+
+@keyframes luckyBroadcastPulse {
+    50% { opacity: .35; transform: scale(.72); }
+}
+
+@keyframes luckyGlobalEventSlide {
+    from { opacity: 0; transform: translateY(65%); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes luckyTvGoldGlow {
+    to { box-shadow: 0 0 44px rgba(255, 215, 0, .95); }
+}
+
+@keyframes luckyTvLiveGlow {
+    to { box-shadow: 0 0 48px rgba(255, 45, 45, .95); }
+}
+
+@media (max-width: 560px) {
+    .lucky-global-tv {
+        min-height: 42px;
+        gap: 6px;
+        padding: 4px 6px;
+    }
+
+    .lucky-global-tv__logo {
+        flex-basis: 25px;
+        width: 25px;
+        height: 25px;
+    }
+
+    .lucky-global-tv__indicator {
+        gap: 3px;
+        font-size: .53rem;
+    }
+
+    .lucky-global-tv__indicator i {
+        width: 7px;
+        height: 7px;
+    }
+
+    .lucky-global-tv__eyebrow {
+        font-size: .51rem;
+    }
+
+    .lucky-global-tv__message {
+        font-size: .64rem;
+    }
+
+    .lucky-global-tv__ticket {
+        padding: 4px 5px;
+        font-size: .65rem;
+    }
+
+    .lucky-global-tv__tap-cue {
+        font-size: 1rem;
+    }
+
+    .lucky-global-tv__link {
+        display: none;
+    }
+
+    body.has-lucky-global-tv {
+        padding-top: calc(var(--shell-total-h, 144px) + 42px) !important;
+    }
+
+    body.has-lucky-global-tv .site-shell {
+        top: 42px;
+    }
+}
+
+@media (max-width: 360px) {
+    .lucky-global-tv {
+        gap: 4px;
+        padding-inline: 4px;
+    }
+
+    .lucky-global-tv__indicator {
+        font-size: .48rem;
+    }
+
+    .lucky-global-tv__eyebrow {
+        font-size: .47rem;
+    }
+
+    .lucky-global-tv__message {
+        font-size: .6rem;
+    }
+
+    .lucky-global-tv__link {
+        font-size: .55rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lucky-global-tv__indicator i,
+    .lucky-global-tv__eyebrow.is-sliding,
+    .lucky-global-tv__tap-cue,
+    .lucky-tv-countdown-glow,
+    .lucky-tv-live-glow,
+    .lucky-tv-status-badge .lucky-broadcast-dot {
+        animation-duration: 3s !important;
+    }
+}
