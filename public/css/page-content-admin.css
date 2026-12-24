@@ -1,0 +1,65 @@
+.page-content-admin-card {
+    margin: 18px 0;
+    padding: 18px;
+    border: 1px solid var(--border, #42506b);
+    border-radius: 12px;
+    background: var(--surface-1, #202942);
+    color: var(--text-1, #fff);
+}
+
+.page-content-admin-card h3,
+.page-content-admin-card h4 { margin: 0 0 12px; color: var(--accent, #ffd700); }
+.page-content-admin-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+.page-content-admin-form > label {
+    display: grid;
+    align-content: start;
+    gap: 5px;
+    font-weight: 700;
+}
+.page-content-admin-wide { grid-column: 1 / -1; }
+.page-content-admin-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+    border: 1px solid var(--border, #53617b);
+    border-radius: 7px;
+    background: var(--surface-2, #151d32);
+    color: var(--text-1, #fff);
+    font: inherit;
+}
+.page-content-admin-input:focus { outline: 2px solid var(--accent, #ffd700); outline-offset: 1px; }
+.page-content-admin-input[type="color"] { min-height: 40px; padding: 4px; }
+.page-content-admin-check { display: flex !important; align-items: center; gap: 8px !important; }
+.page-content-admin-check input { width: 18px; height: 18px; }
+.page-content-admin-actions,
+.page-content-admin-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.page-content-admin-status,
+.page-content-admin-label-status { min-width: 180px; color: var(--text-2, #d0d7e3); }
+.page-content-admin-status.is-error,
+.page-content-admin-label-status.is-error { color: #ff9a9a; }
+.page-content-admin-list { display: grid; gap: 8px; margin-top: 20px; }
+.page-content-admin-list h4 { margin-bottom: 0; }
+.page-content-admin-empty { opacity: .8; }
+.page-content-admin-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+    border: 1px solid var(--border, #42506b);
+    border-radius: 9px;
+    background: var(--surface-2, #151d32);
+}
+.page-content-admin-row p { margin: 5px 0; overflow-wrap: anywhere; }
+.page-content-admin-row small { opacity: .8; }
+.page-content-admin-row-actions { flex: 0 0 auto; }
+
+@media (max-width: 640px) {
+    .page-content-admin-row { align-items: stretch; flex-direction: column; }
+    .page-content-admin-row-actions > button { flex: 1; }
+}
