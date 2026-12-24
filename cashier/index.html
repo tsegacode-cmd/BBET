@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f0f4f8" />
+    <title>Cashier Sign In | Gobez Games</title>
+    <link rel="stylesheet" href="/cashier/login.css" />
+    <link rel="stylesheet" href="/root/portal/dialogs.css" />
+    <script src="/cashier/theme.js?v=20261115143430" defer></script>
+  </head>
+  <body>
+    <main class="login-layout">
+      <section class="welcome-panel" aria-label="Cashier portal introduction">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <span data-site-brand-name>GOBEZ <strong>GAMES</strong></span>
+        </a>
+        <div class="welcome-copy">
+          <p class="eyebrow">CASHIER WORKSPACE</p>
+          <h1>Every shift,<br /><span>in control.</span></h1>
+          <p>Sign in to manage your shop, review transactions, and keep your shift moving.</p>
+        </div>
+        <p class="secure-note"><span class="status-dot" aria-hidden="true"></span> Authorized cashier access only</p>
+      </section>
+
+      <section class="form-panel" aria-labelledby="page-title">
+        <div class="form-wrap">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Use light theme</button>
+          <a class="mobile-brand" href="/" data-site-brand-name>GOBEZ <strong>GAMES</strong></a>
+          <p class="eyebrow">CASHIER PORTAL</p>
+          <h2 id="page-title">Welcome back</h2>
+          <p class="intro">Enter your cashier account details to continue.</p>
+
+          <div id="login-message" class="message" role="alert" aria-live="polite" hidden></div>
+          <form id="cashier-login-form">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" autocomplete="username"
+              placeholder="Enter your username" required />
+
+            <label for="password">Password</label>
+            <div class="password-field">
+              <input id="password" name="password" type="password" autocomplete="current-password"
+                placeholder="Enter your password" required />
+              <button id="toggle-password" class="reveal-button" type="button"
+                aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+
+            <button class="submit-button" type="submit">Sign in to cashier portal</button>
+          </form>
+          <p class="help-text">Need an account or having trouble signing in? Contact your platform administrator.</p>
+          <a class="back-link" href="/">Back to <span data-site-brand-name>Gobez Games</span></a>
+        </div>
+      </section>
+    </main>
+    <script src="/root/portal/dialogs.js"></script>
+    <script src="/cashier/login.js?v=20261106150000"></script>
+    <script src="/public/js/site-settings.js?v=20261115143430"></script>
+  </body>
+</html>

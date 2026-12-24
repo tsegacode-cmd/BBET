@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07121e">
+  <title>Dog Racing · Live Display</title>
+  <link rel="stylesheet" href="/cashier/racing/racing.css?v=20261120-race-odds">
+</head>
+<body class="race-display" data-race-game="dog">
+  <header class="race-display-header">
+    <div><strong id="race-display-title">DOG RACING</strong><small id="race-display-status">Connecting to live race…</small></div>
+    <div class="race-display-actions"><span class="race-display-clock" id="race-display-clock">--:--</span><button id="race-display-fullscreen" type="button">Fullscreen</button></div>
+  </header>
+  <main class="race-display-main">
+    <canvas class="race-display-scene" id="race-display-canvas" aria-label="Live animated dog race"></canvas>
+    <section class="race-display-entries" aria-label="Race entrants and odds">
+      <h2>RACE FIELD · ODDS</h2>
+      <div class="race-display-runner-grid" id="race-display-runners"></div>
+    </section>
+    <div class="race-display-caption"><strong id="race-display-round-caption">Connecting…</strong><span>SELAM GAMES · LIVE RACING</span></div>
+    <div class="race-display-result" id="race-display-result" hidden><strong></strong><small></small></div>
+  </main>
+  <script src="/public/js/site-settings.js?v=20261115143430"></script>
+  <script src="/cashier/racing/racing-canvas.js?v=20261120-race-odds" defer></script>
+  <script src="/js/round-format.js?v=20261116-all-game-rounds" defer></script>
+  <script src="/cashier/racing/race-display.js?v=20261120-race-odds" defer></script>
+</body>
+</html>

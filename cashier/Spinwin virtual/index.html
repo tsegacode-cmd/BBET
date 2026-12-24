@@ -1,0 +1,148 @@
+<!-- Opened directly (e.g. http://localhost:3000/Spinwin%20virtual) this fragment renders
+     outside the SPA shell, where the router never injects spinwin-vr.css and
+     spinwin-vr.js, so nothing on the page reacts to clicks. Bounce those visits
+     to the hash route. Inline scripts stay inert when the router injects this
+     markup through innerHTML, so in-app navigation is untouched. -->
+<script>
+    if (!document.getElementById('app-content')) {
+        window.location.replace('/index.html#/spin-win-vr');
+    }
+</script>
+
+<main class="page-content sv-page" id="page-spinwin-vr">
+
+    <!-- ===== HEADER ===== -->
+    <header class="sv-header">
+        <div class="sv-header-left">
+            <span class="sv-logo" aria-hidden="true">🎰</span>
+            <div class="sv-header-text">
+                <h1 class="sv-title">Spin Win <span style="color:var(--sv-accent)">VR</span></h1>
+                <span class="sv-status" id="svStatus">ready — place your bet</span>
+            </div>
+        </div>
+        <div class="sv-header-right">
+            <div class="sv-balance">
+                <span class="sv-balance-label">BALANCE</span>
+                <span class="sv-balance-value" data-wallet-display>0.00 ETB</span>
+                <span class="sv-wallet-bar" aria-hidden="true">
+                    <span class="sv-wallet-fill" id="svWalletFill"></span>
+                </span>
+            </div>
+            <button class="sv-sound-btn" id="svSoundBtn" type="button" title="Toggle sound" aria-pressed="true">🔊</button>
+        </div>
+    </header>
+
+    <!-- ===== SERVER-SYNCHRONIZED COUNTDOWN =====
+         The shared clock stays in sync after reload. Only booked selections stake funds. -->
+    <div class="sv-clock" id="svClock">
+        <span class="sv-clock-label">NEXT SPIN</span>
+        <span class="sv-clock-digits" id="svCountdown">00:25</span>
+        <span class="sv-clock-potential" id="svClockPotential" hidden></span>
+    </div>
+    <div class="sv-clock-bar"><span class="sv-clock-fill" id="svClockFill"></span></div>
+
+    <!-- ===== TWO-COLUMN BODY =====
+         Left column holds the wheel and the spin controls, right column the bet
+         choosers and the history. On desktop the grid keeps the whole game inside
+         one viewport; on mobile it collapses back to a single stack. -->
+    <div class="sv-layout">
+        <div class="sv-col sv-col-wheel">
+
+    <!-- ===== WHEEL ===== -->
+    <section class="sv-wheel-block">
+        <div class="sv-wheel-wrap" id="svWheelWrap">
+            <canvas class="sv-wheel" id="svWheel" width="280" height="280" role="img" aria-label="Spin Win VR roulette wheel"></canvas>
+        </div>
+        <div class="sv-round" id="svWheelRoundNote" style="font-size:0.72rem;color:var(--sv-text-dim);"></div>
+    </section>
+
+    <!-- ===== NOTE ===== -->
+    <div class="sv-note" id="svNote">Select a bet, set your stake, then open betslip to place bet.</div>
+
+        </div>
+        <div class="sv-col sv-col-bets">
+
+    <!-- ===== STAKE BAR ===== -->
+    <section class="sv-bet-bar">
+        <div class="sv-stake-group">
+            <label for="svBetInput">STAKE</label>
+            <input class="sv-bet-input" id="svBetInput" type="number" min="1" step="1" value="5" inputmode="numeric" placeholder="ETB" aria-label="Stake in ETB">
+            <span id="svSpinCost" style="font-size:0.72rem;color:var(--sv-text-dim);font-weight:600;"></span>
+        </div>
+        <div class="sv-bet-presets" id="svBetPresets"></div>
+    </section>
+
+    <!-- ===== SEGMENT COLOUR BLOCKS ===== -->
+    <section class="sv-block-board" id="svBlockBoard"></section>
+
+    <!-- ===== OUTSIDE BETS ===== -->
+    <section class="sv-bet-board" id="svBetBoard"></section>
+
+<!-- ===== STRAIGHT-UP NUMBER GRID ===== -->
+    <section class="sv-number-grid" id="svNumberGrid"></section>
+
+    <!-- ===== HISTORY ===== -->
+    <section class="sv-history">
+        <div class="sv-history-head">
+            <span>Last spins</span>
+            <button class="sv-icon-btn" id="svHistoryToggle" type="button" title="Spin history" aria-label="Spin history">&#9776;</button>
+        </div>
+        <div class="sv-history-list" id="svHistoryList"></div>
+    </section>
+
+    </div>
+</div>
+
+<!-- ===== BET SLIP CIRCLE BUTTON (bottom-right) ===== -->
+<button class="sv-slip-circle" id="svSlipCircle" type="button" aria-label="Open bet slip">
+    <span class="sv-slip-circle-text">BETSLIP</span>
+    <span class="sv-slip-circle-badge" id="svCircleBadge" hidden>0</span>
+</button>
+
+<!-- ===== BET SLIP POPUP ===== -->
+<div class="sv-slip-pop" id="svBetOverlay" hidden>
+    <div class="sv-slip-pop-card">
+        <div class="sv-slip-pop-head">
+            <span class="sv-panel-title">> BET_SLIP</span>
+            <span class="sv-badge" id="svSlipCount">0</span>
+            <button class="sv-slip-pop-x" id="svOverlayCancel" type="button" aria-label="Close">&times;</button>
+        </div>
+
+        <!-- Bet slip tabs: MY_TICKET / DRAW_ID / PAYTABLE / WON / LOST -->
+        <div class="sv-slip-tabs" id="svSlipTabs" role="tablist"></div>
+
+        <div class="sv-slip-pop-list" id="svSlipPopList">
+            <div class="sv-panel-empty">no selection yet</div>
+        </div>
+
+        <div class="sv-slip-pop-stake">
+            <label class="sv-stake-label" for="svOverlayStake">STAKE</label>
+            <input class="sv-stake-input" id="svOverlayStake" type="number" min="1" step="1" value="5" inputmode="numeric" placeholder="ETB">
+            <div class="sv-stake-presets" id="svPopPresets"></div>
+        </div>
+
+        <div class="sv-slip-pop-foot">
+            <button class="sv-btn sv-btn-ghost" id="svPopClear" type="button">CLEAR</button>
+            <span class="sv-slip-total" id="svOverlayTotal">0.00 ETB</span>
+            <span class="sv-slip-potential" id="svOverlayPotential" style="display:none;">POT 0.00 ETB</span>
+            <button class="sv-btn sv-btn-primary" id="svOverlayConfirm" type="button" disabled>PLACE BET</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== WIN CELEBRATION POPUP ===== -->
+<div class="sv-win-celebration" id="svWinCelebration" role="dialog" aria-modal="true" aria-label="Spin result" tabindex="-1" hidden></div>
+
+<!-- ===== HISTORY DRAWER ===== -->
+    <div class="sv-drawer" id="svHistoryDrawer" hidden>
+        <div class="sv-drawer-backdrop" id="svHistoryBackdrop"></div>
+        <div class="sv-drawer-card" role="dialog" aria-modal="true" aria-labelledby="svHistoryTitle">
+            <div class="sv-drawer-head">
+                <span class="sv-panel-title" id="svHistoryTitle">&gt; SPIN_HISTORY</span>
+                <button class="sv-icon-btn" id="svHistoryClose" type="button" aria-label="Close history">&#10005;</button>
+            </div>
+            <div class="sv-drawer-list" id="svHistoryDrawerList"></div>
+        </div>
+    </div>
+
+</main>

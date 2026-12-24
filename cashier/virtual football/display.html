@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <title>Virtual Football Display</title>
+  <link rel="stylesheet" href="/cashier/virtual%20football/cashier-shell.css?v=20261110235500">
+  <script src="/cashier/theme.js?v=20261115143430" defer></script>
+</head>
+<body class="cashier-vf-display-page">
+  <header class="cashier-vf-game-header" id="cashier-vf-display-header">
+    <div>
+      <strong id="cashier-vf-display-title">VIRTUAL FOOTBALL</strong>
+      <small id="cashier-vf-display-status">Connecting to live round…</small>
+    </div>
+    <div class="cashier-vf-display-actions">
+      <span class="cashier-vf-display-clock" id="cashier-vf-display-clock">--:--</span>
+      <button id="cashier-vf-display-fullscreen" type="button">Fullscreen</button>
+    </div>
+  </header>
+  <nav class="cashier-vf-leagues" id="cashier-vf-display-leagues" aria-label="Leagues"></nav>
+  <main>
+    <section class="cashier-vf-display-layout" aria-label="Live match simulator">
+      <article class="cashier-vf-display-feature" id="cashier-vf-simulator">
+        <div>
+          <strong id="cashier-vf-simulator-match">VIRTUAL FOOTBALL</strong>
+          <small id="cashier-vf-simulator-time">WAITING FOR MATCH</small>
+        </div>
+        <div class="cashier-vf-display-scoreboard">
+          <div class="cashier-vf-display-team">
+            <strong id="cashier-vf-simulator-home">HOME</strong>
+            <span class="cashier-vf-display-card-count" id="cashier-vf-simulator-home-cards" aria-label="Home team cards"></span>
+          </div>
+          <span class="score" id="cashier-vf-simulator-score">0 : 0</span>
+          <div class="cashier-vf-display-team">
+            <strong id="cashier-vf-simulator-away">AWAY</strong>
+            <span class="cashier-vf-display-card-count" id="cashier-vf-simulator-away-cards" aria-label="Away team cards"></span>
+          </div>
+        </div>
+        <div class="cashier-vf-display-pitch" id="cashier-vf-simulator-pitch" aria-label="Virtual football stadium">
+          <div class="cashier-vf-display-stands" aria-hidden="true"></div>
+          <div class="cashier-vf-display-ground">
+            <span class="cashier-vf-display-pitch-center"></span>
+            <span class="cashier-vf-display-pitch-box cashier-vf-display-pitch-box-home"></span>
+            <span class="cashier-vf-display-pitch-box cashier-vf-display-pitch-box-away"></span>
+            <span class="cashier-vf-display-goal-net goal-home"></span>
+            <span class="cashier-vf-display-goal-net goal-away"></span>
+            <span class="cashier-vf-display-player player-home-one"></span>
+            <span class="cashier-vf-display-player player-home-two"></span>
+            <span class="cashier-vf-display-player player-away-one"></span>
+            <span class="cashier-vf-display-player player-away-two"></span>
+            <span class="cashier-vf-display-ball" id="cashier-vf-simulator-ball"></span>
+            <div class="cashier-vf-display-pitch-overlay" id="cashier-vf-simulator-overlay" aria-live="polite"></div>
+          </div>
+        </div>
+        <section class="cashier-vf-display-activity-panel" aria-label="Match activity">
+          <div class="cashier-vf-display-activity" id="cashier-vf-simulator-activity"></div>
+        </section>
+      </article>
+      <aside class="cashier-vf-display-matches" id="cashier-vf-simulator-matches" aria-label="League matches"></aside>
+    </section>
+    <section class="cashier-vf-display-markets-panel">
+      <div class="cashier-vf-display-markets-heading" id="cashier-vf-display-odds-title">ALL MATCHES · STARTING ODDS</div>
+      <div class="cashier-vf-display-markets" id="cashier-vf-display-odds"></div>
+    </section>
+  </main>
+  <script src="/cashier/background-music.js?v=20261116-default-muted" defer></script>
+  <script src="/js/round-format.js?v=20261116-all-game-rounds" defer></script>
+  <script src="/cashier/virtual%20football/display.js?v=20261116-all-game-rounds" defer></script>
+</body>
+</html>

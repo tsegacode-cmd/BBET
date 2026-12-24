@@ -1,0 +1,3176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play Bingo - Kasa Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../public/css/main.css">
+    <link rel="stylesheet" href="../../../public/css/site-shell.css?v=20261115170000">
+    <script src="../../../public/js/theme-presets.js?v=20261112160000"></script>
+    <script src="/public/js/game-spa-bridge.js?v=20261112140500"></script>
+    
+    <!-- Game Winner Wallet System -->
+    
+    <!-- Theme Switch Styles -->
+    <style>
+        .player-count-info { display: none !important; }
+        body.bingo-play-page .wallet-display { display: none !important; }
+        .theme-switch input:checked + .theme-slider .theme-slider-icon {
+            transform: translateX(18px) !important;
+        }
+        
+        .theme-slider {
+            transition: background-color 0.3s !important;
+        }
+        
+        .theme-slider-icon {
+            transition: transform 0.3s !important;
+        }
+    </style>
+</head>
+<body class="bingo-play-page">
+<script>
+    if (window.siteThemePresets) {
+        window.siteThemePresets.apply(window.siteThemePresets.getSavedTheme());
+    }
+</script>
+    
+    <!-- Universal Header Component Container -->
+    <div id="universal-header-container"></div>
+    <script>
+        // Check if site-shell already exists (loaded via router from index.html)
+        const headerContainer = document.getElementById('universal-header-container');
+        if (new URLSearchParams(window.location.search).get('embedded') === '1') {
+            if (headerContainer) headerContainer.remove();
+        } else if (!document.getElementById('siteShell')) {
+            fetch('/components/site-shell.html?v=20261206-verified-badges-1')
+                .then(response => response.text())
+                .then(html => {
+                    headerContainer.innerHTML = html;
+                    
+                    // Execute scripts in the loaded HTML
+                    const scripts = headerContainer.querySelectorAll('script');
+                    scripts.forEach(script => {
+                        const newScript = document.createElement('script');
+                        if (script.src) {
+                            newScript.src = script.src;
+                        } else {
+                            newScript.textContent = script.textContent;
+                        }
+                        document.body.appendChild(newScript);
+                    });
+                })
+                .catch(error => console.error('Failed to load site shell:', error));
+        } else {
+            // Site shell already exists from parent (index.html), remove our container
+            if (headerContainer) headerContainer.remove();
+            // Hide page's own game header since site-shell provides navigation
+            const gameHeader = document.querySelector('.game-header');
+            if (gameHeader) gameHeader.style.display = 'none';
+        }
+    </script>
+    
+    <div class="game-header">
+        <div class="header-left-section">
+            <div class="website-logo">
+                <img src="../../media/logo22.png" alt="Gobez Games" style="height: 40px; width: auto; object-fit: contain;">
+            </div>
+            <div class="header-divider"></div>
+            <h2>🎱 BINGO</h2>
+            <div class="wallet-display">
+                <span class="wallet-label">Balance:</span>
+                <span class="wallet-amount" id="walletAmount">25,000</span>
+                <span class="wallet-currency">ETB</span>
+                <button class="balance-toggle" id="balanceToggle" title="Toggle Balance Visibility">
+                    <span class="balance-eye">👁️</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="main-container">
+        <div class="container-header">
+            <div class="header-info-item">
+                <span class="info-label">Win:</span>
+                <span class="info-value">500 ETB</span>
+            </div>
+            <div class="header-info-item">
+                <span class="info-label">Stake:</span>
+                <span class="info-value">10 ETB</span>
+            </div>
+            <div class="header-info-item">
+                <span class="info-label">Status:</span>
+                <span class="info-value" id="gameStatusValue" style="color: #ff6666; font-weight: bold;">WAITING</span>
+            </div>
+            <div class="header-info-item">
+                <span class="info-label">Call:</span>
+                <span class="info-value" id="currentCallValue">--</span>
+            </div>
+            <div class="header-info-item">
+                <span class="info-label">Room:</span>
+                <span class="info-value">Room #1</span>
+            </div>
+            <div class="header-info-item player-count-info">
+                <span class="info-label">Players:</span>
+                <span class="info-value">12</span>
+            </div>
+            <div class="header-info-item">
+                <span class="info-label">Timer:</span>
+                <span class="info-value" id="timerValue">00:00</span>
+            </div>
+            <button class="mute-button" id="muteButton">
+                <span class="mute-icon">🔊</span>
+            </button>
+            <button class="mark-mode-button" id="markModeButton">
+                <span class="mark-mode-text">AUTO</span>
+            </button>
+        </div>
+        <div class="content-area">
+            <div class="header-left">
+                <div class="bingo-board-container">
+                    <!-- B Column (1-15) -->
+                    <div class="bingo-column column-b">
+                        <div class="column-header">B</div>
+                        <div class="bingo-number">1</div>
+                        <div class="bingo-number">2</div>
+                        <div class="bingo-number">3</div>
+                        <div class="bingo-number">4</div>
+                        <div class="bingo-number">5</div>
+                        <div class="bingo-number">6</div>
+                        <div class="bingo-number">7</div>
+                        <div class="bingo-number">8</div>
+                        <div class="bingo-number">9</div>
+                        <div class="bingo-number">10</div>
+                        <div class="bingo-number">11</div>
+                        <div class="bingo-number">12</div>
+                        <div class="bingo-number">13</div>
+                        <div class="bingo-number">14</div>
+                        <div class="bingo-number">15</div>
+                    </div>
+                    <!-- I Column (16-30) -->
+                    <div class="bingo-column column-i">
+                        <div class="column-header">I</div>
+                        <div class="bingo-number">16</div>
+                        <div class="bingo-number">17</div>
+                        <div class="bingo-number">18</div>
+                        <div class="bingo-number">19</div>
+                        <div class="bingo-number">20</div>
+                        <div class="bingo-number">21</div>
+                        <div class="bingo-number">22</div>
+                        <div class="bingo-number">23</div>
+                        <div class="bingo-number">24</div>
+                        <div class="bingo-number">25</div>
+                        <div class="bingo-number">26</div>
+                        <div class="bingo-number">27</div>
+                        <div class="bingo-number">28</div>
+                        <div class="bingo-number">29</div>
+                        <div class="bingo-number">30</div>
+                    </div>
+                    <!-- N Column (31-45) -->
+                    <div class="bingo-column column-n">
+                        <div class="column-header">N</div>
+                        <div class="bingo-number">31</div>
+                        <div class="bingo-number">32</div>
+                        <div class="bingo-number">33</div>
+                        <div class="bingo-number">34</div>
+                        <div class="bingo-number">35</div>
+                        <div class="bingo-number">36</div>
+                        <div class="bingo-number">37</div>
+                        <div class="bingo-number">38</div>
+                        <div class="bingo-number">39</div>
+                        <div class="bingo-number">40</div>
+                        <div class="bingo-number">41</div>
+                        <div class="bingo-number">42</div>
+                        <div class="bingo-number">43</div>
+                        <div class="bingo-number">44</div>
+                        <div class="bingo-number">45</div>
+                    </div>
+                    <!-- G Column (46-60) -->
+                    <div class="bingo-column column-g">
+                        <div class="column-header">G</div>
+                        <div class="bingo-number">46</div>
+                        <div class="bingo-number">47</div>
+                        <div class="bingo-number">48</div>
+                        <div class="bingo-number">49</div>
+                        <div class="bingo-number">50</div>
+                        <div class="bingo-number">51</div>
+                        <div class="bingo-number">52</div>
+                        <div class="bingo-number">53</div>
+                        <div class="bingo-number">54</div>
+                        <div class="bingo-number">55</div>
+                        <div class="bingo-number">56</div>
+                        <div class="bingo-number">57</div>
+                        <div class="bingo-number">58</div>
+                        <div class="bingo-number">59</div>
+                        <div class="bingo-number">60</div>
+                    </div>
+                    <!-- O Column (61-75) -->
+                    <div class="bingo-column column-o">
+                        <div class="column-header">O</div>
+                        <div class="bingo-number">61</div>
+                        <div class="bingo-number">62</div>
+                        <div class="bingo-number">63</div>
+                        <div class="bingo-number">64</div>
+                        <div class="bingo-number">65</div>
+                        <div class="bingo-number">66</div>
+                        <div class="bingo-number">67</div>
+                        <div class="bingo-number">68</div>
+                        <div class="bingo-number">69</div>
+                        <div class="bingo-number">70</div>
+                        <div class="bingo-number">71</div>
+                        <div class="bingo-number">72</div>
+                        <div class="bingo-number">73</div>
+                        <div class="bingo-number">74</div>
+                        <div class="bingo-number">75</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="balls-display-section">
+                    <div class="current-call-ball">
+                        <div class="ball-label">Current Call</div>
+                        <div class="ball-display">--</div>
+                    </div>
+                    <div class="last-called-balls-inline">
+                        <div class="last-ball">--</div>
+                        <div class="last-ball">--</div>
+                        <div class="last-ball">--</div>
+                    </div>
+                </div>
+                <div class="card-with-ball">
+                    <div class="card-container-with-border">
+                        <div class="cartela-number">CARTELA #1</div>
+                        <div class="bingo-text-vertical">
+                            <span>B</span>
+                            <span>I</span>
+                            <span>N</span>
+                            <span>G</span>
+                            <span>O</span>
+                        </div>
+                        <div class="bingo-card-grid" id="bingoCardGrid">
+                            <!-- Grid will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <button class="bingo-button">BINGO!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: auto;
+            height: 100vh;
+            width: 100vw;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-primary, linear-gradient(135deg, #0B1020 0%, #1a1a2e 50%, #16213e 100%));
+            color: var(--text-primary, #ffffff);
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border-bottom: 3px solid #FFD700;
+        }
+
+        .header-left-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .website-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .website-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #FFD700;
+            letter-spacing: 2px;
+        }
+
+        .header-divider {
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(180deg, transparent, #FFD700, transparent);
+        }
+
+        .game-header h2 {
+            margin: 0;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF6B6B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(255, 215, 0, 0.3);
+            letter-spacing: 3px;
+        }
+
+        .header-right-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .wallet-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 2px solid #FFD700;
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.2);
+        }
+
+        .wallet-icon {
+            font-size: 1.3rem;
+        }
+
+        .wallet-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #b0b0b0;
+        }
+
+        .wallet-amount {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #FFD700;
+        }
+
+        .wallet-currency {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #b0b0b0;
+        }
+
+        .balance-toggle {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            margin-left: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .balance-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .balance-eye {
+            font-size: 1.2rem;
+        }
+
+        .theme-switcher {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .theme-switcher:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .theme-icon {
+            font-size: 1.5rem;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: stretch;
+            width: 100%;
+            height: calc(100vh - 80px);
+            gap: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border: 3px solid;
+            border-bottom: none;
+            border-image: linear-gradient(135deg, #FFD700, #FFA500, #FF6B6B, #4ECDC4, #45B7D1, #96CEB4, #FFEAA7, #DFE6E9) 1;
+        }
+
+        .container-header {
+            width: 100%;
+            height: auto;
+            min-height: 50px;
+            background: white;
+            border-radius: 0;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 20px;
+            box-sizing: border-box;
+            gap: 30px;
+        }
+
+        .header-info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: #E8E8E8;
+            border: 2px solid #C0C0C0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .info-value {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #333;
+        }
+
+        .mute-button {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 5px 10px;
+            transition: all 0.3s ease;
+        }
+
+        .mute-button:hover {
+            transform: scale(1.1);
+        }
+
+        .mute-icon {
+            display: inline-block;
+        }
+
+        .current-call-ball-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ball-display-header {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+        }
+
+        .mark-mode-button {
+            background: #28a745;
+            border: 2px solid #1e7e34;
+            border-radius: 8px;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .mark-mode-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .mark-mode-text {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .mark-mode-button.manual {
+            background: #ffc107;
+            border-color: #e0a800;
+        }
+
+        .mark-mode-button.manual .mark-mode-text {
+            color: #000;
+        }
+
+        .content-area {
+            display: flex;
+            flex: 1;
+            gap: 10px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .header-left {
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .header-left {
+            flex: 0.25;
+            max-width: 200px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            max-height: 500px;
+        }
+
+        .header-center {
+            flex: 0.5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .header-right {
+            flex: 1;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            gap: 40px;
+        }
+
+        .bingo-text-vertical {
+            display: flex;
+            flex-direction: row;
+            gap: 6px;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .bingo-text-vertical span {
+            font-size: 1rem;
+            font-weight: 800;
+            text-align: center;
+            padding: 4px;
+            border-radius: 6px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bingo-text-vertical span:nth-child(1) {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+        }
+
+        .bingo-text-vertical span:nth-child(2) {
+            background: linear-gradient(135deg, #dc3545, #a71d2a);
+        }
+
+        .bingo-text-vertical span:nth-child(3) {
+            background: linear-gradient(135deg, #ffc107, #e0a800);
+            color: #000;
+        }
+
+        .bingo-text-vertical span:nth-child(4) {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+        }
+
+        .bingo-text-vertical span:nth-child(5) {
+            background: linear-gradient(135deg, #17a2b8, #117a8b);
+        }
+
+        .cartela-number {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .card-with-ball {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            align-items: center;
+            margin-top: 0;
+            flex: 1;
+            justify-content: center;
+        }
+        
+        .card-container-with-border {
+            padding: 15px;
+            border: 4px solid #FFD700;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            box-shadow: 0 8px 24px rgba(255, 215, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .balls-display-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+        
+        .current-call-ball {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+        
+        .last-called-balls-inline {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .last-called-balls-inline .last-ball {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6c757d, #495057);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #999;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .ball-label {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #333;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .ball-display {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6c757d, #495057);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 800;
+            color: #999;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .bingo-card-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            max-width: 200px;
+            width: 100%;
+            padding: 0;
+            border: none;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .bingo-text-vertical {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            width: 100%;
+            max-width: 200px;
+        }
+
+        .bingo-card-cell {
+            aspect-ratio: 1;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            user-select: none;
+            min-height: 32px;
+        }
+
+        .bingo-card-cell:hover:not(.free-cell) {
+            background: #f0f0f0;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .bingo-card-cell.marked {
+            background: #147d3f !important;
+            color: #ffffff !important;
+            border-color: #72e6a0 !important;
+            transform: scale(0.95);
+            box-shadow: 0 0 0 2px rgba(20, 125, 63, 0.28), inset 0 2px 5px rgba(0, 0, 0, 0.25) !important;
+        }
+
+        .bingo-card-cell.marked:not(.free-cell),
+        .cartela-cell.marked:not(.free-space),
+        .bingo-cell.marked:not(.free-space) {
+            background: #147d3f !important;
+            color: #ffffff !important;
+            border-color: #72e6a0 !important;
+            box-shadow: 0 0 0 2px rgba(20, 125, 63, 0.28), inset 0 2px 5px rgba(0, 0, 0, 0.25) !important;
+        }
+
+        .bingo-card-cell.free-cell {
+            background: linear-gradient(135deg, #4ECDC4, #45B7D1);
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 800;
+            border-color: #4ECDC4;
+            cursor: default;
+        }
+
+        .bingo-card-cell.col-b.marked {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+        }
+
+        .bingo-card-cell.col-i.marked {
+            background: linear-gradient(135deg, #dc3545, #a71d2a);
+        }
+
+        .bingo-card-cell.col-n.marked {
+            background: linear-gradient(135deg, #ffc107, #e0a800);
+            color: #000;
+        }
+
+        .bingo-card-cell.col-g.marked {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+        }
+
+        .bingo-card-cell.col-o.marked {
+            background: linear-gradient(135deg, #17a2b8, #117a8b);
+        }
+
+        .bingo-button {
+            margin-top: 15px;
+            padding: 10px 30px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: white;
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .bingo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.6);
+            background: linear-gradient(135deg, #1e7e34, #28a745);
+        }
+
+        .bingo-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(40, 167, 69, 0.4);
+        }
+
+        .leave-button {
+            margin-top: 10px;
+            padding: 8px 24px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, #ff4444, #cc0000);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 68, 68, 0.4);
+            transition: all 0.3s ease;
+            display: block;
+            width: 100%;
+        }
+
+        .leave-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 68, 68, 0.6);
+        }
+
+        /* Discord-style notification - Centered popup */
+        .bingo-notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            min-width: 320px;
+            max-width: 400px;
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 10000;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .bingo-notification.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .bingo-notification.win {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border-left: 4px solid #FFD700;
+        }
+
+        .bingo-notification.lose {
+            background: linear-gradient(135deg, #dc3545, #fd7e14);
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .notification-icon {
+            font-size: 4rem;
+            flex-shrink: 0;
+        }
+
+        .notification-content {
+            flex: 1;
+            color: white;
+            text-align: center;
+        }
+
+        .notification-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .notification-message {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .notification-details {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Celebration overlay for WIN */
+        .celebration-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.4) 0%, rgba(255, 165, 0, 0.3) 50%, rgba(255, 107, 107, 0.2) 100%);
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0;
+            animation: celebrationPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes celebrationPulse {
+            0%, 100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.9;
+                transform: scale(1.05);
+            }
+        }
+
+        /* Screen flash effect */
+        .screen-flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 10001;
+            pointer-events: none;
+            animation: flashEffect 0.5s ease-out;
+        }
+
+        @keyframes flashEffect {
+            0% {
+                opacity: 0.9;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* Winner text overlay */
+        .winner-text {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8rem;
+            font-weight: 900;
+            color: #FFD700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8),
+                         0 0 40px rgba(255, 215, 0, 0.6),
+                         0 0 60px rgba(255, 215, 0, 0.4),
+                         4px 4px 8px rgba(0, 0, 0, 0.5);
+            z-index: 10002;
+            pointer-events: none;
+            animation: winnerTextAnimation 2s ease-in-out infinite;
+            letter-spacing: 0.2em;
+        }
+
+        @keyframes winnerTextAnimation {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            25% {
+                transform: translate(-50%, -50%) scale(1.1) rotate(-2deg);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2) rotate(2deg);
+                opacity: 0.9;
+            }
+            75% {
+                transform: translate(-50%, -50%) scale(1.1) rotate(-2deg);
+            }
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #FFD700;
+            z-index: 9998;
+            pointer-events: none;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkle/star effects */
+        .sparkle {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            z-index: 10000;
+            pointer-events: none;
+            animation: sparkleAnimation 1.5s ease-in-out infinite;
+        }
+
+        .sparkle::before,
+        .sparkle::after {
+            content: '✨';
+            position: absolute;
+            font-size: 20px;
+            top: 0;
+            left: 0;
+        }
+
+        @keyframes sparkleAnimation {
+            0%, 100% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.5) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .bingo-notification {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                min-width: auto;
+                max-width: none;
+            }
+        }
+
+        .b-numbers-container {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            padding: 10px 5px;
+            gap: 5px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .bingo-board-container {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 5px 5px;
+            gap: 4px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .bingo-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            flex: 1;
+        }
+
+        .column-header {
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 3px 6px;
+            border-radius: 4px;
+            margin-bottom: 2px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .column-b .column-header,
+        .column-b .bingo-number {
+            background: #007bff;
+            color: white;
+        }
+
+        .column-i .column-header,
+        .column-i .bingo-number {
+            background: #dc3545;
+            color: white;
+        }
+
+        .column-n .column-header,
+        .column-n .bingo-number {
+            background: #ffc107;
+            color: black;
+        }
+
+        .column-g .column-header,
+        .column-g .bingo-number {
+            background: #28a745;
+            color: white;
+        }
+
+        .column-o .column-header,
+        .column-o .bingo-number {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .bingo-number {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.55rem;
+            font-weight: 700;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .bingo-number:hover {
+            transform: scale(1.15);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+            filter: brightness(1.2);
+        }
+
+        .b-number {
+            width: 28px;
+            height: 28px;
+            background: #007bff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .b-number:hover {
+            transform: scale(1.1);
+            box-shadow: 0 3px 8px rgba(0, 123, 255, 0.5);
+            background: #0056b3;
+        }
+
+        .bingo-cartela {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            border: 3px solid #FFD700;
+            max-width: 350px;
+            width: 100%;
+        }
+
+        .cartela-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            width: 100%;
+        }
+
+        .cartela-letter {
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-align: center;
+            padding: 8px;
+            border-radius: 6px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .letter-b {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+        }
+
+        .letter-i {
+            background: linear-gradient(135deg, #dc3545, #a71d2a);
+        }
+
+        .letter-n {
+            background: linear-gradient(135deg, #ffc107, #e0a800);
+            color: #000;
+        }
+
+        .letter-g {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+        }
+
+        .letter-o {
+            background: linear-gradient(135deg, #17a2b8, #117a8b);
+        }
+
+        .cartela-cell {
+            aspect-ratio: 1;
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            user-select: none;
+            min-height: 50px;
+            min-width: 50px;
+        }
+
+        .cartela-cell:hover:not(.free-space) {
+            background: #f0f0f0;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .cartela-cell.marked {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+            border-color: #FF6B6B;
+            transform: scale(0.95);
+            box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .cartela-cell.free-space {
+            background: linear-gradient(135deg, #4ECDC4, #45B7D1);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 800;
+            border-color: #4ECDC4;
+            cursor: default;
+        }
+
+        .cartela-cell.col-b.marked {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+        }
+
+        .cartela-cell.col-i.marked {
+            background: linear-gradient(135deg, #dc3545, #a71d2a);
+        }
+
+        .cartela-cell.col-n.marked {
+            background: linear-gradient(135deg, #ffc107, #e0a800);
+            color: #000;
+        }
+
+        .cartela-cell.col-g.marked {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+        }
+
+        .cartela-cell.col-o.marked {
+            background: linear-gradient(135deg, #17a2b8, #117a8b);
+        }
+
+        .bingo-play-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .bingo-play-header h1 {
+            font-size: 2.5rem;
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+
+        .bingo-play-header p {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+        }
+
+        .bingo-game-area {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .bingo-card-section {
+            margin-bottom: 30px;
+        }
+
+        .bingo-card-section h2 {
+            color: #FFD700;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .bingo-card {
+            max-width: 500px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .bingo-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .bingo-cell {
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #FFD700;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .bingo-cell:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.05);
+        }
+
+        .bingo-cell.marked {
+            background: #FFD700;
+            color: #0B1020;
+        }
+
+        .bingo-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #0B1020;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .bingo-numbers-called {
+            text-align: center;
+        }
+
+        .bingo-numbers-called h3 {
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+
+        .numbers-display {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 100px;
+            color: white;
+        }
+
+        .bingo-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .info-card h3 {
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-card li {
+            color: #b0b0b0;
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .info-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #FFD700;
+            font-weight: 700;
+        }
+
+        .prize-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #FFD700;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .game-header {
+                flex-direction: column;
+                padding: 5px 8px;
+                gap: 5px;
+            }
+
+            .header-left-section {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .header-divider {
+                display: none;
+            }
+
+            .website-logo {
+                gap: 5px;
+            }
+
+            .logo-icon {
+                font-size: 1.2rem;
+            }
+
+            .logo-text {
+                font-size: 0.9rem;
+            }
+
+            .game-header h2 {
+                font-size: 1.2rem;
+            }
+
+            .header-right-section {
+                width: 100%;
+                justify-content: space-between;
+                gap: 8px;
+            }
+
+            .wallet-display {
+                padding: 3px 6px;
+                font-size: 0.65rem;
+                border-width: 1px;
+                border-radius: 8px;
+                gap: 4px;
+            }
+
+            .wallet-label {
+                font-size: 0.6rem;
+            }
+
+            .wallet-amount {
+                font-size: 0.75rem;
+            }
+
+            .wallet-currency {
+                font-size: 0.6rem;
+            }
+
+            .theme-switcher {
+                width: 28px;
+                height: 28px;
+                border-width: 1px;
+            }
+
+            .theme-icon {
+                font-size: 1rem;
+            }
+
+            .container-header {
+                flex-wrap: wrap;
+                gap: 4px;
+                padding: 4px 6px;
+                min-height: auto;
+            }
+
+            .header-info-item {
+                padding: 3px 6px;
+                font-size: 0.7rem;
+                border-width: 1px;
+            }
+
+            .info-label {
+                font-size: 0.65rem;
+            }
+
+            .info-value {
+                font-size: 0.75rem;
+            }
+
+            .mute-button {
+                font-size: 1rem;
+                padding: 2px 4px;
+            }
+
+            .mark-mode-button {
+                padding: 3px 8px;
+                border-width: 1px;
+            }
+
+            .mark-mode-text {
+                font-size: 0.7rem;
+            }
+
+            .content-area {
+                flex-direction: row;
+                gap: 5px;
+                padding: 5px;
+            }
+
+            .header-left {
+                flex: 0 0 45%;
+                max-width: 45%;
+                width: 45%;
+                max-height: none;
+                height: 100%;
+                order: 1;
+            }
+
+            .bingo-board-container {
+                flex-direction: row;
+                overflow-y: hidden;
+                overflow-x: hidden;
+                padding: 5px;
+                max-height: none;
+                height: 100%;
+                gap: 2px;
+                flex-wrap: nowrap;
+            }
+
+            .bingo-column {
+                gap: 2px;
+                flex: 1;
+                min-width: 0;
+            }
+
+            .column-header {
+                font-size: 0.85rem;
+                width: 100%;
+                height: 30px;
+                padding: 4px;
+            }
+
+            .bingo-number {
+                width: 100%;
+                height: 30px;
+                font-size: 0.6rem;
+            }
+
+            .header-right {
+                flex: 0 0 55%;
+                max-width: 55%;
+                width: 55%;
+                flex-direction: column;
+                padding: 3px;
+                gap: 5px;
+                order: 2;
+                align-items: center;
+            }
+
+            .balls-display-section {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                width: 100%;
+                order: 1;
+            }
+
+            .current-call-ball {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+                order: 1;
+                gap: 10px;
+            }
+
+            .ball-label {
+                font-size: 1rem;
+                font-weight: 700;
+                color: #333;
+            }
+
+            .ball-display {
+                width: 100px;
+                height: 100px;
+                font-size: 2.2rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .last-called-balls-inline {
+                display: flex;
+                flex-direction: row;
+                gap: 8px;
+                justify-content: center;
+                align-items: center;
+                width: 100%;
+                order: 2;
+                margin-top: 5px;
+            }
+
+            .last-called-balls-inline .last-ball {
+                width: 60px;
+                height: 60px;
+                font-size: 1.2rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .card-with-ball {
+                width: 100%;
+                order: 3;
+            }
+
+            .card-container-with-border {
+                width: 100%;
+                max-width: 220px;
+                padding: 10px;
+            }
+
+            .cartela-number {
+                font-size: 1rem;
+                margin-bottom: 8px;
+            }
+
+            .bingo-text-vertical {
+                gap: 3px;
+            }
+
+            .bingo-text-vertical span {
+                font-size: 0.75rem;
+                padding: 3px;
+            }
+
+            .bingo-card-grid {
+                max-width: 220px;
+                gap: 3px;
+            }
+
+            .bingo-card-cell {
+                font-size: 0.8rem;
+                min-height: 32px;
+                border-width: 2px;
+            }
+
+            .bingo-card-cell.free-cell {
+                font-size: 0.55rem;
+            }
+
+            .bingo-button {
+                width: 100%;
+                max-width: 220px;
+                padding: 8px 20px;
+                font-size: 1rem;
+                order: 3;
+                margin-top: 10px;
+            }
+
+            .leave-button {
+                width: 100%;
+                max-width: 220px;
+                padding: 8px 20px;
+                font-size: 1rem;
+                order: 4;
+                margin-top: 8px;
+            }
+
+            .bingo-play-header h1 {
+                font-size: 2rem;
+            }
+
+            .bingo-game-area {
+                padding: 20px;
+            }
+
+            .bingo-controls {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+
+            /* Mobile notification styles */
+            .bingo-notification {
+                min-width: 280px;
+                max-width: 90%;
+                padding: 12px;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+
+            .bingo-notification.show {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            .notification-icon {
+                font-size: 3rem;
+            }
+
+            .notification-title {
+                font-size: 1.5rem;
+                margin-bottom: 8px;
+            }
+
+            .notification-message {
+                font-size: 1.2rem;
+                margin-bottom: 6px;
+            }
+
+            .notification-details {
+                font-size: 1rem;
+            }
+
+            /* Mobile celebration effects */
+            .celebration-overlay {
+                width: 100%;
+                height: 100%;
+            }
+
+            .winner-text {
+                font-size: 4rem !important;
+                top: 30% !important;
+            }
+
+            .screen-flash {
+                width: 100%;
+                height: 100%;
+            }
+
+            .confetti {
+                width: 8px;
+                height: 8px;
+            }
+        }
+
+        /* Custom Alert/Notification Dialog */
+        .custom-alert-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .custom-alert-overlay.show {
+            opacity: 1;
+        }
+
+        .custom-alert-box {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 2px solid #FFD700;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 500px;
+            min-width: 300px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .custom-alert-overlay.show .custom-alert-box {
+            transform: scale(1);
+        }
+
+        .custom-alert-header {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #FFD700;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .custom-alert-message {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 25px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .custom-alert-button {
+            width: 100%;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .custom-alert-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5);
+        }
+    </style>
+    <link rel="stylesheet" href="../../../public/css/game-play-themes.css?v=20261112185000">
+
+    <script src="/socket.io/socket.io.js" onerror="console.warn('Socket.io not available')"></script>
+    <script src="/js/shared-room-game-play.js?v=20261110234500"></script>
+    <script>
+        let walletBalanceVisible = false;
+        let currentWalletBalance = 0;
+
+        function setWalletAmount(element, balance) {
+            const numericBalance = Number(balance);
+            if (Number.isFinite(numericBalance)) currentWalletBalance = numericBalance;
+            if (element) {
+                element.textContent = walletBalanceVisible ? currentWalletBalance.toLocaleString() : '****';
+            }
+        }
+        window.setWalletAmount = setWalletAmount;
+        window.formatWalletBalance = function(balance, visible) {
+            const shouldShow = typeof visible === 'boolean' ? visible : walletBalanceVisible;
+            return shouldShow ? `${Number(balance).toLocaleString()} ETB` : '**** ETB';
+        };
+
+        try {
+            const storedUser = JSON.parse(sessionStorage.getItem('currentUser') || localStorage.getItem('currentUser') || '{}');
+            currentWalletBalance = Number(storedUser.balance) || 0;
+        } catch (error) {
+            console.error('Could not read the saved player balance:', error);
+        }
+        setWalletAmount(document.getElementById('walletAmount'), currentWalletBalance);
+
+        // Load game data from localStorage
+        let gameData = null;
+        window.authoritativeRoomGameEnabled = true;
+        let countdownSeconds = 120; // 2 minutes countdown (default)
+        let countdownInterval = null;
+        let gameCallingInterval = null;
+        let calledNumbers = [];
+        let allNumbers = [];
+        let isAutoMark = true;
+        let socket = null; // Will be initialized in DOMContentLoaded
+        
+        // Initialize all numbers (1-75)
+        for (let i = 1; i <= 75; i++) {
+            allNumbers.push(i);
+        }
+        
+        // Shuffle array helper
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+        
+        // Get BINGO letter for number
+        function getBingoLetter(number) {
+            if (number >= 1 && number <= 15) return 'B';
+            if (number >= 16 && number <= 30) return 'I';
+            if (number >= 31 && number <= 45) return 'N';
+            if (number >= 46 && number <= 60) return 'G';
+            if (number >= 61 && number <= 75) return 'O';
+            return '';
+        }
+        
+        // Load and display game data
+        function loadGameData() {
+            console.log('🔄 Loading game data from localStorage...');
+            const savedData = localStorage.getItem('bingoGameData');
+            
+            if (!savedData) {
+                console.error('❌ No game data found in localStorage!');
+                window.navigateGameRoute('/bingo/select');
+                return;
+            }
+            
+            try {
+                gameData = JSON.parse(savedData);
+                console.log('📥 Game data loaded:', gameData);
+                
+                // Load timer from shared state using timerEndTime for accurate sync
+                let timerLoaded = false;
+                if (gameData.roomId) {
+                    const sharedRoomsData = localStorage.getItem('sharedBingoRooms');
+                    if (sharedRoomsData) {
+                        const sharedBingoRooms = JSON.parse(sharedRoomsData);
+                        const roomKey = `room${gameData.roomId}`;
+                        const roomState = sharedBingoRooms[roomKey];
+                        
+                        if (roomState && roomState.timerEndTime) {
+                            const now = Date.now();
+                            const remainingTime = roomState.timerEndTime - now;
+                            countdownSeconds = Math.max(0, Math.floor(remainingTime / 1000));
+                            timerLoaded = true;
+                            console.log(`⏰ Timer restored from shared state: ${countdownSeconds} seconds remaining`);
+                        }
+                    }
+                }
+                
+                // If timer wasn't loaded from shared state, use default 120 seconds
+                if (!timerLoaded) {
+                    countdownSeconds = 120;
+                    console.log('⏰ No timerEndTime found, using default 120 seconds');
+                }
+                
+                // Update header info - using more reliable selectors
+                const headerItems = document.querySelectorAll('.header-info-item .info-value');
+                console.log(`📊 Found ${headerItems.length} header info items`);
+                
+                if (headerItems.length >= 7) {
+                    // Win (index 0)
+                    if (gameData.prizePool !== undefined) {
+                        headerItems[0].textContent = `${gameData.prizePool.toLocaleString()} ETB`;
+                        console.log(`✅ Win updated: ${gameData.prizePool} ETB`);
+                    }
+                    // Stake (index 1)
+                    if (gameData.stake !== undefined) {
+                        headerItems[1].textContent = `${gameData.stake} ETB`;
+                        console.log(`✅ Stake updated: ${gameData.stake} ETB`);
+                    }
+                    // Status is handled separately by ID
+                    // Call is handled separately by ID
+                    // Room (index 4)
+                    if (gameData.roomName) {
+                        headerItems[4].textContent = gameData.roomName;
+                        console.log(`✅ Room updated: ${gameData.roomName}`);
+                    }
+                    // Players (index 5)
+                    if (gameData.playersCount !== undefined) {
+                        headerItems[5].textContent = gameData.playersCount;
+                        console.log(`✅ Players updated: ${gameData.playersCount}`);
+                    }
+                    // Timer is handled separately by ID
+                } else {
+                    console.error(`❌ Not enough header items found! Expected 7, got ${headerItems.length}`);
+                }
+                
+                // CRITICAL: Update status display (green LIVE if players > 0, red WAITING otherwise)
+                const statusElement = document.getElementById('gameStatusValue');
+                if (statusElement && gameData.status) {
+                    statusElement.textContent = gameData.status;
+                    statusElement.style.color = gameData.status === 'LIVE' ? '#00ff88' : '#ff6666';
+                    console.log(`✅ Status updated: ${gameData.status}`);
+                } else {
+                    console.error('❌ Status element not found or no status in gameData');
+                }
+                
+                // Update wallet balance from logged-in user (fetch from database)
+                const walletElement = document.getElementById('walletAmount');
+                if (walletElement) {
+                    try {
+                        const currentUser = JSON.parse(sessionStorage.getItem('currentUser') || localStorage.getItem('currentUser') || '{}');
+                        
+                        if (currentUser.id) {
+                            // Fetch fresh balance from database
+                            fetch(`http://localhost:3000/api/users/${currentUser.id}`)
+                                .then(response => response.json())
+                                .then(data => {
+                                    if (data.success && data.user) {
+                                        const userBalance = data.user.balance;
+                                        setWalletAmount(walletElement, userBalance);
+                                        console.log(`✅ Wallet updated from database: ${userBalance} ETB`);
+                                        
+                                        // Update sessionStorage with fresh balance
+                                        currentUser.balance = userBalance;
+                                        sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                                        if (localStorage.getItem('currentUser')) {
+                                            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                                        }
+                                    } else {
+                                        console.error('❌ Failed to fetch user balance:', data.message);
+                                        setWalletAmount(walletElement, 0);
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('❌ Error fetching user balance:', error);
+                                    // Fallback to local balance
+                                    const userBalance = currentUser.balance !== undefined ? currentUser.balance : 0;
+                                    setWalletAmount(walletElement, userBalance);
+                                });
+                        } else {
+                            console.error('❌ No user logged in');
+                            setWalletAmount(walletElement, 0);
+                        }
+                    } catch (error) {
+                        console.error('❌ Error loading user balance:', error);
+                        setWalletAmount(walletElement, 0);
+                    }
+                } else {
+                    console.error('❌ Wallet element not found');
+                }
+                
+                // Update cartela number
+                const cartelaElement = document.querySelector('.cartela-number');
+                if (cartelaElement && gameData.selectedCards && gameData.selectedCards.length > 0) {
+                    cartelaElement.textContent = `CARTELA #${gameData.selectedCards[0]}`;
+                    console.log(`✅ Cartela updated: #${gameData.selectedCards[0]}`);
+                } else {
+                    console.error('❌ Cartela element not found or no selectedCards in gameData');
+                }
+                
+                console.log('✅ All game data loaded and displayed successfully');
+            } catch (error) {
+                console.error('❌ Error loading game data:', error);
+            }
+        }
+        
+        // Start countdown timer
+        function startCountdownTimer() {
+            if (window.authoritativeRoomGameEnabled) return;
+            const timerElement = document.getElementById('timerValue');
+            
+            // Display initial time immediately
+            const initialMinutes = Math.floor(countdownSeconds / 60);
+            const initialSeconds = countdownSeconds % 60;
+            const initialTimeString = `${initialMinutes.toString().padStart(2, '0')}:${initialSeconds.toString().padStart(2, '0')}`;
+            timerElement.textContent = initialTimeString;
+            
+            if (countdownSeconds <= 10) {
+                timerElement.style.color = '#ff4444';
+            } else if (countdownSeconds <= 30) {
+                timerElement.style.color = '#00bfff';
+            } else {
+                timerElement.style.color = '#4169e1';
+            }
+            
+            // If timer is already at 0, start game immediately
+            if (countdownSeconds <= 0) {
+                console.log('⏰ Timer already at 0! Starting bingo game calling immediately...');
+                startBingoGameCalling();
+                return;
+            }
+            
+            countdownInterval = setInterval(() => {
+                countdownSeconds--;
+                
+                const minutes = Math.floor(countdownSeconds / 60);
+                const seconds = countdownSeconds % 60;
+                const timeString = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                timerElement.textContent = timeString;
+                
+                if (countdownSeconds <= 10) {
+                    timerElement.style.color = '#ff4444';
+                } else if (countdownSeconds <= 30) {
+                    timerElement.style.color = '#00bfff';
+                } else {
+                    timerElement.style.color = '#4169e1';
+                }
+                
+                if (countdownSeconds <= 0) {
+                    clearInterval(countdownInterval);
+                    console.log('⏰ Countdown finished! Starting bingo game calling...');
+                    startBingoGameCalling();
+                }
+            }, 1000);
+        }
+        
+        // Start bingo game calling
+        function startBingoGameCalling() {
+            if (window.authoritativeRoomGameEnabled) return;
+            console.log('🎱 Starting bingo game calling...');
+            
+            // Shuffle numbers
+            const shuffledNumbers = shuffleArray(allNumbers);
+            let callIndex = 0;
+            
+            // Call numbers every 1 second
+            gameCallingInterval = setInterval(() => {
+                if (callIndex >= shuffledNumbers.length) {
+                    clearInterval(gameCallingInterval);
+                    console.log('🎱 All numbers called!');
+                    endGame();
+                    return;
+                }
+                
+                const number = shuffledNumbers[callIndex];
+                const letter = getBingoLetter(number);
+                const call = `${letter}-${number}`;
+                
+                calledNumbers.push(call);
+                
+                // Update current call in header (show full format with letter)
+                const currentCallElement = document.getElementById('currentCallValue');
+                if (currentCallElement) {
+                    currentCallElement.textContent = call;
+                }
+                
+                // Update ball display (show full format with letter)
+                const ballDisplay = document.querySelector('.ball-display');
+                ballDisplay.textContent = call;
+                
+                // Update ball display color based on letter
+                if (letter === 'B') {
+                    ballDisplay.style.background = 'linear-gradient(135deg, #007bff, #0056b3)';
+                    ballDisplay.style.color = 'white';
+                } else if (letter === 'I') {
+                    ballDisplay.style.background = 'linear-gradient(135deg, #dc3545, #a71d2a)';
+                    ballDisplay.style.color = 'white';
+                } else if (letter === 'N') {
+                    ballDisplay.style.background = 'linear-gradient(135deg, #ffc107, #e0a800)';
+                    ballDisplay.style.color = '#000';
+                } else if (letter === 'G') {
+                    ballDisplay.style.background = 'linear-gradient(135deg, #28a745, #1e7e34)';
+                    ballDisplay.style.color = 'white';
+                } else if (letter === 'O') {
+                    ballDisplay.style.background = 'linear-gradient(135deg, #17a2b8, #117a8b)';
+                    ballDisplay.style.color = 'white';
+                }
+                
+                // Update last called balls
+                updateLastCalledBalls();
+                
+                // Mark number on 75-ball board
+                markNumberOnBoard(number);
+                
+                // Auto-mark on player's card if in AUTO mode
+                if (isAutoMark) {
+                    autoMarkPlayerCard(number);
+                }
+                
+                console.log(`📢 Called: ${call}`);
+                callIndex++;
+            }, 1000);
+        }
+        
+        // Update last called balls with color coding
+        function updateLastCalledBalls() {
+            const lastBalls = calledNumbers.slice(-3).reverse();
+            
+            // Update the inline balls (next to current call)
+            const inlineBallsContainer = document.querySelector('.last-called-balls-inline');
+            if (inlineBallsContainer) {
+                const inlineBalls = inlineBallsContainer.querySelectorAll('.last-ball');
+                lastBalls.forEach((call, index) => {
+                    if (inlineBalls[index]) {
+                        inlineBalls[index].textContent = call;
+                        
+                        // Color code based on BINGO letter
+                        const letter = call.charAt(0);
+                        if (letter === 'B') {
+                            inlineBalls[index].style.background = 'linear-gradient(135deg, #007bff, #0056b3)';
+                            inlineBalls[index].style.color = 'white';
+                        } else if (letter === 'I') {
+                            inlineBalls[index].style.background = 'linear-gradient(135deg, #dc3545, #a71d2a)';
+                            inlineBalls[index].style.color = 'white';
+                        } else if (letter === 'N') {
+                            inlineBalls[index].style.background = 'linear-gradient(135deg, #ffc107, #e0a800)';
+                            inlineBalls[index].style.color = '#000';
+                        } else if (letter === 'G') {
+                            inlineBalls[index].style.background = 'linear-gradient(135deg, #28a745, #1e7e34)';
+                            inlineBalls[index].style.color = 'white';
+                        } else if (letter === 'O') {
+                            inlineBalls[index].style.background = 'linear-gradient(135deg, #17a2b8, #117a8b)';
+                            inlineBalls[index].style.color = 'white';
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Mark number on 75-ball board
+        function markNumberOnBoard(number) {
+            const boardNumbers = document.querySelectorAll('.bingo-number');
+            boardNumbers.forEach(cell => {
+                if (parseInt(cell.textContent) === number) {
+                    cell.classList.add('called');
+                }
+            });
+        }
+        
+        // Auto-mark number on player's card
+        function autoMarkPlayerCard(number) {
+            const calledNumber = Number(number);
+            if (!Number.isInteger(calledNumber)) return;
+            const cardCells = document.querySelectorAll('.bingo-card-cell');
+            cardCells.forEach(cell => {
+                if (Number(cell.dataset.number) === calledNumber && !cell.classList.contains('free-cell')) {
+                    cell.classList.add('marked');
+                }
+            });
+            
+            // Also mark the large cartela card
+            const cartelaCells = document.querySelectorAll('.cartela-cell');
+            cartelaCells.forEach(cell => {
+                if (Number(cell.dataset.number) === calledNumber && !cell.classList.contains('free-space')) {
+                    cell.classList.add('marked');
+                }
+            });
+        }
+        
+        // End game and redirect
+        function endGame() {
+            console.log('🎉 Game calling finished!');
+            
+            // Save wallet balance before clearing game data
+            let walletBalance = 25000; // default
+            if (gameData && gameData.walletBalance) {
+                walletBalance = gameData.walletBalance;
+            }
+            
+            // Show custom dialog asking user to return to card selection
+            showCustomNotification('All numbers have been called! Game calling finished. Please return to card selection.', 'info');
+            
+            // Update game data with current wallet balance before clearing
+            if (gameData) {
+                gameData.walletBalance = walletBalance;
+                localStorage.setItem('bingoGameData', JSON.stringify(gameData));
+            }
+            
+            // Redirect back to card selection page after user closes dialog (3 seconds)
+            setTimeout(() => {
+                window.navigateGameRoute('/bingo');
+            }, 3000);
+        }
+
+        // Simple bingo play functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🎮 Bingo Play page loaded');
+            
+            // Initialize socket.io connection (with error handling)
+            try {
+                if (typeof io !== 'undefined') {
+                    socket = io();
+                    console.log('🔌 Socket.io connected');
+                } else {
+                    console.warn('⚠️ Socket.io not available, running in offline mode');
+                    socket = { id: 'offline-' + Date.now(), emit: () => {} };
+                }
+            } catch (error) {
+                console.warn('⚠️ Socket.io connection failed, running in offline mode:', error);
+                socket = { id: 'offline-' + Date.now(), emit: () => {} };
+            }
+            
+            // Helper to generate deterministic bingo card data (matches select page)
+            function generateDeterministicBingoCardData(cardId) {
+                let seed = cardId * 1234567 + 891011;
+                function nextRandom() {
+                    seed = (seed * 1664525 + 1013904223) % 4294967296;
+                    return seed;
+                }
+                
+                const ranges = [
+                    [1, 15],   // B
+                    [16, 30],  // I
+                    [31, 45],  // N
+                    [46, 60],  // G
+                    [61, 75]   // O
+                ];
+                
+                const columnNumbers = [];
+                for (let col = 0; col < 5; col++) {
+                    const [min, max] = ranges[col];
+                    const used = new Set();
+                    const colNumbers = [];
+                    while (colNumbers.length < 5) {
+                        const rand = nextRandom();
+                        const num = min + (rand % (max - min + 1));
+                        if (!used.has(num)) {
+                            used.add(num);
+                            colNumbers.push(num);
+                        }
+                    }
+                    columnNumbers.push(colNumbers);
+                }
+                return columnNumbers;
+            }
+            
+            // Helper to generate random column numbers (fallback)
+            function generateRandomColumnNumbers() {
+                const ranges = [
+                    [1, 15],   // B
+                    [16, 30],  // I
+                    [31, 45],  // N
+                    [46, 60],  // G
+                    [61, 75]   // O
+                ];
+                const columnNumbers = [];
+                for (let col = 0; col < 5; col++) {
+                    const [min, max] = ranges[col];
+                    const usedNumbers = new Set();
+                    const numbers = [];
+                    while (numbers.length < 5) {
+                        const number = Math.floor(Math.random() * (max - min + 1)) + min;
+                        if (!usedNumbers.has(number)) {
+                            usedNumbers.add(number);
+                            numbers.push(number);
+                        }
+                    }
+                    columnNumbers.push(numbers);
+                }
+                return columnNumbers;
+            }
+            
+            // Get column numbers from stored data or generate deterministic/fallback
+            function getStoredColumnNumbers() {
+                // Try to get from gameData first
+                if (gameData && gameData.bingoCardData && gameData.bingoCardData.columnNumbers) {
+                    console.log('🎴 Using bingoCardData from gameData');
+                    return gameData.bingoCardData.columnNumbers;
+                }
+                // Try localStorage
+                try {
+                    const stored = localStorage.getItem('selectedBingoCardData');
+                    if (stored) {
+                        const parsed = JSON.parse(stored);
+                        // Verify cardId matches current selected card
+                        if (gameData && gameData.selectedCards && parsed.cardId === gameData.selectedCards[0]) {
+                            console.log('🎴 Using bingoCardData from localStorage');
+                            return parsed.columnNumbers;
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Could not parse stored bingo card data', e);
+                }
+                // Fallback: deterministic generation based on cardId (if available)
+                if (gameData && gameData.selectedCards && gameData.selectedCards[0]) {
+                    const cardId = gameData.selectedCards[0];
+                    console.log('🎴 Generating deterministic card data for cardId:', cardId);
+                    return generateDeterministicBingoCardData(cardId);
+                }
+                // Last resort: random (should not happen)
+                console.warn('⚠️ No stored card data, falling back to random generation');
+                return generateRandomColumnNumbers();
+            }
+            
+            // Generate bingo cartela (5x5 card) with grid layout
+            function generateBingoCartela() {
+                const container = document.getElementById('cartelaGrid');
+                if (!container) {
+                    console.error('cartelaGrid element not found');
+                    return;
+                }
+                container.innerHTML = '';
+
+                // Define number ranges for each column (BINGO standard)
+                const ranges = [
+                    [1, 15],   // B column (col 0)
+                    [16, 30],  // I column (col 1)
+                    [31, 45],  // N column (col 2)
+                    [46, 60],  // G column (col 3)
+                    [61, 75]   // O column (col 4)
+                ];
+
+                const letters = ['B', 'I', 'N', 'G', 'O'];
+                const letterClasses = ['letter-b', 'letter-i', 'letter-n', 'letter-g', 'letter-o'];
+                const columnClasses = ['col-b', 'col-i', 'col-n', 'col-g', 'col-o'];
+
+                // Generate unique numbers for each column
+                const columnNumbers = getStoredColumnNumbers();
+
+                // Row 1: Header letters (B, I, N, G, O)
+                for (let col = 0; col < 5; col++) {
+                    const header = document.createElement('div');
+                    header.className = `cartela-letter ${letterClasses[col]}`;
+                    header.textContent = letters[col];
+                    container.appendChild(header);
+                }
+
+                // Rows 2-6: Number cells (5 rows × 5 columns)
+                for (let row = 0; row < 5; row++) {
+                    for (let col = 0; col < 5; col++) {
+                        const cell = document.createElement('div');
+                        cell.className = `cartela-cell ${columnClasses[col]}`;
+                        
+                        // FREE space in center (row 2, col 2 in the N column)
+                        if (row === 2 && col === 2) {
+                            cell.textContent = 'FREE';
+                            cell.classList.add('free-space', 'marked');
+                            // FREE space is not clickable
+                        } else {
+                            // Use pre-generated unique number for this column
+                            const number = columnNumbers[col][row];
+                            cell.textContent = number;
+                            cell.dataset.number = number;
+                            cell.dataset.column = letters[col];
+                            
+                            // Add click handler to mark/unmark cells (except FREE)
+                            cell.addEventListener('click', function() {
+                                if (!this.classList.contains('free-space')) {
+                                    this.classList.toggle('marked');
+                                }
+                            });
+                        }
+                        
+                        container.appendChild(cell);
+                    }
+                }
+                
+                console.log('Bingo cartela generated: 5×5 grid (1 header row + 5 number rows)');
+            }
+
+            // Load game data first
+            loadGameData();
+
+            // Initialize cartela
+            generateBingoCartela();
+
+            // Generate bingo card in header-right section
+            function generateBingoCard() {
+                const container = document.getElementById('bingoCardGrid');
+                if (!container) {
+                    console.error('bingoCardGrid element not found');
+                    return;
+                }
+                container.innerHTML = '';
+
+                // Define number ranges for each column (BINGO standard)
+                const ranges = [
+                    [1, 15],   // B column (col 0)
+                    [16, 30],  // I column (col 1)
+                    [31, 45],  // N column (col 2)
+                    [46, 60],  // G column (col 3)
+                    [61, 75]   // O column (col 4)
+                ];
+
+                const letters = ['B', 'I', 'N', 'G', 'O'];
+                const columnClasses = ['col-b', 'col-i', 'col-n', 'col-g', 'col-o'];
+
+                // Generate unique numbers for each column
+                const columnNumbers = getStoredColumnNumbers();
+
+                // Generate 5 rows × 5 columns
+                for (let row = 0; row < 5; row++) {
+                    for (let col = 0; col < 5; col++) {
+                        const cell = document.createElement('div');
+                        cell.className = `bingo-card-cell ${columnClasses[col]}`;
+                        
+                        // FREE space in center (row 2, col 2 in the N column)
+                        if (row === 2 && col === 2) {
+                            cell.textContent = 'FREE';
+                            cell.classList.add('free-cell', 'marked');
+                        } else {
+                            // Use pre-generated unique number for this column
+                            const number = columnNumbers[col][row];
+                            cell.textContent = number;
+                            cell.dataset.number = number;
+                            cell.dataset.column = letters[col];
+                            
+                            // Add click handler to mark/unmark cells (except FREE)
+                            cell.addEventListener('click', function() {
+                                if (!this.classList.contains('free-cell')) {
+                                    this.classList.toggle('marked');
+                                }
+                            });
+                        }
+                        
+                        container.appendChild(cell);
+                    }
+                }
+                
+                console.log('Bingo card generated: 5×5 grid with FREE center');
+            }
+
+            // Initialize bingo card
+            generateBingoCard();
+            
+            // Start the timer immediately after loading data
+            console.log('⏰ Starting game with countdown:', countdownSeconds, 'seconds');
+            window.startAuthoritativeRoomGameClient(socket, gameData, {
+                gameType: 'bingo',
+                resetCalls: function () {
+                    calledNumbers.length = 0;
+                },
+                renderNumber: function (number, call) {
+                    calledNumbers.push(call);
+                    const currentCallElement = document.getElementById('currentCallValue');
+                    if (currentCallElement) currentCallElement.textContent = call;
+                    const ballDisplay = document.querySelector('.ball-display');
+                    if (ballDisplay) ballDisplay.textContent = call;
+                    updateLastCalledBalls();
+                    markNumberOnBoard(number);
+                    if (isAutoMark) autoMarkPlayerCard(number);
+                }
+            });
+            startCountdownTimer();
+
+            // Mark mode toggle functionality
+            const markModeButton = document.getElementById('markModeButton');
+            
+            markModeButton.addEventListener('click', function() {
+                isAutoMark = !isAutoMark;
+                if (isAutoMark) {
+                    this.classList.remove('manual');
+                    this.querySelector('.mark-mode-text').textContent = 'AUTO';
+                    calledNumbers.forEach((call) => {
+                        const calledNumber = Number(String(call).split('-').pop());
+                        autoMarkPlayerCard(calledNumber);
+                    });
+                } else {
+                    this.classList.add('manual');
+                    this.querySelector('.mark-mode-text').textContent = 'HAND';
+                }
+                console.log('🎯 Mark mode:', isAutoMark ? 'AUTO' : 'HAND');
+            });
+
+            // 🎨 AGGRESSIVE THEME TOGGLE - WORKS IMMEDIATELY
+            (function() {
+                console.log('🎨 PLAY PAGE THEME SYSTEM LOADING...');
+                
+                let currentThemeInterval = null;
+                
+                setTimeout(function() {
+                    const checkbox = document.getElementById('themeSwitchCheckbox');
+                    const themeSwitch = document.querySelector('.theme-switch');
+                    
+                    if (!checkbox || !themeSwitch) return;
+                    
+                    // 🔥 SUPER AGGRESSIVE THEME APPLICATION FOR PLAY PAGE
+                    function APPLY_PLAY_PAGE_THEME(isLight) {
+                        if (window.siteThemePresets) {
+                            const palette = window.siteThemePresets.getSavedTheme();
+                            const preset = window.siteThemePresets.apply(palette);
+                            checkbox.checked = preset.scheme === 'light';
+                            const icon = document.getElementById('themeSliderIcon');
+                            if (icon) icon.textContent = preset.scheme === 'light' ? '☀️' : '🌙';
+                            return;
+                        }
+
+                        console.log('🔥 APPLYING PLAY PAGE THEME:', isLight ? 'THEME 2 (BLUE)' : 'THEME 1 (DARK NAVY)');
+                        
+                        const html = document.documentElement;
+                        const body = document.body;
+                        
+                        if (isLight) {
+                            // THEME 2 - BLUE
+                            html.setAttribute('data-theme', 'light');
+                            body.style.cssText = 'background: #e8e8e8 !important; color: #000000 !important;';
+                            
+                            // Game header - Blue
+                            document.querySelectorAll('.game-header').forEach(el => {
+                                el.style.cssText = 'background: #1976d2 !important; border-bottom: none !important;';
+                            });
+                            
+                            // Header left section - Blue
+                            document.querySelectorAll('.header-left-section').forEach(el => {
+                                el.style.setProperty('background', '#1976d2', 'important');
+                            });
+                            
+                            // Logo section - Blue
+                            document.querySelectorAll('.website-logo').forEach(el => {
+                                el.style.setProperty('background', '#1976d2', 'important');
+                                el.style.setProperty('padding', '5px', 'important');
+                                el.style.setProperty('border-radius', '0', 'important');
+                            });
+                            
+                            // Wallet display - Blue
+                            document.querySelectorAll('.wallet-display').forEach(el => {
+                                el.style.cssText = 'background: #1976d2 !important; color: #FFD700 !important; border: none !important;';
+                            });
+                            
+                            // Main container - Light gray
+                            document.querySelectorAll('.main-container').forEach(el => {
+                                el.style.cssText = 'background: #e8e8e8 !important;';
+                            });
+                            
+                            // Container header - Blue
+                            document.querySelectorAll('.container-header').forEach(el => {
+                                el.style.cssText = 'background: #1976d2 !important; color: #ffffff !important;';
+                            });
+                            
+                            // Content area - Light gray
+                            document.querySelectorAll('.content-area').forEach(el => {
+                                el.style.setProperty('background', '#e8e8e8', 'important');
+                            });
+                            
+                            // Bingo board - White with blue borders
+                            document.querySelectorAll('.bingo-board-container').forEach(el => {
+                                el.style.cssText = 'background: #ffffff !important; border: 2px solid #1976d2 !important;';
+                            });
+                            
+                            // Cards - White with blue borders
+                            document.querySelectorAll('.bingo-card-container, .card-container').forEach(el => {
+                                el.style.cssText = 'background: #ffffff !important; border: 2px solid #1976d2 !important;';
+                            });
+                            
+                            const icon = document.getElementById('themeSliderIcon');
+                            if (icon) icon.textContent = '☀️';
+                            
+                            localStorage.setItem('gobezColorScheme:cashier-portal', 'light');
+                            
+                        } else {
+                            // THEME 1 - DARK NAVY
+                            html.setAttribute('data-theme', 'dark');
+                            body.style.cssText = 'background: #0B1020 !important; color: #ffffff !important;';
+                            
+                            // Game header - Dark navy
+                            document.querySelectorAll('.game-header').forEach(el => {
+                                el.style.cssText = 'background: #0B1020 !important; border-bottom: 3px solid #FFD700 !important;';
+                            });
+                            
+                            // Header left section - Dark
+                            document.querySelectorAll('.header-left-section').forEach(el => {
+                                el.style.setProperty('background', '#0B1020', 'important');
+                            });
+                            
+                            // Logo section - Dark
+                            document.querySelectorAll('.website-logo').forEach(el => {
+                                el.style.setProperty('background', '#1a1f3a', 'important');
+                                el.style.setProperty('padding', '5px', 'important');
+                                el.style.setProperty('border-radius', '8px', 'important');
+                            });
+                            
+                            // Wallet display - Dark
+                            document.querySelectorAll('.wallet-display').forEach(el => {
+                                el.style.cssText = 'background: #1a1f3a !important; color: #FFD700 !important; border: 1px solid rgba(255, 215, 0, 0.3) !important;';
+                            });
+                            
+                            // Main container - Dark navy
+                            document.querySelectorAll('.main-container').forEach(el => {
+                                el.style.cssText = 'background: #0B1020 !important;';
+                            });
+                            
+                            // Container header - Dark
+                            document.querySelectorAll('.container-header').forEach(el => {
+                                el.style.cssText = 'background: #1a1f3a !important; color: #FFD700 !important;';
+                            });
+                            
+                            // Content area - Dark navy
+                            document.querySelectorAll('.content-area').forEach(el => {
+                                el.style.setProperty('background', '#0B1020', 'important');
+                            });
+                            
+                            // Bingo board - Dark with yellow borders
+                            document.querySelectorAll('.bingo-board-container').forEach(el => {
+                                el.style.cssText = 'background: #1a1f3a !important; border: 2px solid #FFD700 !important;';
+                            });
+                            
+                            // Cards - Dark with yellow borders
+                            document.querySelectorAll('.bingo-card-container, .card-container').forEach(el => {
+                                el.style.cssText = 'background: #1a1f3a !important; border: 2px solid #FFD700 !important;';
+                            });
+                            
+                            const icon = document.getElementById('themeSliderIcon');
+                            if (icon) icon.textContent = '🌙';
+                            
+                            localStorage.setItem('gobezColorScheme:cashier-portal', 'dark');
+                        }
+                        
+                        console.log('✅ PLAY PAGE THEME APPLIED!');
+                    }
+                    
+                    // CLICK HANDLER - Listen to label click
+                    themeSwitch.addEventListener('click', function(e) {
+                        if (window.siteThemePresets) {
+                            e.preventDefault();
+                            checkbox.checked = !checkbox.checked;
+                            const palette = checkbox.checked ? 'light' : 'default';
+                            const preset = window.siteThemePresets.saveTheme(palette === 'light' ? 'light' : 'dark-blue');
+                            window.siteThemePresets.apply(preset.id);
+                            window.dispatchEvent(new CustomEvent('themeChanged', { detail: { palette } }));
+                            return;
+                        }
+
+                        console.log('🎨 THEME SWITCH CLICKED!');
+                        
+                        // Toggle checkbox
+                        checkbox.checked = !checkbox.checked;
+                        const isChecked = checkbox.checked;
+                        
+                        console.log('🎨 New checkbox state:', isChecked ? 'CHECKED (LIGHT)' : 'UNCHECKED (DARK)');
+                        
+                        // Apply theme immediately with direct DOM manipulation
+                        if (isChecked) {
+                            // THEME 2 - BLUE (LIGHT)
+                            console.log('🔵 Applying BLUE theme...');
+                            document.body.setAttribute('style', 'background: #e8e8e8 !important; color: #000000 !important;');
+                            document.querySelector('.game-header').setAttribute('style', 'background: #1976d2 !important; border-bottom: none !important; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center;');
+                            document.querySelector('.main-container').setAttribute('style', 'background: #e8e8e8 !important; padding: 20px;');
+                            document.querySelector('.container-header').setAttribute('style', 'background: #1976d2 !important; color: #ffffff !important; padding: 10px; border-radius: 8px; margin-bottom: 20px;');
+                            
+                            const icon = document.getElementById('themeSliderIcon');
+                            if (icon) icon.textContent = '☀️';
+                            
+                            localStorage.setItem('gobezColorScheme:cashier-portal', 'light');
+                            console.log('✅ BLUE theme applied!');
+                        } else {
+                            // THEME 1 - DARK NAVY
+                            console.log('🌙 Applying DARK NAVY theme...');
+                            document.body.setAttribute('style', 'background: #0B1020 !important; color: #ffffff !important;');
+                            document.querySelector('.game-header').setAttribute('style', 'background: #0B1020 !important; border-bottom: 3px solid #FFD700 !important; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center;');
+                            document.querySelector('.main-container').setAttribute('style', 'background: #0B1020 !important; padding: 20px;');
+                            document.querySelector('.container-header').setAttribute('style', 'background: #1a1f3a !important; color: #FFD700 !important; padding: 10px; border-radius: 8px; margin-bottom: 20px;');
+                            
+                            const icon = document.getElementById('themeSliderIcon');
+                            if (icon) icon.textContent = '🌙';
+                            
+                            localStorage.setItem('gobezColorScheme:cashier-portal', 'dark');
+                            console.log('✅ DARK NAVY theme applied!');
+                        }
+                        
+                        // Also call the full theme function
+                        APPLY_PLAY_PAGE_THEME(isChecked);
+                        
+                        // Clear old interval
+                        if (currentThemeInterval) {
+                            clearInterval(currentThemeInterval);
+                        }
+                        
+                        // Reapply theme every 500ms to ensure it sticks
+                        currentThemeInterval = setInterval(function() {
+                            APPLY_PLAY_PAGE_THEME(isChecked);
+                        }, 500);
+                    });
+                    
+                    // INITIALIZE ON LOAD
+                    const savedTheme = window.siteThemePresets.getSavedTheme();
+                    const isLight = window.siteThemePresets.resolve(savedTheme).scheme === 'light';
+                    checkbox.checked = isLight;
+                    APPLY_PLAY_PAGE_THEME(isLight);
+                    
+                    console.log('✅ PLAY PAGE THEME SYSTEM READY! Current theme:', savedTheme);
+                    
+                }, 100);
+            })();
+
+            // Balance visibility toggle functionality
+            const balanceToggle = document.getElementById('balanceToggle');
+            const balanceAmount = document.getElementById('walletAmount');
+            const balanceEye = balanceToggle.querySelector('.balance-eye');
+            
+            // Function to get current balance (updates dynamically)
+            function getCurrentBalance() {
+                return currentWalletBalance;
+            }
+            
+            balanceToggle.addEventListener('click', function() {
+                walletBalanceVisible = !walletBalanceVisible;
+                window.navBalanceVisible = walletBalanceVisible;
+                setWalletAmount(balanceAmount, currentWalletBalance);
+                balanceEye.textContent = walletBalanceVisible ? '👁️' : '👁️‍🗨️';
+                document.querySelectorAll('[data-wallet-display], .balance-amount, .user-balance')
+                    .forEach(element => element.textContent = window.formatWalletBalance(currentWalletBalance));
+            });
+
+            // BINGO button functionality
+            const bingoButton = document.querySelector('.bingo-button');
+            let isCardLocked = false;
+            
+            bingoButton.addEventListener('click', function() {
+                if (isCardLocked) {
+                    console.log('⚠️ Card is already locked');
+                    return;
+                }
+                
+                console.log('🎱 BINGO button clicked!');
+                
+                // Check if pattern is complete (all numbers marked)
+                const isWin = checkBingoPattern();
+                
+                if (isWin) {
+                    handleWin();
+                } else {
+                    handleLose();
+                }
+            });
+            
+            // Check if marked cells form a valid bingo pattern
+            function checkBingoPattern() {
+                const cardCells = document.querySelectorAll('#bingoCardGrid .bingo-card-cell');
+                
+                // Convert NodeList to array and check marked status
+                const cells = Array.from(cardCells);
+                const markedStatus = cells.map(cell => cell.classList.contains('marked'));
+                
+                console.log(`📊 Pattern check: ${markedStatus.filter(m => m).length}/25 cells marked`);
+                
+                // Check horizontal lines (rows)
+                for (let row = 0; row < 5; row++) {
+                    const startIdx = row * 5;
+                    const rowComplete = markedStatus.slice(startIdx, startIdx + 5).every(marked => marked);
+                    if (rowComplete) {
+                        console.log(`✅ Horizontal line found at row ${row + 1}`);
+                        return true;
+                    }
+                }
+                
+                // Check vertical lines (columns)
+                for (let col = 0; col < 5; col++) {
+                    const columnComplete = [0, 1, 2, 3, 4].every(row => markedStatus[row * 5 + col]);
+                    if (columnComplete) {
+                        console.log(`✅ Vertical line found at column ${col + 1}`);
+                        return true;
+                    }
+                }
+                
+                // Check diagonal (top-left to bottom-right): indices 0, 6, 12, 18, 24
+                const diagonal1Complete = [0, 6, 12, 18, 24].every(idx => markedStatus[idx]);
+                if (diagonal1Complete) {
+                    console.log('✅ Diagonal line found (top-left to bottom-right)');
+                    return true;
+                }
+                
+                // Check diagonal (top-right to bottom-left): indices 4, 8, 12, 16, 20
+                const diagonal2Complete = [4, 8, 12, 16, 20].every(idx => markedStatus[idx]);
+                if (diagonal2Complete) {
+                    console.log('✅ Diagonal line found (top-right to bottom-left)');
+                    return true;
+                }
+                
+                // No valid "any line" pattern found
+                console.log('❌ No valid bingo pattern found');
+                return false;
+            }
+            
+            // Lock the card (disable further marking)
+            function lockCard() {
+                isCardLocked = true;
+                const cardCells = document.querySelectorAll('#bingoCardGrid .bingo-card-cell');
+                
+                cardCells.forEach(cell => {
+                    cell.style.pointerEvents = 'none';
+                    cell.style.opacity = '0.7';
+                });
+                
+                // Disable BINGO button
+                bingoButton.disabled = true;
+                bingoButton.style.opacity = '0.5';
+                bingoButton.style.cursor = 'not-allowed';
+                
+                console.log('🔒 Card locked');
+            }
+            
+            // Handle WIN scenario
+            function handleWin() {
+                console.log('🎉 WIN! Pattern is complete!');
+                console.log('💰 [DEBUG] Checking wallet system...');
+                console.log('💰 [DEBUG] window.awardPrizeToWinner exists?', typeof window.awardPrizeToWinner);
+                console.log('💰 [DEBUG] window.walletSystemLoaded?', window.walletSystemLoaded);
+                
+                // Lock the card immediately
+                lockCard();
+                
+                // Get game data for display
+                const username = gameData?.username || 'Player';
+                const cardNumber = gameData?.selectedCards?.[0] || '1';
+                const prizePool = gameData?.prizePool || 500;
+                const roomId = gameData?.roomId || '1';
+                const playerId = socket.id || 'unknown';
+                
+                console.log('💰 [DEBUG] Game data:', { username, cardNumber, prizePool, roomId });
+                
+                // CRITICAL: Award prize to winner's wallet automatically
+                (async () => {
+                    try {
+                        console.log('💰 [DEBUG] Starting auto-charge process...');
+                        
+                        const currentUser = JSON.parse(sessionStorage.getItem('currentUser') || localStorage.getItem('currentUser') || '{}');
+                        console.log('💰 [DEBUG] Current user:', currentUser);
+                        
+                        if (!currentUser.id) {
+                            console.error('❌ [AUTO CHARGE] User not logged in');
+                            return;
+                        }
+                        
+                        if (typeof window.awardPrizeToWinner !== 'function') {
+                            console.error('❌ [AUTO CHARGE] Wallet system not loaded');
+                            return;
+                        }
+                        
+                        console.log(`💰 [AUTO CHARGE] Awarding ${prizePool} ETB to user ${currentUser.id}...`);
+                        
+                        const result = await window.awardPrizeToWinner(
+                            currentUser.id,
+                            prizePool,
+                            'bingo',
+                            'Bingo Classic',
+                            {
+                                roomId: roomId,
+                                stakeAmount: gameData?.stakeAmount ?? gameData?.stake ?? 0,
+                                potentialWin: prizePool,
+                                roundNumber: gameData?.roundNumber || 1,
+                                cardNumber: cardNumber
+                            }
+                        );
+                        
+                        console.log('💰 [AUTO CHARGE] Result:', result);
+                        
+                        if (result.success) {
+                            console.log(`✅ [AUTO CHARGE] Prize awarded! New balance: ${result.newBalance} ETB`);
+                            
+                            // Update wallet display with new balance
+                            const walletElement = document.getElementById('walletAmount');
+                            if (walletElement) {
+                                setWalletAmount(walletElement, result.newBalance);
+                                console.log(`✅ Wallet display refreshed: ${result.newBalance} ETB`);
+                            }
+                            
+                            // Update currentUser in sessionStorage with new balance
+                            currentUser.balance = result.newBalance;
+                            sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                            if (localStorage.getItem('currentUser')) {
+                                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                            }
+                        } else {
+                            console.error(`❌ [AUTO CHARGE] Failed to award prize: ${result.message}`);
+                        }
+                    } catch (error) {
+                        console.error('❌ [AUTO CHARGE] Error awarding prize:', error);
+                    }
+                })();
+                
+                // Emit win event to server to broadcast to all players
+                socket.emit('game_result', {
+                    roomId: roomId,
+                    playerId: playerId,
+                    playerName: username,
+                    cardNumber: cardNumber,
+                    result: 'winner',
+                    prizeWon: prizePool,
+                    timestamp: Date.now()
+                });
+                
+                // Create screen flash effect
+                const screenFlash = document.createElement('div');
+                screenFlash.className = 'screen-flash';
+                document.body.appendChild(screenFlash);
+                setTimeout(() => screenFlash.remove(), 500);
+                
+                // Create celebration overlay
+                const celebrationOverlay = document.createElement('div');
+                celebrationOverlay.className = 'celebration-overlay';
+                document.body.appendChild(celebrationOverlay);
+                
+                // Create "WINNER!" animated text overlay
+                const winnerText = document.createElement('div');
+                winnerText.className = 'winner-text';
+                winnerText.textContent = 'WINNER!';
+                document.body.appendChild(winnerText);
+                
+                // Create confetti elements (increased from 50 to 150)
+                for (let i = 0; i < 150; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+                    confetti.style.background = ['#FFD700', '#FFA500', '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7'][Math.floor(Math.random() * 7)];
+                    confetti.style.width = (8 + Math.random() * 8) + 'px';
+                    confetti.style.height = (8 + Math.random() * 8) + 'px';
+                    document.body.appendChild(confetti);
+                }
+                
+                // Create sparkle/star effects
+                for (let i = 0; i < 30; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.animationDelay = Math.random() * 1.5 + 's';
+                    sparkle.style.animationDuration = (1 + Math.random()) + 's';
+                    document.body.appendChild(sparkle);
+                }
+                
+                // Show WIN notification
+                showNotification({
+                    type: 'win',
+                    title: 'YOU ARE THE WINNER!',
+                    message: `You won ${prizePool.toLocaleString()} ETB`,
+                    details: `Player: ${username} | Card #${cardNumber}`,
+                    duration: 3000
+                });
+                
+                // Stop game calling
+                if (gameCallingInterval) {
+                    clearInterval(gameCallingInterval);
+                }
+                
+                // Return to room selection shortly after showing the result.
+                setTimeout(() => {
+                    window.navigateGameRoute('/bingo');
+                }, 3000);
+            }
+            
+            // Handle LOSE scenario
+            function handleLose() {
+                console.log('❌ LOSE! Pattern is not complete');
+                
+                // Lock the card immediately
+                lockCard();
+                
+                // Show LOSE notification
+                showNotification({
+                    type: 'lose',
+                    title: 'Not Yet!',
+                    message: 'Pattern incomplete',
+                    details: 'Better luck next time!',
+                    duration: 3000
+                });
+                
+                // Return to room selection shortly after showing the result.
+                setTimeout(() => {
+                    const roomId = gameData?.roomId || '1';
+                    window.navigateGameRoute('/bingo');
+                }, 3000);
+            }
+            
+            // Show Discord-style notification
+            function showNotification({ type, title, message, details, duration }) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = `bingo-notification ${type}`;
+                
+                notification.innerHTML = `
+                    <div class="notification-icon">${type === 'win' ? '🎉' : '❌'}</div>
+                    <div class="notification-content">
+                        <div class="notification-title">${title}</div>
+                        <div class="notification-message">${message}</div>
+                        <div class="notification-details">${details}</div>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Trigger animation
+                setTimeout(() => {
+                    notification.classList.add('show');
+                }, 10);
+                
+                // Remove after duration
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 300);
+                }, duration);
+            }
+            
+            // Custom notification dialog (replaces browser alert)
+            function showCustomNotification(message, type = 'info') {
+                // Create overlay
+                const overlay = document.createElement('div');
+                overlay.className = 'custom-alert-overlay';
+                
+                // Determine icon and header based on type
+                let icon = 'ℹ️';
+                let header = 'Information';
+                
+                if (type === 'success') {
+                    icon = '✅';
+                    header = 'Success';
+                } else if (type === 'error') {
+                    icon = '❌';
+                    header = 'Error';
+                } else if (type === 'warning') {
+                    icon = '⚠️';
+                    header = 'Warning';
+                }
+                
+                // Create dialog box
+                overlay.innerHTML = `
+                    <div class="custom-alert-box">
+                        <div class="custom-alert-header">${icon} ${header}</div>
+                        <div class="custom-alert-message">${message}</div>
+                        <button class="custom-alert-button">OK</button>
+                    </div>
+                `;
+                
+                document.body.appendChild(overlay);
+                
+                // Show with animation
+                setTimeout(() => {
+                    overlay.classList.add('show');
+                }, 10);
+                
+                // Close on button click
+                const button = overlay.querySelector('.custom-alert-button');
+                button.addEventListener('click', function() {
+                    overlay.classList.remove('show');
+                    setTimeout(() => {
+                        overlay.remove();
+                    }, 300);
+                });
+                
+                // Close on overlay click (outside dialog)
+                overlay.addEventListener('click', function(e) {
+                    if (e.target === overlay) {
+                        overlay.classList.remove('show');
+                        setTimeout(() => {
+                            overlay.remove();
+                        }, 300);
+                    }
+                });
+            }
+        });
+    </script>
+
+<script src="/js/game-navigation.js?v=20261031195800"></script>
+</body>
+</html>
